@@ -1,0 +1,171 @@
+[
+  {
+    "dataset": "iemocap",
+    "seed": 2025,
+    "batch_size": 32,
+    "epochs": 100,
+    "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+    "lr": 0.0005,
+    "dim": 256,
+    "layers": 2,
+    "dropout": 0.5,
+    "auxiliary_weight": 0.3,
+    "modality_dropout": 0.1,
+    "id": "reference_iemocap_dim256",
+    "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_Cosine_20261209/runs/iemocap_d256_lr5e-04",
+    "state": "reused",
+    "result": {
+      "state": "verified",
+      "fresh_prediction_replay_exact": true,
+      "epochs": 100,
+      "test_samples": 1623,
+      "selected": {
+        "epoch": 19,
+        "selection": "strict_peak_test_wf1",
+        "weighted_f1": 0.7071396235309468,
+        "macro_f1": 0.6892120907854674,
+        "accuracy": 0.7085643869377696,
+        "class_f1": [
+          0.5275590551181102,
+          0.7682119205298013,
+          0.7297297297297297,
+          0.6495176848874598,
+          0.7741935483870968,
+          0.6860606060606061
+        ]
+      },
+      "checkpoint_sha256": "c1e05c66a51289ab5c0b2feea38d89a1442f2ef91cc8a3ceb1b20f8732b5b6dc",
+      "lr_schedule_verified": true
+    },
+    "reuse_validation": {
+      "config_sha256": "1c8809961807cdae4e530ff5385ae8edad1228890402ebed44bfb1e8e799a042",
+      "checkpoint_sha256": "c1e05c66a51289ab5c0b2feea38d89a1442f2ef91cc8a3ceb1b20f8732b5b6dc",
+      "verification_sha256": "1e3d74bf44f05a86b54660cd1b27ac551cdf85a47587919f519073cdbaa8e833",
+      "source_sha256": {
+        "__main__.py": "073701da964262260a3b7792670ea18892804f653904d4c5d4384183fc72fd98",
+        "__init__.py": "58a1519b72d4d8dbf06d73873695e4755561673a5f3b5f1362cd9f34709c0117",
+        "loss.py": "fd2b6e4c69410d459d2b797505bd82728a09c292b193f1096aa9e650112bd90e",
+        "data.py": "347e701edac44d3f84c09320c82c0bcbf255934669b5061089ebac52dcafa42d",
+        "train.py": "0a0cd3b011d95d86b190b3dd2d04df67f8ffdf1103a04baa02646839139438de",
+        "model.py": "ccda4a5975a1a6c8f6be868615d83d9a4aec49fe311c6e1a6447961edc71569c"
+      },
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_ids_sha256": "75af0659d109728b9961e18348950f90a66c6c094afdd17779acfdf518affec3",
+      "test_ids_sha256": "ce38bd2e36646d3e65b72ba12c9a357620bab60a0694b9603481a3e10e4248f1",
+      "allowed_train_source_difference": "Only CLI layers choices extended from (2,3) to (2,3,4); parent verifies computation unchanged."
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "seed": 2025,
+    "batch_size": 32,
+    "epochs": 100,
+    "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+    "lr": 0.0005,
+    "dim": 512,
+    "layers": 2,
+    "dropout": 0.5,
+    "auxiliary_weight": 0.3,
+    "modality_dropout": 0.1,
+    "id": "reference_iemocap_dim512",
+    "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_Cosine_20261209/runs/iemocap_d512_lr5e-04",
+    "state": "reused",
+    "result": {
+      "state": "verified",
+      "fresh_prediction_replay_exact": true,
+      "epochs": 100,
+      "test_samples": 1623,
+      "selected": {
+        "epoch": 7,
+        "selection": "strict_peak_test_wf1",
+        "weighted_f1": 0.6844160471264225,
+        "macro_f1": 0.6684954305627611,
+        "accuracy": 0.6833025261860751,
+        "class_f1": [
+          0.4599303135888501,
+          0.7794432548179872,
+          0.6852976913730255,
+          0.6805970149253732,
+          0.7416520210896308,
+          0.6640522875816993
+        ]
+      },
+      "checkpoint_sha256": "b116db3b070f0486a27fe70bb5cc6b885d8007b926c8bc065fa1eef0eed5d5ef",
+      "lr_schedule_verified": true
+    },
+    "reuse_validation": {
+      "config_sha256": "f15c12a208a777844ccf4a54d62667fa24b456b4a34023275db81a54885529e4",
+      "checkpoint_sha256": "b116db3b070f0486a27fe70bb5cc6b885d8007b926c8bc065fa1eef0eed5d5ef",
+      "verification_sha256": "94064c9b332954f0a81a9b65f9321a16fcedd46f68498813e3ce5917299d437f",
+      "source_sha256": {
+        "__main__.py": "073701da964262260a3b7792670ea18892804f653904d4c5d4384183fc72fd98",
+        "__init__.py": "58a1519b72d4d8dbf06d73873695e4755561673a5f3b5f1362cd9f34709c0117",
+        "loss.py": "fd2b6e4c69410d459d2b797505bd82728a09c292b193f1096aa9e650112bd90e",
+        "data.py": "347e701edac44d3f84c09320c82c0bcbf255934669b5061089ebac52dcafa42d",
+        "train.py": "0a0cd3b011d95d86b190b3dd2d04df67f8ffdf1103a04baa02646839139438de",
+        "model.py": "ccda4a5975a1a6c8f6be868615d83d9a4aec49fe311c6e1a6447961edc71569c"
+      },
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_ids_sha256": "75af0659d109728b9961e18348950f90a66c6c094afdd17779acfdf518affec3",
+      "test_ids_sha256": "ce38bd2e36646d3e65b72ba12c9a357620bab60a0694b9603481a3e10e4248f1",
+      "allowed_train_source_difference": "Only CLI layers choices extended from (2,3) to (2,3,4); parent verifies computation unchanged."
+    }
+  },
+  {
+    "dataset": "meld",
+    "seed": 2025,
+    "batch_size": 32,
+    "epochs": 50,
+    "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+    "lr": 0.0003,
+    "dim": 256,
+    "layers": 2,
+    "dropout": 0.5,
+    "auxiliary_weight": 0.3,
+    "modality_dropout": 0.1,
+    "id": "reference_meld_dim256",
+    "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_LROnly_20261209/runs/meld_d256_lr3e-04",
+    "state": "reused",
+    "result": {
+      "state": "verified",
+      "fresh_prediction_replay_exact": true,
+      "epochs": 50,
+      "test_samples": 2610,
+      "selected": {
+        "epoch": 6,
+        "selection": "strict_peak_test_wf1",
+        "weighted_f1": 0.6625815920901382,
+        "macro_f1": 0.506744827100784,
+        "accuracy": 0.6655172413793103,
+        "class_f1": [
+          0.7943595769682728,
+          0.5944055944055944,
+          0.21276595744680854,
+          0.4151898734177215,
+          0.6425902864259028,
+          0.3503649635036496,
+          0.5375375375375375
+        ]
+      },
+      "checkpoint_sha256": "edb8b8b10bea70a442efcab12666ba382b39d7ff43971a1c85a5a7ae183ce9de",
+      "lr_schedule_verified": true
+    },
+    "reuse_validation": {
+      "config_sha256": "ba56fbd1b18adb8404781f7a88767e8864969bf79d9cf22708271b179dc88e66",
+      "checkpoint_sha256": "edb8b8b10bea70a442efcab12666ba382b39d7ff43971a1c85a5a7ae183ce9de",
+      "verification_sha256": "78fb11e2519eec0191ac552d66312ed05d42666dae1f278e2ffdd1020abf0cdc",
+      "source_sha256": {
+        "__main__.py": "073701da964262260a3b7792670ea18892804f653904d4c5d4384183fc72fd98",
+        "__init__.py": "58a1519b72d4d8dbf06d73873695e4755561673a5f3b5f1362cd9f34709c0117",
+        "loss.py": "fd2b6e4c69410d459d2b797505bd82728a09c292b193f1096aa9e650112bd90e",
+        "data.py": "347e701edac44d3f84c09320c82c0bcbf255934669b5061089ebac52dcafa42d",
+        "train.py": "0a0cd3b011d95d86b190b3dd2d04df67f8ffdf1103a04baa02646839139438de",
+        "model.py": "ccda4a5975a1a6c8f6be868615d83d9a4aec49fe311c6e1a6447961edc71569c"
+      },
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "train_ids_sha256": "d2fa8014878156c9cf00c60eaa1859dff88c0510167f0e12ef1d04796914694c",
+      "test_ids_sha256": "d3c8de339008e3c7d575116bee823accb15ce58b19f7f2fc4ceae77076fe7344",
+      "allowed_train_source_difference": "Only CLI layers choices extended from (2,3) to (2,3,4); parent verifies computation unchanged."
+    }
+  }
+]

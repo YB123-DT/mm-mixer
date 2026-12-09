@@ -1,0 +1,118 @@
+{
+  "protocol": "run_a_staged_capacity_regularization_shared_auxiliary",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_StagedCapacity_20261209",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_StagedCapacity_20261209/code",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "seed": 2025,
+  "selection": "test",
+  "class_weight": false,
+  "separate_auxiliary_mask": true,
+  "auxiliary_context": "projection",
+  "fixed": {
+    "heads": 8,
+    "ffn_ratio": 4,
+    "attention_dropout": 0.1,
+    "weight_decay": 0.0001,
+    "threads": 1,
+    "lr_scheduler": "cosine"
+  },
+  "minimum_free_mib": 10000,
+  "poll_seconds": 5,
+  "max_own_per_gpu": 3,
+  "max_total_processes_per_gpu": 4,
+  "datasets": {
+    "iemocap": {
+      "batch_size": 32,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+      "lr": 0.0005
+    },
+    "meld": {
+      "batch_size": 32,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+      "lr": 0.0003
+    }
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62"
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-e4cafb17-818e-216a-b94a-7440063a9153"
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e"
+    }
+  ],
+  "stages": {
+    "dim": [
+      256,
+      384,
+      512
+    ],
+    "layers": [
+      2,
+      3,
+      4
+    ],
+    "dropout": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "auxiliary": [
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "modality": [
+      0.0,
+      0.1,
+      0.15
+    ]
+  },
+  "skip_external_utilization_ge": 90,
+  "existing_runs": [
+    {
+      "id": "reference_iemocap_dim256",
+      "dataset": "iemocap",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_Cosine_20261209/runs/iemocap_d256_lr5e-04",
+      "dim": 256
+    },
+    {
+      "id": "reference_iemocap_dim512",
+      "dataset": "iemocap",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_Cosine_20261209/runs/iemocap_d512_lr5e-04",
+      "dim": 512
+    },
+    {
+      "id": "reference_meld_dim256",
+      "dataset": "meld",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_LROnly_20261209/runs/meld_d256_lr3e-04",
+      "dim": 256
+    }
+  ],
+  "shared_selection": "max mean WF1 delta against default across both datasets; ties worst delta, default, smaller value; scores rounded 1e-12 for floating tie comparisons"
+}

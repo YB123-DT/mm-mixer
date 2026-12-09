@@ -1,0 +1,37 @@
+{
+  "old_source": "3132422",
+  "new_source": "06d089c76f292887e04c84b142df31593a7a0cfa",
+  "only_change": "CLI layers accepted choices extended from 2/3 to 2/3/4; training/model/loss/data computations unchanged for existing configs.",
+  "files": {
+    "__init__.py": {
+      "previous_sha256": "58a1519b72d4d8dbf06d73873695e4755561673a5f3b5f1362cd9f34709c0117",
+      "current_sha256": "58a1519b72d4d8dbf06d73873695e4755561673a5f3b5f1362cd9f34709c0117",
+      "same_bytes": true
+    },
+    "__main__.py": {
+      "previous_sha256": "073701da964262260a3b7792670ea18892804f653904d4c5d4384183fc72fd98",
+      "current_sha256": "073701da964262260a3b7792670ea18892804f653904d4c5d4384183fc72fd98",
+      "same_bytes": true
+    },
+    "data.py": {
+      "previous_sha256": "347e701edac44d3f84c09320c82c0bcbf255934669b5061089ebac52dcafa42d",
+      "current_sha256": "347e701edac44d3f84c09320c82c0bcbf255934669b5061089ebac52dcafa42d",
+      "same_bytes": true
+    },
+    "loss.py": {
+      "previous_sha256": "fd2b6e4c69410d459d2b797505bd82728a09c292b193f1096aa9e650112bd90e",
+      "current_sha256": "fd2b6e4c69410d459d2b797505bd82728a09c292b193f1096aa9e650112bd90e",
+      "same_bytes": true
+    },
+    "model.py": {
+      "previous_sha256": "ccda4a5975a1a6c8f6be868615d83d9a4aec49fe311c6e1a6447961edc71569c",
+      "current_sha256": "ccda4a5975a1a6c8f6be868615d83d9a4aec49fe311c6e1a6447961edc71569c",
+      "same_bytes": true
+    },
+    "train.py": {
+      "previous_sha256": "0a0cd3b011d95d86b190b3dd2d04df67f8ffdf1103a04baa02646839139438de",
+      "current_sha256": "6f2f872b7fd4723f08ccaf75cbe23a7e45e4026d0c28e82e5bc8288928d6b373",
+      "same_bytes": false
+    }
+  }
+}
