@@ -1,0 +1,30 @@
+{
+  "state": "completed",
+  "command": [
+    "/data2/yb/reproduction_envs/s0/bin/python",
+    "-u",
+    "/data2/yb/multimodalERC/MM_Mixer_CSS_InputRemoval_20261209/evaluate_inputs.py",
+    "--source",
+    "/data2/yb/multimodalERC/MM_Mixer_CSS_InputRemoval_20261209/source",
+    "--checkpoint",
+    "/data2/yb/multimodalERC/MM_Mixer_CSS_InputRemoval_20261209/author_weights/meld.pt",
+    "--pickle",
+    "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+    "--output",
+    "/data2/yb/multimodalERC/MM_Mixer_CSS_InputRemoval_20261209/meld.json"
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "physical_gpu": 7,
+  "server": "biggpu",
+  "started_at": 1796822812.2827945,
+  "controller_pid": 3357477,
+  "pid": 3357480,
+  "returncode": 0,
+  "finished_at": 1796822827.9888659
+}

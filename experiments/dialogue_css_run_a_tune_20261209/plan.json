@@ -1,0 +1,83 @@
+{
+  "protocol": "run_a_two_stage_capacity_then_auxiliary",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_Tune_20261209",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RunA_Tune_20261209/code",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "seed": 2025,
+  "selection": "test",
+  "class_weight": false,
+  "separate_auxiliary_mask": true,
+  "auxiliary_context": "projection",
+  "capacity_grid": {
+    "dim": [
+      256,
+      384,
+      512
+    ],
+    "layers": [
+      2,
+      3
+    ],
+    "dropout": [
+      0.3,
+      0.5
+    ]
+  },
+  "auxiliary_grid": {
+    "auxiliary_weight": [
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "modality_dropout": [
+      0.0,
+      0.1,
+      0.15
+    ]
+  },
+  "fixed": {
+    "heads": 8,
+    "ffn_ratio": 4,
+    "attention_dropout": 0.1,
+    "weight_decay": 0.0001,
+    "threads": 1
+  },
+  "minimum_free_mib": 8000,
+  "poll_seconds": 10,
+  "max_own_per_gpu": 3,
+  "max_total_processes_per_gpu": 4,
+  "datasets": {
+    "iemocap": {
+      "batch_size": 32,
+      "lr": 0.0003,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl"
+    },
+    "meld": {
+      "batch_size": 8,
+      "lr": 0.0001,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl"
+    }
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "state": "verified",
+  "author_checkpoint_sha256": "a8d696d0ae5dceb5c25e92f1c8d63bb67ab936456ef305acdf164af497dd31d7",
+  "matches_local_download": true,
+  "tav_confusion_matches_saved": true,
+  "original_tav_predictions_repeat_exact": true,
+  "parameters_unchanged": true,
+  "all_denominators_2610": true,
+  "same_pickle_as_run_a": true
+}
