@@ -9,4 +9,4 @@
 - Both one-epoch real-data checks completed; fresh-model checkpoint replays must exactly match stored test predictions before formal launch. Smoke results are excluded from formal scores.
 - Two earlier GPU6 checks failed with OOM while the error reports identified another process using approximately31GiB. Failed directories/logs are preserved. A tiny allocation independently confirmed UUID mapping; GPU5 passed without changing model or batch size.
 - `run_pipeline.py` launches the two fixed jobs, records PIDs/commands, and validates completed runs via `verify_result.py`. No automatic retries or hyperparameter search.
-- Status: both formal jobs launched in tmux `mm_dialogue_css_20261209` at 2026-12-09T11:48:15Z; completion pending. Live state is `launch_state.json` on the server; local copies are timestamped snapshots.
+- Status: both formal jobs launched in tmux `mm_dialogue_css_20261209` at 2026-12-09T11:48:15Z; both formal runs completed and passed fresh prediction replay; results are in `results/dialogue_css_20261209`. Live state is `launch_state.json` on the server; local copies are timestamped snapshots.
