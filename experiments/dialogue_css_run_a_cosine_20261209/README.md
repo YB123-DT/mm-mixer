@@ -22,3 +22,5 @@ python -u pipeline/run_grid.py --plan pipeline/plan.json
 ```
 
 Status: launched in persistent tmux `mm_run_a_cosine_20261209` at 2026-12-09 13:34:28 UTC. Frozen source `3132422` (full hash in launch state). Both two-epoch real-data smokes passed exact prediction replay and independent LR-curve/checkpoint checks. Peak reserved memory: IEMOCAP dim512/batch32 2534MiB; MELD dim256/batch32 312MiB. Smoke scores are excluded from formal results. Remote state.json is authoritative for live progress; local launch_state.json is a historical snapshot. Collect all terminal results with `python experiments/dialogue_css_run_a_cosine_20261209/collect_results.py`.
+
+Completed: all12 full-budget runs passed exact prediction replay and LR-schedule verification. Final configurations, LR histories, class scores and comparisons are in [results](../../results/dialogue_css_run_a_cosine_20261209/README.md).

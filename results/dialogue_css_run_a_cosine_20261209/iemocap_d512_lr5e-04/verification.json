@@ -1,0 +1,23 @@
+{
+  "state": "verified",
+  "fresh_prediction_replay_exact": true,
+  "epochs": 100,
+  "test_samples": 1623,
+  "selected": {
+    "epoch": 7,
+    "selection": "strict_peak_test_wf1",
+    "weighted_f1": 0.6844160471264225,
+    "macro_f1": 0.6684954305627611,
+    "accuracy": 0.6833025261860751,
+    "class_f1": [
+      0.4599303135888501,
+      0.7794432548179872,
+      0.6852976913730255,
+      0.6805970149253732,
+      0.7416520210896308,
+      0.6640522875816993
+    ]
+  },
+  "checkpoint_sha256": "b116db3b070f0486a27fe70bb5cc6b885d8007b926c8bc065fa1eef0eed5d5ef",
+  "lr_schedule_verified": true
+}
