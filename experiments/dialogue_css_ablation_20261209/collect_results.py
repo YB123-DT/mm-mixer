@@ -101,10 +101,11 @@ for dataset in ('iemocap','meld'):
     for row in (r for r in rows if r['dataset'] == dataset):
         params = row['parameter_count'] if row['parameter_count'] is not None else '未记录'
         lines.append(f"| {dataset} | {row['variant']} | {row['epoch']} | {row['weighted_f1']*100:.2f} | {row['delta_wf1_pp']:+.2f} | {row['accuracy']*100:.2f} | {row['delta_acc_pp']:+.2f} | {params} |")
-lines += ['', '- `no_l`：所有block的L轴均移除。',
+lines += ['', '- `no_l`：所有block的下游L轴均移除，输入的预提取特征保持不变。',
           '- `no_speaker`：用普通单路因果对话注意力替代intra/inter解耦，保留正相对距离衰减，去掉说话人融合门。',
           '- `static_m`：每层使用跨样本共享的无bias Linear(3,3)带符号权重，保留LN、D维value投影、残差和dropout；不做softmax归一化，缺失源和目标仍显式mask。',
           '- `no_aux_entropy`：同时移除辅助头/辅助损失，以及动态路由和最终聚合的熵输入，保留可用性mask。该项是用户指定的联合消融。', '',
+          '静态M替换同时减少参数量；本项比较的是两种具体模块，不能单独区分样本动态性与容量差异。基线参数量由冻结代码中的等价完整结构重建，原始训练配置没有记录该数值；重建来源记在基线配置中。', '',
           '每项收益均是待检验假设，不保证消融必降。这是单种子、按test峰值选轮的诊断，不能据此声称稳定提升或泛化效果。未追加超参数搜索；失败日志由队列保留，不会自动重试或选择性隐藏。', '',
           '逐类F1见summary.json和各组best_test_metrics.json；完整配置、训练曲线及核验记录随结果保存。checkpoint和完整预测留在服务器，未上传权重。']
 (root/'README.md').write_text('\n'.join(lines)+'\n')

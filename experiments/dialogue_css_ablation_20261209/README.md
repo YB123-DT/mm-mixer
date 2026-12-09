@@ -18,3 +18,5 @@ Completion requires each full epoch budget and exact fresh-model prediction repl
 Effects are hypotheses, not promises. The no-aux/entropy experiment is the requested joint ablation. A single seed and test-peak selection support diagnosis, not a claim of robust improvement.
 
 Status: launched in persistent tmux `mm_run_a_ablation_20261209` at 2026-12-09 12:47:00 UTC. Frozen model source `2f27bd7` (full hash in launch state). The IEMOCAP static-M and MELD no-aux/entropy one-epoch real-data smokes passed exact fresh-model prediction replay. Smoke scores are excluded from formal results. Local launch state is a historical snapshot; remote state.json is authoritative.
+
+Completed: all eight runs reached their full budgets and passed exact replay. Paired data/configuration checks passed. Final metrics, histories and per-class scores are in [results](../../results/dialogue_css_ablation_20261209/README.md).
