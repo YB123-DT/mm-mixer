@@ -140,8 +140,12 @@ class DialogueMixerBlock(nn.Module):
             nn.Dropout(config.dropout),
         )
 
-    def forward(self, value, available, speakers, uncertainty):
-        if self.reverse:
+    def forward(self, value, available, speakers, uncertainty, temporal_done=False):
+        if temporal_done:
+            if self.reverse:
+                raise ValueError("only the first L-first block can reuse a temporal result")
+            value, route = self.modality(value, available, uncertainty)
+        elif self.reverse:
             value, route = self.modality(value, available, uncertainty)
             value = self.temporal(value, available, speakers)
         else:
@@ -159,7 +163,7 @@ class DialogueMMMixer(nn.Module):
             m: nn.Sequential(nn.LayerNorm(width), nn.Linear(width, config.dim), nn.GELU(), nn.Dropout(config.dropout))
             for m, width in config.input_dims.items()
         })
-        # Pre-interaction heads keep entropy modality-specific and avoid a circular forward graph.
+        # Heads follow the first unimodal L axis, before any cross-modal mixing.
         self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES})
         self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1) for i in range(config.layers))
         self.aggregate_norm = nn.LayerNorm(config.dim)
@@ -197,22 +201,32 @@ class DialogueMMMixer(nn.Module):
             raw.append(value)
             presence.append((torch.linalg.vector_norm(value.float(), dim=-1) > self.config.missing_threshold) & valid)
         physical = torch.stack(presence, dim=-1)
-        available = self._drop_modalities(physical)
-        projected = [self.projections[m](value) * available[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
+        dropped = self._drop_modalities(physical)
+        projected = [self.projections[m](value) * physical[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
         hidden = torch.stack(projected, dim=2)
-        aux_logits = torch.stack([self.auxiliary[m](hidden[:, :, i]) for i, m in enumerate(MODALITIES)], dim=2)
-        aux_logits = aux_logits * available.unsqueeze(-1)
+        speakers = speakers.to(hidden.dtype)
+        auxiliary_hidden = self.blocks[0].temporal(hidden, physical, speakers)
+        aux_logits = torch.stack([self.auxiliary[m](auxiliary_hidden[:, :, i]) for i, m in enumerate(MODALITIES)], dim=2)
+        aux_logits = aux_logits * physical.unsqueeze(-1)
         uncertainty = normalized_entropy(aux_logits)
-        uncertainty = torch.where(available, uncertainty, torch.ones_like(uncertainty))
+        uncertainty = torch.where(physical, uncertainty, torch.ones_like(uncertainty))
+        routing_uncertainty = torch.where(dropped, uncertainty, torch.ones_like(uncertainty))
+        # Share first-L parameters but retain distinct key/query masks in the two branches.
+        # Evaluation (or a batch without modality dropout) reuses one temporal pass.
+        if torch.equal(physical, dropped):
+            hidden = auxiliary_hidden
+        else:
+            hidden = self.blocks[0].temporal(hidden * dropped.unsqueeze(-1), dropped, speakers)
         routes = []
-        for block in self.blocks:
-            hidden, route = block(hidden, available, speakers.to(hidden.dtype), uncertainty)
+        for index, block in enumerate(self.blocks):
+            hidden, route = block(hidden, dropped, speakers, routing_uncertainty, temporal_done=index == 0)
             routes.append(route)
-        x = self.aggregate_norm(hidden) * available.unsqueeze(-1)
-        context = torch.cat((x, uncertainty.to(x.dtype).unsqueeze(-1), available.to(x.dtype).unsqueeze(-1)), dim=-1)
-        weights = masked_softmax(self.aggregate_score(context).squeeze(-1), available)
+        x = self.aggregate_norm(hidden) * dropped.unsqueeze(-1)
+        context = torch.cat((x, routing_uncertainty.to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
+        weights = masked_softmax(self.aggregate_score(context).squeeze(-1), dropped)
         fused = (weights.unsqueeze(-1) * hidden).sum(2)
         logits = self.classifier(fused) * valid.unsqueeze(-1)
         return {"logits": logits, "aux_logits": aux_logits, "uncertainty": uncertainty,
-                "available": available, "physical_available": physical, "umask": valid,
+                "available": dropped, "dropped_available": dropped, "physical_available": physical, "umask": valid,
+                "auxiliary_hidden": auxiliary_hidden, "routing_uncertainty": routing_uncertainty,
                 "hidden": hidden, "fused": fused, "weights": weights, "routes": torch.stack(routes)}

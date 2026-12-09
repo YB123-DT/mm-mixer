@@ -15,7 +15,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader
 
 from .data import CSSDialogueDataset, CLASS_NAMES, collate_dialogues
-from .loss import dialogue_loss
+from .loss import balanced_class_weights, dialogue_loss
 from .model import DialogueMMMixer, MixerConfig
 
 
@@ -85,18 +85,25 @@ def run_training(args, config):
     device = torch.device(args.device)
     model = DialogueMMMixer(config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    train_labels = torch.cat([train[i]["labels"] for i in range(len(train))])
+    class_counts = torch.bincount(train_labels, minlength=config.classes)
+    class_weights = balanced_class_weights(train_labels, config.classes).to(device) if args.class_weight else None
     destination.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256()
     with Path(args.pickle).open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     try:
-        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[1], text=True).strip()
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[1], text=True, stderr=subprocess.DEVNULL).strip()
     except subprocess.SubprocessError:
-        commit = None
+        version_file = Path(__file__).resolve().parents[2] / "source_commit.txt"
+        commit = version_file.read_text().strip() if version_file.exists() else None
     payload = {"model": asdict(config), "training": vars(args), "selection": "strict_peak_test_wf1",
                "classes": CLASS_NAMES[args.dataset], "pickle_sha256": digest.hexdigest(),
                "train_dialogue_ids": train.dialogue_ids, "test_dialogue_ids": test.dialogue_ids,
+               "class_weight_policy": "train_balanced_N_over_Cn" if class_weights is not None else "none",
+               "train_class_counts": class_counts.tolist(),
+               "class_weights": class_weights.cpu().tolist() if class_weights is not None else None,
                "source_commit": commit, "source_sha256": {
                    p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).resolve().parent.glob("*.py")},
                "environment": {"torch": torch.__version__, "numpy": np.__version__, "device": str(device)}}
@@ -109,7 +116,7 @@ def run_training(args, config):
             batch = move_batch(batch, device)
             optimizer.zero_grad(set_to_none=True)
             output = model(batch)
-            losses = dialogue_loss(output, batch["labels"], args.auxiliary_weight)
+            losses = dialogue_loss(output, batch["labels"], args.auxiliary_weight, class_weights=class_weights)
             if not torch.isfinite(losses["loss"]):
                 raise FloatingPointError("nonfinite training loss")
             losses["loss"].backward()
@@ -161,6 +168,7 @@ def main():
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--auxiliary-weight", type=float, default=0.3)
+    parser.add_argument("--class-weight", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
     config = MixerConfig(args.dataset, args.dim, args.layers, args.heads, args.ffn_ratio,

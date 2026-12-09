@@ -37,6 +37,18 @@ for path, expected in config['source_sha256'].items():
     assert hashlib.sha256((Path(args.code)/'dialogue_mixer'/path).read_bytes()).hexdigest() == expected
 training = config['training']
 data = CSSDialogueDataset(training['pickle'], training['dataset'], 'test', dialogue_ids=training['test_ids'])
+if 'class_weight_policy' in config:
+    train_labels = torch.cat([torch.as_tensor(data.labels[d], dtype=torch.long)
+                              for d in config['train_dialogue_ids']])
+    counts = torch.bincount(train_labels, minlength=model.config.classes)
+    assert counts.tolist() == config['train_class_counts']
+    if training['class_weight']:
+        from dialogue_mixer.loss import balanced_class_weights
+        expected_weights = balanced_class_weights(train_labels, model.config.classes)
+        torch.testing.assert_close(torch.tensor(config['class_weights']), expected_weights)
+        assert config['class_weight_policy'] == 'train_balanced_N_over_Cn'
+    else:
+        assert config['class_weights'] is None and config['class_weight_policy'] == 'none'
 loader = DataLoader(data, batch_size=training['batch_size'], shuffle=False, collate_fn=collate_dialogues)
 model.to(training['device'])
 replay = evaluate(model, loader, torch.device(training['device']))

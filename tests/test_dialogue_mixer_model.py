@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 import torch
 import torch.nn.functional as F
@@ -54,12 +55,101 @@ class DialogueMixerModelTests(unittest.TestCase):
         config = config_for()
         model = DialogueMMMixer(config).eval()
         batch = batch_for(config)
-        original = model(batch)["logits"][:, :2]
+        original = model(batch)
         changed = {k: v.clone() for k, v in batch.items()}
         for m in ("t", "a", "v"):
             changed[m][:, 2:] = torch.randn_like(changed[m][:, 2:]) * 10
         changed["qmask"][:, 2:] = changed["qmask"][:, 2:].flip(-1)
-        torch.testing.assert_close(original, model(changed)["logits"][:, :2], atol=1e-6, rtol=1e-6)
+        modified = model(changed)
+        for key in ("logits", "hidden", "auxiliary_hidden", "aux_logits", "uncertainty", "routing_uncertainty"):
+            with self.subTest(output=key):
+                torch.testing.assert_close(original[key][:, :2], modified[key][:, :2], atol=1e-6, rtol=1e-6)
+
+    def test_auxiliary_heads_use_own_modality_history_before_cross_modal_mixing(self):
+        config = config_for()
+        model = DialogueMMMixer(config).eval()
+        batch = batch_for(config)
+        original = model(batch)
+        for index, modality in enumerate(("t", "a", "v")):
+            with self.subTest(modality=modality):
+                changed = {k: v.clone() for k, v in batch.items()}
+                changed[modality][:, 0] = torch.randn_like(changed[modality][:, 0]) * 10
+                modified = model(changed)
+                # The current feature is unchanged: only the same modality's past differs.
+                self.assertGreater((original["aux_logits"][:, 2, index] - modified["aux_logits"][:, 2, index]).abs().max().item(), 1e-6)
+                changed = {k: v.clone() for k, v in batch.items()}
+                for other in ("t", "a", "v"):
+                    if other != modality:
+                        changed[other] = torch.randn_like(changed[other]) * 10
+                modified = model(changed)
+                torch.testing.assert_close(original["auxiliary_hidden"][:, :, index], modified["auxiliary_hidden"][:, :, index])
+                torch.testing.assert_close(original["aux_logits"][:, :, index], modified["aux_logits"][:, :, index])
+
+    def test_dropped_modality_retains_physical_auxiliary_branch_and_gradient(self):
+        config = config_for()
+        model = DialogueMMMixer(config).train()
+        batch = batch_for(config)
+
+        def drop_text(available):
+            dropped = available.clone()
+            dropped[..., 0] = False
+            return dropped
+
+        with patch.object(model, "_drop_modalities", side_effect=drop_text):
+            result = model(batch)
+        valid = batch["umask"]
+        self.assertTrue(result["physical_available"][..., 0][valid].all())
+        self.assertFalse(result["dropped_available"][..., 0].any())
+        self.assertTrue(torch.equal(result["available"], result["dropped_available"]))
+        self.assertGreater(result["auxiliary_hidden"][..., 0, :][valid].abs().sum().item(), 0)
+        self.assertGreater(result["aux_logits"][..., 0, :][valid].abs().sum().item(), 0)
+        for value in (result["hidden"][..., 0, :], result["weights"][..., 0], result["routes"][..., 0, :], result["routes"][..., :, 0]):
+            self.assertEqual(value.abs().sum().item(), 0)
+        torch.testing.assert_close(result["routing_uncertainty"][..., 0], torch.ones_like(result["routing_uncertainty"][..., 0]))
+        torch.testing.assert_close(result["uncertainty"][..., 0][valid], normalized_entropy(result["aux_logits"][..., 0, :])[valid])
+        reference_aux = torch.stack([
+            F.cross_entropy(result["aux_logits"][valid][:, i], batch["labels"][valid])
+            for i in range(3)
+        ]).mean()
+        auxiliary_loss = dialogue_loss(result, batch["labels"])["auxiliary"]
+        torch.testing.assert_close(auxiliary_loss, reference_aux)
+        result["auxiliary_hidden"].retain_grad()
+        auxiliary_loss.backward()
+        for gradient in (result["auxiliary_hidden"].grad[..., 0, :][valid], model.auxiliary["t"].weight.grad, model.projections["t"][1].weight.grad, model.blocks[0].temporal.qkv.weight.grad):
+            self.assertTrue(torch.isfinite(gradient).all())
+            self.assertGreater(gradient.abs().sum().item(), 0)
+
+    def test_first_temporal_result_is_reused_unless_dropout_changes_masks(self):
+        config = config_for(layers=2)
+        model = DialogueMMMixer(config)
+        batch = batch_for(config)
+        counts = [0, 0]
+
+        def count(index):
+            def hook(module, inputs, output):
+                counts[index] += 1
+            return hook
+
+        handles = [block.temporal.register_forward_hook(count(i)) for i, block in enumerate(model.blocks)]
+        try:
+            for training in (False, True):
+                model.train(training)
+                counts[:] = [0, 0]
+                model(batch)
+                self.assertEqual(counts, [1, 1], f"training={training}, unchanged masks")
+            counts[:] = [0, 0]
+
+            def drop_text(available):
+                dropped = available.clone()
+                dropped[..., 0] = False
+                return dropped
+
+            with patch.object(model, "_drop_modalities", side_effect=drop_text):
+                model(batch)
+            self.assertEqual(counts, [2, 1])
+        finally:
+            for handle in handles:
+                handle.remove()
 
     def test_bidirectional_mode_can_use_future(self):
         config = config_for(causal=False)
@@ -79,11 +169,19 @@ class DialogueMixerModelTests(unittest.TestCase):
         baseline = model(batch)
         missing = ~baseline["available"]
         self.assertTrue(torch.equal(baseline["hidden"][missing], torch.zeros_like(baseline["hidden"][missing])))
+        for key in ("auxiliary_hidden", "aux_logits"):
+            self.assertEqual(baseline[key][~baseline["physical_available"]].abs().sum().item(), 0)
+        self.assertFalse(baseline["physical_available"][~batch["umask"]].any())
+        self.assertFalse(baseline["physical_available"][0, 2].any())
+        self.assertEqual(baseline["weights"][0, 2].abs().sum().item(), 0)
+        self.assertEqual(baseline["routes"][:, 0, 2].abs().sum().item(), 0)
         self.assertTrue(torch.isfinite(baseline["logits"]).all())
         for m in ("t", "a", "v"):
             batch[m][~batch["umask"]] = 1e9
         modified = model(batch)
         torch.testing.assert_close(baseline["logits"][batch["umask"]], modified["logits"][batch["umask"]])
+        torch.testing.assert_close(baseline["aux_logits"][batch["umask"]], modified["aux_logits"][batch["umask"]])
+        self.assertEqual(modified["logits"][~batch["umask"]].abs().sum().item(), 0)
         self.assertEqual(modified["weights"][..., 2].abs().sum().item(), 0)
         self.assertEqual(modified["routes"][..., 2].abs().sum().item(), 0)
 
@@ -125,7 +223,7 @@ class DialogueMixerModelTests(unittest.TestCase):
         aux = result["aux_logits"][valid]
         reference_aux = (F.cross_entropy(aux[:, 0], y, reduction="none") + F.cross_entropy(aux[:, 1], y, reduction="none")).mean() / 2
         torch.testing.assert_close(loss["loss"], reference + 0.3 * reference_aux)
-        result["available"].zero_()
+        result["physical_available"].zero_()
         self.assertEqual(dialogue_loss(result, batch["labels"])["auxiliary"].item(), 0)
 
     def test_aux_entropy_detaches_and_dropout_never_drops_last_modality(self):
