@@ -1,0 +1,13 @@
+{
+  "state": "passed",
+  "dialogue_batch": 32,
+  "shape": [
+    32,
+    110,
+    1024
+  ],
+  "valid_utterances": 1618,
+  "peak_allocated_mib": 1522.9765625,
+  "loss": 2.3812379837036133,
+  "scope": "One real-data batch forward/backward/update, not a scored run"
+}

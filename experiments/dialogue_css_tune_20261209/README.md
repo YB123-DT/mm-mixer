@@ -8,4 +8,4 @@ Server: biggpu, physicalGPU5 `GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62`; physica
 
 Remote root: `/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Tune_20261209`. Status file `state.json` records commands/PIDs and verified results. Completed jobs require fresh-model prediction replay. No automatic retries, extra seeds or architecture changes.
 
-Status: prepared; launch evidence will be recorded after actual processes are confirmed.
+Status: superseded at the user's request by the batch16/32 grid. Five partially trained batch4/8 jobs were stopped and excluded from completed comparisons; the three unstarted batch16 configurations were transferred to the replacement queue. Source artifacts are retained on biggpu.
