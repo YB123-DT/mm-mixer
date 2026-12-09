@@ -169,10 +169,14 @@ def main():
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--auxiliary-weight", type=float, default=0.3)
     parser.add_argument("--class-weight", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--separate-auxiliary-mask", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--auxiliary-context", choices=("projection", "first_l"), default="first_l")
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
     config = MixerConfig(args.dataset, args.dim, args.layers, args.heads, args.ffn_ratio,
-                         args.dropout, args.attention_dropout, args.modality_dropout, args.causal)
+                         args.dropout, args.attention_dropout, args.modality_dropout, args.causal,
+                         separate_auxiliary_mask=args.separate_auxiliary_mask,
+                         auxiliary_context=args.auxiliary_context)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

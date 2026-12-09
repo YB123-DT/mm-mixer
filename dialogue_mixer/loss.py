@@ -30,9 +30,9 @@ def balanced_class_weights(labels, num_classes):
 
 
 def dialogue_loss(output, labels, auxiliary_weight=0.3, class_weights=None):
-    """Weighted main CE plus a physical-modality mean auxiliary CE per utterance.
+    """Weighted main CE plus an eligible-modality mean auxiliary CE per utterance.
 
-    Synthetic modality dropout affects the main stream, not auxiliary eligibility.
+    Physical auxiliary eligibility is the default; legacy controls use dropout masks.
     Both terms use the same sum-of-target-weights utterance denominator.
     """
     if not math.isfinite(auxiliary_weight) or auxiliary_weight < 0:
@@ -59,7 +59,7 @@ def dialogue_loss(output, labels, auxiliary_weight=0.3, class_weights=None):
             raise ValueError("class_weights must be finite, positive, and have shape [C]")
 
     main = F.cross_entropy(logits[valid], targets, weight=weights)
-    physical = output["physical_available"]
+    physical = output.get("auxiliary_available", output["physical_available"])
     auxiliary_logits = output["aux_logits"]
     if physical.shape != (*valid.shape, 3):
         raise ValueError("physical_available must have shape [B,L,3]")

@@ -36,6 +36,8 @@ class MixerConfig:
     modality_dropout: float = 0.1
     causal: bool = True
     missing_threshold: float = 1e-6
+    separate_auxiliary_mask: bool = True
+    auxiliary_context: str = "first_l"
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -46,6 +48,10 @@ class MixerConfig:
             raise ValueError("dropout probabilities must be in [0, 1)")
         if self.missing_threshold < 0:
             raise ValueError("missing_threshold must be nonnegative")
+        if not isinstance(self.separate_auxiliary_mask, bool):
+            raise ValueError("separate_auxiliary_mask must be boolean")
+        if self.auxiliary_context not in {"projection", "first_l"}:
+            raise ValueError("auxiliary_context must be projection or first_l")
 
     @property
     def input_dims(self):
@@ -163,7 +169,7 @@ class DialogueMMMixer(nn.Module):
             m: nn.Sequential(nn.LayerNorm(width), nn.Linear(width, config.dim), nn.GELU(), nn.Dropout(config.dropout))
             for m, width in config.input_dims.items()
         })
-        # Heads follow the first unimodal L axis, before any cross-modal mixing.
+        # Both supported head positions precede all cross-modal mixing.
         self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES})
         self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1) for i in range(config.layers))
         self.aggregate_norm = nn.LayerNorm(config.dim)
@@ -202,24 +208,30 @@ class DialogueMMMixer(nn.Module):
             presence.append((torch.linalg.vector_norm(value.float(), dim=-1) > self.config.missing_threshold) & valid)
         physical = torch.stack(presence, dim=-1)
         dropped = self._drop_modalities(physical)
+        auxiliary_available = physical if self.config.separate_auxiliary_mask else dropped
         projected = [self.projections[m](value) * physical[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
         hidden = torch.stack(projected, dim=2)
         speakers = speakers.to(hidden.dtype)
-        auxiliary_hidden = self.blocks[0].temporal(hidden, physical, speakers)
+        auxiliary_hidden = hidden * auxiliary_available.unsqueeze(-1)
+        contextual = self.config.auxiliary_context == "first_l"
+        if contextual:
+            auxiliary_hidden = self.blocks[0].temporal(auxiliary_hidden, auxiliary_available, speakers)
         aux_logits = torch.stack([self.auxiliary[m](auxiliary_hidden[:, :, i]) for i, m in enumerate(MODALITIES)], dim=2)
-        aux_logits = aux_logits * physical.unsqueeze(-1)
+        aux_logits = aux_logits * auxiliary_available.unsqueeze(-1)
         uncertainty = normalized_entropy(aux_logits)
-        uncertainty = torch.where(physical, uncertainty, torch.ones_like(uncertainty))
+        uncertainty = torch.where(auxiliary_available, uncertainty, torch.ones_like(uncertainty))
         routing_uncertainty = torch.where(dropped, uncertainty, torch.ones_like(uncertainty))
         # Share first-L parameters but retain distinct key/query masks in the two branches.
         # Evaluation (or a batch without modality dropout) reuses one temporal pass.
-        if torch.equal(physical, dropped):
+        if contextual and torch.equal(auxiliary_available, dropped):
             hidden = auxiliary_hidden
-        else:
+        elif contextual:
             hidden = self.blocks[0].temporal(hidden * dropped.unsqueeze(-1), dropped, speakers)
+        else:
+            hidden = hidden * dropped.unsqueeze(-1)
         routes = []
         for index, block in enumerate(self.blocks):
-            hidden, route = block(hidden, dropped, speakers, routing_uncertainty, temporal_done=index == 0)
+            hidden, route = block(hidden, dropped, speakers, routing_uncertainty, temporal_done=contextual and index == 0)
             routes.append(route)
         x = self.aggregate_norm(hidden) * dropped.unsqueeze(-1)
         context = torch.cat((x, routing_uncertainty.to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
@@ -228,5 +240,6 @@ class DialogueMMMixer(nn.Module):
         logits = self.classifier(fused) * valid.unsqueeze(-1)
         return {"logits": logits, "aux_logits": aux_logits, "uncertainty": uncertainty,
                 "available": dropped, "dropped_available": dropped, "physical_available": physical, "umask": valid,
+                "auxiliary_available": auxiliary_available,
                 "auxiliary_hidden": auxiliary_hidden, "routing_uncertainty": routing_uncertainty,
                 "hidden": hidden, "fused": fused, "weights": weights, "routes": torch.stack(routes)}

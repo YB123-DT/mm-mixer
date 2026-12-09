@@ -53,11 +53,13 @@ CUDA_VISIBLE_DEVICES=GPU-健康卡UUID python -m dialogue_mixer train \
 
 `--layers 3`使用三层，`--ffn-ratio 2`缩小FFN，`--no-causal`开启双向。默认IEMOCAP训练100轮、MELD 50轮，可用`--epochs`覆盖。直接沿用pickle字段10/11的train/test；若需要官方细分，使用`--train-ids`和`--test-ids`传入JSON ID列表，不猜测第13字段是dev。
 
+控制变量实验用`--no-class-weight`关闭类别权重。`--no-separate-auxiliary-mask --auxiliary-context projection`恢复首版的辅助分支行为；只开启`--separate-auxiliary-mask`为Run A，再改`--auxiliary-context first_l`为Run B。默认保留修改版的physical辅助mask及first-L辅助头；路由一直允许对角线。
+
 按要求以**test WF1严格提高**保存`best_test.pt`，相同分数保留首次；输出配置、源码／输入哈希、各轮指标、最佳预测和完成状态。该规则记录为`strict_peak_test_wf1`。新运行要求空输出目录；当前入口不提供自动续训。
 
 ## 已做检查
 
-仅做CPU合成数据检查：两数据集形状、缺失与padding、空注意力行、因果性、辅助loss、熵detach、模态dropout、参数梯度及更新、严格test选轮。未启动真实数据训练，未产生新实验分数。
+CPU合成检查覆盖两数据集形状、缺失与padding、空注意力行、因果性、辅助loss、熵detach、模态dropout、参数梯度及更新、严格test选轮。已完成的真实数据训练见`results/dialogue_css_20261209`及各实验目录中的运行记录；具体分数必须对应其冻结代码与配置。
 
 ```bash
 python -m unittest discover -s tests -p 'test_dialogue_mixer*.py' -v
