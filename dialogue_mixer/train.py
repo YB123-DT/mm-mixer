@@ -46,6 +46,15 @@ def is_improvement(score, previous):
     return score > previous
 
 
+def make_lr_scheduler(optimizer, policy, epochs):
+    """Schedule once after each epoch; the first epoch uses the base LR."""
+    if policy == "none":
+        return None
+    if policy != "cosine" or epochs < 1:
+        raise ValueError("expected LR policy none/cosine and a positive epoch budget")
+    return torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=0.)
+
+
 def validate_biggpu_devices(visible, inventory):
     devices = {int(index.strip()): uuid.strip() for index, uuid in
                (line.split(",", 1) for line in inventory.splitlines() if line.strip())}
@@ -85,6 +94,7 @@ def run_training(args, config):
     device = torch.device(args.device)
     model = DialogueMMMixer(config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    scheduler = make_lr_scheduler(optimizer, getattr(args, "lr_scheduler", "none"), args.epochs)
     train_labels = torch.cat([train[i]["labels"] for i in range(len(train))])
     class_counts = torch.bincount(train_labels, minlength=config.classes)
     class_weights = balanced_class_weights(train_labels, config.classes).to(device) if args.class_weight else None
@@ -108,9 +118,13 @@ def run_training(args, config):
                "source_commit": commit, "source_sha256": {
                    p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).resolve().parent.glob("*.py")},
                "environment": {"torch": torch.__version__, "numpy": np.__version__, "device": str(device)}}
+    if scheduler is not None:
+        payload["lr_scheduler"] = {"name": "cosine", "T_max": args.epochs, "eta_min": 0.,
+                                   "step_unit": "epoch", "step_timing": "after_training_and_evaluation"}
     (destination / "config.json").write_text(json.dumps(payload, indent=2) + "\n")
     best, best_metrics, history = float("-inf"), None, []
     for epoch in range(1, args.epochs + 1):
+        applied_lr = optimizer.param_groups[0]["lr"] if scheduler is not None else None
         model.train()
         total, count = 0.0, 0
         for batch in train_loader:
@@ -129,15 +143,21 @@ def run_training(args, config):
         metrics = evaluate(model, test_loader, device)
         compact = {k: v for k, v in metrics.items() if k not in {"labels", "predictions"}}
         row = {"epoch": epoch, "train_loss": total / count, **compact}
+        if scheduler is not None:
+            scheduler.step()
+            row.update(learning_rate=applied_lr, next_learning_rate=optimizer.param_groups[0]["lr"])
         history.append(row)
         (destination / "history.json").write_text(json.dumps(history, indent=2) + "\n")
         if is_improvement(metrics["weighted_f1"], best):
             best = metrics["weighted_f1"]
             best_metrics = {"epoch": epoch, "selection": "strict_peak_test_wf1", **compact}
-            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "epoch": epoch,
+            checkpoint = {"model": model.state_dict(), "optimizer": optimizer.state_dict(), "epoch": epoch,
                         "config": payload, "metrics": best_metrics,
                         "rng": {"python": random.getstate(), "numpy": np.random.get_state(), "torch": torch.get_rng_state(),
-                                "cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None}}, destination / "best_test.pt")
+                                "cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None}}
+            if scheduler is not None:
+                checkpoint["scheduler"] = scheduler.state_dict()
+            torch.save(checkpoint, destination / "best_test.pt")
             (destination / "best_test_metrics.json").write_text(json.dumps(best_metrics, indent=2) + "\n")
             (destination / "best_test_predictions.json").write_text(json.dumps(metrics) + "\n")
         print(json.dumps(row), flush=True)
@@ -167,6 +187,7 @@ def main():
     parser.add_argument("--seed", type=int, default=2025)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--lr-scheduler", choices=("none", "cosine"), default="none")
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--auxiliary-weight", type=float, default=0.3)
     parser.add_argument("--class-weight", action=argparse.BooleanOptionalAction, default=True)

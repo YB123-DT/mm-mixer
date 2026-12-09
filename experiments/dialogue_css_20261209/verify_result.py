@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -36,6 +37,24 @@ model.load_state_dict(checkpoint['model'], strict=True)
 for path, expected in config['source_sha256'].items():
     assert hashlib.sha256((Path(args.code)/'dialogue_mixer'/path).read_bytes()).hexdigest() == expected
 training = config['training']
+schedule_verified = False
+if training.get('lr_scheduler', 'none') == 'cosine':
+    budget, base_lr = training['epochs'], training['lr']
+    assert config['lr_scheduler']['T_max'] == budget
+    assert config['lr_scheduler']['eta_min'] == 0
+    for row in history:
+        epoch = row['epoch']
+        expected_applied = base_lr * (1 + math.cos(math.pi * (epoch - 1) / budget)) / 2
+        expected_next = base_lr * (1 + math.cos(math.pi * epoch / budget)) / 2
+        assert math.isclose(row['learning_rate'], expected_applied, rel_tol=1e-8, abs_tol=1e-12)
+        assert math.isclose(row['next_learning_rate'], expected_next, rel_tol=1e-8, abs_tol=1e-12)
+    saved_scheduler = checkpoint['scheduler']
+    assert saved_scheduler['T_max'] == budget and saved_scheduler['eta_min'] == 0
+    assert saved_scheduler['last_epoch'] == selected['epoch']
+    chosen_row = next(row for row in history if row['epoch'] == selected['epoch'])
+    assert all(math.isclose(group['lr'], chosen_row['next_learning_rate'], rel_tol=1e-8, abs_tol=1e-12)
+               for group in checkpoint['optimizer']['param_groups'])
+    schedule_verified = True
 data = CSSDialogueDataset(training['pickle'], training['dataset'], 'test', dialogue_ids=training['test_ids'])
 if 'class_weight_policy' in config:
     train_labels = torch.cat([torch.as_tensor(data.labels[d], dtype=torch.long)
@@ -60,5 +79,7 @@ result = {'state': 'verified', 'fresh_prediction_replay_exact': True,
           'epochs': len(history), 'test_samples': len(replay['labels']),
           'selected': selected,
           'checkpoint_sha256': hashlib.sha256((root/'best_test.pt').read_bytes()).hexdigest()}
+if schedule_verified:
+    result['lr_schedule_verified'] = True
 (root/'verification.json').write_text(json.dumps(result, indent=2)+'\n')
 print(json.dumps(result))
