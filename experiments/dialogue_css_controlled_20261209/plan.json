@@ -1,0 +1,100 @@
+{
+  "protocol": "controlled_auxiliary_mask_then_context",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/code",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "seed": 2025,
+  "selection": "test",
+  "class_weight": false,
+  "dim": 256,
+  "layers": 2,
+  "causal": true,
+  "max_concurrent_per_gpu": 3,
+  "minimum_free_mib": 6000,
+  "poll_seconds": 5,
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "iemocap_baseline",
+      "dataset": "iemocap",
+      "variant": "baseline",
+      "separate_auxiliary_mask": false,
+      "auxiliary_context": "projection",
+      "batch_size": 32,
+      "lr": 0.0003,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+      "gpu_index": 0
+    },
+    {
+      "id": "meld_baseline",
+      "dataset": "meld",
+      "variant": "baseline",
+      "separate_auxiliary_mask": false,
+      "auxiliary_context": "projection",
+      "batch_size": 8,
+      "lr": 0.0001,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+      "gpu_index": 1
+    },
+    {
+      "id": "iemocap_A",
+      "dataset": "iemocap",
+      "variant": "A",
+      "separate_auxiliary_mask": true,
+      "auxiliary_context": "projection",
+      "batch_size": 32,
+      "lr": 0.0003,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+      "gpu_index": 0
+    },
+    {
+      "id": "meld_A",
+      "dataset": "meld",
+      "variant": "A",
+      "separate_auxiliary_mask": true,
+      "auxiliary_context": "projection",
+      "batch_size": 8,
+      "lr": 0.0001,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+      "gpu_index": 1
+    },
+    {
+      "id": "iemocap_B",
+      "dataset": "iemocap",
+      "variant": "B",
+      "separate_auxiliary_mask": true,
+      "auxiliary_context": "first_l",
+      "batch_size": 32,
+      "lr": 0.0003,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+      "gpu_index": 0
+    },
+    {
+      "id": "meld_B",
+      "dataset": "meld",
+      "variant": "B",
+      "separate_auxiliary_mask": true,
+      "auxiliary_context": "first_l",
+      "batch_size": 8,
+      "lr": 0.0001,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+      "gpu_index": 1
+    }
+  ]
+}
