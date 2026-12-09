@@ -1,0 +1,67 @@
+{
+  "protocol": "corrected_dialogue_css_iemocap_v2_train_balanced",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/code",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+  "dataset": "iemocap",
+  "seed": 2025,
+  "epochs": 100,
+  "selection": "test",
+  "class_weight": true,
+  "dim": 256,
+  "layers": 2,
+  "causal": true,
+  "max_concurrent_per_gpu": 5,
+  "minimum_free_mib": 6000,
+  "poll_seconds": 10,
+  "gpus": [
+    {
+      "index": 5,
+      "uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "b16_lr3e-05",
+      "batch_size": 16,
+      "lr": 3e-05
+    },
+    {
+      "id": "b16_lr1e-04",
+      "batch_size": 16,
+      "lr": 0.0001
+    },
+    {
+      "id": "b16_lr3e-04",
+      "batch_size": 16,
+      "lr": 0.0003
+    },
+    {
+      "id": "b32_lr3e-05",
+      "batch_size": 32,
+      "lr": 3e-05
+    },
+    {
+      "id": "b32_lr5e-05",
+      "batch_size": 32,
+      "lr": 5e-05
+    },
+    {
+      "id": "b32_lr1e-04",
+      "batch_size": 32,
+      "lr": 0.0001
+    },
+    {
+      "id": "b32_lr2e-04",
+      "batch_size": 32,
+      "lr": 0.0002
+    },
+    {
+      "id": "b32_lr3e-04",
+      "batch_size": 32,
+      "lr": 0.0003
+    }
+  ]
+}

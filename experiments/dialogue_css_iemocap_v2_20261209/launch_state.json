@@ -1,0 +1,232 @@
+{
+  "plan": {
+    "protocol": "corrected_dialogue_css_iemocap_v2_train_balanced",
+    "server": "biggpu",
+    "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209",
+    "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/code",
+    "python": "/data2/yb/reproduction_envs/s0/bin/python",
+    "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+    "dataset": "iemocap",
+    "seed": 2025,
+    "epochs": 100,
+    "selection": "test",
+    "class_weight": true,
+    "dim": 256,
+    "layers": 2,
+    "causal": true,
+    "max_concurrent_per_gpu": 5,
+    "minimum_free_mib": 6000,
+    "poll_seconds": 10,
+    "gpus": [
+      {
+        "index": 5,
+        "uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "b16_lr3e-05",
+        "batch_size": 16,
+        "lr": 3e-05
+      },
+      {
+        "id": "b16_lr1e-04",
+        "batch_size": 16,
+        "lr": 0.0001
+      },
+      {
+        "id": "b16_lr3e-04",
+        "batch_size": 16,
+        "lr": 0.0003
+      },
+      {
+        "id": "b32_lr3e-05",
+        "batch_size": 32,
+        "lr": 3e-05
+      },
+      {
+        "id": "b32_lr5e-05",
+        "batch_size": 32,
+        "lr": 5e-05
+      },
+      {
+        "id": "b32_lr1e-04",
+        "batch_size": 32,
+        "lr": 0.0001
+      },
+      {
+        "id": "b32_lr2e-04",
+        "batch_size": 32,
+        "lr": 0.0002
+      },
+      {
+        "id": "b32_lr3e-04",
+        "batch_size": 32,
+        "lr": 0.0003
+      }
+    ]
+  },
+  "source_commit": "fc72d78f30201d070942e1d236e94d449c431343",
+  "source_sha256": {
+    "__main__.py": "073701da964262260a3b7792670ea18892804f653904d4c5d4384183fc72fd98",
+    "__init__.py": "58a1519b72d4d8dbf06d73873695e4755561673a5f3b5f1362cd9f34709c0117",
+    "loss.py": "09be1647c1417fdcc7e727ac8c5dd94466e9cd3fd93958ed40d8d3aa104bf070",
+    "data.py": "347e701edac44d3f84c09320c82c0bcbf255934669b5061089ebac52dcafa42d",
+    "train.py": "c386f43e98925f2e2b821ed580a1f1dbbfa243792836b644847b0dff8591400e",
+    "model.py": "68c8eccc1b0829dbc6c677166562b0e3bb1edeafa3e87cb5cb6c55e116bb6b6e"
+  },
+  "started_at": 1796818713.2592983,
+  "controller_pid": 2538044,
+  "jobs": {
+    "b16_lr3e-05": {
+      "id": "b16_lr3e-05",
+      "batch_size": 16,
+      "lr": 3e-05,
+      "state": "running",
+      "pid": 2538051,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "-m",
+        "dialogue_mixer",
+        "train",
+        "--dataset",
+        "iemocap",
+        "--pickle",
+        "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "--device",
+        "cuda:0",
+        "--server",
+        "biggpu",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/runs/b16_lr3e-05",
+        "--epochs",
+        "100",
+        "--seed",
+        "2025",
+        "--causal",
+        "--selection",
+        "test",
+        "--class-weight",
+        "--batch-size",
+        "16",
+        "--lr",
+        "3e-05"
+      ],
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/runs/b16_lr3e-05",
+      "gpu_index": 5,
+      "gpu_uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62",
+      "started_at": 1796818713.375537
+    },
+    "b16_lr1e-04": {
+      "id": "b16_lr1e-04",
+      "batch_size": 16,
+      "lr": 0.0001,
+      "state": "running",
+      "pid": 2539758,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "-m",
+        "dialogue_mixer",
+        "train",
+        "--dataset",
+        "iemocap",
+        "--pickle",
+        "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "--device",
+        "cuda:0",
+        "--server",
+        "biggpu",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/runs/b16_lr1e-04",
+        "--epochs",
+        "100",
+        "--seed",
+        "2025",
+        "--causal",
+        "--selection",
+        "test",
+        "--class-weight",
+        "--batch-size",
+        "16",
+        "--lr",
+        "0.0001"
+      ],
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/runs/b16_lr1e-04",
+      "gpu_index": 5,
+      "gpu_uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62",
+      "started_at": 1796818723.476787
+    },
+    "b16_lr3e-04": {
+      "id": "b16_lr3e-04",
+      "batch_size": 16,
+      "lr": 0.0003,
+      "state": "running",
+      "pid": 2541741,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "-m",
+        "dialogue_mixer",
+        "train",
+        "--dataset",
+        "iemocap",
+        "--pickle",
+        "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "--device",
+        "cuda:0",
+        "--server",
+        "biggpu",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/runs/b16_lr3e-04",
+        "--epochs",
+        "100",
+        "--seed",
+        "2025",
+        "--causal",
+        "--selection",
+        "test",
+        "--class-weight",
+        "--batch-size",
+        "16",
+        "--lr",
+        "0.0003"
+      ],
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_IEMOCAP_V2_20261209/runs/b16_lr3e-04",
+      "gpu_index": 5,
+      "gpu_uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62",
+      "started_at": 1796818733.5804884
+    },
+    "b32_lr3e-05": {
+      "id": "b32_lr3e-05",
+      "batch_size": 32,
+      "lr": 3e-05,
+      "state": "queued"
+    },
+    "b32_lr5e-05": {
+      "id": "b32_lr5e-05",
+      "batch_size": 32,
+      "lr": 5e-05,
+      "state": "queued"
+    },
+    "b32_lr1e-04": {
+      "id": "b32_lr1e-04",
+      "batch_size": 32,
+      "lr": 0.0001,
+      "state": "queued"
+    },
+    "b32_lr2e-04": {
+      "id": "b32_lr2e-04",
+      "batch_size": 32,
+      "lr": 0.0002,
+      "state": "queued"
+    },
+    "b32_lr3e-04": {
+      "id": "b32_lr3e-04",
+      "batch_size": 32,
+      "lr": 0.0003,
+      "state": "queued"
+    }
+  }
+}
