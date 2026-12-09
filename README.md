@@ -1,5 +1,11 @@
 # MM-Mixer: corrected Full, test-peak release
 
+For the December 2026 model redesign, start with the
+[evidence and redesign handoff](review_bundle/redesign_20261209/README.md).
+It indexes 162 existing seed results, distinguishes verified input defects
+from open mechanism hypotheses, and records why the original and ten-scale
+residual models cannot be compared as a single-change residual experiment.
+
 This repository freezes the **corrected Full** MM-Mixer implementation for
 IEMOCAP and MELD. The machine-readable results below are from
 `strict_peak_test_wf1` runs only. No earlier MELD-model metrics bundles,
@@ -12,8 +18,8 @@ The author-supplied manuscript base is preserved byte-for-byte at
 alongside it. Its tables and prose are unchanged.
 
 The editable manuscript entry is now [`paper/Main.tex`](paper/Main.tex),
-which includes [`paper/Supplement.tex`](paper/Supplement.tex), a one-column
-MELD scene figure, and the AMM diagram. The complete PDF is
+which inlines the supplementary material. It includes the current AMM figures;
+historical scene figures remain in the version archives. The complete PDF is
 [`paper/Main.pdf`](paper/Main.pdf). The `paper/` top level contains only
 the current version and its dependencies; older sources and PDFs are grouped
 by version under [`paper/archive/`](paper/archive/README.md). See the [version history](paper/VERSIONS.md) and

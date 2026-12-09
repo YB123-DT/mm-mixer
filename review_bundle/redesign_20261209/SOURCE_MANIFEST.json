@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "repository": "https://github.com/YB123-DT/mm-mixer",
+  "base_commit": "76a7fac51f87152c3060de0fba9d2e178be92e9d",
+  "scope": "Documentation and existing-result index only; no model edits, new training or remote artifact collection.",
+  "evidence_files": {
+    "METHOD_ALIGNMENT.md": "fbb77a18f6c482792bda6fd3b45a55fc87ef4cc8a9a5ad75e6bc0c9114b4b076",
+    "vendor/meld/model.py": "ce72be1ec7be8840be45e8ce7ab43ed1d03d16d781e18e40c5c16fdc926cabb6",
+    "vendor/meld/multiattn.py": "bf748701a32d707c90dfcb3641da70919c5e78214bb7858004df51bfe9d73f3e",
+    "vendor/iemocap/factorized_mixer/model.py": "dc61ad68ae7ac70a40b9749c1a0728d4566a5c9a30ed6288c8068a7e2de14be5",
+    "vendor/iemocap/factorized_mixer/identity_residual.py": "a5ce3bc9d6ba01a3be3869120ff2f8e05abcb1cd17ed16370eb6a2df779c32b0",
+    "results/revision_20261003/analysis.json": "00419365fd00cb92152eef0ab0af46cd44c449bb8703761e514e8e6fe42f0a3a",
+    "experiments/identity_residual_iemocap_20261010/analysis.json": "b820a1e3d2fa8d78cf076ca71417322cecad518940ba25a291b1c5fc92304527",
+    "results/pretraining_audit_20261009/README.md": "7036d646f14df79d5dbfd85e170bc4c587ca4fe16e956419359af370e60d464f",
+    "results/mca_ffn_20261009/README.md": "0afe495bb6e6a27ca1ae79f50d24030c5a1e4308a6afaca66f56fb24135403de",
+    "results/amm_capacity_20261009/README.md": "26e4b382fbe9a8b2899d35cfca8c5f7ffca651197ca88dc017f5b2efaedcab57",
+    "results/frozen_roberta_meld_20261009/README.md": "5e091290cd0d02e49791c664d4a6b5b72ecf69eda17a223170cc17a8ead035a6",
+    "results/concat_mlp_20261009/README.md": "6d94dab5167b4a1a4a08b45988c5fd554397812d41e3a4a60b410cc607d14ce0",
+    "results/concat_mlp_iemocap_20261009/README.md": "a673bb66e2b097cc6259614c811d149d3043a8ff457f9748d40c0d184cd66801"
+  },
+  "pending_worktree_files_not_in_this_commit": {
+    "dataset_runners/iemocap.py": "002e7904edf0c1d8878d2070e7d973c3f3211adc1909c2802e29cd48e5746028",
+    "dataset_runners/meld.py": "fc44513613fbbb325121c447bddff39022cf5814e08b8e8f079cf1e444f27b38",
+    "mm_mixer_final/audit.py": "386d788ecbf9cf49ef9abc90c9a34368f083a9d32d3d8b8f34af99417aa4fbb5",
+    "mm_mixer_final/config.py": "a0ed5ecc1725f659f0d2e0ab7a67a617b7650a90626fe8e59805fada53f4b02c",
+    "mm_mixer_final/structural_ablations.py": "59b4f5198ad3700616f5391d39db0faf25699cefee95c7214db7e6c8c0d4dfa3",
+    "tests/test_cross_attention_matched_mixer.py": "e81610116ed252ce50b48ca0c971719dd845cf4c33f36a44e03045e971366e05"
+  },
+  "bundle_files": {
+    "seed_results.csv": "a23c74b00186998dd12c1ba76af5ba56d56f771bd9b96c4f1e69932c5c514d21",
+    "build_index.py": "b2a1ebd81d40c6c259279f9147e2253c1d5d1de2e344ca5595be4c39e6a49927",
+    "README.md": "ad4e22f7e2c7ed40008ec8ae365802b7eaf192178b7ba5b7982904864e2170e6"
+  }
+}
