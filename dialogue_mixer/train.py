@@ -1,0 +1,177 @@
+"""Explicit training entry; defaults to the requested test-WF1 selection rule."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import subprocess
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+import torch
+from sklearn.metrics import accuracy_score, f1_score
+from torch.utils.data import DataLoader
+
+from .data import CSSDialogueDataset, CLASS_NAMES, collate_dialogues
+from .loss import dialogue_loss
+from .model import DialogueMMMixer, MixerConfig
+
+
+@torch.no_grad()
+def evaluate(model, loader, device):
+    model.eval()
+    labels, predictions = [], []
+    for batch in loader:
+        batch = move_batch(batch, device)
+        output = model(batch)
+        valid = batch["umask"].bool()
+        labels.extend(batch["labels"][valid].cpu().tolist())
+        predictions.extend(output["logits"].argmax(-1)[valid].cpu().tolist())
+    if not labels:
+        raise ValueError("empty evaluation split")
+    return {"weighted_f1": float(f1_score(labels, predictions, average="weighted", zero_division=0)),
+            "macro_f1": float(f1_score(labels, predictions, average="macro", zero_division=0)),
+            "accuracy": float(accuracy_score(labels, predictions)),
+            "class_f1": f1_score(labels, predictions, labels=list(range(model.config.classes)), average=None, zero_division=0).tolist(),
+            "labels": labels, "predictions": predictions}
+
+
+def move_batch(batch, device):
+    return {key: value.to(device) if torch.is_tensor(value) else value for key, value in batch.items()}
+
+
+def is_improvement(score, previous):
+    return score > previous
+
+
+def validate_biggpu_devices(visible, inventory):
+    devices = {int(index.strip()): uuid.strip() for index, uuid in
+               (line.split(",", 1) for line in inventory.splitlines() if line.strip())}
+    if 4 not in devices:
+        raise ValueError("cannot identify biggpu host GPU 4 in device inventory")
+    allowed = {uuid for index, uuid in devices.items() if index != 4}
+    selected = [token.strip() for token in visible.split(",")]
+    if not selected or len(set(selected)) != len(selected) or not all(token in allowed for token in selected):
+        raise ValueError("biggpu requires complete healthy GPU UUIDs; host GPU 4 and numeric ordinals are prohibited")
+
+
+def run_training(args, config):
+    destination = Path(args.output)
+    if destination.exists() and any(destination.iterdir()):
+        raise FileExistsError("use an empty output directory for a new run")
+    if min(args.epochs, args.batch_size, args.threads) < 1 or args.lr <= 0 or args.weight_decay < 0 or args.auxiliary_weight < 0:
+        raise ValueError("invalid training hyperparameters")
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.set_num_threads(args.threads)
+    if args.device.startswith("cuda"):
+        # CUDA_VISIBLE_DEVICES must be set by the caller on the assigned server.
+        import os
+        if not os.environ.get("CUDA_VISIBLE_DEVICES"):
+            raise ValueError("set CUDA_VISIBLE_DEVICES to an approved healthy GPU before training")
+        if args.server == "biggpu":
+            inventory = subprocess.check_output(["nvidia-smi", "--query-gpu=index,uuid", "--format=csv,noheader"], text=True)
+            validate_biggpu_devices(os.environ["CUDA_VISIBLE_DEVICES"], inventory)
+        torch.cuda.manual_seed_all(args.seed)
+    train = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
+    test = CSSDialogueDataset(args.pickle, args.dataset, "test", dialogue_ids=args.test_ids)
+    if set(train.dialogue_ids) & set(test.dialogue_ids):
+        raise ValueError("training/test dialogue overlap")
+    train_loader = DataLoader(train, batch_size=args.batch_size, shuffle=True, collate_fn=collate_dialogues)
+    test_loader = DataLoader(test, batch_size=args.batch_size, shuffle=False, collate_fn=collate_dialogues)
+    device = torch.device(args.device)
+    model = DialogueMMMixer(config).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    destination.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256()
+    with Path(args.pickle).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[1], text=True).strip()
+    except subprocess.SubprocessError:
+        commit = None
+    payload = {"model": asdict(config), "training": vars(args), "selection": "strict_peak_test_wf1",
+               "classes": CLASS_NAMES[args.dataset], "pickle_sha256": digest.hexdigest(),
+               "train_dialogue_ids": train.dialogue_ids, "test_dialogue_ids": test.dialogue_ids,
+               "source_commit": commit, "source_sha256": {
+                   p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).resolve().parent.glob("*.py")},
+               "environment": {"torch": torch.__version__, "numpy": np.__version__, "device": str(device)}}
+    (destination / "config.json").write_text(json.dumps(payload, indent=2) + "\n")
+    best, best_metrics, history = float("-inf"), None, []
+    for epoch in range(1, args.epochs + 1):
+        model.train()
+        total, count = 0.0, 0
+        for batch in train_loader:
+            batch = move_batch(batch, device)
+            optimizer.zero_grad(set_to_none=True)
+            output = model(batch)
+            losses = dialogue_loss(output, batch["labels"], args.auxiliary_weight)
+            if not torch.isfinite(losses["loss"]):
+                raise FloatingPointError("nonfinite training loss")
+            losses["loss"].backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            n = int(batch["umask"].sum())
+            total += losses["loss"].detach().item() * n
+            count += n
+        metrics = evaluate(model, test_loader, device)
+        compact = {k: v for k, v in metrics.items() if k not in {"labels", "predictions"}}
+        row = {"epoch": epoch, "train_loss": total / count, **compact}
+        history.append(row)
+        (destination / "history.json").write_text(json.dumps(history, indent=2) + "\n")
+        if is_improvement(metrics["weighted_f1"], best):
+            best = metrics["weighted_f1"]
+            best_metrics = {"epoch": epoch, "selection": "strict_peak_test_wf1", **compact}
+            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "epoch": epoch,
+                        "config": payload, "metrics": best_metrics,
+                        "rng": {"python": random.getstate(), "numpy": np.random.get_state(), "torch": torch.get_rng_state(),
+                                "cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None}}, destination / "best_test.pt")
+            (destination / "best_test_metrics.json").write_text(json.dumps(best_metrics, indent=2) + "\n")
+            (destination / "best_test_predictions.json").write_text(json.dumps(metrics) + "\n")
+        print(json.dumps(row), flush=True)
+    (destination / "status.json").write_text(json.dumps({"state": "complete", "epochs": args.epochs, "best": best_metrics}, indent=2) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=("inspect", "train"))
+    parser.add_argument("--dataset", choices=("iemocap", "meld"), required=True)
+    parser.add_argument("--pickle", required=True)
+    parser.add_argument("--train-ids", help="optional JSON list of dialogue IDs")
+    parser.add_argument("--test-ids", help="optional JSON list of dialogue IDs")
+    parser.add_argument("--output")
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--server", choices=("biggpu", "local"), default="biggpu")
+    parser.add_argument("--dim", type=int, default=256)
+    parser.add_argument("--layers", type=int, choices=(2, 3), default=2)
+    parser.add_argument("--heads", type=int, default=8)
+    parser.add_argument("--ffn-ratio", type=int, choices=(2, 4), default=4)
+    parser.add_argument("--dropout", type=float, default=0.4)
+    parser.add_argument("--attention-dropout", type=float, default=0.1)
+    parser.add_argument("--modality-dropout", type=float, default=0.1)
+    parser.add_argument("--causal", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--selection", choices=("test",), default="test")
+    parser.add_argument("--epochs", type=int)
+    parser.add_argument("--seed", type=int, default=2025)
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--weight-decay", type=float, default=1e-4)
+    parser.add_argument("--auxiliary-weight", type=float, default=0.3)
+    parser.add_argument("--threads", type=int, default=1)
+    args = parser.parse_args()
+    config = MixerConfig(args.dataset, args.dim, args.layers, args.heads, args.ffn_ratio,
+                         args.dropout, args.attention_dropout, args.modality_dropout, args.causal)
+    if args.action == "inspect":
+        data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
+        print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {
+            key: list(value.shape) for key, value in data[0].items() if torch.is_tensor(value)}}))
+        return
+    if not args.output:
+        parser.error("train requires --output")
+    if args.epochs is None:
+        args.epochs = 100 if args.dataset == "iemocap" else 50
+    run_training(args, config)

@@ -1,5 +1,9 @@
 # MM-Mixer: corrected Full, test-peak release
 
+New implementation: [dialogue-level MM-Mixer](dialogue_mixer/README.md)
+shares one CSS-pickle pipeline across IEMOCAP and MELD. Implementation and
+synthetic checks are complete; real-data training has not been launched.
+
 The concise [code bundle in processing order](code_bundle/README.md) groups
 feature extraction and formats, model modules, losses, and evaluation code.
 
