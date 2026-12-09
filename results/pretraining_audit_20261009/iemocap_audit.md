@@ -1,5 +1,12 @@
 # IEMOCAP upstream feature comparison audit — 2026-10-09
 
+2026-12-09 local follow-up recovered the V27 manifest and source symlinks.
+All 7,380 legacy text/audio rows were checked against the inherited NPZ;
+three text samples replayed the saved test-peak checkpoint within 8e-5.
+See [current source and code bundle](../../code_bundle/README.md) and its
+`01_features/iemocap_source_verified.json`; these findings supersede the
+missing-manifest/text-checkpoint boundary below for the recovered local files.
+
 Read-only audit on `biggpu`; no training, feature replacement, or remote mutation. Scope is comparison evidence for the MELD investigation, not certification that every upstream step is correct.
 
 ## Confirmed current artifact lineage

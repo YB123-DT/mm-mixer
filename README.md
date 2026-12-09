@@ -1,5 +1,8 @@
 # MM-Mixer: corrected Full, test-peak release
 
+The concise [code bundle in processing order](code_bundle/README.md) groups
+feature extraction and formats, model modules, losses, and evaluation code.
+
 For the December 2026 model redesign, start with the
 [evidence and redesign handoff](review_bundle/redesign_20261209/README.md).
 It indexes 162 existing seed results, distinguishes verified input defects

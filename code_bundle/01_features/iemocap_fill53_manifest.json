@@ -1,0 +1,63 @@
+{
+  "protocol": "7380 legacy vectors unchanged; CSS-to-legacy mapped features for 53 absent happiness turns only",
+  "total": 7433,
+  "matched_legacy": 7380,
+  "mapped_css": 53,
+  "mapped_by_split": {
+    "train": 52,
+    "test": 1
+  },
+  "mapped_labels": [
+    0
+  ],
+  "mapper_fit_split": "CSS train / Session1-4 only",
+  "mapper_alpha": 10.0,
+  "reconstruction": {
+    "t": {
+      "fit_pairs": 5392,
+      "heldout_pairs": 366,
+      "heldout_dialogues": 7,
+      "cosine_mean": 0.7139820573861645,
+      "r2_variance_weighted": 0.2602655108824096
+    },
+    "a": {
+      "fit_pairs": 5392,
+      "heldout_pairs": 366,
+      "heldout_dialogues": 7,
+      "cosine_mean": 0.7855833331581021,
+      "r2_variance_weighted": 0.43008299903373653
+    },
+    "v": {
+      "fit_pairs": 5392,
+      "heldout_pairs": 366,
+      "heldout_dialogues": 7,
+      "cosine_mean": 0.9428206555178908,
+      "r2_variance_weighted": 0.5708573070699268
+    }
+  },
+  "legacy_missing_keys_zero_filled": {
+    "t": [],
+    "a": [
+      "Ses03M_impro08b_F023",
+      "Ses05F_impro01_F015",
+      "Ses05M_impro07_F033"
+    ],
+    "v": []
+  },
+  "legacy_missing_key_counts": {
+    "t": 0,
+    "a": 3,
+    "v": 0
+  },
+  "inputs": {
+    "css_pkl_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+    "mapping_sha256": "cdeb4437a22aa141f820157045629e7e8261273cfd52694224796d6bbef1ca0b"
+  },
+  "outputs": {
+    "mapper_v.joblib": "169cd9752c72e900828a23a62ba891722fc38c8495d583c3a088a99c62657e8b",
+    "mapper_a.joblib": "cb0b32388cbf9d1ab525f9bf1dae071057d2d48f65f96d8fab898a0b1073d0ae",
+    "mapper_t.joblib": "b3673f1e8a7984ab2506d7d63a0e0f9f5f48ea2301a035c26c3e96e4c5ae6a5a",
+    "fill53_features.npz": "bee09ed676bb2bbd6859a93019e70e428467af95d1d82251d516de83c3005c24",
+    "missing53.csv": "02c76e6ac81281a88b2bf4f44b8c74401f8cb928d41ef2a63b497e8a1235a9e7"
+  }
+}

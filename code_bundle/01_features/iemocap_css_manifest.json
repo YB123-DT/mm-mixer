@@ -1,0 +1,33 @@
+{
+  "protocol": "replace_only_v_with_native_css_denseface",
+  "total_utterances": 7433,
+  "train_dialogues": 120,
+  "test_dialogues": 31,
+  "dimensions": {
+    "t": 1024,
+    "a": 1024,
+    "v": 342
+  },
+  "unchanged_modalities": [
+    "t",
+    "a"
+  ],
+  "replaced_modality": "v",
+  "css_visual_index": 8,
+  "source": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_textpeak_v27_fill53/artifacts/fill53_features.npz",
+  "css_pkl": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+  "source_sha256": "bee09ed676bb2bbd6859a93019e70e428467af95d1d82251d516de83c3005c24",
+  "css_pkl_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+  "visual_statistics": {
+    "train": {
+      "mean": 0.10493790358304977,
+      "std": 0.2951499819755554
+    },
+    "test": {
+      "mean": 0.09786808490753174,
+      "std": 0.2721262276172638
+    }
+  },
+  "artifact": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_textpeak_cssv_v1/artifacts/iemocap_textpeak_audio_cssv.npz",
+  "artifact_sha256": "88c271b82789438fc8fa197acc453468e4be4c2bd430679c8080ff398811c4ea"
+}

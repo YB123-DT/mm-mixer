@@ -1,0 +1,284 @@
+{
+  "commit": "dc1a4db2dedbb0911aa0fb68e57a44f5efe4f1fc",
+  "files": [
+    {
+      "file": "01_features/text/meld/train_roberta_text_only_meld.py",
+      "source": "review_bundle/meld_ablation_20261009/feature_extraction/train_roberta_text_only_meld.py",
+      "source_sha256": "eba6acc4319f7f797592d451b34e70050587ed4822b08b3992be4546b61868e7",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "d84f6eca8277ff9b12fafac413d7806207ae3541591ce635e8e689fcd8574b2a"
+    },
+    {
+      "file": "01_features/text/meld/extract_roberta_features.py",
+      "source": "review_bundle/meld_ablation_20261009/feature_extraction/extract_roberta_features.py",
+      "source_sha256": "7f2271faa189d325fe1273dcbcc1b92d501af331dbbdabd68d442aa1ffb807b1",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "c117de4ad110ecf60efa4399f99b7c64c2edc507ca5a02a73883d265d5adf8c7"
+    },
+    {
+      "file": "01_features/text/iemocap/train_roberta_text_only_iemocap.py",
+      "source": "/data2/yb/multimodalERC/IEMOCAP/Text_only_officialsplit/train_roberta_text_only_iemocap.py",
+      "source_sha256": "3c0f14f81a4ded4df479d1779ea094a47e1c71de6fee98acb78765ced777914a",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "3a0a6b6acb7a6d3ff9f53f4c44857c6ad961f45d84eb00e67cf3217765e46a1e"
+    },
+    {
+      "file": "01_features/text/iemocap/extract_text_features_from_checkpoint.py",
+      "source": "/data2/yb/multimodalERC/IEMOCAP/Text_only_officialsplit/extract_text_features_from_checkpoint.py",
+      "source_sha256": "f1b44c021e3a4b1256830402de5b0d284da535739c1f3b960873e68805407086",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "b504c1cce82673bff8a5d0213c8472626004fe918cd80a614e3a271d85d410ba"
+    },
+    {
+      "file": "01_features/audio/extract_audio.py",
+      "source": "review_bundle/meld_ablation_20261009/feature_extraction/legacy_multimodal_feature_extract.py",
+      "source_sha256": "8492788a8efe67054f9dca1c4ffb418d5cee44b1e9cb2f045f51112157b3c18b",
+      "symbols": [
+        "extract_audio_features"
+      ],
+      "file_sha256": "af74ed4f3076a7963e34fc730d0017202d0231080915225de991f69214b2ff40"
+    },
+    {
+      "file": "01_features/visual/meld_css_export.py",
+      "source": "experiments/meld_visual_remap_20261009/remap.py",
+      "source_sha256": "cde28a20609e230565df62b61dc87b897f30f8f264a81f084162fabc533d62c3",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "c524bb9eec4da8fa4fa99f035f740ab65a54aee3dc59bf2c9cf75d826d511ec0"
+    },
+    {
+      "file": "01_features/visual/iemocap_css_pack.py",
+      "source": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_textpeak_cssv_v1/build_cssv_artifact.py",
+      "source_sha256": "5b1529cdbe127d969c69b838ebe4d9ceba76d598b6b17d96b06042ef8dd12695",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "ef28d681486e0eaf15d5f8ff4b5648b5dff3bba0374521492537a87184a1d4b3"
+    },
+    {
+      "file": "01_features/iemocap_loader.py",
+      "source": "vendor/iemocap/data/fill53_dataset.py",
+      "source_sha256": "8db6c34aa1c28a98e945dad223802fdb71c5da9d3ec9249559e94b6024b07a24",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "fbbee2497e239f2e56418a262f3562bef312cf9604c1b5a550b459f0779a64f8"
+    },
+    {
+      "file": "01_features/meld_loader.py",
+      "source": "vendor/meld/multiattn.py",
+      "source_sha256": "bf748701a32d707c90dfcb3641da70919c5e78214bb7858004df51bfe9d73f3e",
+      "symbols": [
+        "MELDDataset",
+        "custom_collate"
+      ],
+      "file_sha256": "34648301f111c3d29e3a9c32ae37fa9a5e758935471ee76fa18fffcf29969a28"
+    },
+    {
+      "file": "02_modules/iemocap_fg_ag.py",
+      "source": "vendor/iemocap/base/multiattn.py",
+      "source_sha256": "98268db0b90f4acf807fcd7420fb304482995a209a2e2f15b93d921b790630bf",
+      "symbols": [
+        "FeatureGatingModule",
+        "AdaptiveFusionGate"
+      ],
+      "file_sha256": "fa4518afb8e650d807efec20c24d67b8786095bde251f0896d0fd977a80586da"
+    },
+    {
+      "file": "02_modules/iemocap_forward.py",
+      "source": "vendor/iemocap/base/multiattn.py",
+      "source_sha256": "98268db0b90f4acf807fcd7420fb304482995a209a2e2f15b93d921b790630bf",
+      "symbols": [
+        "HierarchicalAttentionFusion.forward"
+      ],
+      "file_sha256": "6df2a2cb35caeee1442a670f39b534752669081a3f296c7bd7f071c8da1745ce"
+    },
+    {
+      "file": "02_modules/iemocap_init.py",
+      "source": "vendor/iemocap/base/multiattn.py",
+      "source_sha256": "98268db0b90f4acf807fcd7420fb304482995a209a2e2f15b93d921b790630bf",
+      "symbols": [
+        "HierarchicalAttentionFusion.__init__"
+      ],
+      "file_sha256": "cc0d8061a50dbb80b3e325275766c57e98d6fff383d152643e8c7236ab6d4faf"
+    },
+    {
+      "file": "02_modules/meld_fg_ag.py",
+      "source": "vendor/meld/multiattn.py",
+      "source_sha256": "bf748701a32d707c90dfcb3641da70919c5e78214bb7858004df51bfe9d73f3e",
+      "symbols": [
+        "FeatureGatingModule",
+        "AdaptiveFusionGate"
+      ],
+      "file_sha256": "d0af47c4b3e7f1dbbc9466ea1ebf8d18cdc9d3347744702c84ad3d8aa17071e0"
+    },
+    {
+      "file": "02_modules/meld_forward.py",
+      "source": "vendor/meld/multiattn.py",
+      "source_sha256": "bf748701a32d707c90dfcb3641da70919c5e78214bb7858004df51bfe9d73f3e",
+      "symbols": [
+        "HierarchicalAttentionFusion.encode_modalities",
+        "HierarchicalAttentionFusion.classify_from_gated",
+        "HierarchicalAttentionFusion.forward"
+      ],
+      "file_sha256": "e56d788096f73650d70cb4ac91237c4309f7fe5a75762b578ffcacb90c833caf"
+    },
+    {
+      "file": "02_modules/meld_init.py",
+      "source": "vendor/meld/multiattn.py",
+      "source_sha256": "bf748701a32d707c90dfcb3641da70919c5e78214bb7858004df51bfe9d73f3e",
+      "symbols": [
+        "HierarchicalAttentionFusion.__init__"
+      ],
+      "file_sha256": "f3d701639b0d036187af7160335149534fa457bfacd04f63e224695810a999aa"
+    },
+    {
+      "file": "02_modules/meld_amm_epirc.py",
+      "source": "vendor/meld/model.py",
+      "source_sha256": "ce72be1ec7be8840be45e8ce7ab43ed1d03d16d781e18e40c5c16fdc926cabb6",
+      "symbols": [
+        "ResidualChannel",
+        "PairwiseCross",
+        "MixerBlock",
+        "FactorizedMixerEncoder",
+        "FactorizedMixerOnlyEncoder",
+        "ResidualIntegrator",
+        "_install_pairwise",
+        "_install_mixer_only"
+      ],
+      "file_sha256": "9ed2b27c8e2a0a941a3f5c73637c832318588ef88fd89f9ca8c4f744c6a7dc24"
+    },
+    {
+      "file": "02_modules/iemocap_amm.py",
+      "source": "vendor/iemocap/factorized_mixer/model.py",
+      "source_sha256": "dc61ad68ae7ac70a40b9749c1a0728d4566a5c9a30ed6288c8068a7e2de14be5",
+      "symbols": [
+        "MixerBlock",
+        "FactorizedMixerEncoder"
+      ],
+      "file_sha256": "141bdf062e50729c7448426b66464ed299d79ee876380353495f61fa9857f296"
+    },
+    {
+      "file": "02_modules/iemocap_epirc.py",
+      "source": "vendor/iemocap/structured_cross/model.py",
+      "source_sha256": "86e53b39f08aeab18c6b671b38595614dd4a35b621e80975cec71c34c603fdf4",
+      "symbols": [
+        "StructuredHighOrderCross",
+        "_ForwardContext",
+        "CrossResidualIntegrator"
+      ],
+      "file_sha256": "ac5c10aa04cc3ea4b35fa7bc861eb67f8806b866c4f864588f7a0a5efe58e0ec"
+    },
+    {
+      "file": "02_modules/iemocap_residual.py",
+      "source": "vendor/iemocap/factorized_mixer/identity_residual.py",
+      "source_sha256": "a5ce3bc9d6ba01a3be3869120ff2f8e05abcb1cd17ed16370eb6a2df779c32b0",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "a936c127d0321ce0f34797bba85cba96023a5ae43faa2d91c05c727ae7acdc3f"
+    },
+    {
+      "file": "02_modules/meld_residual.py",
+      "source": "vendor/meld/model.py",
+      "source_sha256": "ce72be1ec7be8840be45e8ce7ab43ed1d03d16d781e18e40c5c16fdc926cabb6",
+      "symbols": [
+        "LearnableResidualFeatureGate",
+        "LearnableResidualAdaptiveGate",
+        "LearnableResidualCrossAttention",
+        "LearnableResidualQueryIntegrator",
+        "_install_identity_first_residuals"
+      ],
+      "file_sha256": "3fc3046599cf7ecda5c121f3265a85b86a93ec52ef52323f671f6b2d4cbc32a9"
+    },
+    {
+      "file": "03_loss/iemocap.py",
+      "source": "vendor/iemocap/base/multiattn.py",
+      "source_sha256": "98268db0b90f4acf807fcd7420fb304482995a209a2e2f15b93d921b790630bf",
+      "symbols": [
+        "CompositePolyLoss",
+        "MultitaskFusionLoss"
+      ],
+      "file_sha256": "87092d8a9dba1a7a6a7e1849808c51d863b6bbb1056d4de7b09f260a9d8a2fdb"
+    },
+    {
+      "file": "03_loss/meld.py",
+      "source": "vendor/meld/multiattn.py",
+      "source_sha256": "bf748701a32d707c90dfcb3641da70919c5e78214bb7858004df51bfe9d73f3e",
+      "symbols": [
+        "CompositePolyLoss",
+        "FocalLoss",
+        "ClassBalancedFocalLoss",
+        "PolyFocalLoss",
+        "MultitaskFusionLoss"
+      ],
+      "file_sha256": "837d26e320915677f07478852d4d9a8bdb6bb968f8a664e22eec85c6752b0865"
+    },
+    {
+      "file": "04_evaluation/iemocap.py",
+      "source": "vendor/iemocap/base/train_erc.py",
+      "source_sha256": "2c0e58a3fed3cdbca053020e640a2e6ff72891c2fa7f73f61220abb0cc5aad5c",
+      "symbols": [
+        "evaluate_model"
+      ],
+      "file_sha256": "9da8b2507959dd3673dab8357e768985951c64d4c5e454ac727231c4158fbd9a"
+    },
+    {
+      "file": "04_evaluation/meld.py",
+      "source": "vendor/meld/train_erc.py",
+      "source_sha256": "c82a6d3bb8a594c1e0a6008fdd7d7e580eec90eb51af210becf3017597299beb",
+      "symbols": [
+        "prepare_fusion_features",
+        "unpack_fusion_output",
+        "evaluate_model"
+      ],
+      "file_sha256": "d4dae4d61e3d535c2ab3ba0bba35aed9b66ac8c2484d9f4fa71c3e62d93e8e73"
+    },
+    {
+      "file": "04_evaluation/metrics.py",
+      "source": "mm_mixer_final/artifacts.py",
+      "source_sha256": "97c13366f793a7e5f85fc5ab222287583e1ebed96b382eab454730934b9f0baa",
+      "symbols": [
+        "classification_metrics"
+      ],
+      "file_sha256": "27fd3c2d4d386099a45f6cee4065aa490c107b165a5919790c5e158eba268bd6"
+    },
+    {
+      "file": "04_evaluation/checkpoint.py",
+      "source": "mm_mixer_final/artifacts.py",
+      "source_sha256": "97c13366f793a7e5f85fc5ab222287583e1ebed96b382eab454730934b9f0baa",
+      "symbols": [
+        "_atomic_json",
+        "PeakArtifactStore"
+      ],
+      "file_sha256": "6789c90ae3cd11997d991ac8b235e3e7f8f9dfbe9a210585fcfffd56fc1dac35"
+    },
+    {
+      "file": "01_features/iemocap_fill53.py",
+      "source": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_fill53_css_aligned/build_fill53_dataset.py",
+      "source_sha256": "512a8cd4df3d81abc758f19c50c0fae945102e6b3157b8521fd45a6f6163b1ad",
+      "symbols": [
+        "whole file"
+      ],
+      "file_sha256": "0f87856799b6866bc16d4576303bd885b0bf82a94e5e1d28ac82ba9f45aceb40"
+    },
+    {
+      "file": "01_features/audio/iemocap_extract.py",
+      "source": "/data2/yb/multimodalERC/IEMOCAP/Dataset/feature_extract.py",
+      "source_sha256": "13867054a3d94491ed0700a2a3e3a06c150975bafd8699f4145130d79e04e466",
+      "symbols": [
+        "extract_audio_features"
+      ],
+      "file_sha256": "0a70c36fbdbfee852e4b905f48820974f396252b2b0b2aa067992f95ecf589ab"
+    }
+  ]
+}

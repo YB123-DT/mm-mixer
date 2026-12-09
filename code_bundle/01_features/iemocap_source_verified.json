@@ -1,0 +1,59 @@
+{
+  "matched_legacy_turns": 7380,
+  "t_a_exactly_inherited_into_current_npz": true,
+  "current_visual_equals_css_field8": true,
+  "legacy_text_root": "/data2/yb/multimodalERC/IEMOCAP/Dataset/Data/testpeak_lr1e5_rerun",
+  "legacy_audio_root": "/data2/yb/multimodalERC/IEMOCAP/Dataset/Data",
+  "checks": [
+    {
+      "file": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_textpeak_v27_fill53/artifacts/fill53_features.npz",
+      "sha256": "bee09ed676bb2bbd6859a93019e70e428467af95d1d82251d516de83c3005c24"
+    },
+    {
+      "file": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_textpeak_cssv_v1/artifacts/iemocap_textpeak_audio_cssv.npz",
+      "sha256": "88c271b82789438fc8fa197acc453468e4be4c2bd430679c8080ff398811c4ea"
+    }
+  ],
+  "text_checkpoint_replay": {
+    "checkpoint": "/data2/yb/multimodalERC/IEMOCAP/Dataset/Data/testpeak_lr1e5_rerun/best_iemocap_text_only_test_peak_snapshot.pt",
+    "best_test_epoch": 4,
+    "best_test_wf1": 0.6836353797285271,
+    "args": {
+      "model_name": "/home/yangbin/.cache/huggingface/hub/models--roberta-large/snapshots/722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "data_dir": "/data2/yb/multimodalERC/IEMOCAP/Dataset/Data",
+      "output_dir": "/data2/yb/multimodalERC/IEMOCAP/Text_only_officialsplit/sweeps/manual_restart_20260708_111410/lr_1e-5_rerun_s2025",
+      "batch_size": 8,
+      "grad_accum_steps": 2,
+      "epochs": 50,
+      "early_stop_patience": 3,
+      "lr": 1e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "max_length": 511,
+      "num_workers": 4,
+      "seed": 2025
+    },
+    "sample_replays": [
+      {
+        "split": "train",
+        "key": "dia36_utt10",
+        "max_abs_error": 6.151199340820312e-05,
+        "cosine": 1.0000001192092896
+      },
+      {
+        "split": "dev",
+        "key": "dia11_utt7",
+        "max_abs_error": 5.5789947509765625e-05,
+        "cosine": 0.9999999403953552
+      },
+      {
+        "split": "test",
+        "key": "dia29_utt33",
+        "max_abs_error": 7.390975952148438e-05,
+        "cosine": 0.9999999403953552
+      }
+    ],
+    "scope": "One sample per split; not full feature replay."
+  }
+}
