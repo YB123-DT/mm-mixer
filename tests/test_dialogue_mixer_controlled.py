@@ -18,16 +18,16 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_COMMIT = "976ed7ea72e09c4163b4e2acc7cfe86478d340d9"
 
 
-def historical_module(filename):
-    name = "_controlled_reference_" + Path(filename).stem
+def historical_module(filename, commit=REFERENCE_COMMIT):
+    name = "_controlled_reference_" + commit[:8] + "_" + Path(filename).stem
     module = types.ModuleType(name)
     # dataclasses resolves annotations through the defining module.
     sys.modules[name] = module
     source = subprocess.check_output(
-        ["git", "show", f"{REFERENCE_COMMIT}:dialogue_mixer/{filename}"],
+        ["git", "show", f"{commit}:dialogue_mixer/{filename}"],
         cwd=ROOT, text=True,
     )
-    exec(compile(source, f"{REFERENCE_COMMIT}/{filename}", "exec"), module.__dict__)
+    exec(compile(source, f"{commit}/{filename}", "exec"), module.__dict__)
     return module
 
 
@@ -100,6 +100,48 @@ class ControlledDialogueMixerTests(unittest.TestCase):
                         self.assertEqual(param.grad is None, other.grad is None, name)
                         if param.grad is not None:
                             torch.testing.assert_close(param.grad, other.grad, atol=1e-6,
+                                                       rtol=1e-5, msg=lambda msg, n=name: f"{n}: {msg}")
+
+    def test_defaults_preserve_corrected_v2_forward_rng_and_unweighted_gradients(self):
+        commit = "fc72d78f30201d070942e1d236e94d449c431343"
+        reference_model = historical_module("model.py", commit)
+        reference_loss = historical_module("loss.py", commit)
+        for dataset in ("iemocap", "meld"):
+            for training in (False, True):
+                with self.subTest(dataset=dataset, training=training):
+                    config = make_config(dataset, dropout=.3, attention_dropout=.2,
+                                         modality_dropout=.7)
+                    self.assertTrue(config.separate_auxiliary_mask)
+                    self.assertEqual(config.auxiliary_context, "first_l")
+                    reference_config = reference_model.MixerConfig(
+                        dataset, dim=16, heads=2, dropout=.3,
+                        attention_dropout=.2, modality_dropout=.7)
+                    model = DialogueMMMixer(config).train(training)
+                    reference = reference_model.DialogueMMMixer(reference_config).train(training)
+                    reference.load_state_dict(model.state_dict(), strict=True)
+                    batch = make_batch(config)
+                    torch.manual_seed(119)
+                    actual = model(batch)
+                    actual_rng = torch.get_rng_state().clone()
+                    torch.manual_seed(119)
+                    expected = reference(batch)
+                    self.assertTrue(torch.equal(torch.get_rng_state(), actual_rng))
+                    for key in expected:
+                        torch.testing.assert_close(actual[key], expected[key], rtol=0, atol=0,
+                                                   msg=lambda msg, k=key: f"{k}: {msg}")
+                    actual_loss = dialogue_loss(actual, batch["labels"], class_weights=None)
+                    expected_loss = reference_loss.dialogue_loss(expected, batch["labels"],
+                                                                 class_weights=None)
+                    for key in actual_loss:
+                        torch.testing.assert_close(actual_loss[key], expected_loss[key])
+                    actual_loss["loss"].backward()
+                    expected_loss["loss"].backward()
+                    expected_parameters = dict(reference.named_parameters())
+                    for name, parameter in model.named_parameters():
+                        other = expected_parameters[name]
+                        self.assertEqual(parameter.grad is None, other.grad is None, name)
+                        if parameter.grad is not None:
+                            torch.testing.assert_close(parameter.grad, other.grad, atol=1e-6,
                                                        rtol=1e-5, msg=lambda msg, n=name: f"{n}: {msg}")
 
     def test_mask_only_fix_preserves_main_path_and_supervises_dropped_text(self):
