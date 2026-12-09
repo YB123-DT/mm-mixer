@@ -3,6 +3,8 @@
 顺序：`01_features` → `02_modules` → `03_loss` → `04_evaluation`。
 代码取自原实现；拆出的类方法用于阅读，完整训练仍使用仓库的`run.py`。每个文件标有来源，`SOURCES.json`记录源文件和打包文件哈希。
 
+另已找回[IEMOCAP原生CSS特征实验](../results/native_css_history_20261209/README.md)，与下面的论文发布版特征分开记录。
+
 ## 1. 预提取、来源与格式
 
 | 数据集／模态 | 实际来源 | 对应代码 |

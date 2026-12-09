@@ -1,0 +1,100 @@
+{
+  "recovered_on": "2026-12-09",
+  "scope": "Recovered stored manifest/metric records; no new training or checkpoint replay performed.",
+  "runs": [
+    {
+      "dataset": "iemocap",
+      "family": "native_css_tav",
+      "experiment": "P3_CSS_FULL_TAV_CAUSAL_HISTORY_QUERY",
+      "server": "biggpu",
+      "run_path": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_utterance_history_residual/formal/css_full_tav_causal_history_query/runs/P3_CSS_FULL_TAV_CAUSAL_HISTORY_QUERY",
+      "manifest": {
+        "causal": true,
+        "checkpoint_sha256": "53d02a3dee8cb0716feaaa81c8e1466f8880095ce3e1f34a3ebf1c279c1d688b",
+        "elapsed_seconds": 2370.869535446167,
+        "experiment_id": "P3_CSS_FULL_TAV_CAUSAL_HISTORY_QUERY",
+        "feature_protocol": "css_official_full_tav_dialogue",
+        "fresh_strict_replay_exact": true,
+        "future_access": false,
+        "generalization_claim_allowed": false,
+        "history_modalities": [
+          "t",
+          "a",
+          "v"
+        ],
+        "history_scope": "per_modality_current_query_over_causal_prefix",
+        "input_dims": {
+          "a": 1582,
+          "t": 1024,
+          "v": 342
+        },
+        "optimizer_updates_per_epoch": 91,
+        "pkl_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+        "protocol": "P3_CSS_FULL_TAV_CAUSAL_HISTORY_QUERY_PEAK_TEST_DIAGNOSTIC",
+        "seed": 2025,
+        "selection_rule": "EMA at peak Test WF1 (diagnostic only)",
+        "target_chunk_size": 32,
+        "test_dialogues": 31,
+        "test_turns": 1623,
+        "train_dialogues": 120,
+        "train_turns": 5810
+      },
+      "metrics": {
+        "best_epoch": 47,
+        "best_test_acc": 0.6845348120764018,
+        "best_test_epoch": 47,
+        "best_test_f1": 0.6856020636220284,
+        "best_val_f1": 0.6856020636220284,
+        "fresh_strict_replay_exact": true,
+        "selected_test_acc": 0.6845348120764018,
+        "selected_test_f1": 0.6856020636220284
+      },
+      "file_sha256": {
+        "manifest.json": "a2a3990dcb05c951bc05dc507d6e726f15bb918e118da6bce5e2ab1e13ce8684",
+        "metrics.json": "062290ed133feb4f52eda1b5291a8b7d2a3cd4654714d5784f6d650555dc2e7b"
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "family": "own_text_css_av",
+      "experiment": "HO_WO_TAV_CSSAV",
+      "server": "biggpu",
+      "run_path": "/data2/yb/multimodalERC/IEMOCAP/Model_rawaux_utterance_history_residual/formal/css_av_screen/runs/HO_WO_TAV_CSSAV",
+      "manifest": {
+        "accuracy": 0.7134935304990758,
+        "checkpoint": "formal/css_av_screen/runs/HO_WO_TAV_CSSAV/best_peak_test_state_dict.pt",
+        "checkpoint_sha256": "719592e265dd4d46eee795494f8cdd4f397c31d5f776a523d5365ab3de5af461",
+        "elapsed_seconds": 5596.787175178528,
+        "experiment_id": "HO_WO_TAV_CSSAV",
+        "feature_artifact_sha256": "e8037d90dc23cd377107dbcc7bcc8f184b6fb644171444422a2b5fcf3a86bd5c",
+        "feature_protocol": "css_official_av_current_text",
+        "fresh_strict_replay_exact": true,
+        "input_dims": {
+          "a": 1582,
+          "t": 1024,
+          "v": 342
+        },
+        "macro_f1": 0.6995602666725357,
+        "protocol": "P3_FACTORIZED_MIXER_PEAK_TEST_DIAGNOSTIC",
+        "seed": 2025,
+        "test_samples": 1623,
+        "train_samples": 5810,
+        "weighted_f1": 0.7119384461496537
+      },
+      "metrics": {
+        "best_epoch": 44,
+        "best_test_acc": 0.7134935304990758,
+        "best_test_epoch": 44,
+        "best_test_f1": 0.7119384461496537,
+        "best_val_f1": 0.7119384461496537,
+        "fresh_strict_replay_exact": true,
+        "selected_test_acc": 0.7134935304990758,
+        "selected_test_f1": 0.7119384461496537
+      },
+      "file_sha256": {
+        "manifest.json": "8c389c710552711356f1290e6c9a38021895e2301f14c2c265cc54ad1215d470",
+        "metrics.json": "2107f41290f8e5abdfdd81cb64330476316bdc1c85f7230f7c7425a7f6c3e528"
+      }
+    }
+  ]
+}
