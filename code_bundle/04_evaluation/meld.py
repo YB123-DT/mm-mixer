@@ -190,4 +190,3 @@ def evaluate_model(
             torch.tensor(all_labels, dtype=torch.long),
         )
     return avg_loss, f1, acc
-

@@ -90,4 +90,3 @@ def _install_identity_first_residuals(model, initial_scale=0.1):
     model.identity_first_residuals = True
     model.capacity_variant = "M4_K6_D256_L2_H1536_NO_PAIR_RESIDUAL01"
     return model
-

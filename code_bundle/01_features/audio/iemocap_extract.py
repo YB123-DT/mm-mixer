@@ -45,4 +45,3 @@ def extract_audio_features(
     with open(output_json, "w") as f:
         json.dump(audio_features, f)
     print(f"Audio features saved to {output_json}")
-

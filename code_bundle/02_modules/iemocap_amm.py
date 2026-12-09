@@ -80,4 +80,3 @@ class FactorizedMixerEncoder(nn.Module):
             self._forward_context.residual = cross(cross_input)
             self._forward_context.components = cross.decomposed(cross_input)
         return grouped
-

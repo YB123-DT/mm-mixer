@@ -79,4 +79,3 @@ def evaluate_model(model, dataloader, device, modality_name, criterion):
     acc = np.mean(np.array(all_labels) == np.array(all_preds))
 
     return avg_loss, f1, acc
-

@@ -27,4 +27,3 @@ def classification_metrics(
             name: int(value) for name, value in zip(class_names, support)
         },
     }
-

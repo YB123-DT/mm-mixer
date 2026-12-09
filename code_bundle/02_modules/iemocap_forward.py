@@ -154,4 +154,3 @@ def forward(self, features, return_attention=False, labels=None):
 
     returned_aux = None if getattr(self, "disable_aux_loss", False) and self.training and labels is not None else aux_logits
     return logits, returned_aux
-

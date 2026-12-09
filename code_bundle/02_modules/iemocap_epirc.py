@@ -83,4 +83,3 @@ class CrossResidualIntegrator(nn.Module):
         if self.training and self.branch_dropout > 0:
             residual = torch.nn.functional.dropout(residual, p=self.branch_dropout, training=True)
         return fused + self.residual_scale * residual
-

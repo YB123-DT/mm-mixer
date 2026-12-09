@@ -243,4 +243,3 @@ class PeakArtifactStore:
             ValueError, RuntimeError,
         ):
             return False
-

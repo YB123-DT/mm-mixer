@@ -179,4 +179,3 @@ def _install_mixer_only(model):
     model.experiment_lr_multiplier = 2.0
     model.capacity_variant = "M4_K6_D256_L2_H1536_NO_PAIR"
     return model
-

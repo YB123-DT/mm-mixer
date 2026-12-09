@@ -271,4 +271,3 @@ def __init__(
             nn.GELU(),
             nn.Linear(fusion_dim, num_classes),
         )
-

@@ -46,4 +46,3 @@ class AdaptiveFusionGate(nn.Module):
         for i, feat in enumerate(modality_features):
             fused += feat * weights[..., i].unsqueeze(-1)
         return fused, weights
-

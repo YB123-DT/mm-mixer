@@ -320,4 +320,3 @@ def forward(self, features, return_attention=False, return_hidden=False, labels=
         return_hidden=return_hidden,
         labels=labels,
     )
-

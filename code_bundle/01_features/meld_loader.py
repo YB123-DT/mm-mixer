@@ -107,4 +107,3 @@ def custom_collate(batch):
         else:
             batch_feats[mod] = torch.stack([f[mod] for f in feats])
     return batch_feats, torch.stack(labels)
-

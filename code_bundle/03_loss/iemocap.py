@@ -115,4 +115,3 @@ class MultitaskFusionLoss(nn.Module):
             total_loss += self.contrastive_weight * contrastive_loss
 
         return total_loss
-

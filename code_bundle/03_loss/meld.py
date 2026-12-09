@@ -407,4 +407,3 @@ class MultitaskFusionLoss(nn.Module):
         }
 
         return total_loss
-
