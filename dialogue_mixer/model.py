@@ -38,6 +38,10 @@ class MixerConfig:
     missing_threshold: float = 1e-6
     separate_auxiliary_mask: bool = True
     auxiliary_context: str = "first_l"
+    temporal_axis: bool = True
+    speaker_decoupling: bool = True
+    dynamic_modality: bool = True
+    auxiliary_entropy: bool = True
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -52,6 +56,9 @@ class MixerConfig:
             raise ValueError("separate_auxiliary_mask must be boolean")
         if self.auxiliary_context not in {"projection", "first_l"}:
             raise ValueError("auxiliary_context must be projection or first_l")
+        for name in ("temporal_axis", "speaker_decoupling", "dynamic_modality", "auxiliary_entropy"):
+            if not isinstance(getattr(self, name), bool):
+                raise ValueError(f"{name} must be boolean")
 
     @property
     def input_dims(self):
@@ -73,11 +80,12 @@ class SpeakerTemporalMixing(nn.Module):
         super().__init__()
         d = config.dim
         self.heads, self.causal = config.heads, config.causal
+        self.speaker_decoupling = config.speaker_decoupling
         self.norm = nn.LayerNorm(d)
         self.qkv = nn.Linear(d, 3 * d, bias=False)
         self.output = nn.Linear(d, d, bias=False)
-        self.raw_decay = nn.Parameter(torch.full((2,), math.log(math.expm1(0.05))))
-        self.gate = nn.Linear(3 * d, 1)
+        self.raw_decay = nn.Parameter(torch.full((2 if self.speaker_decoupling else 1,), math.log(math.expm1(0.05))))
+        self.gate = nn.Linear(3 * d, 1) if self.speaker_decoupling else None
         self.attention_dropout = nn.Dropout(config.attention_dropout)
         self.dropout = nn.Dropout(config.dropout)
 
@@ -94,6 +102,11 @@ class SpeakerTemporalMixing(nn.Module):
         valid_pair = active[:, :, None] & active[:, None, :]
         if self.causal:
             valid_pair = valid_pair & (positions[None, :] <= positions[:, None])
+        if not self.speaker_decoupling:
+            attention = masked_softmax(scores - F.softplus(self.raw_decay[0]) * distance, valid_pair[:, None])
+            mixed = (self.attention_dropout(attention) @ v).transpose(1, 2).reshape(b * modalities, length, d)
+            update = self.output(mixed).reshape(b, modalities, length, d).permute(0, 2, 1, 3)
+            return (value + self.dropout(update)) * available.unsqueeze(-1)
         same = (speakers @ speakers.transpose(1, 2)) > 0.5
         same = same[:, None].expand(b, modalities, length, length).reshape(b * modalities, length, length)
         tracks, has_keys = [], []
@@ -112,23 +125,52 @@ class SpeakerTemporalMixing(nn.Module):
         return (value + self.dropout(update)) * available.unsqueeze(-1)
 
 
+class MaskedTemporalIdentity(nn.Module):
+    """Remove temporal computation and its parameters, retaining the input mask."""
+
+    def forward(self, value, available, speakers):
+        return value * available.unsqueeze(-1)
+
+
 class DynamicModalityMixing(nn.Module):
     """Generate a row-normalized target-by-source 3x3 matrix per utterance."""
 
     def __init__(self, config):
         super().__init__()
         d = config.dim
+        self.auxiliary_entropy = config.auxiliary_entropy
         self.norm = nn.LayerNorm(d)
-        self.router = nn.Sequential(nn.Linear(3 * d + 6, d), nn.GELU(), nn.Linear(d, 9))
+        self.router = nn.Sequential(nn.Linear(3 * d + (6 if self.auxiliary_entropy else 3), d), nn.GELU(), nn.Linear(d, 9))
         self.value = nn.Linear(d, d, bias=False)
         self.dropout = nn.Dropout(config.dropout)
 
     def forward(self, value, available, uncertainty):
         x = self.norm(value) * available.unsqueeze(-1)
-        context = torch.cat((x.flatten(-2), uncertainty.to(x.dtype), available.to(x.dtype)), dim=-1)
+        if self.auxiliary_entropy:
+            context = torch.cat((x.flatten(-2), uncertainty.to(x.dtype), available.to(x.dtype)), dim=-1)
+        else:
+            context = torch.cat((x.flatten(-2), available.to(x.dtype)), dim=-1)
         scores = self.router(context).reshape(*value.shape[:2], 3, 3)
         allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
         route = masked_softmax(scores, allowed)
+        update = route @ self.value(x)
+        return (value + self.dropout(update)) * available.unsqueeze(-1), route
+
+
+class StaticModalityMixing(nn.Module):
+    """A shared signed Linear(3,3) per block; returned weights are not normalized."""
+
+    def __init__(self, config):
+        super().__init__()
+        self.norm = nn.LayerNorm(config.dim)
+        self.mixer = nn.Linear(3, 3, bias=False)
+        self.value = nn.Linear(config.dim, config.dim, bias=False)
+        self.dropout = nn.Dropout(config.dropout)
+
+    def forward(self, value, available, uncertainty):
+        x = self.norm(value) * available.unsqueeze(-1)
+        allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
+        route = self.mixer.weight.expand(*value.shape[:2], 3, 3) * allowed
         update = route @ self.value(x)
         return (value + self.dropout(update)) * available.unsqueeze(-1), route
 
@@ -137,8 +179,8 @@ class DialogueMixerBlock(nn.Module):
     def __init__(self, config, reverse=False):
         super().__init__()
         self.reverse = reverse
-        self.temporal = SpeakerTemporalMixing(config)
-        self.modality = DynamicModalityMixing(config)
+        self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
+        self.modality = DynamicModalityMixing(config) if config.dynamic_modality else StaticModalityMixing(config)
         self.norm = nn.LayerNorm(config.dim)
         self.ffn = nn.Sequential(
             nn.Linear(config.dim, config.ffn_ratio * config.dim), nn.GELU(),
@@ -170,10 +212,10 @@ class DialogueMMMixer(nn.Module):
             for m, width in config.input_dims.items()
         })
         # Both supported head positions precede all cross-modal mixing.
-        self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES})
+        self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES}) if config.auxiliary_entropy else None
         self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1) for i in range(config.layers))
         self.aggregate_norm = nn.LayerNorm(config.dim)
-        self.aggregate_score = nn.Sequential(nn.Linear(config.dim + 2, config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
+        self.aggregate_score = nn.Sequential(nn.Linear(config.dim + (2 if config.auxiliary_entropy else 1), config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
         self.classifier = nn.Linear(config.dim, config.classes)
 
     def _drop_modalities(self, available):
@@ -212,15 +254,17 @@ class DialogueMMMixer(nn.Module):
         projected = [self.projections[m](value) * physical[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
         hidden = torch.stack(projected, dim=2)
         speakers = speakers.to(hidden.dtype)
-        auxiliary_hidden = hidden * auxiliary_available.unsqueeze(-1)
-        contextual = self.config.auxiliary_context == "first_l"
-        if contextual:
-            auxiliary_hidden = self.blocks[0].temporal(auxiliary_hidden, auxiliary_available, speakers)
-        aux_logits = torch.stack([self.auxiliary[m](auxiliary_hidden[:, :, i]) for i, m in enumerate(MODALITIES)], dim=2)
-        aux_logits = aux_logits * auxiliary_available.unsqueeze(-1)
-        uncertainty = normalized_entropy(aux_logits)
-        uncertainty = torch.where(auxiliary_available, uncertainty, torch.ones_like(uncertainty))
-        routing_uncertainty = torch.where(dropped, uncertainty, torch.ones_like(uncertainty))
+        auxiliary_hidden = aux_logits = uncertainty = routing_uncertainty = None
+        contextual = self.config.auxiliary_entropy and self.config.auxiliary_context == "first_l"
+        if self.config.auxiliary_entropy:
+            auxiliary_hidden = hidden * auxiliary_available.unsqueeze(-1)
+            if contextual:
+                auxiliary_hidden = self.blocks[0].temporal(auxiliary_hidden, auxiliary_available, speakers)
+            aux_logits = torch.stack([self.auxiliary[m](auxiliary_hidden[:, :, i]) for i, m in enumerate(MODALITIES)], dim=2)
+            aux_logits = aux_logits * auxiliary_available.unsqueeze(-1)
+            uncertainty = normalized_entropy(aux_logits)
+            uncertainty = torch.where(auxiliary_available, uncertainty, torch.ones_like(uncertainty))
+            routing_uncertainty = torch.where(dropped, uncertainty, torch.ones_like(uncertainty))
         # Share first-L parameters but retain distinct key/query masks in the two branches.
         # Evaluation (or a batch without modality dropout) reuses one temporal pass.
         if contextual and torch.equal(auxiliary_available, dropped):
@@ -234,7 +278,10 @@ class DialogueMMMixer(nn.Module):
             hidden, route = block(hidden, dropped, speakers, routing_uncertainty, temporal_done=contextual and index == 0)
             routes.append(route)
         x = self.aggregate_norm(hidden) * dropped.unsqueeze(-1)
-        context = torch.cat((x, routing_uncertainty.to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
+        if self.config.auxiliary_entropy:
+            context = torch.cat((x, routing_uncertainty.to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
+        else:
+            context = torch.cat((x, dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
         weights = masked_softmax(self.aggregate_score(context).squeeze(-1), dropped)
         fused = (weights.unsqueeze(-1) * hidden).sum(2)
         logits = self.classifier(fused) * valid.unsqueeze(-1)

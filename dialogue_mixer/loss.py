@@ -59,6 +59,9 @@ def dialogue_loss(output, labels, auxiliary_weight=0.3, class_weights=None):
             raise ValueError("class_weights must be finite, positive, and have shape [C]")
 
     main = F.cross_entropy(logits[valid], targets, weight=weights)
+    if output["aux_logits"] is None:
+        auxiliary = main * 0
+        return {"loss": main, "main": main, "auxiliary": auxiliary}
     physical = output.get("auxiliary_available", output["physical_available"])
     auxiliary_logits = output["aux_logits"]
     if physical.shape != (*valid.shape, 3):
