@@ -11,4 +11,4 @@ Server biggpu, physicalGPU5 `GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62`, never GP
 
 Remote root `/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_B16B32_20261209`; live status `state.json`. Reuses `../dialogue_css_tune_20261209/run_tuning.py` and `../dialogue_css_20261209/verify_result.py`. Fresh-model prediction replay is required for completion. The earlier five batch4/8 runs were stopped on scope change, with partial artifacts preserved and excluded from full-budget comparisons.
 
-Batch32 real-data one-batch forward/backward/update passed with shape [32,110,1024], 1618 valid utterances and peak allocated memory1522.98MiB. This is not a scored run. Formal launch is recorded separately.
+Batch32 real-data one-batch forward/backward/update passed with shape [32,110,1024], 1618 valid utterances and peak allocated memory1522.98MiB. This is not a scored run. Formal queue launched in tmux `mm_dialogue_b16b32_20261209`; five live training processes were verified on GPU5, with three configurations queued. `launch_state.json` is a status snapshot, not final results.
