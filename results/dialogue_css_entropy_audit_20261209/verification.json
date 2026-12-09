@@ -1,0 +1,9 @@
+{
+  "state": "verified",
+  "both_audits_exit_zero": true,
+  "checkpoint_hashes_match_run_a": true,
+  "raw_test_metrics_match": true,
+  "raw_predictions_exact_asserted_by_audit": true,
+  "training_performed": false,
+  "diagnostic_script_sha256": "838f0633ad51fe882d5e4d40507fe35bb068c637b54d4b5f90b68ab414f70ae7"
+}

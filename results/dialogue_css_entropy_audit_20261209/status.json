@@ -1,0 +1,36 @@
+[
+  {
+    "dataset": "iemocap",
+    "pid": 3183102,
+    "command": [
+      "/data2/yb/reproduction_envs/s0/bin/python",
+      "/data2/yb/multimodalERC/MM_Mixer_EntropyAudit_20261209/audit_entropy.py",
+      "--run",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/runs/iemocap_A",
+      "--code",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/code",
+      "--output",
+      "/data2/yb/multimodalERC/MM_Mixer_EntropyAudit_20261209/iemocap.json"
+    ],
+    "physical_gpu": 2,
+    "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+    "returncode": 0
+  },
+  {
+    "dataset": "meld",
+    "pid": 3183104,
+    "command": [
+      "/data2/yb/reproduction_envs/s0/bin/python",
+      "/data2/yb/multimodalERC/MM_Mixer_EntropyAudit_20261209/audit_entropy.py",
+      "--run",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/runs/meld_A",
+      "--code",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/code",
+      "--output",
+      "/data2/yb/multimodalERC/MM_Mixer_EntropyAudit_20261209/meld.json"
+    ],
+    "physical_gpu": 2,
+    "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+    "returncode": 0
+  }
+]
