@@ -1,0 +1,61 @@
+{
+  "source_commit": "976ed7ea72e09c4163b4e2acc7cfe86478d340d9",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/code",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Tune_20261209",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "dataset": "iemocap",
+  "seed": 2025,
+  "epochs": 100,
+  "selection": "strict_peak_test_wf1",
+  "gpu_index": 5,
+  "gpu_uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62",
+  "concurrency": 5,
+  "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+  "reference": {
+    "batch_size": 8,
+    "lr": 0.0001,
+    "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/formal/iemocap_seed2025"
+  },
+  "jobs": [
+    {
+      "id": "b4_lr3e-05",
+      "batch_size": 4,
+      "lr": 3e-05
+    },
+    {
+      "id": "b4_lr1e-04",
+      "batch_size": 4,
+      "lr": 0.0001
+    },
+    {
+      "id": "b4_lr3e-04",
+      "batch_size": 4,
+      "lr": 0.0003
+    },
+    {
+      "id": "b8_lr3e-05",
+      "batch_size": 8,
+      "lr": 3e-05
+    },
+    {
+      "id": "b8_lr3e-04",
+      "batch_size": 8,
+      "lr": 0.0003
+    },
+    {
+      "id": "b16_lr3e-05",
+      "batch_size": 16,
+      "lr": 3e-05
+    },
+    {
+      "id": "b16_lr1e-04",
+      "batch_size": 16,
+      "lr": 0.0001
+    },
+    {
+      "id": "b16_lr3e-04",
+      "batch_size": 16,
+      "lr": 0.0003
+    }
+  ]
+}
