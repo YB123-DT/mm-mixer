@@ -1,0 +1,72 @@
+{
+  "source_commit": "976ed7ea72e09c4163b4e2acc7cfe86478d340d9",
+  "server": "biggpu",
+  "gpu_index": 5,
+  "gpu_uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62",
+  "controller_pid": 2195314,
+  "started_at": 1796816895.1389887,
+  "jobs": {
+    "iemocap": {
+      "state": "running",
+      "pid": 2195323,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "-m",
+        "dialogue_mixer",
+        "train",
+        "--dataset",
+        "iemocap",
+        "--pickle",
+        "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "--device",
+        "cuda:0",
+        "--server",
+        "biggpu",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/formal/iemocap_seed2025",
+        "--epochs",
+        "100",
+        "--seed",
+        "2025",
+        "--causal",
+        "--selection",
+        "test"
+      ],
+      "log": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/logs/formal_iemocap_seed2025.log",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/formal/iemocap_seed2025",
+      "started_at": 1796816895.3544557
+    },
+    "meld": {
+      "state": "running",
+      "pid": 2195538,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "-m",
+        "dialogue_mixer",
+        "train",
+        "--dataset",
+        "meld",
+        "--pickle",
+        "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "--device",
+        "cuda:0",
+        "--server",
+        "biggpu",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/formal/meld_seed2025",
+        "--epochs",
+        "50",
+        "--seed",
+        "2025",
+        "--causal",
+        "--selection",
+        "test"
+      ],
+      "log": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/logs/formal_meld_seed2025.log",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_20261209/formal/meld_seed2025",
+      "started_at": 1796816905.6115708
+    }
+  }
+}
