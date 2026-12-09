@@ -175,7 +175,7 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--server", choices=("biggpu", "local"), default="biggpu")
     parser.add_argument("--dim", type=int, default=256)
-    parser.add_argument("--layers", type=int, choices=(2, 3), default=2)
+    parser.add_argument("--layers", type=int, choices=(2, 3, 4), default=2)
     parser.add_argument("--heads", type=int, default=8)
     parser.add_argument("--ffn-ratio", type=int, choices=(2, 4), default=4)
     parser.add_argument("--dropout", type=float, default=0.4)

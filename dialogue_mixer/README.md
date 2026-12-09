@@ -51,7 +51,7 @@ CUDA_VISIBLE_DEVICES=GPU-健康卡UUID python -m dialogue_mixer train \
   --device cuda:0 --server biggpu --output /path/new_run --causal --selection test
 ```
 
-`--layers 3`使用三层，`--ffn-ratio 2`缩小FFN，`--no-causal`开启双向。默认IEMOCAP训练100轮、MELD 50轮，可用`--epochs`覆盖。直接沿用pickle字段10/11的train/test；若需要官方细分，使用`--train-ids`和`--test-ids`传入JSON ID列表，不猜测第13字段是dev。
+`--layers`支持2、3、4层（默认2层），各层继续交替使用L→M→D和M→L→D顺序。`--ffn-ratio 2`缩小FFN，`--no-causal`开启双向。默认IEMOCAP训练100轮、MELD 50轮，可用`--epochs`覆盖。直接沿用pickle字段10/11的train/test；若需要官方细分，使用`--train-ids`和`--test-ids`传入JSON ID列表，不猜测第13字段是dev。
 
 `--lr-scheduler cosine`开启逐epoch的`CosineAnnealingLR`，`T_max`为该次训练总轮数，`eta_min=0`；默认`none`保持原恒定学习率。第1轮使用给定LR，每轮训练及评测结束后推进调度器。曲线记录本轮实际`learning_rate`与下一轮`next_learning_rate`，最佳checkpoint同时保存已推进到该轮结束的optimizer和scheduler状态；当前入口仍不支持自动续训。
 
