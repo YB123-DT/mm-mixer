@@ -1,0 +1,40 @@
+[
+  {
+    "dataset": "iemocap",
+    "command": [
+      "/data2/yb/reproduction_envs/s0/bin/python",
+      "/data2/yb/multimodalERC/MM_Mixer_InputRemoval_20261209/evaluate_inputs.py",
+      "--run",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/runs/iemocap_A",
+      "--code",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/code",
+      "--output",
+      "/data2/yb/multimodalERC/MM_Mixer_InputRemoval_20261209/iemocap.json"
+    ],
+    "pid": 3262454,
+    "started_at": 1796822078.6638813,
+    "physical_gpu": 2,
+    "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+    "returncode": 0,
+    "finished_at": 1796822084.9451964
+  },
+  {
+    "dataset": "meld",
+    "command": [
+      "/data2/yb/reproduction_envs/s0/bin/python",
+      "/data2/yb/multimodalERC/MM_Mixer_InputRemoval_20261209/evaluate_inputs.py",
+      "--run",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/runs/meld_A",
+      "--code",
+      "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/code",
+      "--output",
+      "/data2/yb/multimodalERC/MM_Mixer_InputRemoval_20261209/meld.json"
+    ],
+    "pid": 3262455,
+    "started_at": 1796822078.664718,
+    "physical_gpu": 2,
+    "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+    "returncode": 0,
+    "finished_at": 1796822088.6511626
+  }
+]

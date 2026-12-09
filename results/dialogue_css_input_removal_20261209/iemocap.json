@@ -1,0 +1,120 @@
+{
+  "dataset": "iemocap",
+  "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/runs/iemocap_A",
+  "code": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Controlled_20261209/code",
+  "epoch": 13,
+  "source_commit": "89a491ddcd20871794d4f9d0899bf8b5b8c0d78d",
+  "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+  "checkpoint_sha256": "7d212a24a8968d334946623412efce9541a159187831a663070455e961cf86c4",
+  "original_predictions_exact": true,
+  "parameters_unchanged": true,
+  "state_sha256": "88b71c5a684200f7e265fe1cfa6f9d8524062d03365cdea83e9dadf5c40d451a",
+  "protocol": "Inference-only raw-feature removal across every utterance in each dialogue; model.eval, original Run A weights, final main classifier, all valid test utterances retained, no retraining or entropy adjustment.",
+  "rows": [
+    {
+      "inputs": "TAV",
+      "test_samples": 1623,
+      "completely_missing_samples": 0,
+      "accuracy": 0.7042513863216266,
+      "weighted_f1": 0.7056337404965808,
+      "class_f1": [
+        0.5328947368421052,
+        0.7966101694915253,
+        0.7092731829573934,
+        0.6815286624203821,
+        0.7204502814258913,
+        0.7078787878787879
+      ]
+    },
+    {
+      "inputs": "TA",
+      "test_samples": 1623,
+      "completely_missing_samples": 0,
+      "accuracy": 0.6857670979667283,
+      "weighted_f1": 0.685011227366298,
+      "class_f1": [
+        0.4676258992805756,
+        0.8058455114822548,
+        0.6800472255017709,
+        0.6666666666666666,
+        0.6785009861932939,
+        0.7077681874229347
+      ]
+    },
+    {
+      "inputs": "TV",
+      "test_samples": 1623,
+      "completely_missing_samples": 0,
+      "accuracy": 0.6370918052988294,
+      "weighted_f1": 0.6422437938273644,
+      "class_f1": [
+        0.4088397790055249,
+        0.7319148936170212,
+        0.6406926406926406,
+        0.6625766871165644,
+        0.6291739894551845,
+        0.675544794188862
+      ]
+    },
+    {
+      "inputs": "AV",
+      "test_samples": 1623,
+      "completely_missing_samples": 0,
+      "accuracy": 0.5274183610597659,
+      "weighted_f1": 0.52045413189439,
+      "class_f1": [
+        0.38735177865612647,
+        0.6382113821138211,
+        0.5902383654937571,
+        0.5173333333333333,
+        0.4496487119437939,
+        0.48166259168704156
+      ]
+    },
+    {
+      "inputs": "T",
+      "test_samples": 1623,
+      "completely_missing_samples": 0,
+      "accuracy": 0.6235366605052373,
+      "weighted_f1": 0.6264716561895454,
+      "class_f1": [
+        0.39769452449567727,
+        0.7016129032258065,
+        0.6477732793522268,
+        0.6508875739644971,
+        0.5900383141762453,
+        0.6608478802992518
+      ]
+    },
+    {
+      "inputs": "A",
+      "test_samples": 1623,
+      "completely_missing_samples": 0,
+      "accuracy": 0.4688847812692545,
+      "weighted_f1": 0.4295835596803064,
+      "class_f1": [
+        0.05952380952380953,
+        0.6245210727969349,
+        0.5510406342913776,
+        0.47342995169082125,
+        0.24858757062146894,
+        0.4441591784338896
+      ]
+    },
+    {
+      "inputs": "V",
+      "test_samples": 1623,
+      "completely_missing_samples": 58,
+      "accuracy": 0.23783117683302527,
+      "weighted_f1": 0.15142347334807787,
+      "class_f1": [
+        0.0,
+        0.026402640264026406,
+        0.0,
+        0.19722222222222224,
+        0.47249774571686204,
+        0.16925734024179623
+      ]
+    }
+  ]
+}
