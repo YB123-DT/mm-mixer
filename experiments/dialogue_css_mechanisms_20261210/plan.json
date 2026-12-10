@@ -286,6 +286,6 @@
   "source_base_commit": "8c36120",
   "probe_verification": {
     "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_Mechanisms_20261210/diagnostics/probe_verification.json",
-    "sha256": null
+    "sha256": "56bb754596b0f741c38271957fda4ff887f4c77f358a028afcefc0b8ae580f47"
   }
 }
