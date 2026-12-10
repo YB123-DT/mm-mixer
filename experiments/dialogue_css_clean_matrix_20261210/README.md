@@ -35,3 +35,5 @@ python experiments/dialogue_css_clean_matrix_20261210/collect_results.py
 Collector保留失败项，归档config/history/metrics/verification，并核对每个成功C3比同种子C1恰多1234参数。当前说明为执行协议，不宣称正式实验已完成。
 
 已启动：2026-12-10T04:34:23.983877+00:00，持久tmux `mm_clean_matrix_20261210`，冻结代码commit `fcf1192845067f13a533354103dbcbe793a9b250`。155项回归通过；两数据集C2/C3各两轮真实特征检查通过配置、独立重载预测和Cosine核验。小规模检查不作正式分数；launch_state.json仅启动快照，远程state.json为实时状态。
+
+已完成：30/30正式训练均跑满预算并通过核验，Tiny C3相对C1各模型均增加1234参数，6个选中C3 checkpoint的两个Tiny末层均有实际更新。完整逐种子分数、逐类F1、mean±sampleSD与四组配对见[结果报告](../../results/dialogue_css_clean_matrix_20261210/README.md)。

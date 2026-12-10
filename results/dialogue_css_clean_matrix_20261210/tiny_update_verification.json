@@ -1,0 +1,144 @@
+{
+  "state": "verified",
+  "method": "selected checkpoint output-layer weights/bias compared to their exact zero initialization",
+  "runs": [
+    {
+      "run": "iemocap_C3_seed0",
+      "selected_epoch": 13,
+      "tiny_output_layers_updated": true,
+      "blocks": [
+        {
+          "block": 0,
+          "output_layer_maxabs": 0.019609298557043076,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        },
+        {
+          "block": 1,
+          "output_layer_maxabs": 0.020593436434864998,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        }
+      ]
+    },
+    {
+      "run": "meld_C3_seed0",
+      "selected_epoch": 5,
+      "tiny_output_layers_updated": true,
+      "blocks": [
+        {
+          "block": 0,
+          "output_layer_maxabs": 0.04039527848362923,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        },
+        {
+          "block": 1,
+          "output_layer_maxabs": 0.035614948719739914,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        }
+      ]
+    },
+    {
+      "run": "iemocap_C3_seed1",
+      "selected_epoch": 12,
+      "tiny_output_layers_updated": true,
+      "blocks": [
+        {
+          "block": 0,
+          "output_layer_maxabs": 0.015849053859710693,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        },
+        {
+          "block": 1,
+          "output_layer_maxabs": 0.01479247398674488,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        }
+      ]
+    },
+    {
+      "run": "meld_C3_seed1",
+      "selected_epoch": 4,
+      "tiny_output_layers_updated": true,
+      "blocks": [
+        {
+          "block": 0,
+          "output_layer_maxabs": 0.024339912459254265,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        },
+        {
+          "block": 1,
+          "output_layer_maxabs": 0.03362911194562912,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        }
+      ]
+    },
+    {
+      "run": "iemocap_C3_seed42",
+      "selected_epoch": 13,
+      "tiny_output_layers_updated": true,
+      "blocks": [
+        {
+          "block": 0,
+          "output_layer_maxabs": 0.021011732518672943,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        },
+        {
+          "block": 1,
+          "output_layer_maxabs": 0.02305479533970356,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        }
+      ]
+    },
+    {
+      "run": "meld_C3_seed42",
+      "selected_epoch": 1,
+      "tiny_output_layers_updated": true,
+      "blocks": [
+        {
+          "block": 0,
+          "output_layer_maxabs": 0.00611029751598835,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        },
+        {
+          "block": 1,
+          "output_layer_maxabs": 0.0099119758233428,
+          "weight_nonzero": 288,
+          "bias_nonzero": 9,
+          "parameter_count": 617,
+          "initial_output_layer": "exactlyzero"
+        }
+      ]
+    }
+  ]
+}

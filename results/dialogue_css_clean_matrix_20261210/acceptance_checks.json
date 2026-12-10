@@ -1,0 +1,50 @@
+{
+  "completed_runs": 30,
+  "epochs_total": 2250,
+  "source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+  "complete_three_seed_groups": 10,
+  "code_tests_passed": 155,
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "tiny_extra_parameters_per_model": 1234,
+  "tiny_selected_checkpoint_output_layers_updated": 6,
+  "causal_variants": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "noncausal_variant": "C4",
+  "independent_acceptance_audit": {
+    "state": "passed",
+    "runs_checked": 30,
+    "epochs_checked": 2250,
+    "three_seed_groups_checked": 10,
+    "checked": [
+      "source commit and six Python hashes",
+      "fixed dataset and split IDs/hashes",
+      "no auxiliary heads or entropy by effective configuration",
+      "C4 alone noncausal",
+      "strict first test-WF1 peak and analytic Cosine histories",
+      "exact replay proofs and unique checkpoints",
+      "healthy physical GPU UUID bindings excluding4",
+      "raw WF1/ACC paired differences and sample SD ddof1",
+      "C3 extra1234 parameters across all6 pairs"
+    ],
+    "iemocap_positive_seeds": {
+      "C1-C0": 3,
+      "C1-C2": 3,
+      "C3-C1": 1,
+      "C4-C1": 0
+    },
+    "meld_positive_seeds": {
+      "C1-C0": 1,
+      "C1-C2": 1,
+      "C3-C1": 2,
+      "C4-C1": 3
+    }
+  }
+}
