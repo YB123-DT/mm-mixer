@@ -1,0 +1,16 @@
+{
+  "reference_type": "inspected_local_CSS_training_code",
+  "files": {
+    "/data2/yb/paper/CSS_official/dataloader.py": "f101d040f791e25ec480f8380aa6f9c138acf7215d037322e5eb3fd575daeedf",
+    "/data2/yb/paper/CSS_official/train_IEMOCAP.py": "84f790c5ec96dd4ae6b789c0506601108dfded7d197f31cbce8cd1287426b32f",
+    "/data2/yb/paper/CSS_official/train_MELD.py": "182020d99e5c2d3e2f00701b965c76d678faf4671b984c4dd12bd44f4e455414"
+  },
+  "observations": {
+    "split": "Both dataset main branches call loaders with valid=0.0; dataset reads field10/11",
+    "MELD": "field10 is merged official train+dev, retained as explicitly requested",
+    "selection": "test WF1 per epoch; local CSS scripts use rounded percent scores and ACC as tie-breaker",
+    "loss": "CSS MELD unweighted MaskedNLLLoss, IEMOCAP weighted MaskedNLLLoss; current experiment retains Run A unweighted CE on both datasets",
+    "differences_retained": "Run A keeps full-precision strict test-WF1 improvement, first exact tie, AdamW/Cosine and its own auxiliary CE rather than CSS PGM/KL loss"
+  },
+  "local_css_commit": "131e72055f7eac16e36f5ec72874b55aa281b97f"
+}

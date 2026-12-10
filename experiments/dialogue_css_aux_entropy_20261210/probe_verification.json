@@ -1,0 +1,171 @@
+{
+  "iemocap_A0": {
+    "verification": {
+      "state": "verified",
+      "fresh_prediction_replay_exact": true,
+      "epochs": 2,
+      "test_samples": 1623,
+      "selected": {
+        "epoch": 2,
+        "selection": "strict_peak_test_wf1",
+        "weighted_f1": 0.6053154124853803,
+        "macro_f1": 0.5765799416523011,
+        "accuracy": 0.6069008009858287,
+        "class_f1": [
+          0.34,
+          0.748414376321353,
+          0.6193548387096774,
+          0.4765625,
+          0.6655348047538201,
+          0.6096131301289566
+        ]
+      },
+      "checkpoint_sha256": "4da7a3f63d60408bf05d01c528a05f596a2656526033c8d232fa28aa53913bf8",
+      "lr_schedule_verified": true
+    },
+    "model": {
+      "dataset": "iemocap",
+      "dim": 256,
+      "layers": 2,
+      "heads": 8,
+      "ffn_ratio": 4,
+      "dropout": 0.5,
+      "attention_dropout": 0.1,
+      "modality_dropout": 0.1,
+      "causal": true,
+      "missing_threshold": 1e-06,
+      "separate_auxiliary_mask": true,
+      "auxiliary_context": "projection",
+      "temporal_axis": true,
+      "speaker_decoupling": true,
+      "dynamic_modality": true,
+      "auxiliary_entropy": true,
+      "temporal_modalities": "tav",
+      "auxiliary_supervision": false,
+      "router_entropy": "none",
+      "fusion_entropy": "none"
+    },
+    "effective_auxiliary_policy": {
+      "auxiliary_supervision": false,
+      "router_entropy": "none",
+      "fusion_entropy": "none"
+    },
+    "parameter_count": 2912184,
+    "source_commit": "1ca107e4f849f3b72608297cbc8ff640407744e4",
+    "train_dialogues": 120,
+    "test_dialogues": 31
+  },
+  "iemocap_A5": {
+    "verification": {
+      "state": "verified",
+      "fresh_prediction_replay_exact": true,
+      "epochs": 2,
+      "test_samples": 1623,
+      "selected": {
+        "epoch": 2,
+        "selection": "strict_peak_test_wf1",
+        "weighted_f1": 0.6071692347412795,
+        "macro_f1": 0.5784581736154741,
+        "accuracy": 0.6081330868761553,
+        "class_f1": [
+          0.33876221498371334,
+          0.7573221757322176,
+          0.620599739243807,
+          0.48275862068965525,
+          0.6541095890410958,
+          0.6171967020023557
+        ]
+      },
+      "checkpoint_sha256": "8ab93f396fdb1419388e46a2efbdb1d7d877752526d6efe6c9f20dc74567a32a",
+      "lr_schedule_verified": true
+    },
+    "model": {
+      "dataset": "iemocap",
+      "dim": 256,
+      "layers": 2,
+      "heads": 8,
+      "ffn_ratio": 4,
+      "dropout": 0.5,
+      "attention_dropout": 0.1,
+      "modality_dropout": 0.1,
+      "causal": true,
+      "missing_threshold": 1e-06,
+      "separate_auxiliary_mask": true,
+      "auxiliary_context": "projection",
+      "temporal_axis": true,
+      "speaker_decoupling": true,
+      "dynamic_modality": true,
+      "auxiliary_entropy": true,
+      "temporal_modalities": "tav",
+      "auxiliary_supervision": true,
+      "router_entropy": "bias",
+      "fusion_entropy": "none"
+    },
+    "effective_auxiliary_policy": {
+      "auxiliary_supervision": true,
+      "router_entropy": "bias",
+      "fusion_entropy": "none"
+    },
+    "parameter_count": 2912186,
+    "source_commit": "1ca107e4f849f3b72608297cbc8ff640407744e4",
+    "train_dialogues": 120,
+    "test_dialogues": 31
+  },
+  "meld_A6": {
+    "verification": {
+      "state": "verified",
+      "fresh_prediction_replay_exact": true,
+      "epochs": 2,
+      "test_samples": 2610,
+      "selected": {
+        "epoch": 2,
+        "selection": "strict_peak_test_wf1",
+        "weighted_f1": 0.652464189171171,
+        "macro_f1": 0.4971660669792343,
+        "accuracy": 0.653639846743295,
+        "class_f1": [
+          0.7864625302175665,
+          0.5727848101265823,
+          0.20833333333333331,
+          0.4175824175824176,
+          0.6354916067146283,
+          0.3432835820895523,
+          0.5162241887905604
+        ]
+      },
+      "checkpoint_sha256": "fde2a61a3955b403156cafdafb7102089134280987a9f8a6ecd9c36f8af17e54",
+      "lr_schedule_verified": true
+    },
+    "model": {
+      "dataset": "meld",
+      "dim": 256,
+      "layers": 2,
+      "heads": 8,
+      "ffn_ratio": 4,
+      "dropout": 0.5,
+      "attention_dropout": 0.1,
+      "modality_dropout": 0.1,
+      "causal": true,
+      "missing_threshold": 1e-06,
+      "separate_auxiliary_mask": true,
+      "auxiliary_context": "projection",
+      "temporal_axis": true,
+      "speaker_decoupling": true,
+      "dynamic_modality": true,
+      "auxiliary_entropy": true,
+      "temporal_modalities": "tav",
+      "auxiliary_supervision": true,
+      "router_entropy": "none",
+      "fusion_entropy": "bias"
+    },
+    "effective_auxiliary_policy": {
+      "auxiliary_supervision": true,
+      "router_entropy": "none",
+      "fusion_entropy": "bias"
+    },
+    "parameter_count": 2582457,
+    "source_commit": "1ca107e4f849f3b72608297cbc8ff640407744e4",
+    "train_dialogues": 1152,
+    "test_dialogues": 280
+  }
+}

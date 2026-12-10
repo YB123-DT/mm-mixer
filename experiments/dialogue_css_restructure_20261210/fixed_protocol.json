@@ -1,5 +1,5 @@
 {
-  "state": "planned_not_launched",
+  "state": "superseded_before_training",
   "supported_by_current_cli": false,
   "reason": "current CLI supports test selection only and couples auxiliary supervision with both entropy inputs",
   "datasets": {
@@ -187,5 +187,7 @@
     "learnable": true,
     "router_beta_sharing": "one_scalar_per_block"
   },
-  "source_reference": "033704964fc2219f6add41f1bc5d860c3ecc9a3c"
+  "source_reference": "033704964fc2219f6add41f1bc5d860c3ecc9a3c",
+  "superseded_by": "experiments/dialogue_css_aux_entropy_20261210/plan.json",
+  "user_override": "Keep the original CSS merged MELD train+dev field; use original train/test splits and existing test-WF1 selection for the running A0-A6 batch. Do not activate the proposed Dev split."
 }
