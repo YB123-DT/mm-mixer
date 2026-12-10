@@ -1,0 +1,302 @@
+{
+  "protocol": "clean_extended_axes_three_seed_controls",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "selection": "test",
+  "class_weight": false,
+  "separate_auxiliary_mask": true,
+  "auxiliary_context": "projection",
+  "fixed": {
+    "layers": 2,
+    "dropout": 0.5,
+    "heads": 8,
+    "ffn_ratio": 4,
+    "attention_dropout": 0.1,
+    "auxiliary_weight": 0.3,
+    "modality_dropout": 0.1,
+    "weight_decay": 0.0001,
+    "threads": 1,
+    "lr_scheduler": "cosine"
+  },
+  "minimum_free_mib": 8000,
+  "poll_seconds": 5,
+  "max_own_per_gpu": 3,
+  "max_total_processes_per_gpu": 4,
+  "datasets": {
+    "iemocap": {
+      "batch_size": 32,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+      "lr": 0.0005,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_dialogues": 120,
+      "train_utterances": 5810,
+      "test_dialogues": 31,
+      "test_utterances": 1623,
+      "train_class_counts": [
+        504,
+        839,
+        1324,
+        933,
+        742,
+        1468
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "train_ids_sha256": "75af0659d109728b9961e18348950f90a66c6c094afdd17779acfdf518affec3",
+      "test_ids_sha256": "ce38bd2e36646d3e65b72ba12c9a357620bab60a0694b9603481a3e10e4248f1",
+      "input_dims": {
+        "t": 1024,
+        "a": 1582,
+        "v": 342
+      },
+      "normalization_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/normalization/iemocap.json",
+      "normalization_fit_scope": "original_train_only",
+      "normalization_fit_ids_sha256": "7d8184acd04677ba5970c41d0e70a727d1994d62ff83350c63fe3432ec116b5a",
+      "normalization_fit_dialogues": 120,
+      "normalization_fit_utterances": 5810
+    },
+    "meld": {
+      "batch_size": 32,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+      "lr": 0.0003,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "train_dialogues": 1152,
+      "train_utterances": 11098,
+      "test_dialogues": 280,
+      "test_utterances": 2610,
+      "train_class_counts": [
+        5180,
+        1355,
+        308,
+        794,
+        1906,
+        293,
+        1262
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "train_ids_sha256": "d2fa8014878156c9cf00c60eaa1859dff88c0510167f0e12ef1d04796914694c",
+      "test_ids_sha256": "d3c8de339008e3c7d575116bee823accb15ce58b19f7f2fc4ceae77076fe7344",
+      "input_dims": {
+        "t": 1024,
+        "a": 300,
+        "v": 342
+      },
+      "normalization_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/normalization/meld.json",
+      "normalization_fit_scope": "official_train_only",
+      "normalization_fit_ids_sha256": "404a0174a02ee91a4399be8381907caecc28f518e6e2ae2d9efb6666fa7f8e20",
+      "normalization_fit_dialogues": 1038,
+      "normalization_fit_utterances": 9989
+    }
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62"
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-e4cafb17-818e-216a-b94a-7440063a9153"
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e"
+    }
+  ],
+  "launch_stagger_seconds": 5,
+  "max_external_utilization": 90,
+  "dim": 256,
+  "variants": {
+    "F0": {
+      "stage": 0,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": ""
+    },
+    "F1": {
+      "stage": 0,
+      "fusion_mode": "concat",
+      "classifier_head": "mlp",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": ""
+    },
+    "F2": {
+      "stage": 0,
+      "fusion_mode": "weighted_concat",
+      "classifier_head": "mlp",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": ""
+    },
+    "F1_linear": {
+      "stage": 0,
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": ""
+    },
+    "Z1": {
+      "stage": 0,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "a"
+    },
+    "Z2": {
+      "stage": 0,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "v"
+    },
+    "Z3": {
+      "stage": 0,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "av"
+    },
+    "Z4": {
+      "stage": 0,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "tav"
+    },
+    "M16": {
+      "stage": 1,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 16,
+      "temporal_sharing": "shared",
+      "normalization_modalities": ""
+    },
+    "M256": {
+      "stage": 1,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 256,
+      "temporal_sharing": "shared",
+      "normalization_modalities": ""
+    },
+    "L_qkv": {
+      "stage": 2,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "qkv",
+      "normalization_modalities": ""
+    },
+    "L_gate": {
+      "stage": 2,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "gate",
+      "normalization_modalities": ""
+    },
+    "L_output": {
+      "stage": 2,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "output",
+      "normalization_modalities": ""
+    },
+    "L_full": {
+      "stage": 2,
+      "fusion_mode": "weighted_sum",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "full",
+      "normalization_modalities": ""
+    }
+  },
+  "temporal_modalities": "tav",
+  "max_own_utilization_for_consolidation": 80,
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "decay_initialization": {
+    "effective_min": 0.005,
+    "effective_max": 0.5,
+    "scale": "logspace across8heads",
+    "shape_per_block": [
+      3,
+      2,
+      8
+    ],
+    "output_inter_initialization": "clone output_intra without extra random draws"
+  },
+  "common_model": {
+    "policy": {
+      "auxiliary_supervision": false,
+      "router_entropy": "none",
+      "fusion_entropy": "none"
+    },
+    "structure": {
+      "temporal_upgrade": true,
+      "route_groups": 1,
+      "modality_embedding": "none"
+    },
+    "modality_mixing": "static",
+    "dynamic_modality": false,
+    "causal": true,
+    "auxiliary_entropy": false
+  },
+  "normalization_manifest": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/normalization_manifest.json",
+  "normalization_fit_ids_file": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/normalization_fit_ids.json",
+  "normalization": {
+    "epsilon": 1e-06,
+    "missing_threshold": 1e-06,
+    "statistics": "per-feature population std ddof0; float64 fitting; physical-missing rows excluded",
+    "physical_mask": "computed from raw features before normalization and passed through batch",
+    "meld_training": "original CSS train+dev remains merged",
+    "meld_statistics": "official train only; dev/test excluded"
+  },
+  "stage_gate": "all stage0 fusion/normalization complete+verified before signed groups; then all stages0/1 before temporal specialization; negative scores never gate",
+  "group_diagnostics": "record every group Frobenius norm, pairwise cosine similarity, update from copied initialization, and output contribution in a separate post-training evaluator"
+}
