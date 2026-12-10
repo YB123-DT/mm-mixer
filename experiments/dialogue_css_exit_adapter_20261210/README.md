@@ -23,3 +23,5 @@ python experiments/dialogue_css_exit_adapter_20261210/collect_results.py
 上面是准备后由父代理执行的入口，本文件创建不启动训练。Collector保存12条新run及6条历史参考、全部种子WF1/ACC/Macro F1/逐类F1/参数、配对差值与正平负数，以及完整三种子的mean±sample SD（ddof=1）。不完整三种子不生成均值SD；历史产物SHA和实际参数增量逐项核对。训练结果若含逐类PR就保留；只有F1则不反推PR，独立 `input_diagnostics.py` 的纯推理记录另存。结果出现反转仍原样报告，不预先声称共享基底或抗过拟合。
 
 已启动：2026-12-10T08:58:15.645891+00:00，biggpu持久tmux `mm_exit_adapter_20261210`，controller PID `435668`，source `63b43e52ebd97b9c84ca9c4ad3656846b49c6572`。255项回归、4组两轮真实特征检查和独立启动审计通过；前置24组纯推理及6TAV精确重放已完成。探针不计入正式分数。launch_state.json为启动快照，实时状态以远端state.json为准。
+
+已完成12/12正式训练、900epochs及对应重载核验。完整逐seed/逐类F1、WF1/ACC/MacroF1、参数与配对差值见[正式结果](../../results/dialogue_css_exit_adapter_20261210/README.md)；固定旧checkpoint的24组纯推理结果见[输入删除诊断](../../results/dialogue_css_exit_adapter_inputs_20261210/README.md)。

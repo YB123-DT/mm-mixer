@@ -1,0 +1,32 @@
+{
+  "state": "verified",
+  "fresh_runs": 12,
+  "epochs": 900,
+  "fresh_three_seed_groups": 4,
+  "historical_reference_runs": 6,
+  "total_complete_three_seed_groups": 6,
+  "source_commit": "63b43e52ebd97b9c84ca9c4ad3656846b49c6572",
+  "code_regressions_passed": 255,
+  "real_feature_probes_verified": 4,
+  "input_diagnostic_conditions_verified": 24,
+  "normalization": false,
+  "class_weight": false,
+  "adapter_rank": 32,
+  "independent_formal_run_audit": {
+    "state": "passed",
+    "auditor": "extended_verify",
+    "all_fresh_ids_pids_outputs_checkpoint_hashes_unique": true,
+    "all_saved_prediction_metrics_recomputed": true,
+    "S1_exit_only_structure_verified": true,
+    "S1_private_updated_parameter_tensors": 108,
+    "S1_minimum_update_l2": 0.01929196,
+    "S1_minimum_modality_pairwise_l2": 2.375907,
+    "S2_adapter_updated_and_nonzero_parameter_tensors": 72,
+    "S2_minimum_update_l2": 0.26593208,
+    "S2_minimum_modality_pairwise_l2": 0.39687968,
+    "complete_triplets_recomputed": 6,
+    "class_statistics_groups_recomputed": 39,
+    "paired_comparisons_recomputed": 4,
+    "maximum_summary_roundoff": 6.94e-18
+  }
+}
