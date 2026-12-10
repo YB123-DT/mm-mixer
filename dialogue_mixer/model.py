@@ -51,6 +51,10 @@ class MixerConfig:
     route_groups: int = 1
     modality_embedding: str = "none"
     modality_mixing: str | None = None
+    fusion_mode: str = "weighted_sum"
+    classifier_head: str = "linear"
+    static_groups: int = 1
+    temporal_sharing: str = "shared"
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -89,6 +93,19 @@ class MixerConfig:
             raise ValueError("modality_embedding must be none, router, or input")
         if self.modality_embedding == "router" and self.modality_mixing_mode != "dynamic":
             raise ValueError("router modality embeddings require dynamic modality mixing")
+
+        if self.fusion_mode not in ("weighted_sum", "concat", "weighted_concat"):
+            raise ValueError("fusion_mode must be weighted_sum, concat, or weighted_concat")
+        if self.classifier_head not in ("linear", "mlp"):
+            raise ValueError("classifier_head must be linear or mlp")
+        if type(self.static_groups) is not int or self.static_groups not in (1, 16, 256) or self.dim % self.static_groups:
+            raise ValueError("static_groups must be 1, 16, or 256 and divide dim")
+        if self.static_groups != 1 and self.modality_mixing_mode != "static":
+            raise ValueError("static_groups requires static signed modality mixing")
+        if self.temporal_sharing not in ("shared", "qkv", "gate", "output", "full"):
+            raise ValueError("temporal_sharing must be shared, qkv, gate, output, or full")
+        if self.temporal_sharing != "shared" and not self.temporal_upgrade:
+            raise ValueError("modality-specific temporal parameters require temporal_upgrade")
 
     @property
     def modality_mixing_mode(self):
@@ -250,16 +267,34 @@ class StaticModalityMixing(nn.Module):
 
     def __init__(self, config):
         super().__init__()
+        self.groups = config.static_groups
         self.norm = nn.LayerNorm(config.dim)
-        self.mixer = nn.Linear(3, 3, bias=False)
+        mixer = nn.Linear(3, 3, bias=False)
+        if self.groups == 1:
+            self.mixer = mixer
+        else:
+            # Copy the one legacy matrix without consuming additional RNG draws.
+            self.group_weights = nn.Parameter(mixer.weight.detach().unsqueeze(0).expand(self.groups, -1, -1).clone())
+            self.register_buffer("initial_mixer_weight", mixer.weight.detach().clone())
         self.value = nn.Linear(config.dim, config.dim, bias=False)
         self.dropout = nn.Dropout(config.dropout)
 
     def forward(self, value, available, uncertainty):
         x = self.norm(value) * available.unsqueeze(-1)
         allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
-        route = self.mixer.weight.expand(*value.shape[:2], 3, 3) * allowed
-        update = route @ self.value(x)
+        if self.groups == 1:
+            route = self.mixer.weight.expand(*value.shape[:2], 3, 3) * allowed
+            update = route @ self.value(x)
+        else:
+            route = self.group_weights.expand(*value.shape[:2], -1, -1, -1) * allowed.unsqueeze(-3)
+            transformed = self.value(x)
+            grouped = transformed.reshape(*value.shape[:2], 3, self.groups, value.size(-1) // self.groups).transpose(-3, -2)
+            # The fixed shared reference preserves the original GEMM exactly at
+            # initialization; independent group deltas are initially zero.
+            reference = self.initial_mixer_weight.expand(*value.shape[:2], 3, 3) * allowed
+            delta = (self.group_weights - self.initial_mixer_weight).expand(*value.shape[:2], -1, -1, -1)
+            delta = delta * allowed.unsqueeze(-3)
+            update = reference @ transformed + (delta @ grouped).transpose(-3, -2).reshape_as(value)
         return (value + self.dropout(update)) * available.unsqueeze(-1), route
 
 
@@ -306,7 +341,11 @@ class DialogueMixerBlock(nn.Module):
     def __init__(self, config, reverse=False):
         super().__init__()
         self.reverse = reverse
-        self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
+        if config.temporal_sharing == "shared":
+            self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
+        else:
+            from .temporal_specialization import ModalitySpecificTemporalMixing
+            self.temporal = ModalitySpecificTemporalMixing(config)
         modality_class = {"dynamic": DynamicModalityMixing, "static": StaticModalityMixing,
                           "tiny": TinySignedModalityMixing, "none": MaskedModalityIdentity}[config.modality_mixing_mode]
         self.modality = MaskedModalityIdentity() if config.modality_mixing_mode == "none" else modality_class(config)
@@ -342,15 +381,23 @@ class DialogueMMMixer(nn.Module):
             for m, width in config.input_dims.items()
         })
         # Both supported head positions precede all cross-modal mixing.
-        self.uses_entropy = config.router_entropy_mode != "none" or config.fusion_entropy_mode != "none"
+        self.weighted_fusion = config.fusion_mode != "concat"
+        self.uses_entropy = config.router_entropy_mode != "none" or (self.weighted_fusion and config.fusion_entropy_mode != "none")
         self.uses_auxiliary_heads = config.use_auxiliary_supervision or self.uses_entropy
         # Keep dormant heads in explicit A0 so A0/A1 have identical seeded main weights.
         self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES}) if config.auxiliary_entropy or self.uses_auxiliary_heads else None
         self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1) for i in range(config.layers))
-        self.aggregate_norm = nn.LayerNorm(config.dim)
-        self.aggregate_score = nn.Sequential(nn.Linear(config.dim + (2 if config.fusion_entropy_mode == "concat" else 1), config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
-        self.classifier = nn.Linear(config.dim, config.classes)
-        if config.fusion_entropy_mode == "bias":
+        if self.weighted_fusion:
+            self.aggregate_norm = nn.LayerNorm(config.dim)
+            self.aggregate_score = nn.Sequential(nn.Linear(config.dim + (2 if config.fusion_entropy_mode == "concat" else 1), config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
+        fusion_width = config.dim if config.fusion_mode == "weighted_sum" else 3 * config.dim
+        if config.classifier_head == "linear":
+            self.classifier = nn.Linear(fusion_width, config.classes)
+        else:
+            self.classifier_norm = nn.LayerNorm(fusion_width)
+            self.classifier = nn.Sequential(nn.Linear(fusion_width, config.dim), nn.GELU(),
+                                            nn.Dropout(config.dropout), nn.Linear(config.dim, config.classes))
+        if self.weighted_fusion and config.fusion_entropy_mode == "bias":
             self.raw_entropy_bias = nn.Parameter(torch.tensor(math.log(math.expm1(1.))))
         if config.modality_embedding != "none":
             self.modality_embed = nn.Parameter(torch.zeros(1, 1, 3, config.dim))
@@ -375,6 +422,15 @@ class DialogueMMMixer(nn.Module):
         onehot = ((speakers == 0) | (speakers == 1)).all(-1) & (speakers.sum(-1) == 1)
         if not onehot[valid].all():
             raise ValueError("each valid utterance must have one speaker")
+        provided_physical = batch.get("physical_available")
+        if provided_physical is not None:
+            if (not torch.is_tensor(provided_physical) or provided_physical.shape != (*valid.shape, 3)
+                    or provided_physical.device != valid.device or provided_physical.is_complex()
+                    or not ((provided_physical == 0) | (provided_physical == 1)).all()):
+                raise ValueError("physical_available must be a binary tensor with shape [B,L,3]")
+            provided_physical = provided_physical.bool()
+            if provided_physical[~valid].any():
+                raise ValueError("physical_available must be false at padding positions")
         raw, presence = [], []
         for modality in MODALITIES:
             value = batch[modality]
@@ -385,7 +441,7 @@ class DialogueMMMixer(nn.Module):
             value = torch.where(valid.unsqueeze(-1), value, torch.zeros_like(value))
             raw.append(value)
             presence.append((torch.linalg.vector_norm(value.float(), dim=-1) > self.config.missing_threshold) & valid)
-        physical = torch.stack(presence, dim=-1)
+        physical = torch.stack(presence, dim=-1) if provided_physical is None else provided_physical
         dropped = self._drop_modalities(physical)
         auxiliary_available = physical if self.config.separate_auxiliary_mask else dropped
         projected = [self.projections[m](value) * physical[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
@@ -419,17 +475,28 @@ class DialogueMMMixer(nn.Module):
             hidden, route = block(hidden, dropped, speakers, routing_uncertainty,
                                   temporal_done=contextual and index == 0, **embedding)
             routes.append(route)
-        x = self.aggregate_norm(hidden) * dropped.unsqueeze(-1)
-        if self.config.fusion_entropy_mode == "concat":
-            context = torch.cat((x, routing_uncertainty.detach().to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
+        weights = None
+        if self.weighted_fusion:
+            x = self.aggregate_norm(hidden) * dropped.unsqueeze(-1)
+            if self.config.fusion_entropy_mode == "concat":
+                context = torch.cat((x, routing_uncertainty.detach().to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
+            else:
+                context = torch.cat((x, dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
+            scores = self.aggregate_score(context).squeeze(-1)
+            if self.config.fusion_entropy_mode == "bias":
+                scores = scores - F.softplus(self.raw_entropy_bias) * routing_uncertainty.detach().to(scores.dtype)
+            weights = masked_softmax(scores, dropped)
+            weighted = weights.unsqueeze(-1) * hidden
+            fused = weighted.sum(2) if self.config.fusion_mode == "weighted_sum" else weighted.flatten(-2)
         else:
-            context = torch.cat((x, dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
-        scores = self.aggregate_score(context).squeeze(-1)
-        if self.config.fusion_entropy_mode == "bias":
-            scores = scores - F.softplus(self.raw_entropy_bias) * routing_uncertainty.detach().to(scores.dtype)
-        weights = masked_softmax(scores, dropped)
-        fused = (weights.unsqueeze(-1) * hidden).sum(2)
-        logits = self.classifier(fused) * valid.unsqueeze(-1)
+            fused = (hidden * dropped.unsqueeze(-1)).flatten(-2)
+        classifier_features = fused
+        if self.config.classifier_head == "mlp":
+            classifier_features = self.classifier_norm(classifier_features)
+            if self.config.fusion_mode != "weighted_sum":
+                block_mask = dropped.unsqueeze(-1).expand(-1, -1, -1, self.config.dim).flatten(-2)
+                classifier_features = classifier_features * block_mask
+        logits = self.classifier(classifier_features) * valid.unsqueeze(-1)
         output = {"logits": logits, "aux_logits": aux_logits, "uncertainty": uncertainty,
                 "available": dropped, "dropped_available": dropped, "physical_available": physical, "umask": valid,
                 "auxiliary_available": auxiliary_available,

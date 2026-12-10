@@ -121,6 +121,31 @@ TinyNet末层权重和bias零初始化，每block617个参数，两层独立共1
 
 五组均运行seeds`[0,1,42]`，两个数据集共30组。沿用固定Run A训练预算与原CSS字段10/11划分，MELD的Train＋Dev保持合并，继续使用既定test WF1选轮。C1−C0检验Clean条件下L升级，C1−C2检验中间Static M的增量，C3−C1检验Tiny动态残差，C4−C1检验未来上下文增量；原L、D和最终聚合除指定变化外保持一致。
 
+## 最终融合、Signed分组与分模态L
+
+新实验以Clean C1为参照，显式关闭辅助头与Entropy，保持原CSS数据集合与训练预算。`--fusion-mode`选择`weighted_sum`（默认）、`concat`或`weighted_concat`，`--classifier-head`选择`linear`（默认）或`mlp`；`effective_fusion_policy`记录实际组合。
+
+| 设置 | 融合 | 分类头 |
+|---|---|---|
+| F0 | `weighted_sum`，256维 | `linear`，256→C，原路径 |
+| F1 | `concat`，768维 | `mlp`，LayerNorm→768→256→GELU→Dropout(0.5)→C |
+| F2 | `weighted_concat`，768维 | 与F1相同MLP |
+| F1-linear | `concat`，768维 | `linear`，768→C |
+
+拼接先按主分支可用性屏蔽各模态，再在分类头LayerNorm后重新屏蔽缺失模态对应的D维区块，避免affine bias恢复缺失块。F1/F1-linear不计算无用的聚合权重；F2保留原聚合权重并加权后拼接。F0保留旧分类器结构、参数初始化及计算路径；这些头的容量不同，不能把所有差异单独归因为压缩。
+
+`--static-groups 1|16|256`只用于`static` Signed M；每组控制连续D/G维的Value通道，保留符号、Value Projection、残差与缺失行列mask，不用Softmax。将原3×3矩阵复制到所有组初始化；D=256、两block时，G16和G256分别比G1增加270和4590个路由参数。`effective_static_groups`记录配置，分组权重是否分化须根据实际诊断判断，不能仅凭参数更少宣称不会过拟合。
+
+`--temporal-sharing shared|qkv|gate|output|full`控制L升级后的模态参数共享；默认`shared`不变。后三种分别只分离三模态的QKV、Gate、两路Output，`full`同时分离QKV、Gate、Output与LayerNorm；当前每模态/关系/head的多尺度衰减继续保留。独立层从共享初值复制，先检查初始化一致性后再训练。D轴FFN保持共享，未与L独立化同时更改。`effective_temporal_sharing`记录实际策略。
+
+## 训练侧逐维Z-score
+
+先用明确的训练侧对话拟合并锁定统计JSON，再传入`--normalization-stats /path/statistics.json --normalization-modalities a|v|av|tav`。空字符串默认不做标准化；分别对应Z1仅音频、Z2仅视觉、Z3音频视觉、Z4全部三模态。统计量不在训练入口拟合，也不使用Test；拟合ID可以是实际训练集合的显式子集，避免将官方Dev误用于统计。MELD训练仍使用既定Train＋Dev合并集合，统计范围另在文件中明确记录。
+
+对每种模态仅用原始真实存在的向量统计逐维mean和总体std；原始全零缺失向量不参与。首先从原始特征生成`physical_available`，再对选中模态做`(x-mean)/max(std,epsilon)`，缺失向量重新置零。原始存在但标准化后恰好全零的向量仍保留其存在标记，不通过标准化后的范数重新推断缺失。Projection原有LayerNorm继续保留。
+
+`config.json`及checkpoint的`normalization`记录统计文件路径/SHA256、原特征SHA256、选中模态、拟合对话ID及哈希、有效样本数、epsilon和缺失阈值；不重复存储全部mean/std数组。入口校验统计特征哈希、拟合ID属于实际Train且不含Test、缺失阈值一致；无标准化时该字段为`None`。独立重载评测必须使用同一文件与模态设置，不能用原始Test特征替代标准化后的输入。
+
 ## 已做检查
 
 CPU合成检查覆盖两数据集形状、缺失与padding、空注意力行、因果性、辅助loss、熵detach、模态dropout、参数梯度及更新、严格test选轮。已完成的真实数据训练见`results/dialogue_css_20261209`及各实验目录中的运行记录；具体分数必须对应其冻结代码与配置。

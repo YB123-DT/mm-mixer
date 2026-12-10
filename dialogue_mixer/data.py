@@ -64,12 +64,25 @@ class CSSDialogueDataset(Dataset):
     an official development set or a train-side held-out partition.
     """
 
-    def __init__(self, path, dataset: str, split: str = "train", dialogue_ids=None):
+    def __init__(self, path, dataset: str, split: str = "train", dialogue_ids=None,
+                 normalizer=None, normalization_modalities=""):
         dataset = dataset.lower()
         if dataset not in INPUT_DIMS:
             raise ValueError(f"unknown dataset: {dataset}")
         if split not in {"train", "dev", "test"}:
             raise ValueError("split must be train, dev, or test")
+        if not isinstance(normalization_modalities, str):
+            raise ValueError("normalization_modalities must be a string subset of tav")
+        self.normalizer, self.normalization_modalities = normalizer, ""
+        if normalizer is not None or normalization_modalities:
+            from .normalization import canonical_modalities
+            self.normalization_modalities = canonical_modalities(normalization_modalities)
+            if self.normalization_modalities and normalizer is None:
+                raise ValueError("normalization_modalities requires fitted normalization statistics")
+            if normalizer is not None and (not hasattr(normalizer, "transform")
+                    or normalizer.metadata.get("dataset") != dataset
+                    or normalizer.metadata.get("input_dims") != INPUT_DIMS[dataset]):
+                raise ValueError("normalizer does not match the dataset and input dimensions")
         self.dataset, self.split = dataset, split
         self.path = Path(path)
         with self.path.open("rb") as handle:
@@ -80,6 +93,7 @@ class CSSDialogueDataset(Dataset):
         self.ids, self.speakers, self.labels = objects[:3]
         self.features = {"t": objects[3], "a": objects[7], "v": objects[8]}
         train_ids, test_ids = list(objects[10]), list(objects[11])
+        self.original_train_dialogue_ids, self.original_test_dialogue_ids = train_ids, test_ids
         if (len(set(train_ids)) != len(train_ids)
                 or len(set(test_ids)) != len(test_ids)
                 or set(train_ids) & set(test_ids)):
@@ -111,6 +125,8 @@ class CSSDialogueDataset(Dataset):
                 if array.shape != (length, width) or not np.isfinite(array).all():
                     raise ValueError(f"invalid {modality} feature array for {dialogue}: {array.shape}")
                 item[modality] = torch.tensor(array.copy(), dtype=torch.float32)
+            if self.normalization_modalities:
+                item = self.normalizer.transform(item, self.normalization_modalities)
             return item
         except KeyError as exc:
             raise ValueError(f"dialogue {dialogue!r} is missing a required CSS field") from exc
@@ -138,10 +154,21 @@ def collate_dialogues(items: Sequence[dict]) -> dict:
         for key in ("t", "a", "v", "qmask"):
             if item[key].ndim != 2 or item[key].shape[0] != length:
                 raise ValueError(f"unaligned {key} sequence in batch")
+    mask_fields = ["physical_available" in item for item in items]
+    if any(mask_fields) and not all(mask_fields):
+        raise ValueError("physical_available must be supplied for every item in a batch")
+    if all(mask_fields):
+        for item, length in zip(items, lengths.tolist()):
+            mask = item["physical_available"]
+            if mask.shape != (length, 3) or mask.dtype != torch.bool:
+                raise ValueError("physical_available must be bool[L,3]")
     result = {key: pad_sequence([item[key] for item in items], batch_first=True)
               for key in ("t", "a", "v", "qmask")}
     result["labels"] = pad_sequence([item["labels"] for item in items],
                                     batch_first=True, padding_value=-100)
     result["umask"] = torch.arange(int(lengths.max()))[None, :] < lengths[:, None]
     result["dialogue_ids"] = [item["dialogue_id"] for item in items]
+    if all(mask_fields):
+        result["physical_available"] = pad_sequence([item["physical_available"] for item in items],
+                                                   batch_first=True, padding_value=False)
     return result

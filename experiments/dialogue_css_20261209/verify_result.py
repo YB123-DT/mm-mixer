@@ -55,7 +55,32 @@ if training.get('lr_scheduler', 'none') == 'cosine':
     assert all(math.isclose(group['lr'], chosen_row['next_learning_rate'], rel_tol=1e-8, abs_tol=1e-12)
                for group in checkpoint['optimizer']['param_groups'])
     schedule_verified = True
-data = CSSDialogueDataset(training['pickle'], training['dataset'], 'test', dialogue_ids=training['test_ids'])
+normalization = config.get('normalization')
+preprocessing = {}
+normalization_verified = False
+if normalization is not None:
+    from dialogue_mixer.normalization import FeatureZScore, feature_digest
+    assert normalization['modalities'] == training['normalization_modalities']
+    assert Path(normalization['path']).resolve() == Path(training['normalization_stats']).resolve()
+    assert feature_digest(training['pickle']) == config['pickle_sha256']
+    normalizer = FeatureZScore.load(normalization['path'], dataset=training['dataset'],
+                                   feature_sha256=config['pickle_sha256'])
+    assert normalizer.sha256 == normalization['sha256']
+    metadata = normalizer.metadata
+    for key in ('dataset', 'feature_sha256', 'fit_dialogue_ids', 'fit_ids_sha256',
+                'input_dims', 'epsilon', 'missing_threshold'):
+        assert metadata[key] == normalization[key]
+    assert metadata['missing_threshold'] == model.config.missing_threshold
+    assert {m: metadata['modalities'][m]['count'] for m in ('t', 'a', 'v')} == normalization['counts']
+    assert normalization['test_statistics_used'] is False
+    assert set(metadata['fit_dialogue_ids']) <= set(config['train_dialogue_ids'])
+    assert not set(metadata['fit_dialogue_ids']) & set(config['test_dialogue_ids'])
+    preprocessing = dict(normalizer=normalizer, normalization_modalities=normalization['modalities'])
+    normalization_verified = True
+else:
+    assert not training.get('normalization_modalities', '')
+data = CSSDialogueDataset(training['pickle'], training['dataset'], 'test',
+                          dialogue_ids=training['test_ids'], **preprocessing)
 if 'class_weight_policy' in config:
     train_labels = torch.cat([torch.as_tensor(data.labels[d], dtype=torch.long)
                               for d in config['train_dialogue_ids']])
@@ -81,5 +106,7 @@ result = {'state': 'verified', 'fresh_prediction_replay_exact': True,
           'checkpoint_sha256': hashlib.sha256((root/'best_test.pt').read_bytes()).hexdigest()}
 if schedule_verified:
     result['lr_schedule_verified'] = True
+if normalization_verified:
+    result['normalization_verified'] = True
 (root/'verification.json').write_text(json.dumps(result, indent=2)+'\n')
 print(json.dumps(result))

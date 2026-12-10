@@ -85,10 +85,37 @@ def run_training(args, config):
             inventory = subprocess.check_output(["nvidia-smi", "--query-gpu=index,uuid", "--format=csv,noheader"], text=True)
             validate_biggpu_devices(os.environ["CUDA_VISIBLE_DEVICES"], inventory)
         torch.cuda.manual_seed_all(args.seed)
-    train = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
-    test = CSSDialogueDataset(args.pickle, args.dataset, "test", dialogue_ids=args.test_ids)
+    modalities = getattr(args, "normalization_modalities", "")
+    stats_path = getattr(args, "normalization_stats", None)
+    if modalities not in ("", "a", "v", "av", "tav"):
+        raise ValueError("normalization_modalities must be empty, a, v, av, or tav")
+    normalizer = None
+    normalization = None
+    if modalities:
+        if not stats_path:
+            raise ValueError("normalization modalities require a precomputed statistics file")
+        from .normalization import FeatureZScore
+        normalizer = FeatureZScore.load(stats_path, dataset=args.dataset)
+    preprocessing = dict(normalizer=normalizer, normalization_modalities=modalities) if normalizer is not None else {}
+    train = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids, **preprocessing)
+    test = CSSDialogueDataset(args.pickle, args.dataset, "test", dialogue_ids=args.test_ids, **preprocessing)
     if set(train.dialogue_ids) & set(test.dialogue_ids):
         raise ValueError("training/test dialogue overlap")
+    if normalizer is not None:
+        metadata = normalizer.metadata
+        fit_ids = metadata["fit_dialogue_ids"]
+        if not set(fit_ids) <= set(train.dialogue_ids) or set(fit_ids) & set(test.dialogue_ids):
+            raise ValueError("normalization statistics must use only the actual training split")
+        if metadata["missing_threshold"] != config.missing_threshold:
+            raise ValueError("normalization and model physical-availability thresholds differ")
+        normalization = {
+            "path": normalizer.path, "sha256": normalizer.sha256, "modalities": modalities,
+            "dataset": metadata["dataset"], "feature_sha256": metadata["feature_sha256"],
+            "fit_dialogue_ids": fit_ids, "fit_ids_sha256": metadata["fit_ids_sha256"],
+            "input_dims": metadata["input_dims"], "epsilon": metadata["epsilon"],
+            "missing_threshold": metadata["missing_threshold"],
+            "counts": {m: metadata["modalities"][m]["count"] for m in ("t", "a", "v")},
+            "fit_scope": "explicit_training_subset", "test_statistics_used": False}
     train_loader = DataLoader(train, batch_size=args.batch_size, shuffle=True, collate_fn=collate_dialogues)
     test_loader = DataLoader(test, batch_size=args.batch_size, shuffle=False, collate_fn=collate_dialogues)
     device = torch.device(args.device)
@@ -103,6 +130,8 @@ def run_training(args, config):
     with Path(args.pickle).open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
+    if normalizer is not None and normalizer.metadata["feature_sha256"] != digest.hexdigest():
+        raise ValueError("normalization statistics do not match the input feature pickle")
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[1], text=True, stderr=subprocess.DEVNULL).strip()
     except subprocess.SubprocessError:
@@ -118,6 +147,11 @@ def run_training(args, config):
                    "route_groups": config.route_groups,
                    "modality_embedding": config.modality_embedding},
                "effective_modality_mixing": config.modality_mixing_mode,
+               "effective_fusion_policy": {"fusion_mode": config.fusion_mode,
+                                           "classifier_head": config.classifier_head},
+               "effective_static_groups": config.static_groups,
+               "effective_temporal_sharing": config.temporal_sharing,
+               "normalization": normalization,
                "parameter_count": sum(p.numel() for p in model.parameters()),
                "classes": CLASS_NAMES[args.dataset], "pickle_sha256": digest.hexdigest(),
                "train_dialogue_ids": train.dialogue_ids, "test_dialogue_ids": test.dialogue_ids,
@@ -214,8 +248,16 @@ def main():
     parser.add_argument("--route-groups", type=int, choices=(1, 4), default=1)
     parser.add_argument("--modality-embedding", choices=("none", "router", "input"), default="none")
     parser.add_argument("--modality-mixing", choices=("dynamic", "static", "none", "tiny"), default=None)
+    parser.add_argument("--fusion-mode", choices=("weighted_sum", "concat", "weighted_concat"), default="weighted_sum")
+    parser.add_argument("--classifier-head", choices=("linear", "mlp"), default="linear")
+    parser.add_argument("--static-groups", type=int, choices=(1, 16, 256), default=1)
+    parser.add_argument("--temporal-sharing", choices=("shared", "qkv", "gate", "output", "full"), default="shared")
+    parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
+    parser.add_argument("--normalization-modalities", choices=("", "a", "v", "av", "tav"), default="")
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
+    if args.normalization_modalities and not args.normalization_stats:
+        parser.error("normalization modalities require --normalization-stats")
     config = MixerConfig(args.dataset, args.dim, args.layers, args.heads, args.ffn_ratio,
                          args.dropout, args.attention_dropout, args.modality_dropout, args.causal,
                          separate_auxiliary_mask=args.separate_auxiliary_mask,
@@ -227,7 +269,9 @@ def main():
                          router_entropy=args.router_entropy, fusion_entropy=args.fusion_entropy,
                          temporal_upgrade=args.temporal_upgrade, route_groups=args.route_groups,
                          modality_embedding=args.modality_embedding,
-                         modality_mixing=args.modality_mixing)
+                         modality_mixing=args.modality_mixing,
+                         fusion_mode=args.fusion_mode, classifier_head=args.classifier_head,
+                         static_groups=args.static_groups, temporal_sharing=args.temporal_sharing)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {
