@@ -89,6 +89,18 @@ Run A的四项独立消融分别使用`--no-temporal-axis`（全部L轴替为无
 
 本轮A0–A6遵循用户确认的CSS输入划分方式：原训练字段全部用于训练，MELD保持Train＋Dev合并的1152段对话／11098句，Test为280段／2610句，不拆Dev；IEMOCAP沿用原120段训练和31段测试对话。CSS脚本使用`valid=0.0`及test选轮，本项目继续采用既定的精确test WF1严格提高、并列保留首次规则。两个数据集均显式关闭类别权重，沿用Run A的CE＋辅助CE，不替换为CSS的PGM优化。新队列显式锁定dropout0.5、batch32、projection辅助头、Cosine及其余Run A参数，避免误用CLI历史默认值。
 
+## 独立L轴与M轴升级
+
+三个结构参数默认是`--no-temporal-upgrade --route-groups 1 --modality-embedding none`，继续使用原Run A结构。`config.json`及checkpoint中的`effective_structure_policy`明确记录这三项，不依赖命令默认值判断实验版本。
+
+L轴升级使用`--temporal-upgrade`：每个block的`raw_decay`从两个共享标量扩为`[3,2,heads]`，分别对应模态、intra/inter关系和attention head；通过softplus保持衰减为正。每组head的初始有效衰减按对数尺度从0.005到0.5排列，几何中心为原来的0.05。8头时是**每个block 48个衰减标量**，两层共96个；这不是整个升级的总参数量。原Output分为`output_intra`和`output_inter`，后者从前者克隆初值，两者独立训练；每个block因此另增`D²`参数。QKV、标量gate、causal与说话人mask及无跨说话人历史的回退规则保持原设计。
+
+M轴升级使用`--route-groups 4`：Router保持共享的D维隐藏层，输出从9维扩为36维，每个组产生独立的3×3 source-softmax路由；D=256拆为4个连续64维value子空间，各组路由只混合对应子空间，再拼接回D。G=1的路由形状仍是`[B,L,3,3]`，G=4为`[B,L,4,3,3]`，最外层`routes`还包含block维。
+
+`--modality-embedding router`只建立**一份跨所有block共享**的零初始化`modality_embed[1,1,3,D]`，D=256时为768参数。它仅加入各层Router的归一化输入并重新应用可用性mask，不改变value流和Projection辅助头。`--modality-embedding input`则将同一份embedding加在统一投影后的H0上，进入辅助头及整个主干；两种位置必须分开记录，不能混作同一实验。缺失模态的物理判定仍基于原始特征，embedding不能复活缺失或被drop的模态。
+
+三种子验收先固定`[0,1,42]`，分别运行A4、A0、A1与原静态M；随后L-only只开启`--temporal-upgrade`，M-only只开启4组路由与选定embedding位置，各自对照A4，不直接叠加L和M升级。沿用Run A的Projection辅助头、CSS原train/test集合（MELD Train＋Dev合并）、无类别权重CE及固定训练预算/test选轮方式。实际各种子结果与均值均需报告；参数增多或单种子提高不能替代三种子验收。
+
 ## 已做检查
 
 CPU合成检查覆盖两数据集形状、缺失与padding、空注意力行、因果性、辅助loss、熵detach、模态dropout、参数梯度及更新、严格test选轮。已完成的真实数据训练见`results/dialogue_css_20261209`及各实验目录中的运行记录；具体分数必须对应其冻结代码与配置。

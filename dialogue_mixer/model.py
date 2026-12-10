@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import copy
 from dataclasses import dataclass
 
 import torch
@@ -46,6 +47,9 @@ class MixerConfig:
     auxiliary_supervision: bool | None = None
     router_entropy: str | None = None
     fusion_entropy: str | None = None
+    temporal_upgrade: bool = False
+    route_groups: int = 1
+    modality_embedding: str = "none"
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -70,6 +74,18 @@ class MixerConfig:
         for name in ("router_entropy", "fusion_entropy"):
             if getattr(self, name) not in (None, "none", "concat", "bias"):
                 raise ValueError(f"{name} must be none, concat, bias, or None")
+        if not isinstance(self.temporal_upgrade, bool):
+            raise ValueError("temporal_upgrade must be boolean")
+        if self.temporal_upgrade and not (self.temporal_axis and self.speaker_decoupling):
+            raise ValueError("temporal_upgrade requires the temporal axis and speaker decoupling")
+        if type(self.route_groups) is not int or self.route_groups not in (1, 4) or self.dim % self.route_groups:
+            raise ValueError("route_groups must be 1 or 4 and divide dim")
+        if self.route_groups != 1 and not self.dynamic_modality:
+            raise ValueError("grouped routing requires dynamic modality mixing")
+        if self.modality_embedding not in ("none", "router", "input"):
+            raise ValueError("modality_embedding must be none, router, or input")
+        if self.modality_embedding == "router" and not self.dynamic_modality:
+            raise ValueError("router modality embeddings require dynamic modality mixing")
 
     @property
     def use_auxiliary_supervision(self):
@@ -104,11 +120,20 @@ class SpeakerTemporalMixing(nn.Module):
         d = config.dim
         self.heads, self.causal = config.heads, config.causal
         self.speaker_decoupling = config.speaker_decoupling
+        self.temporal_upgrade = config.temporal_upgrade
         self.temporal_modalities = config.temporal_modalities
         self.norm = nn.LayerNorm(d)
         self.qkv = nn.Linear(d, 3 * d, bias=False)
-        self.output = nn.Linear(d, d, bias=False)
-        self.raw_decay = nn.Parameter(torch.full((2 if self.speaker_decoupling else 1,), math.log(math.expm1(0.05))))
+        if self.temporal_upgrade:
+            self.output_intra = nn.Linear(d, d, bias=False)
+            self.output_inter = copy.deepcopy(self.output_intra)
+            # Each modality/relation has independent positive head-wise decays.
+            # The logarithmic spectrum spans 0.005..0.5, centered on the old 0.05.
+            scales = torch.logspace(math.log10(0.005), math.log10(0.5), self.heads)
+            self.raw_decay = nn.Parameter(torch.log(torch.expm1(scales)).expand(3, 2, self.heads).clone())
+        else:
+            self.output = nn.Linear(d, d, bias=False)
+            self.raw_decay = nn.Parameter(torch.full((2 if self.speaker_decoupling else 1,), math.log(math.expm1(0.05))))
         self.gate = nn.Linear(3 * d, 1) if self.speaker_decoupling else None
         self.attention_dropout = nn.Dropout(config.attention_dropout)
         self.dropout = nn.Dropout(config.dropout)
@@ -134,11 +159,18 @@ class SpeakerTemporalMixing(nn.Module):
         same = (speakers @ speakers.transpose(1, 2)) > 0.5
         same = same[:, None].expand(b, modalities, length, length).reshape(b * modalities, length, length)
         tracks, has_keys = [], []
-        for relation, decay in zip((same, ~same), F.softplus(self.raw_decay)):
+        for index, relation in enumerate((same, ~same)):
+            if self.temporal_upgrade:
+                decay = F.softplus(self.raw_decay[:, index, :])
+                decay = decay.unsqueeze(0).expand(b, -1, -1).reshape(b * modalities, self.heads, 1, 1)
+                projection = self.output_intra if index == 0 else self.output_inter
+            else:
+                decay = F.softplus(self.raw_decay)[index]
+                projection = self.output
             allowed = valid_pair & relation
             attention = masked_softmax(scores - decay * distance, allowed[:, None])
             mixed = (self.attention_dropout(attention) @ v).transpose(1, 2).reshape(b * modalities, length, d)
-            tracks.append(self.output(mixed))
+            tracks.append(projection(mixed))
             has_keys.append(allowed.any(-1, keepdim=True))
         gate = torch.sigmoid(self.gate(torch.cat((x, *tracks), dim=-1)))
         # No partner-speaker history: preserve the same-speaker path's full weight.
@@ -171,25 +203,38 @@ class DynamicModalityMixing(nn.Module):
         d = config.dim
         self.entropy_mode = config.router_entropy_mode
         self.auxiliary_entropy = self.entropy_mode == "concat"
+        self.groups = config.route_groups
         self.norm = nn.LayerNorm(d)
-        self.router = nn.Sequential(nn.Linear(3 * d + (6 if self.auxiliary_entropy else 3), d), nn.GELU(), nn.Linear(d, 9))
+        self.router = nn.Sequential(nn.Linear(3 * d + (6 if self.auxiliary_entropy else 3), d), nn.GELU(), nn.Linear(d, 9 * self.groups))
         self.value = nn.Linear(d, d, bias=False)
         self.dropout = nn.Dropout(config.dropout)
         if self.entropy_mode == "bias":
             self.raw_entropy_bias = nn.Parameter(torch.tensor(math.log(math.expm1(1.))))
 
-    def forward(self, value, available, uncertainty):
+    def forward(self, value, available, uncertainty, modality_embed=None):
         x = self.norm(value) * available.unsqueeze(-1)
+        router_x = x if modality_embed is None else (x + modality_embed) * available.unsqueeze(-1)
         if self.auxiliary_entropy:
-            context = torch.cat((x.flatten(-2), uncertainty.detach().to(x.dtype), available.to(x.dtype)), dim=-1)
+            context = torch.cat((router_x.flatten(-2), uncertainty.detach().to(x.dtype), available.to(x.dtype)), dim=-1)
         else:
-            context = torch.cat((x.flatten(-2), available.to(x.dtype)), dim=-1)
-        scores = self.router(context).reshape(*value.shape[:2], 3, 3)
+            context = torch.cat((router_x.flatten(-2), available.to(x.dtype)), dim=-1)
+        score_shape = (*value.shape[:2], 3, 3) if self.groups == 1 else (*value.shape[:2], self.groups, 3, 3)
+        scores = self.router(context).reshape(score_shape)
         if self.entropy_mode == "bias":
-            scores = scores - F.softplus(self.raw_entropy_bias) * uncertainty.detach().to(scores.dtype).unsqueeze(-2)
+            entropy = uncertainty.detach().to(scores.dtype).unsqueeze(-2)
+            if self.groups != 1:
+                entropy = entropy.unsqueeze(-2)
+            scores = scores - F.softplus(self.raw_entropy_bias) * entropy
         allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
+        if self.groups != 1:
+            allowed = allowed.unsqueeze(-3)
         route = masked_softmax(scores, allowed)
-        update = route @ self.value(x)
+        transformed = self.value(x)
+        if self.groups == 1:
+            update = route @ transformed
+        else:
+            grouped = transformed.reshape(*value.shape[:2], 3, self.groups, value.size(-1) // self.groups).transpose(-3, -2)
+            update = (route @ grouped).transpose(-3, -2).reshape_as(value)
         return (value + self.dropout(update)) * available.unsqueeze(-1), route
 
 
@@ -224,17 +269,18 @@ class DialogueMixerBlock(nn.Module):
             nn.Dropout(config.dropout),
         )
 
-    def forward(self, value, available, speakers, uncertainty, temporal_done=False):
+    def forward(self, value, available, speakers, uncertainty, temporal_done=False, modality_embed=None):
+        modality_args = () if modality_embed is None else (modality_embed,)
         if temporal_done:
             if self.reverse:
                 raise ValueError("only the first L-first block can reuse a temporal result")
-            value, route = self.modality(value, available, uncertainty)
+            value, route = self.modality(value, available, uncertainty, *modality_args)
         elif self.reverse:
-            value, route = self.modality(value, available, uncertainty)
+            value, route = self.modality(value, available, uncertainty, *modality_args)
             value = self.temporal(value, available, speakers)
         else:
             value = self.temporal(value, available, speakers)
-            value, route = self.modality(value, available, uncertainty)
+            value, route = self.modality(value, available, uncertainty, *modality_args)
         value = (value + self.ffn(self.norm(value))) * available.unsqueeze(-1)
         return value, route
 
@@ -258,6 +304,8 @@ class DialogueMMMixer(nn.Module):
         self.classifier = nn.Linear(config.dim, config.classes)
         if config.fusion_entropy_mode == "bias":
             self.raw_entropy_bias = nn.Parameter(torch.tensor(math.log(math.expm1(1.))))
+        if config.modality_embedding != "none":
+            self.modality_embed = nn.Parameter(torch.zeros(1, 1, 3, config.dim))
 
     def _drop_modalities(self, available):
         if not self.training or self.config.modality_dropout == 0:
@@ -294,6 +342,8 @@ class DialogueMMMixer(nn.Module):
         auxiliary_available = physical if self.config.separate_auxiliary_mask else dropped
         projected = [self.projections[m](value) * physical[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
         hidden = torch.stack(projected, dim=2)
+        if self.config.modality_embedding == "input":
+            hidden = (hidden + self.modality_embed) * physical.unsqueeze(-1)
         speakers = speakers.to(hidden.dtype)
         auxiliary_hidden = aux_logits = uncertainty = routing_uncertainty = None
         contextual = self.uses_auxiliary_heads and self.config.auxiliary_context == "first_l"
@@ -317,7 +367,9 @@ class DialogueMMMixer(nn.Module):
             hidden = hidden * dropped.unsqueeze(-1)
         routes = []
         for index, block in enumerate(self.blocks):
-            hidden, route = block(hidden, dropped, speakers, routing_uncertainty, temporal_done=contextual and index == 0)
+            embedding = {"modality_embed": self.modality_embed} if self.config.modality_embedding == "router" else {}
+            hidden, route = block(hidden, dropped, speakers, routing_uncertainty,
+                                  temporal_done=contextual and index == 0, **embedding)
             routes.append(route)
         x = self.aggregate_norm(hidden) * dropped.unsqueeze(-1)
         if self.config.fusion_entropy_mode == "concat":
