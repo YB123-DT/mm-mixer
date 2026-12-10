@@ -37,6 +37,10 @@ model.load_state_dict(checkpoint['model'], strict=True)
 for path, expected in config['source_sha256'].items():
     assert hashlib.sha256((Path(args.code)/'dialogue_mixer'/path).read_bytes()).hexdigest() == expected
 training = config['training']
+if 'effective_temporal_conv' in config:
+    assert config['effective_temporal_conv'] is model.config.temporal_conv
+if 'temporal_conv' in training:
+    assert training['temporal_conv'] is model.config.temporal_conv
 effective_ffn_sharing = getattr(model.config, 'ffn_sharing', 'shared')
 if 'effective_ffn_sharing' in config:
     assert config['effective_ffn_sharing'] == effective_ffn_sharing

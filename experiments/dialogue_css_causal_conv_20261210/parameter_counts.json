@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "dataset": "iemocap",
+      "variant": "L0",
+      "temporal_conv": false,
+      "parameter_count": 2608258,
+      "conv_weight_shapes": []
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "temporal_conv": true,
+      "parameter_count": 2609794,
+      "conv_weight_shapes": [
+        [
+          256,
+          1,
+          3
+        ],
+        [
+          256,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L0",
+      "temporal_conv": false,
+      "parameter_count": 2278271,
+      "conv_weight_shapes": []
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "temporal_conv": true,
+      "parameter_count": 2279807,
+      "conv_weight_shapes": [
+        [
+          256,
+          1,
+          3
+        ],
+        [
+          256,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "added_parameters": 1536,
+  "code_regressions_passed": 312
+}

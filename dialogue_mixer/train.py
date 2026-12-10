@@ -168,6 +168,7 @@ def run_training(args, config):
                                            "classifier_head": config.classifier_head},
                "effective_static_groups": config.static_groups,
                "effective_temporal_sharing": config.temporal_sharing,
+               "effective_temporal_conv": config.temporal_conv,
                "effective_ffn_sharing": config.ffn_sharing,
                "normalization": normalization,
                "parameter_count": sum(p.numel() for p in model.parameters()),
@@ -267,6 +268,7 @@ def main():
     parser.add_argument("--router-entropy", choices=("none", "concat", "bias"), default=None)
     parser.add_argument("--fusion-entropy", choices=("none", "concat", "bias"), default=None)
     parser.add_argument("--temporal-upgrade", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--temporal-conv", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--route-groups", type=int, choices=(1, 4), default=1)
     parser.add_argument("--modality-embedding", choices=("none", "router", "input"), default="none")
     parser.add_argument("--modality-mixing", choices=("dynamic", "static", "none", "tiny"), default=None)
@@ -300,7 +302,7 @@ def main():
                          modality_mixing=args.modality_mixing,
                          fusion_mode=args.fusion_mode, classifier_head=args.classifier_head,
                          static_groups=args.static_groups, temporal_sharing=args.temporal_sharing,
-                         ffn_sharing=args.ffn_sharing)
+                         ffn_sharing=args.ffn_sharing, temporal_conv=args.temporal_conv)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

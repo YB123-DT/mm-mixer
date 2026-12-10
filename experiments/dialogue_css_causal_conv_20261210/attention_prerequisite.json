@@ -1,0 +1,58 @@
+{
+  "state": "verified",
+  "checkpoint_count": 6,
+  "exact_tav_replays": 6,
+  "model": "F1_linear",
+  "source_commit": "ed4ccf7eed7bd518123c767904628ce452b6c854",
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "records": [
+    {
+      "dataset": "iemocap",
+      "seed": 0,
+      "checkpoint_sha256": "e1044416a9b651a28948e80e42828a0a5aeb05a8451d15074b8dec574d2bade7",
+      "tav_replay_exact": true,
+      "script_sha256": "a8b283df5d64c60834789067e8c0872656eef96ccd51397e3fde4a345e81cb1a"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 1,
+      "checkpoint_sha256": "daacd9faa0ab8df766e833d3db4d46a90c41b51511764491c3e11a1229cf851c",
+      "tav_replay_exact": true,
+      "script_sha256": "a8b283df5d64c60834789067e8c0872656eef96ccd51397e3fde4a345e81cb1a"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 42,
+      "checkpoint_sha256": "5f23e7626e5241c55c2b1b411bcea4161ea4e8116908f4f6c6738f9f48335d58",
+      "tav_replay_exact": true,
+      "script_sha256": "a8b283df5d64c60834789067e8c0872656eef96ccd51397e3fde4a345e81cb1a"
+    },
+    {
+      "dataset": "meld",
+      "seed": 0,
+      "checkpoint_sha256": "dbd87417939acae8802e8d1c7098c6d59712f082e62460d031becf945cbe4c0f",
+      "tav_replay_exact": true,
+      "script_sha256": "a8b283df5d64c60834789067e8c0872656eef96ccd51397e3fde4a345e81cb1a"
+    },
+    {
+      "dataset": "meld",
+      "seed": 1,
+      "checkpoint_sha256": "f4b8c7aebb70815840123f62ce6e9a19f043522d919239fc46fdd661bbcf7bfa",
+      "tav_replay_exact": true,
+      "script_sha256": "a8b283df5d64c60834789067e8c0872656eef96ccd51397e3fde4a345e81cb1a"
+    },
+    {
+      "dataset": "meld",
+      "seed": 42,
+      "checkpoint_sha256": "31ddfbfaa1fd9f7276c5f2a58d963c76d176352a939cddc12037682ac1aa1127",
+      "tav_replay_exact": true,
+      "script_sha256": "a8b283df5d64c60834789067e8c0872656eef96ccd51397e3fde4a345e81cb1a"
+    }
+  ],
+  "summary_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_CausalConv_20261210/diagnostics/attention_distance_summary.json",
+  "summary_sha256": "73ddb690bfe3b6387f5e004cbdccfa112ffa1290f04223b2f8494b02d2a1e3da"
+}

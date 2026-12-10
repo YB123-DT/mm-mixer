@@ -56,6 +56,7 @@ class MixerConfig:
     static_groups: int = 1
     temporal_sharing: str = "shared"
     ffn_sharing: str = "shared"
+    temporal_conv: bool = False
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -107,6 +108,10 @@ class MixerConfig:
             raise ValueError("temporal_sharing must be shared, qkv, gate, output, or full")
         if self.temporal_sharing != "shared" and not self.temporal_upgrade:
             raise ValueError("modality-specific temporal parameters require temporal_upgrade")
+        if not isinstance(self.temporal_conv, bool):
+            raise ValueError("temporal_conv must be boolean")
+        if self.temporal_conv and not (self.temporal_axis and self.causal and self.temporal_sharing == "shared"):
+            raise ValueError("temporal_conv requires a causal, enabled, shared temporal axis")
         if self.ffn_sharing not in ("shared", "modality", "exit", "early", "adapter32"):
             raise ValueError("ffn_sharing must be shared, modality, exit, early, or adapter32")
 
@@ -349,7 +354,10 @@ class DialogueMixerBlock(nn.Module):
             self.ffn_sharing = "modality" if is_last else "shared"
         elif config.ffn_sharing == "early":
             self.ffn_sharing = "modality" if is_first else "shared"
-        if config.temporal_sharing == "shared":
+        if config.temporal_conv:
+            from .causal_conv import CausalDepthwiseTemporalMixing
+            self.temporal = CausalDepthwiseTemporalMixing(config)
+        elif config.temporal_sharing == "shared":
             self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
         else:
             from .temporal_specialization import ModalitySpecificTemporalMixing
