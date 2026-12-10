@@ -1,0 +1,84 @@
+{
+  "state": "completed",
+  "controller_started_at": "2026-12-10T09:32:00.089752+00:00",
+  "controller_finished_at": "2026-12-10T09:34:46.114837+00:00",
+  "controller_wall_seconds": 166.025085,
+  "worker_limit": 1,
+  "torch_threads_per_worker": 1,
+  "initial_concurrency_coordination": "one separate logits cache worker; then one separate bias-evaluation worker, as coordinated; this controller remained workers=1",
+  "per_job": [
+    {
+      "run": "iemocap_F1_linear_seed0",
+      "elapsed_seconds": 13.830046980176121,
+      "fresh_conditions": 7,
+      "reused_conditions": 0
+    },
+    {
+      "run": "meld_F1_linear_seed0",
+      "elapsed_seconds": 10.35517682787031,
+      "fresh_conditions": 3,
+      "reused_conditions": 4
+    },
+    {
+      "run": "iemocap_F1_linear_seed1",
+      "elapsed_seconds": 14.442615448962897,
+      "fresh_conditions": 7,
+      "reused_conditions": 0
+    },
+    {
+      "run": "meld_F1_linear_seed1",
+      "elapsed_seconds": 9.762502019060776,
+      "fresh_conditions": 3,
+      "reused_conditions": 4
+    },
+    {
+      "run": "iemocap_F1_linear_seed42",
+      "elapsed_seconds": 13.534833045909181,
+      "fresh_conditions": 7,
+      "reused_conditions": 0
+    },
+    {
+      "run": "meld_F1_linear_seed42",
+      "elapsed_seconds": 10.715146141825244,
+      "fresh_conditions": 3,
+      "reused_conditions": 4
+    },
+    {
+      "run": "iemocap_T3a_seed0",
+      "elapsed_seconds": 15.186795325018466,
+      "fresh_conditions": 7,
+      "reused_conditions": 0
+    },
+    {
+      "run": "meld_T3a_seed0",
+      "elapsed_seconds": 13.157759967958555,
+      "fresh_conditions": 3,
+      "reused_conditions": 4
+    },
+    {
+      "run": "iemocap_T3a_seed1",
+      "elapsed_seconds": 13.847588254138827,
+      "fresh_conditions": 7,
+      "reused_conditions": 0
+    },
+    {
+      "run": "meld_T3a_seed1",
+      "elapsed_seconds": 10.660167977912351,
+      "fresh_conditions": 3,
+      "reused_conditions": 4
+    },
+    {
+      "run": "iemocap_T3a_seed42",
+      "elapsed_seconds": 13.705244845012203,
+      "fresh_conditions": 7,
+      "reused_conditions": 0
+    },
+    {
+      "run": "meld_T3a_seed42",
+      "elapsed_seconds": 10.39262186200358,
+      "fresh_conditions": 3,
+      "reused_conditions": 4
+    }
+  ],
+  "sum_worker_elapsed_seconds": 149.5904986958485
+}

@@ -1,0 +1,9 @@
+{
+  "evaluation_fit_split": "none",
+  "evaluated_script_sha256": "57161946ba1bfafe681a78c34a8a9bb36d91afad18f4376e82fcebf80b179dcf",
+  "current_guarded_script_sha256": "58b6feecc99a41844fdf6894b1338800b84572ba720f398e1e207e318bb7aed0",
+  "guard_difference": "Local version additionally rejects renamed Test overlap, unseen-fit overlap with trained IDs, and seen-fit IDs outside original Train. No-fit evaluation branch unchanged.",
+  "remote_evaluated_script_unchanged": true,
+  "future_fit_requires_guarded_version": true,
+  "real_bias_fit_performed": false
+}

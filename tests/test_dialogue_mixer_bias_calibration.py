@@ -192,6 +192,29 @@ class BiasCalibrationTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn('invalid choice', result.stderr)
 
+    def test_renamed_test_and_false_unseen_or_seen_fit_splits_are_rejected(self):
+        for source, seen in (('test', False), ('train', False), ('new_holdout', True)):
+            with self.subTest(source=source, seen=seen), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); row = cache_fixture(root)
+                metadata_path = Path(row['metadata_path'])
+                metadata = json.loads(metadata_path.read_text())
+                if source == 'new_holdout':
+                    values, targets = fixture(); path = root/'holdout.npz'
+                    np.savez(path, logits=values, labels=targets,
+                             dialogue_ids=np.array(['ho']*len(targets)),
+                             positions=np.arange(len(targets), dtype=np.int64))
+                    entry = dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                                 samples=len(targets), dialogue_ids=['ho'], fit_performed=False)
+                else:
+                    entry = copy.deepcopy(row['cache'][source])
+                entry['seen_by_checkpoint'] = seen
+                row['cache']['holdout'] = entry
+                metadata['original_config']['holdout_dialogue_ids'] = entry['dialogue_ids']
+                metadata_path.write_text(json.dumps(metadata))
+                with patch.object(self.module, 'fit_mean_zero_bias', return_value={'bias': [0., 0., 0.]}) as fit:
+                    with self.assertRaises(ValueError): self.module.evaluate_cache_run(row, fit_split='holdout')
+                    fit.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

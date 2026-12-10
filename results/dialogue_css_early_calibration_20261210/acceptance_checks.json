@@ -1,0 +1,28 @@
+{
+  "state": "verified",
+  "fresh_runs": 6,
+  "historical_reference_runs": 18,
+  "formal_epochs": 450,
+  "complete_three_seed_groups": 8,
+  "source_commit": "5ae71291d92aa67a80c3a08c71f8b7bbbe008631",
+  "core_regressions_passed": 268,
+  "final_integrated_regressions_passed": 289,
+  "real_feature_probes": 2,
+  "bias_fit_performed": false,
+  "bias_fit_data_choice": "pending_user_answer",
+  "independent_final_audit": {
+    "state": "passed",
+    "auditor": "extended_verify",
+    "fresh_runs": 6,
+    "formal_epochs": 450,
+    "early_private_updated_parameter_tensors": 108,
+    "minimum_private_update_l2": 0.02028935,
+    "historical_reference_runs": 18,
+    "reference_summary_hashes_verified": true,
+    "complete_triplets_recomputed": 8,
+    "class_statistic_groups_recomputed": 52,
+    "dataset_pair_rows_recomputed": 8,
+    "factorial_dataset_groups_recomputed": 2,
+    "all_saved_prediction_metrics_recomputed": true
+  }
+}

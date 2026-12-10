@@ -211,6 +211,14 @@ def evaluate_cache_run(row, fit_split='none'):
         if fit_split not in row['cache']: raise ValueError('requested fit split has no declared cache')
         data = loaded.get(fit_split) or _load_cache(row, fit_split, metadata)
         seen = bool(row['cache'][fit_split]['seen_by_checkpoint'])
+        fit_ids = data['dialogue_ids']
+        training_ids = {str(x) for x in original['train_dialogue_ids']}
+        if fit_ids & loaded['test']['dialogue_ids']:
+            raise ValueError('calibration fit IDs overlap the original test split')
+        if seen and not fit_ids <= training_ids:
+            raise ValueError('gradient-seen fit IDs must be a subset of original training IDs')
+        if not seen and fit_ids & training_ids:
+            raise ValueError('declared unseen calibration IDs overlap original training data')
         fit = dict(performed=True, source=fit_split, seen_by_checkpoint=seen,
                    interpretation='in_sample_diagnostic_only' if seen else 'fixed_fit_split_calibration',
                    fit_cache_sha256=row['cache'][fit_split]['sha256'],

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "env",
+    "CUDA_VISIBLE_DEVICES=",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "/data2/yb/reproduction_envs/s0/bin/python",
+    "-u",
+    "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasCalibration_20261210/code/bias_calibration.py",
+    "--manifest",
+    "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/manifest.json",
+    "--output",
+    "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasCalibration_20261210/reports/no_fit",
+    "--fit-split",
+    "none",
+    "--workers",
+    "1"
+  ],
+  "session": "mm_bias_diag_20261210",
+  "started_at": 1796895270.0541453,
+  "manifest_sha256": "fa87f0c904b8271876bf34166160cfa74c1bb5a5e946c4d97a6400aec78f0b24",
+  "script_sha256": "57161946ba1bfafe681a78c34a8a9bb36d91afad18f4376e82fcebf80b179dcf",
+  "fit_performed": false
+}
