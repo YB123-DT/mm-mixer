@@ -56,6 +56,8 @@ class MixerConfig:
     static_groups: int = 1
     temporal_sharing: str = "shared"
     ffn_sharing: str = "shared"
+    temporal_mechanism: str = "none"
+    speaker_transition: bool = False
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -109,6 +111,16 @@ class MixerConfig:
             raise ValueError("modality-specific temporal parameters require temporal_upgrade")
         if self.ffn_sharing not in ("shared", "modality", "exit", "early", "adapter32"):
             raise ValueError("ffn_sharing must be shared, modality, exit, early, or adapter32")
+        if self.temporal_mechanism not in ("none", "speaker_delta", "joint_inter", "joint_query_inter"):
+            raise ValueError("unknown temporal mechanism")
+        if self.temporal_mechanism != "none" and not (
+                self.temporal_axis and self.speaker_decoupling and self.temporal_upgrade
+                and self.causal and self.temporal_sharing == "shared"):
+            raise ValueError("temporal mechanisms require causal shared upgraded speaker attention")
+        if not isinstance(self.speaker_transition, bool):
+            raise ValueError("speaker_transition must be boolean")
+        if self.speaker_transition and not self.causal:
+            raise ValueError("speaker transition requires causal context")
 
     @property
     def modality_mixing_mode(self):
@@ -349,7 +361,12 @@ class DialogueMixerBlock(nn.Module):
             self.ffn_sharing = "modality" if is_last else "shared"
         elif config.ffn_sharing == "early":
             self.ffn_sharing = "modality" if is_first else "shared"
-        if config.temporal_sharing == "shared":
+        if config.temporal_mechanism != "none":
+            from .temporal_mechanisms import SpeakerBaselineDeviation, JointInterTemporalMixing
+            temporal_class = (SpeakerBaselineDeviation if config.temporal_mechanism == "speaker_delta"
+                              else JointInterTemporalMixing)
+            self.temporal = temporal_class(config)
+        elif config.temporal_sharing == "shared":
             self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
         else:
             from .temporal_specialization import ModalitySpecificTemporalMixing
@@ -446,6 +463,9 @@ class DialogueMMMixer(nn.Module):
             self.raw_entropy_bias = nn.Parameter(torch.tensor(math.log(math.expm1(1.))))
         if config.modality_embedding != "none":
             self.modality_embed = nn.Parameter(torch.zeros(1, 1, 3, config.dim))
+        if config.speaker_transition:
+            from .speaker_transition import SpeakerIndexedTransition
+            self.speaker_transition = SpeakerIndexedTransition(config.classes)
 
     def _drop_modalities(self, available):
         if not self.training or self.config.modality_dropout == 0:
@@ -457,7 +477,7 @@ class DialogueMMMixer(nn.Module):
         removed = F.one_hot(choice, 3).bool() & selected.unsqueeze(-1)
         return available & ~removed
 
-    def forward(self, batch):
+    def forward(self, batch, *, dropped_available_override=None):
         valid = batch["umask"].bool()
         speakers = batch["qmask"]
         if valid.ndim != 2 or speakers.shape != (*valid.shape, self.config.speakers):
@@ -487,7 +507,15 @@ class DialogueMMMixer(nn.Module):
             raw.append(value)
             presence.append((torch.linalg.vector_norm(value.float(), dim=-1) > self.config.missing_threshold) & valid)
         physical = torch.stack(presence, dim=-1) if provided_physical is None else provided_physical
-        dropped = self._drop_modalities(physical)
+        if dropped_available_override is None:
+            dropped = self._drop_modalities(physical)
+        else:
+            dropped = dropped_available_override
+            if (not torch.is_tensor(dropped) or dropped.dtype != torch.bool
+                    or dropped.shape != physical.shape or dropped.device != physical.device
+                    or (dropped & ~physical).any()
+                    or ((physical.any(-1)) & ~dropped.any(-1)).any()):
+                raise ValueError("dropped override must retain a physical modality on each nonempty utterance")
         auxiliary_available = physical if self.config.separate_auxiliary_mask else dropped
         projected = [self.projections[m](value) * physical[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
         hidden = torch.stack(projected, dim=2)
@@ -542,6 +570,8 @@ class DialogueMMMixer(nn.Module):
                 block_mask = dropped.unsqueeze(-1).expand(-1, -1, -1, self.config.dim).flatten(-2)
                 classifier_features = classifier_features * block_mask
         logits = self.classifier(classifier_features) * valid.unsqueeze(-1)
+        if self.config.speaker_transition:
+            logits = self.speaker_transition(logits, valid, speakers)
         output = {"logits": logits, "aux_logits": aux_logits, "uncertainty": uncertainty,
                 "available": dropped, "dropped_available": dropped, "physical_available": physical, "umask": valid,
                 "auxiliary_available": auxiliary_available,

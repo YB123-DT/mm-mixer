@@ -69,6 +69,14 @@ def validate_biggpu_devices(visible, inventory):
 
 
 def run_training(args, config):
+    av_decay = getattr(args, "av_classifier_weight_decay", None)
+    rdrop_alpha = getattr(args, "rdrop_alpha", 0.)
+    if not math.isfinite(rdrop_alpha) or rdrop_alpha < 0:
+        raise ValueError("rdrop_alpha must be finite and nonnegative")
+    if av_decay is not None and (not math.isfinite(av_decay) or av_decay < args.weight_decay
+                                or av_decay * args.lr >= 1
+                                or config.fusion_mode != "concat" or config.classifier_head != "linear"):
+        raise ValueError("A/V classifier decay requires concat-linear and a valid stronger decay")
     power = getattr(args, "class_weight_power", None)
     if power is not None:
         if not args.class_weight:
@@ -169,6 +177,12 @@ def run_training(args, config):
                "effective_static_groups": config.static_groups,
                "effective_temporal_sharing": config.temporal_sharing,
                "effective_ffn_sharing": config.ffn_sharing,
+               "effective_mechanism_policy": {
+                   "temporal_mechanism": config.temporal_mechanism,
+                   "speaker_transition": config.speaker_transition,
+                   "av_classifier_weight_decay": av_decay,
+                   "rdrop_alpha": rdrop_alpha,
+                   "rdrop_shared_modality_mask": rdrop_alpha > 0},
                "normalization": normalization,
                "parameter_count": sum(p.numel() for p in model.parameters()),
                "classes": CLASS_NAMES[args.dataset], "pickle_sha256": digest.hexdigest(),
@@ -194,12 +208,21 @@ def run_training(args, config):
         for batch in train_loader:
             batch = move_batch(batch, device)
             optimizer.zero_grad(set_to_none=True)
-            output = model(batch)
-            losses = dialogue_loss(output, batch["labels"], args.auxiliary_weight, class_weights=class_weights)
+            if rdrop_alpha:
+                from .mechanism_training import rdrop_forward_pair, rdrop_losses
+                first, second = rdrop_forward_pair(model, batch)
+                losses = rdrop_losses(first, second, batch["labels"], args.auxiliary_weight,
+                                      class_weights, rdrop_alpha)
+            else:
+                output = model(batch)
+                losses = dialogue_loss(output, batch["labels"], args.auxiliary_weight, class_weights=class_weights)
             if not torch.isfinite(losses["loss"]):
                 raise FloatingPointError("nonfinite training loss")
             losses["loss"].backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            if av_decay is not None:
+                from .mechanism_training import apply_classifier_excess_decay
+                apply_classifier_excess_decay(model, optimizer, av_decay)
             optimizer.step()
             n = int(batch["umask"].sum())
             total += losses["loss"].detach().item() * n
@@ -275,6 +298,10 @@ def main():
     parser.add_argument("--static-groups", type=int, choices=(1, 16, 256), default=1)
     parser.add_argument("--temporal-sharing", choices=("shared", "qkv", "gate", "output", "full"), default="shared")
     parser.add_argument("--ffn-sharing", choices=("shared", "modality", "exit", "adapter32", "early"), default="shared")
+    parser.add_argument("--temporal-mechanism", choices=("none", "speaker_delta", "joint_inter", "joint_query_inter"), default="none")
+    parser.add_argument("--speaker-transition", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--av-classifier-weight-decay", type=float, default=None)
+    parser.add_argument("--rdrop-alpha", type=float, default=0.)
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
     parser.add_argument("--normalization-modalities", choices=("", "a", "v", "av", "tav"), default="")
     parser.add_argument("--threads", type=int, default=1)
@@ -300,7 +327,8 @@ def main():
                          modality_mixing=args.modality_mixing,
                          fusion_mode=args.fusion_mode, classifier_head=args.classifier_head,
                          static_groups=args.static_groups, temporal_sharing=args.temporal_sharing,
-                         ffn_sharing=args.ffn_sharing)
+                         ffn_sharing=args.ffn_sharing, temporal_mechanism=args.temporal_mechanism,
+                         speaker_transition=args.speaker_transition)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {
