@@ -1,0 +1,48 @@
+{
+  "state": "verified",
+  "completed_runs": 30,
+  "total_epochs": 2250,
+  "complete_three_seed_groups": 12,
+  "historical_reference_runs": 6,
+  "source_commit": "ed4ccf7eed7bd518123c767904628ce452b6c854",
+  "code_regression_tests": 233,
+  "real_feature_probes": 6,
+  "normalization_verified_runs": 18,
+  "class_weight_verified_runs": 30,
+  "stage_barriers": [
+    {
+      "completed_stage": 0,
+      "next_stage": 1,
+      "last_verified_at": 1796890577.9163353,
+      "first_started_at": 1796890578.2127886,
+      "verified": true
+    },
+    {
+      "completed_stage": 1,
+      "next_stage": 2,
+      "last_verified_at": 1796890778.9097369,
+      "first_started_at": 1796890779.203786,
+      "verified": true
+    }
+  ],
+  "independent_stage0_and_stage1_audit": "passed:18 runs,1350 epochs,raw predictions independently recomputed",
+  "independent_final_stage_audit": {
+    "state": "passed",
+    "auditor": "extended_verify",
+    "new_T3_runs": 12,
+    "new_T3_epochs": 900,
+    "private_FFN_and_norm_updated_parameter_tensors": 432,
+    "minimum_update_l2": 0.0155776096254,
+    "minimum_inter_modality_first_linear_l2": 1.91045369353,
+    "all30_identity_pid_output_checkpoint_hashes_unique": true,
+    "all_saved_prediction_metrics_independently_recomputed": true,
+    "recomputed_groups": 12,
+    "recomputed_class_statistics": 78,
+    "recomputed_pairs": 12,
+    "maximum_summary_roundoff": 1.11e-16,
+    "reused_prior18_run_audit": true
+  },
+  "scope": "No raw-input power-weighted F1-linear runs; W groups include audio Z-score and isolate rho only against ZA.",
+  "fresh_complete_three_seed_groups": 10,
+  "historical_complete_three_seed_groups": 2
+}

@@ -60,3 +60,5 @@ python experiments/dialogue_css_power_ffn_20261210/collect_results.py
 
 
 已启动：2026-12-10T08:13:40.028444+00:00，biggpu持久tmux `mm_power_ffn_20261210`，controller PID `382487`，冻结source `ed4ccf7eed7bd518123c767904628ce452b6c854`。233项回归与6组真实特征两轮检查全部通过，且独立启动审计通过；探针分数不作正式结果。launch_state.json为启动快照，当前状态以远端state.json及独立核验产物为准。
+
+已完成：30/30组正式训练、2250epochs及对应重载核验。完整逐seed/逐类分数、mean±sampleSD、配对差值和权重向量见[结果报告](../../results/dialogue_css_power_ffn_20261210/README.md)。本批没有“原始输入F1-linear+幂次权重”运行；类别权重的单项作用仅相对ZA归因。
