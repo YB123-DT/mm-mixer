@@ -101,6 +101,26 @@ M轴升级使用`--route-groups 4`：Router保持共享的D维隐藏层，输出
 
 三种子验收先固定`[0,1,42]`，分别运行A4、A0、A1与原静态M；随后L-only只开启`--temporal-upgrade`，M-only只开启4组路由与选定embedding位置，各自对照A4，不直接叠加L和M升级。沿用Run A的Projection辅助头、CSS原train/test集合（MELD Train＋Dev合并）、无类别权重CE及固定训练预算/test选轮方式。实际各种子结果与均值均需报告；参数增多或单种子提高不能替代三种子验收。
 
+## Clean条件下的L/M对照
+
+`--modality-mixing`显式选择`dynamic`、`static`、`none`或`tiny`，默认`None`时继续沿用旧`--dynamic-modality`开关；不会修改历史默认结构。新的`effective_modality_mixing`字段在`config.json`及checkpoint中记录实际选择，原`effective_structure_policy`三项保持原样。
+
+| 编号 | L轴 | M轴 | 上下文 |
+|---|---|---|---|
+| C0 Clean Base | 原始L | `static`，有符号静态矩阵 | 仅历史 |
+| C1 Clean Full | L升级 | `static` | 仅历史 |
+| C2 w/o M | L升级 | `none`，跳过中间M更新 | 仅历史 |
+| C3 Tiny Dynamic M | L升级 | `tiny`，有符号动态残差 | 仅历史 |
+| C4 Bidirectional | L升级 | `static` | 双向 |
+
+五组均显式设置`--no-auxiliary-entropy --no-auxiliary-supervision --router-entropy none --fusion-entropy none`，不建立辅助头、不计算熵，只使用主CE。C2仍保留原最终模态加权聚合和分类器，因此仍进行多模态融合。C4仅将C1的`--causal`改为`--no-causal`；双向与仅历史分开报告。
+
+C3在每个block独立保留原Static M的LayerNorm、静态有符号矩阵、Value Projection、Dropout和残差；只增加`9→32→9`、GELU激活的TinyNet。输入依次为当前M输入表示的三个RMS范数、TA/TV/AV三个余弦相似度、三个主分支可用性标记；RMS和相似度在M轴LayerNorm之前计算。TinyNet不接收Entropy，不使用Softmax，路由为`W_static + 0.1*tanh(TinyNet(p))`，缺失模态的行、列继续置零，正负权重与对角项均保留。
+
+TinyNet末层权重和bias零初始化，每block617个参数，两层独立共1234个。额外初始化通过隔离CPU随机数状态进行，保持C1/C3主干初值及随机数消耗一致；初始化时C3与Static M的前向严格等价。由于末层为零，第一步时前层梯度为零是预期行为；应在末层更新后检查前层获得梯度并更新。它是参数较少、约束明确的候选路由，是否有效由三种子结果判断，不预先称为抗过拟合。
+
+五组均运行seeds`[0,1,42]`，两个数据集共30组。沿用固定Run A训练预算与原CSS字段10/11划分，MELD的Train＋Dev保持合并，继续使用既定test WF1选轮。C1−C0检验Clean条件下L升级，C1−C2检验中间Static M的增量，C3−C1检验Tiny动态残差，C4−C1检验未来上下文增量；原L、D和最终聚合除指定变化外保持一致。
+
 ## 已做检查
 
 CPU合成检查覆盖两数据集形状、缺失与padding、空注意力行、因果性、辅助loss、熵detach、模态dropout、参数梯度及更新、严格test选轮。已完成的真实数据训练见`results/dialogue_css_20261209`及各实验目录中的运行记录；具体分数必须对应其冻结代码与配置。

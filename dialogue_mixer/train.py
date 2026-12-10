@@ -117,6 +117,7 @@ def run_training(args, config):
                    "temporal_upgrade": config.temporal_upgrade,
                    "route_groups": config.route_groups,
                    "modality_embedding": config.modality_embedding},
+               "effective_modality_mixing": config.modality_mixing_mode,
                "parameter_count": sum(p.numel() for p in model.parameters()),
                "classes": CLASS_NAMES[args.dataset], "pickle_sha256": digest.hexdigest(),
                "train_dialogue_ids": train.dialogue_ids, "test_dialogue_ids": test.dialogue_ids,
@@ -212,6 +213,7 @@ def main():
     parser.add_argument("--temporal-upgrade", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--route-groups", type=int, choices=(1, 4), default=1)
     parser.add_argument("--modality-embedding", choices=("none", "router", "input"), default="none")
+    parser.add_argument("--modality-mixing", choices=("dynamic", "static", "none", "tiny"), default=None)
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
     config = MixerConfig(args.dataset, args.dim, args.layers, args.heads, args.ffn_ratio,
@@ -224,7 +226,8 @@ def main():
                          auxiliary_supervision=args.auxiliary_supervision,
                          router_entropy=args.router_entropy, fusion_entropy=args.fusion_entropy,
                          temporal_upgrade=args.temporal_upgrade, route_groups=args.route_groups,
-                         modality_embedding=args.modality_embedding)
+                         modality_embedding=args.modality_embedding,
+                         modality_mixing=args.modality_mixing)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

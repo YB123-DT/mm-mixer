@@ -50,6 +50,7 @@ class MixerConfig:
     temporal_upgrade: bool = False
     route_groups: int = 1
     modality_embedding: str = "none"
+    modality_mixing: str | None = None
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -80,12 +81,18 @@ class MixerConfig:
             raise ValueError("temporal_upgrade requires the temporal axis and speaker decoupling")
         if type(self.route_groups) is not int or self.route_groups not in (1, 4) or self.dim % self.route_groups:
             raise ValueError("route_groups must be 1 or 4 and divide dim")
-        if self.route_groups != 1 and not self.dynamic_modality:
+        if self.modality_mixing not in (None, "dynamic", "static", "none", "tiny"):
+            raise ValueError("modality_mixing must be dynamic, static, none, tiny, or None")
+        if self.route_groups != 1 and self.modality_mixing_mode != "dynamic":
             raise ValueError("grouped routing requires dynamic modality mixing")
         if self.modality_embedding not in ("none", "router", "input"):
             raise ValueError("modality_embedding must be none, router, or input")
-        if self.modality_embedding == "router" and not self.dynamic_modality:
+        if self.modality_embedding == "router" and self.modality_mixing_mode != "dynamic":
             raise ValueError("router modality embeddings require dynamic modality mixing")
+
+    @property
+    def modality_mixing_mode(self):
+        return ("dynamic" if self.dynamic_modality else "static") if self.modality_mixing is None else self.modality_mixing
 
     @property
     def use_auxiliary_supervision(self):
@@ -256,12 +263,53 @@ class StaticModalityMixing(nn.Module):
         return (value + self.dropout(update)) * available.unsqueeze(-1), route
 
 
+class TinySignedModalityMixing(StaticModalityMixing):
+    """A bounded signed correction to static mixing from nine pre-LN descriptors."""
+
+    def __init__(self, config):
+        super().__init__(config)
+        # Extra initialization must not change the seeded static model's main
+        # parameters or the later forward dropout draws.
+        with torch.random.fork_rng(devices=[]):
+            self.tiny_net = nn.Sequential(nn.Linear(9, 32), nn.GELU(), nn.Linear(32, 9))
+        nn.init.zeros_(self.tiny_net[-1].weight)
+        nn.init.zeros_(self.tiny_net[-1].bias)
+
+    def forward(self, value, available, uncertainty):
+        present = available.to(value.dtype)
+        masked = value * present.unsqueeze(-1)
+        # vector_norm has a finite zero gradient at zero, unlike sqrt(mean(x²)).
+        rms = torch.linalg.vector_norm(masked.float(), dim=-1) / math.sqrt(value.size(-1))
+        cosine = torch.stack([
+            F.cosine_similarity(masked[:, :, left].float(), masked[:, :, right].float(), dim=-1, eps=1e-8)
+            * (available[:, :, left] & available[:, :, right])
+            for left, right in ((0, 1), (0, 2), (1, 2))
+        ], dim=-1)
+        descriptors = torch.cat((rms.to(value.dtype), cosine.to(value.dtype), present), dim=-1)
+        correction = .1 * torch.tanh(self.tiny_net(descriptors).reshape(*value.shape[:2], 3, 3))
+        allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
+        route = (self.mixer.weight.expand(*value.shape[:2], 3, 3) + correction) * allowed
+        x = self.norm(value) * available.unsqueeze(-1)
+        update = route @ self.value(x)
+        return (value + self.dropout(update)) * available.unsqueeze(-1), route
+
+
+class MaskedModalityIdentity(nn.Module):
+    """Bypass only the intermediate M update; final aggregation remains intact."""
+
+    def forward(self, value, available, uncertainty):
+        route = value.new_zeros(*value.shape[:2], 3, 3)
+        return value * available.unsqueeze(-1), route
+
+
 class DialogueMixerBlock(nn.Module):
     def __init__(self, config, reverse=False):
         super().__init__()
         self.reverse = reverse
         self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
-        self.modality = DynamicModalityMixing(config) if config.dynamic_modality else StaticModalityMixing(config)
+        modality_class = {"dynamic": DynamicModalityMixing, "static": StaticModalityMixing,
+                          "tiny": TinySignedModalityMixing, "none": MaskedModalityIdentity}[config.modality_mixing_mode]
+        self.modality = MaskedModalityIdentity() if config.modality_mixing_mode == "none" else modality_class(config)
         self.norm = nn.LayerNorm(config.dim)
         self.ffn = nn.Sequential(
             nn.Linear(config.dim, config.ffn_ratio * config.dim), nn.GELU(),
