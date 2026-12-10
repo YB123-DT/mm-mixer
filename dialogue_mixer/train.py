@@ -274,7 +274,7 @@ def main():
     parser.add_argument("--classifier-head", choices=("linear", "mlp"), default="linear")
     parser.add_argument("--static-groups", type=int, choices=(1, 16, 256), default=1)
     parser.add_argument("--temporal-sharing", choices=("shared", "qkv", "gate", "output", "full"), default="shared")
-    parser.add_argument("--ffn-sharing", choices=("shared", "modality"), default="shared")
+    parser.add_argument("--ffn-sharing", choices=("shared", "modality", "exit", "adapter32"), default="shared")
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
     parser.add_argument("--normalization-modalities", choices=("", "a", "v", "av", "tav"), default="")
     parser.add_argument("--threads", type=int, default=1)

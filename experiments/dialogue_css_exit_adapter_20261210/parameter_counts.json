@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "parameter_count": 2608258,
+      "effective_block_ffn_modes": [
+        "shared",
+        "shared"
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "S1",
+      "parameter_count": 3660418,
+      "effective_block_ffn_modes": [
+        "shared",
+        "modality"
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "S2",
+      "parameter_count": 2706562,
+      "effective_block_ffn_modes": [
+        "adapter32",
+        "adapter32"
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "parameter_count": 2278271,
+      "effective_block_ffn_modes": [
+        "shared",
+        "shared"
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "S1",
+      "parameter_count": 3330431,
+      "effective_block_ffn_modes": [
+        "shared",
+        "modality"
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "S2",
+      "parameter_count": 2376575,
+      "effective_block_ffn_modes": [
+        "adapter32",
+        "adapter32"
+      ]
+    }
+  ],
+  "S1_delta": 1052160,
+  "S2_delta": 98304,
+  "adapter_rank": 32,
+  "private_exit_includes_preLN": true
+}

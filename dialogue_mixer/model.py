@@ -107,8 +107,8 @@ class MixerConfig:
             raise ValueError("temporal_sharing must be shared, qkv, gate, output, or full")
         if self.temporal_sharing != "shared" and not self.temporal_upgrade:
             raise ValueError("modality-specific temporal parameters require temporal_upgrade")
-        if self.ffn_sharing not in ("shared", "modality"):
-            raise ValueError("ffn_sharing must be shared or modality")
+        if self.ffn_sharing not in ("shared", "modality", "exit", "adapter32"):
+            raise ValueError("ffn_sharing must be shared, modality, exit, or adapter32")
 
     @property
     def modality_mixing_mode(self):
@@ -341,10 +341,10 @@ class MaskedModalityIdentity(nn.Module):
 
 
 class DialogueMixerBlock(nn.Module):
-    def __init__(self, config, reverse=False):
+    def __init__(self, config, reverse=False, is_last=False):
         super().__init__()
         self.reverse = reverse
-        self.ffn_sharing = config.ffn_sharing
+        self.ffn_sharing = ("modality" if is_last else "shared") if config.ffn_sharing == "exit" else config.ffn_sharing
         if config.temporal_sharing == "shared":
             self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
         else:
@@ -364,10 +364,24 @@ class DialogueMixerBlock(nn.Module):
             # blocks, M mixing and the classifier consume the same RNG draws.
             self.norm = nn.ModuleList(copy.deepcopy(self.norm) for _ in MODALITIES)
             self.ffn = nn.ModuleList(copy.deepcopy(self.ffn) for _ in MODALITIES)
+        elif self.ffn_sharing == "adapter32":
+            # Preserve later backbone/classifier initialization while giving
+            # each modality an independent bias-free, zero-output adapter.
+            with torch.random.fork_rng(devices=[]):
+                self.adapters = nn.ModuleList(
+                    nn.Sequential(nn.Linear(config.dim, 32, bias=False), nn.GELU(),
+                                  nn.Linear(32, config.dim, bias=False)) for _ in MODALITIES)
+            for adapter in self.adapters:
+                nn.init.zeros_(adapter[2].weight)
 
     def _feature_update(self, value):
-        if self.ffn_sharing == "shared":
-            return self.ffn(self.norm(value))
+        if self.ffn_sharing != "modality":
+            normalized = self.norm(value)
+            update = self.ffn(normalized)
+            if self.ffn_sharing == "adapter32":
+                update = update + torch.stack([adapter(normalized[:, :, modality])
+                                               for modality, adapter in enumerate(self.adapters)], dim=2)
+            return update
         # Splitting affine kernels by modality preserves the copied function;
         # float32 GEMMs may differ from the shared kernel by rounding ULPs.
         normalized = torch.stack([norm(value[:, :, modality])
@@ -411,7 +425,8 @@ class DialogueMMMixer(nn.Module):
         self.uses_auxiliary_heads = config.use_auxiliary_supervision or self.uses_entropy
         # Keep dormant heads in explicit A0 so A0/A1 have identical seeded main weights.
         self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES}) if config.auxiliary_entropy or self.uses_auxiliary_heads else None
-        self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1) for i in range(config.layers))
+        self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1, is_last=i == config.layers - 1)
+                                    for i in range(config.layers))
         if self.weighted_fusion:
             self.aggregate_norm = nn.LayerNorm(config.dim)
             self.aggregate_score = nn.Sequential(nn.Linear(config.dim + (2 if config.fusion_entropy_mode == "concat" else 1), config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
