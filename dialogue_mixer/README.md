@@ -63,6 +63,30 @@ Run A的四项独立消融分别使用`--no-temporal-axis`（全部L轴替为无
 
 按要求以**test WF1严格提高**保存`best_test.pt`，相同分数保留首次；输出配置、源码／输入哈希、各轮指标、最佳预测和完成状态。该规则记录为`strict_peak_test_wf1`。新运行要求空输出目录；当前入口不提供自动续训。
 
+## 辅助监督与熵的独立对照
+
+`--auxiliary-supervision`／`--no-auxiliary-supervision`独立控制辅助CE，`--router-entropy`和`--fusion-entropy`分别选择`none`、`concat`或`bias`。三个新参数默认均为`None`，逐项沿用旧`--auxiliary-entropy`的含义；不改变历史默认值。新实验显式写全三项，`config.json`及checkpoint中的`effective_auxiliary_policy`记录解析后的监督开关和两处熵策略。辅助头位置继续由`--auxiliary-context projection`固定，physical mask与主干dropout mask保持分开。
+
+| 实验 | 辅助CE参数 | Router熵 | 最终聚合熵 |
+|---|---|---|---|
+| A0 | `--no-auxiliary-supervision` | `none` | `none` |
+| A1 | `--auxiliary-supervision` | `none` | `none` |
+| A2 | `--auxiliary-supervision` | `concat` | `none` |
+| A3 | `--auxiliary-supervision` | `none` | `concat` |
+| A4（Run A） | `--auxiliary-supervision` | `concat` | `concat` |
+| A5 | `--auxiliary-supervision` | `bias` | `none` |
+| A6 | `--auxiliary-supervision` | `none` | `bias` |
+
+例如A2在显式固定Run A配置后追加：
+
+```bash
+--auxiliary-supervision --router-entropy concat --fusion-entropy none
+```
+
+`bias`在softmax之前减去非负可学习系数乘以detach后的**源模态**熵；每个Router各一个系数，最终聚合另一个，初始有效系数均为1。此位置不再拼接熵。缺失模态mask和Router对角线保留；A0仅计算主CE，A1保留辅助监督但不将熵输入融合路径。不同输入维度会改变实际参数量，不能视为严格容量匹配。
+
+本轮A0–A6遵循用户确认的CSS输入划分方式：原训练字段全部用于训练，MELD保持Train＋Dev合并的1152段对话／11098句，Test为280段／2610句，不拆Dev；IEMOCAP沿用原120段训练和31段测试对话。CSS脚本使用`valid=0.0`及test选轮，本项目继续采用既定的精确test WF1严格提高、并列保留首次规则。两个数据集均显式关闭类别权重，沿用Run A的CE＋辅助CE，不替换为CSS的PGM优化。新队列显式锁定dropout0.5、batch32、projection辅助头、Cosine及其余Run A参数，避免误用CLI历史默认值。
+
 ## 已做检查
 
 CPU合成检查覆盖两数据集形状、缺失与padding、空注意力行、因果性、辅助loss、熵detach、模态dropout、参数梯度及更新、严格test选轮。已完成的真实数据训练见`results/dialogue_css_20261209`及各实验目录中的运行记录；具体分数必须对应其冻结代码与配置。

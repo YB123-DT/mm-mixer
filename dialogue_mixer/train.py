@@ -109,6 +109,10 @@ def run_training(args, config):
         version_file = Path(__file__).resolve().parents[2] / "source_commit.txt"
         commit = version_file.read_text().strip() if version_file.exists() else None
     payload = {"model": asdict(config), "training": vars(args), "selection": "strict_peak_test_wf1",
+               "effective_auxiliary_policy": {
+                   "auxiliary_supervision": config.use_auxiliary_supervision,
+                   "router_entropy": config.router_entropy_mode,
+                   "fusion_entropy": config.fusion_entropy_mode},
                "parameter_count": sum(p.numel() for p in model.parameters()),
                "classes": CLASS_NAMES[args.dataset], "pickle_sha256": digest.hexdigest(),
                "train_dialogue_ids": train.dialogue_ids, "test_dialogue_ids": test.dialogue_ids,
@@ -198,6 +202,9 @@ def main():
     parser.add_argument("--speaker-decoupling", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--dynamic-modality", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--auxiliary-entropy", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--auxiliary-supervision", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--router-entropy", choices=("none", "concat", "bias"), default=None)
+    parser.add_argument("--fusion-entropy", choices=("none", "concat", "bias"), default=None)
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
     config = MixerConfig(args.dataset, args.dim, args.layers, args.heads, args.ffn_ratio,
@@ -206,7 +213,9 @@ def main():
                          auxiliary_context=args.auxiliary_context,
                          temporal_axis=args.temporal_axis, speaker_decoupling=args.speaker_decoupling,
                          dynamic_modality=args.dynamic_modality, auxiliary_entropy=args.auxiliary_entropy,
-                         temporal_modalities=args.temporal_modalities)
+                         temporal_modalities=args.temporal_modalities,
+                         auxiliary_supervision=args.auxiliary_supervision,
+                         router_entropy=args.router_entropy, fusion_entropy=args.fusion_entropy)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

@@ -43,6 +43,9 @@ class MixerConfig:
     dynamic_modality: bool = True
     auxiliary_entropy: bool = True
     temporal_modalities: str = "tav"
+    auxiliary_supervision: bool | None = None
+    router_entropy: str | None = None
+    fusion_entropy: str | None = None
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -62,6 +65,23 @@ class MixerConfig:
         for name in ("temporal_axis", "speaker_decoupling", "dynamic_modality", "auxiliary_entropy"):
             if not isinstance(getattr(self, name), bool):
                 raise ValueError(f"{name} must be boolean")
+        if self.auxiliary_supervision is not None and not isinstance(self.auxiliary_supervision, bool):
+            raise ValueError("auxiliary_supervision must be boolean or None")
+        for name in ("router_entropy", "fusion_entropy"):
+            if getattr(self, name) not in (None, "none", "concat", "bias"):
+                raise ValueError(f"{name} must be none, concat, bias, or None")
+
+    @property
+    def use_auxiliary_supervision(self):
+        return self.auxiliary_entropy if self.auxiliary_supervision is None else self.auxiliary_supervision
+
+    @property
+    def router_entropy_mode(self):
+        return ("concat" if self.auxiliary_entropy else "none") if self.router_entropy is None else self.router_entropy
+
+    @property
+    def fusion_entropy_mode(self):
+        return ("concat" if self.auxiliary_entropy else "none") if self.fusion_entropy is None else self.fusion_entropy
 
     @property
     def input_dims(self):
@@ -149,19 +169,24 @@ class DynamicModalityMixing(nn.Module):
     def __init__(self, config):
         super().__init__()
         d = config.dim
-        self.auxiliary_entropy = config.auxiliary_entropy
+        self.entropy_mode = config.router_entropy_mode
+        self.auxiliary_entropy = self.entropy_mode == "concat"
         self.norm = nn.LayerNorm(d)
         self.router = nn.Sequential(nn.Linear(3 * d + (6 if self.auxiliary_entropy else 3), d), nn.GELU(), nn.Linear(d, 9))
         self.value = nn.Linear(d, d, bias=False)
         self.dropout = nn.Dropout(config.dropout)
+        if self.entropy_mode == "bias":
+            self.raw_entropy_bias = nn.Parameter(torch.tensor(math.log(math.expm1(1.))))
 
     def forward(self, value, available, uncertainty):
         x = self.norm(value) * available.unsqueeze(-1)
         if self.auxiliary_entropy:
-            context = torch.cat((x.flatten(-2), uncertainty.to(x.dtype), available.to(x.dtype)), dim=-1)
+            context = torch.cat((x.flatten(-2), uncertainty.detach().to(x.dtype), available.to(x.dtype)), dim=-1)
         else:
             context = torch.cat((x.flatten(-2), available.to(x.dtype)), dim=-1)
         scores = self.router(context).reshape(*value.shape[:2], 3, 3)
+        if self.entropy_mode == "bias":
+            scores = scores - F.softplus(self.raw_entropy_bias) * uncertainty.detach().to(scores.dtype).unsqueeze(-2)
         allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
         route = masked_softmax(scores, allowed)
         update = route @ self.value(x)
@@ -223,11 +248,16 @@ class DialogueMMMixer(nn.Module):
             for m, width in config.input_dims.items()
         })
         # Both supported head positions precede all cross-modal mixing.
-        self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES}) if config.auxiliary_entropy else None
+        self.uses_entropy = config.router_entropy_mode != "none" or config.fusion_entropy_mode != "none"
+        self.uses_auxiliary_heads = config.use_auxiliary_supervision or self.uses_entropy
+        # Keep dormant heads in explicit A0 so A0/A1 have identical seeded main weights.
+        self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES}) if config.auxiliary_entropy or self.uses_auxiliary_heads else None
         self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1) for i in range(config.layers))
         self.aggregate_norm = nn.LayerNorm(config.dim)
-        self.aggregate_score = nn.Sequential(nn.Linear(config.dim + (2 if config.auxiliary_entropy else 1), config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
+        self.aggregate_score = nn.Sequential(nn.Linear(config.dim + (2 if config.fusion_entropy_mode == "concat" else 1), config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
         self.classifier = nn.Linear(config.dim, config.classes)
+        if config.fusion_entropy_mode == "bias":
+            self.raw_entropy_bias = nn.Parameter(torch.tensor(math.log(math.expm1(1.))))
 
     def _drop_modalities(self, available):
         if not self.training or self.config.modality_dropout == 0:
@@ -266,16 +296,17 @@ class DialogueMMMixer(nn.Module):
         hidden = torch.stack(projected, dim=2)
         speakers = speakers.to(hidden.dtype)
         auxiliary_hidden = aux_logits = uncertainty = routing_uncertainty = None
-        contextual = self.config.auxiliary_entropy and self.config.auxiliary_context == "first_l"
-        if self.config.auxiliary_entropy:
+        contextual = self.uses_auxiliary_heads and self.config.auxiliary_context == "first_l"
+        if self.uses_auxiliary_heads:
             auxiliary_hidden = hidden * auxiliary_available.unsqueeze(-1)
             if contextual:
                 auxiliary_hidden = self.blocks[0].temporal(auxiliary_hidden, auxiliary_available, speakers)
             aux_logits = torch.stack([self.auxiliary[m](auxiliary_hidden[:, :, i]) for i, m in enumerate(MODALITIES)], dim=2)
             aux_logits = aux_logits * auxiliary_available.unsqueeze(-1)
-            uncertainty = normalized_entropy(aux_logits)
-            uncertainty = torch.where(auxiliary_available, uncertainty, torch.ones_like(uncertainty))
-            routing_uncertainty = torch.where(dropped, uncertainty, torch.ones_like(uncertainty))
+            if self.uses_entropy:
+                uncertainty = normalized_entropy(aux_logits)
+                uncertainty = torch.where(auxiliary_available, uncertainty, torch.ones_like(uncertainty))
+                routing_uncertainty = torch.where(dropped, uncertainty, torch.ones_like(uncertainty))
         # Share first-L parameters but retain distinct key/query masks in the two branches.
         # Evaluation (or a batch without modality dropout) reuses one temporal pass.
         if contextual and torch.equal(auxiliary_available, dropped):
@@ -289,15 +320,21 @@ class DialogueMMMixer(nn.Module):
             hidden, route = block(hidden, dropped, speakers, routing_uncertainty, temporal_done=contextual and index == 0)
             routes.append(route)
         x = self.aggregate_norm(hidden) * dropped.unsqueeze(-1)
-        if self.config.auxiliary_entropy:
-            context = torch.cat((x, routing_uncertainty.to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
+        if self.config.fusion_entropy_mode == "concat":
+            context = torch.cat((x, routing_uncertainty.detach().to(x.dtype).unsqueeze(-1), dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
         else:
             context = torch.cat((x, dropped.to(x.dtype).unsqueeze(-1)), dim=-1)
-        weights = masked_softmax(self.aggregate_score(context).squeeze(-1), dropped)
+        scores = self.aggregate_score(context).squeeze(-1)
+        if self.config.fusion_entropy_mode == "bias":
+            scores = scores - F.softplus(self.raw_entropy_bias) * routing_uncertainty.detach().to(scores.dtype)
+        weights = masked_softmax(scores, dropped)
         fused = (weights.unsqueeze(-1) * hidden).sum(2)
         logits = self.classifier(fused) * valid.unsqueeze(-1)
-        return {"logits": logits, "aux_logits": aux_logits, "uncertainty": uncertainty,
+        output = {"logits": logits, "aux_logits": aux_logits, "uncertainty": uncertainty,
                 "available": dropped, "dropped_available": dropped, "physical_available": physical, "umask": valid,
                 "auxiliary_available": auxiliary_available,
                 "auxiliary_hidden": auxiliary_hidden, "routing_uncertainty": routing_uncertainty,
                 "hidden": hidden, "fused": fused, "weights": weights, "routes": torch.stack(routes)}
+        if not self.config.use_auxiliary_supervision and aux_logits is not None:
+            output["auxiliary_supervision"] = False
+        return output
