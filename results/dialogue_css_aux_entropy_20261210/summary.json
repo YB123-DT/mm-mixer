@@ -1,0 +1,578 @@
+{
+  "runs": [
+    {
+      "id": "iemocap_A0",
+      "dataset": "iemocap",
+      "variant": "A0",
+      "policy": {
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 14,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6999711124893332,
+      "macro_f1": 0.6857312590314962,
+      "accuracy": 0.6993222427603204,
+      "class_f1": [
+        0.5309090909090909,
+        0.777292576419214,
+        0.7301980198019802,
+        0.6719999999999999,
+        0.7364620938628158,
+        0.6675257731958764
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2912184,
+      "delta_wf1_pp": -0.7168511041613645,
+      "delta_acc_pp": -0.9242144177449174
+    },
+    {
+      "id": "meld_A0",
+      "dataset": "meld",
+      "variant": "A0",
+      "policy": {
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 4,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6563633531099659,
+      "macro_f1": 0.4988039159956679,
+      "accuracy": 0.6597701149425287,
+      "class_f1": [
+        0.7946393378005518,
+        0.5825242718446603,
+        0.19999999999999998,
+        0.4034090909090909,
+        0.6289308176100629,
+        0.36,
+        0.5221238938053098
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2582456,
+      "delta_wf1_pp": -0.6218238980172375,
+      "delta_acc_pp": -0.5747126436781658
+    },
+    {
+      "id": "iemocap_A1",
+      "dataset": "iemocap",
+      "variant": "A1",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "none",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 14,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7021980419363048,
+      "macro_f1": 0.6891870003239638,
+      "accuracy": 0.7024029574861368,
+      "class_f1": [
+        0.5426356589147286,
+        0.7852494577006508,
+        0.7234567901234568,
+        0.6701846965699207,
+        0.7460595446584939,
+        0.6675358539765318
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2912184,
+      "delta_wf1_pp": -0.4941581594642086,
+      "delta_acc_pp": -0.6161429451632783
+    },
+    {
+      "id": "meld_A1",
+      "dataset": "meld",
+      "variant": "A1",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "none",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 8,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6528247601235855,
+      "macro_f1": 0.49794120560024246,
+      "accuracy": 0.6528735632183909,
+      "class_f1": [
+        0.7911915060951633,
+        0.5851979345955249,
+        0.22807017543859648,
+        0.4028436018957346,
+        0.6265060240963856,
+        0.34375,
+        0.5080291970802919
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2582456,
+      "delta_wf1_pp": -0.9756831966552748,
+      "delta_acc_pp": -1.2643678160919491
+    },
+    {
+      "id": "iemocap_A2",
+      "dataset": "iemocap",
+      "variant": "A2",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "concat",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 26,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6854657711478808,
+      "macro_f1": 0.6625057385246728,
+      "accuracy": 0.6956253850893407,
+      "class_f1": [
+        0.38,
+        0.8025751072961373,
+        0.7285067873303167,
+        0.6787564766839378,
+        0.7528641571194764,
+        0.6323319027181687
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2913720,
+      "delta_wf1_pp": -2.1673852383066072,
+      "delta_acc_pp": -1.2939001848428888
+    },
+    {
+      "id": "meld_A2",
+      "dataset": "meld",
+      "variant": "A2",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "concat",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 2,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6585705233883105,
+      "macro_f1": 0.4992891328214527,
+      "accuracy": 0.6647509578544061,
+      "class_f1": [
+        0.7950310559006212,
+        0.5776965265082268,
+        0.26016260162601623,
+        0.3719512195121951,
+        0.6511056511056511,
+        0.3018867924528302,
+        0.5371900826446281
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2583992,
+      "delta_wf1_pp": -0.4011068701827769,
+      "delta_acc_pp": -0.07662835249042654
+    },
+    {
+      "id": "iemocap_A3",
+      "dataset": "iemocap",
+      "variant": "A3",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "none",
+        "fusion_entropy": "concat"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 18,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6887084729044812,
+      "macro_f1": 0.6674838348610455,
+      "accuracy": 0.6937769562538509,
+      "class_f1": [
+        0.43243243243243246,
+        0.8024193548387096,
+        0.7111650485436894,
+        0.6494845360824743,
+        0.750865051903114,
+        0.6585365853658536
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2912312,
+      "delta_wf1_pp": -1.8431150626465609,
+      "delta_acc_pp": -1.4787430683918634
+    },
+    {
+      "id": "meld_A3",
+      "dataset": "meld",
+      "variant": "A3",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "none",
+        "fusion_entropy": "concat"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 2,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6553699433548399,
+      "macro_f1": 0.5023068209053912,
+      "accuracy": 0.6628352490421456,
+      "class_f1": [
+        0.7964669738863288,
+        0.5659050966608086,
+        0.25925925925925924,
+        0.3843843843843844,
+        0.6394230769230769,
+        0.35820895522388063,
+        0.5125000000000001
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2582584,
+      "delta_wf1_pp": -0.7211648735298337,
+      "delta_acc_pp": -0.2681992337164707
+    },
+    {
+      "id": "iemocap_A4",
+      "dataset": "iemocap",
+      "variant": "A4",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "concat",
+        "fusion_entropy": "concat"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 19,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7071396235309468,
+      "macro_f1": 0.6892120907854674,
+      "accuracy": 0.7085643869377696,
+      "class_f1": [
+        0.5275590551181102,
+        0.7682119205298013,
+        0.7297297297297297,
+        0.6495176848874598,
+        0.7741935483870968,
+        0.6860606060606061
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2913848,
+      "delta_wf1_pp": 0.0,
+      "delta_acc_pp": 0.0
+    },
+    {
+      "id": "meld_A4",
+      "dataset": "meld",
+      "variant": "A4",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "concat",
+        "fusion_entropy": "concat"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 6,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6625815920901382,
+      "macro_f1": 0.506744827100784,
+      "accuracy": 0.6655172413793103,
+      "class_f1": [
+        0.7943595769682728,
+        0.5944055944055944,
+        0.21276595744680854,
+        0.4151898734177215,
+        0.6425902864259028,
+        0.3503649635036496,
+        0.5375375375375375
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2584120,
+      "delta_wf1_pp": 0.0,
+      "delta_acc_pp": 0.0
+    },
+    {
+      "id": "iemocap_A5",
+      "dataset": "iemocap",
+      "variant": "A5",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "bias",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 19,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7033229819752438,
+      "macro_f1": 0.6873508763575504,
+      "accuracy": 0.7017868145409735,
+      "class_f1": [
+        0.5319865319865321,
+        0.7797356828193833,
+        0.7324290998766954,
+        0.6627906976744184,
+        0.7318840579710145,
+        0.6852791878172588
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2912186,
+      "delta_wf1_pp": -0.38166415557030486,
+      "delta_acc_pp": -0.6777572396796105
+    },
+    {
+      "id": "meld_A5",
+      "dataset": "meld",
+      "variant": "A5",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "bias",
+        "fusion_entropy": "none"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 5,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.654424834285088,
+      "macro_f1": 0.4982617253656482,
+      "accuracy": 0.6559386973180077,
+      "class_f1": [
+        0.7878058563979141,
+        0.58,
+        0.20833333333333331,
+        0.3940298507462686,
+        0.6341463414634146,
+        0.3484848484848485,
+        0.5350318471337581
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2582458,
+      "delta_wf1_pp": -0.8156757805050208,
+      "delta_acc_pp": -0.9578544061302652
+    },
+    {
+      "id": "iemocap_A6",
+      "dataset": "iemocap",
+      "variant": "A6",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "none",
+        "fusion_entropy": "bias"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 19,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7026827393889772,
+      "macro_f1": 0.6864832899619294,
+      "accuracy": 0.7011706715958103,
+      "class_f1": [
+        0.523489932885906,
+        0.7789934354485777,
+        0.7326732673267327,
+        0.6705202312138728,
+        0.7262773722627737,
+        0.6869455006337136
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2912185,
+      "delta_wf1_pp": -0.44568841419696525,
+      "delta_acc_pp": -0.7393715341959317
+    },
+    {
+      "id": "meld_A6",
+      "dataset": "meld",
+      "variant": "A6",
+      "policy": {
+        "auxiliary_supervision": true,
+        "router_entropy": "none",
+        "fusion_entropy": "bias"
+      },
+      "state": "completed",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 4,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6550854871055133,
+      "macro_f1": 0.5018287699610581,
+      "accuracy": 0.6582375478927203,
+      "class_f1": [
+        0.7932256794013391,
+        0.573743922204214,
+        0.22727272727272727,
+        0.4034582132564842,
+        0.6254826254826255,
+        0.3660130718954248,
+        0.5236051502145922
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2582457,
+      "delta_wf1_pp": -0.7496104984624941,
+      "delta_acc_pp": -0.7279693486590078
+    }
+  ],
+  "historical_a4_checks": {
+    "iemocap": {
+      "source": "results/dialogue_css_staged_capacity_20261209/runs/iemocap_dim_0",
+      "delta_wf1_pp": 0.0,
+      "delta_acc_pp": 0.0,
+      "exact_metrics": true
+    },
+    "meld": {
+      "source": "results/dialogue_css_staged_capacity_20261209/runs/meld_dim_0",
+      "delta_wf1_pp": 0.0,
+      "delta_acc_pp": 0.0,
+      "exact_metrics": true
+    }
+  }
+}

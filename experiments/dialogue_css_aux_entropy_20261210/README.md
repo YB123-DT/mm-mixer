@@ -33,3 +33,5 @@ python experiments/dialogue_css_aux_entropy_20261210/collect_results.py
 当前文件描述可执行计划，不表示任何正式训练已经完成。该批为单种子诊断；旧Dev拆分manifest不用于本批。
 
 已启动：2026-12-10 UTC，持久tmux `mm_aux_entropy_20261210`，冻结代码`1ca107e4f849f3b72608297cbc8ff640407744e4`。101项回归通过；IEMOCAP A0/A5与MELD A6各两轮真实特征检查通过配置、独立重载预测和Cosine核验。小规模检查不作正式成绩；launch_state.json仅启动快照，远程state.json为实时状态。
+
+已完成：14/14组跑满预算且通过独立重载、Cosine、特征/划分与配置核验；两数据集新A4与历史Run A的最佳轮次、WF1、ACC、Macro F1和逐类F1完全一致。完整分数与历史见[结果报告](../../results/dialogue_css_aux_entropy_20261210/README.md)。本批两个数据集均为A4最高，尚不能从单种子推断稳定优势。
