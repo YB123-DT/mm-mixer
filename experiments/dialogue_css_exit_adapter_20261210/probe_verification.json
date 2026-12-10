@@ -1,0 +1,132 @@
+{
+  "state": "verified",
+  "formal_metrics": false,
+  "runs": [
+    {
+      "dataset": "iemocap",
+      "variant": "S1",
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "training_pid": 431396,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 1623,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.6197471669156921,
+          "macro_f1": 0.599153292990844,
+          "accuracy": 0.6210720887245841,
+          "class_f1": [
+            0.38869257950530034,
+            0.7415730337078652,
+            0.590717299578059,
+            0.5514705882352942,
+            0.6860068259385665,
+            0.6364594309799789
+          ]
+        },
+        "checkpoint_sha256": "ff6f103d990c5d0ba6cdb2b890795dc5c754228684b79bda1c80ae7a81a58b97",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "S1",
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "training_pid": 431539,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 2610,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.6547281230115121,
+          "macro_f1": 0.48849489566109067,
+          "accuracy": 0.6651340996168582,
+          "class_f1": [
+            0.7941983535868287,
+            0.5704225352112677,
+            0.2926829268292683,
+            0.3987341772151899,
+            0.6514806378132119,
+            0.1951219512195122,
+            0.5168236877523553
+          ]
+        },
+        "checkpoint_sha256": "e088638db05079aec0506d38c2fe1dc69ba2aad671f38de5943be1d4e9cc9e87",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "S2",
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "training_pid": 431680,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 1623,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.6048620688853753,
+          "macro_f1": 0.5835897148270811,
+          "accuracy": 0.6050523721503389,
+          "class_f1": [
+            0.37854889589905366,
+            0.7399103139013452,
+            0.5726872246696035,
+            0.5207547169811322,
+            0.6571936056838366,
+            0.6324435318275154
+          ]
+        },
+        "checkpoint_sha256": "e1191f0de12683870c209e7abd110d368d4d64393fa6de6daf7d25e236a3b646",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "S2",
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "training_pid": 431804,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 2610,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.6534847952926232,
+          "macro_f1": 0.48141843012425806,
+          "accuracy": 0.664367816091954,
+          "class_f1": [
+            0.7941983535868287,
+            0.5729537366548043,
+            0.25641025641025644,
+            0.4049844236760125,
+            0.6485260770975056,
+            0.1794871794871795,
+            0.5133689839572193
+          ]
+        },
+        "checkpoint_sha256": "8cd25560e0dc9896de7d80f2b9ab29abbeb97a21f237d2323e8fd8ccd9c8766c",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    }
+  ]
+}

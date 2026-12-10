@@ -1,0 +1,22 @@
+{
+  "source": "/data2/yb/paper/mm-mixer/results/dialogue_css_power_ffn_20261210/summary.json",
+  "source_sha256": "70c5ef71955ce94d988f4f2b9e8a685f7d42fa45dd3d0f8e69ac3565e43ef602",
+  "found": true,
+  "rows": [
+    {
+      "seed": 0,
+      "disgust_f1_pct": 25.225225225225223
+    },
+    {
+      "seed": 1,
+      "disgust_f1_pct": 32.25806451612903
+    },
+    {
+      "seed": 42,
+      "disgust_f1_pct": 18.604651162790695
+    }
+  ],
+  "mean_disgust_f1_pct": 25.362646968048317,
+  "mean_matches_25_36_to_2dp": true,
+  "any_seed_matches_25_36_to_2dp": false
+}

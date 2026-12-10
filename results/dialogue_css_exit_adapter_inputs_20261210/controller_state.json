@@ -1,0 +1,208 @@
+{
+  "state": "completed",
+  "started_at": "2026-12-10T08:55:35.614979+00:00",
+  "controller_pid": 429668,
+  "command": [
+    "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/pipeline/input_diagnostics.py",
+    "controller",
+    "--root",
+    "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210",
+    "--workers",
+    "2",
+    "--device",
+    "cpu"
+  ],
+  "code": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+  "script_sha256": "e67633e12236b9e7cc607cdd4092e9b9a39c352fcab748a3915170522e308b3f",
+  "device": "cpu",
+  "workers": 2,
+  "jobs": [
+    {
+      "id": "meld_F1_linear_seed0",
+      "variant": "F1_linear",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed0",
+      "state": "completed",
+      "pid": 429670,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/pipeline/input_diagnostics.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/runs/meld_F1_linear_seed0",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "started_at": "2026-12-10T08:55:35.616713+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-10T08:55:46.643661+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed1",
+      "variant": "F1_linear",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed1",
+      "state": "completed",
+      "pid": 429671,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/pipeline/input_diagnostics.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/runs/meld_F1_linear_seed1",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "started_at": "2026-12-10T08:55:35.617700+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-10T08:55:46.656147+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed42",
+      "variant": "F1_linear",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed42",
+      "state": "completed",
+      "pid": 430013,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/pipeline/input_diagnostics.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/runs/meld_F1_linear_seed42",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "started_at": "2026-12-10T08:55:46.665752+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-10T08:55:57.701625+00:00"
+    },
+    {
+      "id": "meld_T3a_seed0",
+      "variant": "T3a",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/meld_T3a_seed0",
+      "state": "completed",
+      "pid": 430014,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/pipeline/input_diagnostics.py",
+        "worker",
+        "--job-id",
+        "meld_T3a_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/runs/meld_T3a_seed0",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "started_at": "2026-12-10T08:55:46.667092+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-10T08:55:58.717350+00:00"
+    },
+    {
+      "id": "meld_T3a_seed1",
+      "variant": "T3a",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/meld_T3a_seed1",
+      "state": "completed",
+      "pid": 430868,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/pipeline/input_diagnostics.py",
+        "worker",
+        "--job-id",
+        "meld_T3a_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/runs/meld_T3a_seed1",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "started_at": "2026-12-10T08:55:57.714752+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-10T08:56:09.766634+00:00"
+    },
+    {
+      "id": "meld_T3a_seed42",
+      "variant": "T3a",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/meld_T3a_seed42",
+      "state": "completed",
+      "pid": 430899,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/pipeline/input_diagnostics.py",
+        "worker",
+        "--job-id",
+        "meld_T3a_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExitAdapterInputs_20261210/runs/meld_T3a_seed42",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "started_at": "2026-12-10T08:55:58.730872+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-10T08:56:10.780559+00:00"
+    }
+  ],
+  "finished_at": "2026-12-10T08:56:10.784546+00:00"
+}

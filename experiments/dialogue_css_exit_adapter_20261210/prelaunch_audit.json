@@ -1,0 +1,11 @@
+{
+  "state": "passed",
+  "auditor": "extended_verify",
+  "source_commit": "63b43e52ebd97b9c84ca9c4ad3656846b49c6572",
+  "code_regressions_passed": 255,
+  "real_feature_probes_verified": 4,
+  "preceding_inference_conditions_verified": 24,
+  "healthy_GPU4_exclusion": true,
+  "no_Z_score_no_class_weight": true,
+  "frozen_source_matches_commit": true
+}
