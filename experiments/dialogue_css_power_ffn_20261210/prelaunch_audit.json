@@ -1,0 +1,14 @@
+{
+  "state": "passed",
+  "auditor": "extended_verify",
+  "source_commit": "ed4ccf7eed7bd518123c767904628ce452b6c854",
+  "code_regressions": 233,
+  "real_feature_probes": 6,
+  "frozen_module_count": 8,
+  "MELD_optimization_utterances": 11098,
+  "MELD_statistics_fit_utterances": 9989,
+  "training_weight_counts_only": true,
+  "comparison_controls_verified": true,
+  "bad_GPU4_excluded": true,
+  "capacity_matching": false
+}

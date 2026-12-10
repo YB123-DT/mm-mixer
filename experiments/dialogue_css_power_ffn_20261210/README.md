@@ -57,3 +57,6 @@ python experiments/dialogue_css_power_ffn_20261210/collect_results.py
 报告保留30组新训与6组历史参考的明确区别，逐seed给WF1、ACC、逐类F1和参数量；完整3seed才计算mean±sampleSD(ddof1)。按五个主要对照给正/平/负、配对Δ；另给T3b总变化。输出训练counts/weights/ratio，并重点列MELD neutral、fear、disgust、sadness与ACC的每seed和均值SD。统计文件复制原文与SHA归档；不预设温和权重或独立FFN一定提高少数类/泛化。
 
 当前为可执行计划，不表示正式训练已完成。具体启动和完成记录由父代理补充。
+
+
+已启动：2026-12-10T08:13:40.028444+00:00，biggpu持久tmux `mm_power_ffn_20261210`，controller PID `382487`，冻结source `ed4ccf7eed7bd518123c767904628ce452b6c854`。233项回归与6组真实特征两轮检查全部通过，且独立启动审计通过；探针分数不作正式结果。launch_state.json为启动快照，当前状态以远端state.json及独立核验产物为准。
