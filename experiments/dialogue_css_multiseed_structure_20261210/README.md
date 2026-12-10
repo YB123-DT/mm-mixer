@@ -36,3 +36,5 @@ python experiments/dialogue_css_multiseed_structure_20261210/collect_results.py
 解释边界：本批M_upgrade同时改变G=4与modality embedding，结果不能单独归因于embedding。Router输入固定模态位置上的常量embedding可由已有仿射层的availability输入权重吸收，因此更准确地视作可学习重参数化，不将768参数宣称为额外的模态辨别信息来源。
 
 已启动：2026-12-10T03:45:53.440335+00:00，持久tmux `mm_multiseed_structure_20261210`，冻结模型commit `fdb273f0bbea6f3417dd17af19bd9024e5c76cf0`。129项回归通过；两数据集L/M各两轮真实特征检查均通过独立重载预测、完整配置和Cosine核验。小规模检查不作正式分数；launch_state.json为启动快照，远程state.json为实时状态。
+
+已完成：36/36正式运行均跑满预算并通过核验；24基线→12升级的实际启动顺序已验证。基线18个WF1配对8正10负，未达到全正；L仅IEMOCAP三种子全正，M两数据集均有反转。完整分数、mean±sampleSD、配对差值与逐类F1见[结果报告](../../results/dialogue_css_multiseed_structure_20261210/README.md)。

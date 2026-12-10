@@ -101,3 +101,5 @@ Dev必须来自可追溯的官方标注或仅训练侧的对话级划分，不�
 配置验证：两数据集split均两两互斥，Train+Dev恰好覆盖旧Train，Test集合完全不变；类别计数/句数及manifest哈希一致。用显式模型配置实例化后参数量分别为2,913,848和2,584,120，与旧Run A一致。未修改模型或训练入口，因此Dev选轮仍未完成；本次仅交付计划、配置和划分核对结果。
 
 2026-12-10：阶段1 A0–A6均已在用户确认的CSS原集合/test选轮协议下完成，两个数据集各7组，seed2025；14组核验通过。完整记录见`../../results/dialogue_css_aux_entropy_20261210/README.md`。M/L结构实验尚未执行。
+
+2026-12-10用户后续三种子请求已完成：A4/A0/A1/staticM、L组合升级、G4+embedding组合升级，共36组、seeds0/1/42，详见`../../results/dialogue_css_multiseed_structure_20261210/README.md`。这不等同于原清单的L1/L2/L3或M1/M2逐项单变量消融，因此不据此勾选那些独立归因项目。

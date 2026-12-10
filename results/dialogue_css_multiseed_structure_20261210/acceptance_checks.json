@@ -1,0 +1,44 @@
+{
+  "completed_runs": 36,
+  "complete_three_seed_groups": 12,
+  "baseline_stage_finished_at": 1796874646.8652241,
+  "first_upgrade_started_at": 1796874647.241891,
+  "stage_barrier_verified": true,
+  "source_commit": "fdb273f0bbea6f3417dd17af19bd9024e5c76cf0",
+  "epochs_total": 2700,
+  "baseline_positivity": {
+    "expected_pairs": 18,
+    "observed_pairs": 18,
+    "positive_pairs": 8,
+    "tied_pairs": 0,
+    "negative_pairs": 10,
+    "all_positive": false
+  },
+  "independent_acceptance_audit": {
+    "state": "passed",
+    "runs_checked": 36,
+    "epochs_checked": 2700,
+    "checked": [
+      "first strict test-WF1 peak and metrics",
+      "analytic Cosine trajectory",
+      "fresh replay proofs and checkpoint hashes",
+      "model data and source hashes against fdb273f",
+      "healthy GPU UUID bindings excluding host4",
+      "baseline-before-upgrade timestamps",
+      "raw per-seed metrics, sampleSD ddof1 and every WF1/ACC paired difference"
+    ],
+    "baseline_pairs": {
+      "positive": 8,
+      "zero": 0,
+      "negative": 10
+    },
+    "L_upgrade_positive_seeds": {
+      "iemocap": 3,
+      "meld": 0
+    },
+    "M_upgrade_positive_seeds": {
+      "iemocap": 2,
+      "meld": 2
+    }
+  }
+}
