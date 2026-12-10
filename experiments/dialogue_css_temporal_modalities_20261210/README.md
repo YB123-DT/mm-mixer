@@ -18,3 +18,5 @@
 解释边界：绕过L轴会同时移除当前句自身的残差更新，因此不是仅删除历史的纯消融；M轴仍可能间接传播被选模态历史。结果不能直接证明共享时间参数不合适。本批不加入模态独立距离衰减，待结果支持后再讨论。
 
 已启动：2026-12-10 UTC，biggpu 持久 tmux `mm_temporal_modalities_20261210`；冻结模型 commit `ae6f004a079466472a30ecec67fcb89c5c538e10`。两数据集各两轮真实特征检查通过独立重载预测与 Cosine 核验（probe_verification.json）；不作为正式分数。launch_state.json 是启动快照，远程 state.json 为实时状态。
+
+已完成：6组均跑满预算并通过独立重载预测、Cosine轨迹、实际配置和参数量核验；完整结果、逐类F1和各轮历史见 [结果报告](../../results/dialogue_css_temporal_modalities_20261210/README.md)。
