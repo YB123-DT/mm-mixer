@@ -42,6 +42,7 @@ class MixerConfig:
     speaker_decoupling: bool = True
     dynamic_modality: bool = True
     auxiliary_entropy: bool = True
+    temporal_modalities: str = "tav"
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -56,6 +57,8 @@ class MixerConfig:
             raise ValueError("separate_auxiliary_mask must be boolean")
         if self.auxiliary_context not in {"projection", "first_l"}:
             raise ValueError("auxiliary_context must be projection or first_l")
+        if self.temporal_modalities not in ("tav", "av", "tv", "ta"):
+            raise ValueError("temporal_modalities must be tav, av, tv, or ta")
         for name in ("temporal_axis", "speaker_decoupling", "dynamic_modality", "auxiliary_entropy"):
             if not isinstance(getattr(self, name), bool):
                 raise ValueError(f"{name} must be boolean")
@@ -81,6 +84,7 @@ class SpeakerTemporalMixing(nn.Module):
         d = config.dim
         self.heads, self.causal = config.heads, config.causal
         self.speaker_decoupling = config.speaker_decoupling
+        self.temporal_modalities = config.temporal_modalities
         self.norm = nn.LayerNorm(d)
         self.qkv = nn.Linear(d, 3 * d, bias=False)
         self.output = nn.Linear(d, d, bias=False)
@@ -106,7 +110,7 @@ class SpeakerTemporalMixing(nn.Module):
             attention = masked_softmax(scores - F.softplus(self.raw_decay[0]) * distance, valid_pair[:, None])
             mixed = (self.attention_dropout(attention) @ v).transpose(1, 2).reshape(b * modalities, length, d)
             update = self.output(mixed).reshape(b, modalities, length, d).permute(0, 2, 1, 3)
-            return (value + self.dropout(update)) * available.unsqueeze(-1)
+            return self._residual(value, update, available)
         same = (speakers @ speakers.transpose(1, 2)) > 0.5
         same = same[:, None].expand(b, modalities, length, length).reshape(b * modalities, length, length)
         tracks, has_keys = [], []
@@ -122,7 +126,14 @@ class SpeakerTemporalMixing(nn.Module):
         gate = torch.where(~has_keys[0], torch.zeros_like(gate), gate)
         update = gate * tracks[0] + (1 - gate) * tracks[1]
         update = update.reshape(b, modalities, length, d).permute(0, 2, 1, 3)
-        return (value + self.dropout(update)) * available.unsqueeze(-1)
+        return self._residual(value, update, available)
+
+    def _residual(self, value, update, available):
+        update = self.dropout(update)
+        if self.temporal_modalities != "tav":
+            enabled = update.new_tensor([m in self.temporal_modalities for m in MODALITIES])
+            update = update * enabled.view(1, 1, 3, 1)
+        return (value + update) * available.unsqueeze(-1)
 
 
 class MaskedTemporalIdentity(nn.Module):

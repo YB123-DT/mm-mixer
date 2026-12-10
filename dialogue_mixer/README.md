@@ -59,6 +59,8 @@ CUDA_VISIBLE_DEVICES=GPU-健康卡UUID python -m dialogue_mixer train \
 
 Run A的四项独立消融分别使用`--no-temporal-axis`（全部L轴替为无参数mask恒等映射）、`--no-speaker-decoupling`（保留单路对话注意力及单个距离衰减，不使用说话人关系）、`--no-dynamic-modality`（每个block以共享的无bias `Linear(3,3)`替代动态router，保留LN、D维value映射及残差）和`--no-auxiliary-entropy`（删除辅助头、辅助损失及router/最终聚合中的熵输入，保留可用性mask）。静态M轴权重可正可负，不经过softmax，返回的`routes`因此不保证行和为1；缺失模态的行和列仍置零。无辅助闭环时`aux_logits`、`auxiliary_hidden`和两种uncertainty均返回`None`，loss只计算主CE。四个开关默认均开启，既有完整模型行为保持不变。
 
+分模态L轴消融使用`--temporal-modalities av`（L-T）、`tv`（L-A）或`ta`（L-V），默认`tav`。各层仅将指定模态的整个L轴残差更新置零，包括当前句自身的变换；该模态在L轴输出处保留输入及可用性mask，原始特征、M/D轴和辅助监督仍保留。Run A的`projection`辅助头输入不变；`first_l`辅助头则接收相应消融后的L轴输出。三个模态仍共享QKV、距离衰减和门控参数，参数量不变；训练时先计算所有模态的更新及dropout再屏蔽，保持随机数消耗一致。`--no-temporal-axis`仍优先关闭全部L轴。此对照检验各模态L轴更新的贡献，不能单凭结果断言共享时间参数不合适。
+
 按要求以**test WF1严格提高**保存`best_test.pt`，相同分数保留首次；输出配置、源码／输入哈希、各轮指标、最佳预测和完成状态。该规则记录为`strict_peak_test_wf1`。新运行要求空输出目录；当前入口不提供自动续训。
 
 ## 已做检查

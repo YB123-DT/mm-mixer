@@ -194,6 +194,7 @@ def main():
     parser.add_argument("--separate-auxiliary-mask", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--auxiliary-context", choices=("projection", "first_l"), default="first_l")
     parser.add_argument("--temporal-axis", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--temporal-modalities", choices=("tav", "av", "tv", "ta"), default="tav")
     parser.add_argument("--speaker-decoupling", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--dynamic-modality", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--auxiliary-entropy", action=argparse.BooleanOptionalAction, default=True)
@@ -204,7 +205,8 @@ def main():
                          separate_auxiliary_mask=args.separate_auxiliary_mask,
                          auxiliary_context=args.auxiliary_context,
                          temporal_axis=args.temporal_axis, speaker_decoupling=args.speaker_decoupling,
-                         dynamic_modality=args.dynamic_modality, auxiliary_entropy=args.auxiliary_entropy)
+                         dynamic_modality=args.dynamic_modality, auxiliary_entropy=args.auxiliary_entropy,
+                         temporal_modalities=args.temporal_modalities)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {
