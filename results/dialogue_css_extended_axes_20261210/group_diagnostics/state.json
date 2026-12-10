@@ -1,0 +1,848 @@
+{
+  "protocol": "signed_group_cpu_diagnostics",
+  "state": "completed",
+  "source_commit": "c6b4b3d9d6e09b065c52e27d00b74544793393de",
+  "started_at": 1796884871.3373492,
+  "controller_pid": 296607,
+  "max_parallel": 2,
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "pipeline_sha256": "7c64d2627f5b16dc1c68d083565d1415c3924707cf865d273c65da52c5db16af",
+  "controller_script_sha256": "ece6cd2086c6fe921349dd972f3ef3ddcccb27709c47fbbc22c5568a2111aa00",
+  "jobs": {
+    "iemocap_M16_seed0": {
+      "id": "iemocap_M16_seed0",
+      "dataset": "iemocap",
+      "variant": "M16",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M16_seed0",
+      "state": "completed",
+      "pid": 296609,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M16_seed0",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed0.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884871.3428516,
+      "returncode": 0,
+      "finished_at": 1796884879.3529735,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed0.json",
+        "json_sha256": "f52c1dbf2d1b7047540aa202d7f96b2fb4698e210fb2c3423b9ba1255145d238",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed0_pairwise.npz",
+        "npz_sha256": "24881e81c9cea1aca2573cc172b4b4cb4bef263791d1843eae5b0e13023f331d",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 1623,
+        "groups": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9999352128033451,
+            "matrix_cosine_min": 0.9998028033691695,
+            "update_cosine_mean": 0.8034811552195243,
+            "matrix_update_frobenius_mean": 0.016096218324330107,
+            "residual_rms_min": 0.32492416369787175,
+            "residual_rms_max": 0.39699899625475443,
+            "residual_rms_mean": 0.3541017140175765,
+            "residual_to_input_mean": 0.4671717745344779
+          },
+          {
+            "block": 1,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9998866351895673,
+            "matrix_cosine_min": 0.9995373340690403,
+            "update_cosine_mean": 0.6280768804658801,
+            "matrix_update_frobenius_mean": 0.01788006330885867,
+            "residual_rms_min": 0.3975800063914559,
+            "residual_rms_max": 0.531513301004086,
+            "residual_rms_mean": 0.4669610863144374,
+            "residual_to_input_mean": 0.49065644615624876
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "meld_M16_seed0": {
+      "id": "meld_M16_seed0",
+      "dataset": "meld",
+      "variant": "M16",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M16_seed0",
+      "state": "completed",
+      "pid": 296610,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M16_seed0",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed0.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884871.3443594,
+      "returncode": 0,
+      "finished_at": 1796884879.3858047,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed0.json",
+        "json_sha256": "aa98df03c09803d2ebe2964daa092628601aadb8bd6e53f8070741e0015c757b",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed0_pairwise.npz",
+        "npz_sha256": "6299434580ea2642d63a1da709d5ad045c09e03ec73ee05e78f109b08de34492",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 2610,
+        "groups": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9998705201600421,
+            "matrix_cosine_min": 0.9996772186997366,
+            "update_cosine_mean": 0.667223403105123,
+            "matrix_update_frobenius_mean": 0.022526714814416177,
+            "residual_rms_min": 0.3153299717369512,
+            "residual_rms_max": 0.44242975471820783,
+            "residual_rms_mean": 0.38801079604855937,
+            "residual_to_input_mean": 0.5197512437519083
+          },
+          {
+            "block": 1,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.999922854036216,
+            "matrix_cosine_min": 0.9998013553148075,
+            "update_cosine_mean": 0.7750521249678102,
+            "matrix_update_frobenius_mean": 0.021921948788467597,
+            "residual_rms_min": 0.32475497443167617,
+            "residual_rms_max": 0.518016370228969,
+            "residual_rms_mean": 0.38758588804765487,
+            "residual_to_input_mean": 0.4042268192307393
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "iemocap_M16_seed1": {
+      "id": "iemocap_M16_seed1",
+      "dataset": "iemocap",
+      "variant": "M16",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M16_seed1",
+      "state": "completed",
+      "pid": 296975,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M16_seed1",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed1.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884879.391955,
+      "returncode": 0,
+      "finished_at": 1796884887.4040158,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed1.json",
+        "json_sha256": "5c3db9584f8fb61957d0177f207536e240b28e311fc6613f399452a0a79f781d",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed1_pairwise.npz",
+        "npz_sha256": "3d51a63bf81d9e2a14516acb3dbb54e212dc7ef3205c1aa08921038e33c68e9c",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 1623,
+        "groups": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9998758945365173,
+            "matrix_cosine_min": 0.9996333220584672,
+            "update_cosine_mean": 0.747201276071754,
+            "matrix_update_frobenius_mean": 0.01638909429684239,
+            "residual_rms_min": 0.27622555663634885,
+            "residual_rms_max": 0.3648272625187431,
+            "residual_rms_mean": 0.31706595123353287,
+            "residual_to_input_mean": 0.41154847321881716
+          },
+          {
+            "block": 1,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9998297834556217,
+            "matrix_cosine_min": 0.9994857027246687,
+            "update_cosine_mean": 0.6090439319500616,
+            "matrix_update_frobenius_mean": 0.015783358525061346,
+            "residual_rms_min": 0.25278656217555556,
+            "residual_rms_max": 0.3260066358913547,
+            "residual_rms_mean": 0.28857335974274756,
+            "residual_to_input_mean": 0.2824912600023632
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "meld_M16_seed1": {
+      "id": "meld_M16_seed1",
+      "dataset": "meld",
+      "variant": "M16",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M16_seed1",
+      "state": "completed",
+      "pid": 296976,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M16_seed1",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed1.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884879.3937333,
+      "returncode": 0,
+      "finished_at": 1796884887.4160895,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed1.json",
+        "json_sha256": "5b71c5a936f95a60c403059c86807ec654904bc2790b04a0427fb1e367e940a3",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed1_pairwise.npz",
+        "npz_sha256": "5877178ca13fcb7f71364f0fee85486a3a53b01c22e04416ffe5b9c6d9c16339",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 2610,
+        "groups": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.999922363740188,
+            "matrix_cosine_min": 0.9997087373834308,
+            "update_cosine_mean": 0.4930818608094417,
+            "matrix_update_frobenius_mean": 0.013189432368999249,
+            "residual_rms_min": 0.3507138730469707,
+            "residual_rms_max": 0.4641725576400731,
+            "residual_rms_mean": 0.39515168032244513,
+            "residual_to_input_mean": 0.5342467868467358
+          },
+          {
+            "block": 1,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9999514861694346,
+            "matrix_cosine_min": 0.9998634994504659,
+            "update_cosine_mean": 0.7265419007262721,
+            "matrix_update_frobenius_mean": 0.01701263253202496,
+            "residual_rms_min": 0.35387089130139315,
+            "residual_rms_max": 0.5112858444399895,
+            "residual_rms_mean": 0.4463566962565968,
+            "residual_to_input_mean": 0.4603066090968353
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "iemocap_M16_seed42": {
+      "id": "iemocap_M16_seed42",
+      "dataset": "iemocap",
+      "variant": "M16",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M16_seed42",
+      "state": "completed",
+      "pid": 297347,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M16_seed42",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed42.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884887.4261298,
+      "returncode": 0,
+      "finished_at": 1796884893.4386067,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed42.json",
+        "json_sha256": "39d1e4740e22232edc8fdfe54318b0501c2ac416afd611a9db31bae1e034dcad",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M16_seed42_pairwise.npz",
+        "npz_sha256": "3d08f042be3d926eb07823b36ce3f44ab31e1f3e3d970426cce4c2835a6ed2b4",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 1623,
+        "groups": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.999813678789657,
+            "matrix_cosine_min": 0.9991555328973184,
+            "update_cosine_mean": 0.7415325133794454,
+            "matrix_update_frobenius_mean": 0.02095440112084769,
+            "residual_rms_min": 0.29146122299225163,
+            "residual_rms_max": 0.3637323126037788,
+            "residual_rms_mean": 0.3255788861164035,
+            "residual_to_input_mean": 0.42532235010024244
+          },
+          {
+            "block": 1,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9999082039359835,
+            "matrix_cosine_min": 0.9997510881836011,
+            "update_cosine_mean": 0.507452502904819,
+            "matrix_update_frobenius_mean": 0.01595378076293842,
+            "residual_rms_min": 0.3542354134630011,
+            "residual_rms_max": 0.4407462986899902,
+            "residual_rms_mean": 0.3879205164868619,
+            "residual_to_input_mean": 0.3700237542545773
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "meld_M16_seed42": {
+      "id": "meld_M16_seed42",
+      "dataset": "meld",
+      "variant": "M16",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M16_seed42",
+      "state": "completed",
+      "pid": 297348,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M16_seed42",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed42.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884887.4291859,
+      "returncode": 0,
+      "finished_at": 1796884895.4496906,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed42.json",
+        "json_sha256": "7676706824cd60b6ba1dd80010cd6e9e4a0eb6c6cad8179d0c5c0756c6c023a3",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M16_seed42_pairwise.npz",
+        "npz_sha256": "abcca63d24b5024710989ef7e4ed590bdc39eb196981599d61aa1b6c63f359c5",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 2610,
+        "groups": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9999423596980218,
+            "matrix_cosine_min": 0.9997996428650273,
+            "update_cosine_mean": 0.28549299911471443,
+            "matrix_update_frobenius_mean": 0.007956899403542612,
+            "residual_rms_min": 0.21474547713710854,
+            "residual_rms_max": 0.3933627539983541,
+            "residual_rms_mean": 0.287340611392399,
+            "residual_to_input_mean": 0.4097676133325009
+          },
+          {
+            "block": 1,
+            "updated_groups": 16,
+            "groups": 16,
+            "matrix_cosine_mean": 0.9999537409911511,
+            "matrix_cosine_min": 0.9998868474022806,
+            "update_cosine_mean": 0.38971214806717863,
+            "matrix_update_frobenius_mean": 0.007481322066300212,
+            "residual_rms_min": 0.2552967074947466,
+            "residual_rms_max": 0.3713104881640406,
+            "residual_rms_mean": 0.29890982341100436,
+            "residual_to_input_mean": 0.3570174338221527
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "iemocap_M256_seed0": {
+      "id": "iemocap_M256_seed0",
+      "dataset": "iemocap",
+      "variant": "M256",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M256_seed0",
+      "state": "completed",
+      "pid": 297609,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M256_seed0",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed0.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884893.445574,
+      "returncode": 0,
+      "finished_at": 1796884901.4654152,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed0.json",
+        "json_sha256": "a82a4ab7b6ccee7d2c1a5708ab9f85fc86e830ac8948353102f54584cbaf0c51",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed0_pairwise.npz",
+        "npz_sha256": "cac47c9791a6ac964f404a702196d32d4085d5983dce13189d2c58e6da205d77",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 1623,
+        "groups": 256,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9998508772703907,
+            "matrix_cosine_min": 0.9990403876760191,
+            "update_cosine_mean": 0.11829999249218429,
+            "matrix_update_frobenius_mean": 0.01237529554807951,
+            "residual_rms_min": 0.20683007715931312,
+            "residual_rms_max": 0.5993057638578441,
+            "residual_rms_mean": 0.3473749116876861,
+            "residual_to_input_mean": 0.48918572082742734
+          },
+          {
+            "block": 1,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9998780365478356,
+            "matrix_cosine_min": 0.9992157199886438,
+            "update_cosine_mean": 0.10157549963656491,
+            "matrix_update_frobenius_mean": 0.012427255316344341,
+            "residual_rms_min": 0.16762417411613534,
+            "residual_rms_max": 1.1458135381945351,
+            "residual_rms_mean": 0.44752438778756354,
+            "residual_to_input_mean": 0.4947893310130453
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "meld_M256_seed0": {
+      "id": "meld_M256_seed0",
+      "dataset": "meld",
+      "variant": "M256",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M256_seed0",
+      "state": "completed",
+      "pid": 297652,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M256_seed0",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed0.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884895.4566984,
+      "returncode": 0,
+      "finished_at": 1796884903.507886,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed0.json",
+        "json_sha256": "62ec9f8e32d62d490bfc44b2d918694bfb5d6940601617392394048550ad2525",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed0_pairwise.npz",
+        "npz_sha256": "ec866b3b1c9718a6c6e1aafa0df6f234baf9e99fe24fcf47091ebcde4aba2429",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 2610,
+        "groups": 256,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9998833533327586,
+            "matrix_cosine_min": 0.9993778926700018,
+            "update_cosine_mean": 0.1328771132716064,
+            "matrix_update_frobenius_mean": 0.013465885513945121,
+            "residual_rms_min": 0.15646370655403538,
+            "residual_rms_max": 0.8027044645186958,
+            "residual_rms_mean": 0.3782711366837159,
+            "residual_to_input_mean": 0.6061347117922048
+          },
+          {
+            "block": 1,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9998966776046668,
+            "matrix_cosine_min": 0.999511248070253,
+            "update_cosine_mean": 0.14811710901282127,
+            "matrix_update_frobenius_mean": 0.013266051415640984,
+            "residual_rms_min": 0.16690899760585579,
+            "residual_rms_max": 0.9825679122415009,
+            "residual_rms_mean": 0.3675992779105687,
+            "residual_to_input_mean": 0.4265127266230377
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "iemocap_M256_seed1": {
+      "id": "iemocap_M256_seed1",
+      "dataset": "iemocap",
+      "variant": "M256",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M256_seed1",
+      "state": "completed",
+      "pid": 297843,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M256_seed1",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed1.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884901.5036895,
+      "returncode": 0,
+      "finished_at": 1796884909.564812,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed1.json",
+        "json_sha256": "5686563853f9dbac2e22dcdc9b8473d058326cbdaa5902210736cc65c45b7e9f",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed1_pairwise.npz",
+        "npz_sha256": "87a2a0a3117a70d29411a3114b862149151116c5265560b5cdb7961451683b70",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 1623,
+        "groups": 256,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.999774581872293,
+            "matrix_cosine_min": 0.9986764911508859,
+            "update_cosine_mean": 0.10719637538358079,
+            "matrix_update_frobenius_mean": 0.012288780387484138,
+            "residual_rms_min": 0.1659682459863626,
+            "residual_rms_max": 0.5186453097322784,
+            "residual_rms_mean": 0.3087986272429697,
+            "residual_to_input_mean": 0.42774114953981357
+          },
+          {
+            "block": 1,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9997732084223828,
+            "matrix_cosine_min": 0.9989030799967845,
+            "update_cosine_mean": 0.07551127727348249,
+            "matrix_update_frobenius_mean": 0.012182430665725703,
+            "residual_rms_min": 0.16152679724069763,
+            "residual_rms_max": 0.46372263521363594,
+            "residual_rms_mean": 0.28309929411278945,
+            "residual_to_input_mean": 0.29726852492264666
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "meld_M256_seed1": {
+      "id": "meld_M256_seed1",
+      "dataset": "meld",
+      "variant": "M256",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M256_seed1",
+      "state": "completed",
+      "pid": 297919,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M256_seed1",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed1.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884903.5559275,
+      "returncode": 0,
+      "finished_at": 1796884911.6131666,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed1.json",
+        "json_sha256": "27a2ef25cf0b17d78d21ec7a46a14e29a89f48ad9e845af801163faae592d200",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed1_pairwise.npz",
+        "npz_sha256": "2982a5cf8cd6ea0041af51b65ef501c76325017c1ea676f2b4cc3b8c6cddae06",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 2610,
+        "groups": 256,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9999176323306006,
+            "matrix_cosine_min": 0.9996210133115503,
+            "update_cosine_mean": 0.049117256169091204,
+            "matrix_update_frobenius_mean": 0.010072421370741571,
+            "residual_rms_min": 0.1529231429428546,
+            "residual_rms_max": 0.9206411032240811,
+            "residual_rms_mean": 0.3738742671380704,
+            "residual_to_input_mean": 0.6171942167929847
+          },
+          {
+            "block": 1,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9999432323558894,
+            "matrix_cosine_min": 0.9996919584276353,
+            "update_cosine_mean": 0.11296161091675644,
+            "matrix_update_frobenius_mean": 0.010642808994668207,
+            "residual_rms_min": 0.15512513126838284,
+            "residual_rms_max": 1.017184509173682,
+            "residual_rms_mean": 0.428439945818309,
+            "residual_to_input_mean": 0.5101723758917647
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "iemocap_M256_seed42": {
+      "id": "iemocap_M256_seed42",
+      "dataset": "iemocap",
+      "variant": "M256",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M256_seed42",
+      "state": "completed",
+      "pid": 298238,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_M256_seed42",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed42.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884909.6040642,
+      "returncode": 0,
+      "finished_at": 1796884917.6747992,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed42.json",
+        "json_sha256": "f81e36d71e611d3354e1d9a8d818dd47d7d033439e9cbbb7e4a2a5bd6c350d8c",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/iemocap_M256_seed42_pairwise.npz",
+        "npz_sha256": "cd9efc361bede8ddd206ec624168e3348cd4871cec8ca83063d189250d5a599f",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 1623,
+        "groups": 256,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9997845999352818,
+            "matrix_cosine_min": 0.9988392223605298,
+            "update_cosine_mean": 0.13069796386228127,
+            "matrix_update_frobenius_mean": 0.013694751043301385,
+            "residual_rms_min": 0.16397123835170008,
+            "residual_rms_max": 0.673132226538716,
+            "residual_rms_mean": 0.3161112296941592,
+            "residual_to_input_mean": 0.44085010243660483
+          },
+          {
+            "block": 1,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9998885852240176,
+            "matrix_cosine_min": 0.9994496636062379,
+            "update_cosine_mean": 0.07321083380839541,
+            "matrix_update_frobenius_mean": 0.012570431186573305,
+            "residual_rms_min": 0.19036157333548623,
+            "residual_rms_max": 0.8532547853336029,
+            "residual_rms_mean": 0.37730822081534826,
+            "residual_to_input_mean": 0.3882781144638827
+          }
+        ],
+        "all_groups_updated": true
+      }
+    },
+    "meld_M256_seed42": {
+      "id": "meld_M256_seed42",
+      "dataset": "meld",
+      "variant": "M256",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M256_seed42",
+      "state": "completed",
+      "pid": 298281,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/pipeline/group_diagnostics.py",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/code",
+        "--run",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_M256_seed42",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed42.json",
+        "--device",
+        "cpu"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "started_at": 1796884911.6650226,
+      "returncode": 0,
+      "finished_at": 1796884919.7309408,
+      "result": {
+        "json": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed42.json",
+        "json_sha256": "5d045b138e04be0f428237dfdfa26489fb24cc33d8caab72552653cf376a173f",
+        "npz": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/diagnostics/meld_M256_seed42_pairwise.npz",
+        "npz_sha256": "2935939f2d4ad45afa0d3df4400718aae2c60e11e413bcf67ba01a29c65e2cdd",
+        "diagnostic_prediction_replay_exact": true,
+        "test_samples": 2610,
+        "groups": 256,
+        "blocks": [
+          {
+            "block": 0,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.9999514998059937,
+            "matrix_cosine_min": 0.9997434812234447,
+            "update_cosine_mean": 0.03500003627832884,
+            "matrix_update_frobenius_mean": 0.006357511706827985,
+            "residual_rms_min": 0.09380374204723878,
+            "residual_rms_max": 0.6876413818657092,
+            "residual_rms_mean": 0.26774008053091547,
+            "residual_to_input_mean": 0.4760829143618906
+          },
+          {
+            "block": 1,
+            "updated_groups": 256,
+            "groups": 256,
+            "matrix_cosine_mean": 0.999946953503687,
+            "matrix_cosine_min": 0.9997338433046208,
+            "update_cosine_mean": 0.038289827959996,
+            "matrix_update_frobenius_mean": 0.006381791632461192,
+            "residual_rms_min": 0.0936926761324685,
+            "residual_rms_max": 0.7597163778312047,
+            "residual_rms_mean": 0.2711964965924021,
+            "residual_to_input_mean": 0.38796781176546813
+          }
+        ],
+        "all_groups_updated": true
+      }
+    }
+  },
+  "finished_at": 1796884919.7812023
+}

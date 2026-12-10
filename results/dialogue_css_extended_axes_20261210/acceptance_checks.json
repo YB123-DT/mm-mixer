@@ -1,0 +1,54 @@
+{
+  "state": "verified",
+  "completed_runs": 84,
+  "epochs_total": 6300,
+  "complete_three_seed_groups": 28,
+  "normalization_verified_runs": 24,
+  "source_commit": "c6b4b3d9d6e09b065c52e27d00b74544793393de",
+  "code_tests_passed": 208,
+  "stage_barriers": [
+    {
+      "completed_stage": 0,
+      "next_stage": 1,
+      "last_verified_at": 1796884503.5054948,
+      "first_started_at": 1796884503.793134,
+      "verified": true
+    },
+    {
+      "completed_stage": 1,
+      "next_stage": 2,
+      "last_verified_at": 1796884705.7240388,
+      "first_started_at": 1796884706.1757314,
+      "verified": true
+    }
+  ],
+  "historical_F0_exact_runs": 6,
+  "normalization_statistics_hashes_verified": true,
+  "MELD_statistics_official_train_only": {
+    "dialogues": 1038,
+    "utterances": 9989
+  },
+  "MELD_optimization_remains_train_dev_merged": {
+    "dialogues": 1152,
+    "utterances": 11098
+  },
+  "group_diagnostic_runs": 12,
+  "independent_acceptance_audit": {
+    "state": "passed",
+    "auditor": "extended_verify",
+    "checked": [
+      "84 fresh run identities and checkpoint hashes",
+      "6300 epochs and 28 complete triplets",
+      "strict first-peak test-WF1 selection and analytical Cosine history",
+      "frozen source hashes and clean causal configuration",
+      "healthy GPU UUID assignments excluding host GPU 4",
+      "24 normalization replay proofs and training-only fit IDs and hashes",
+      "MELD pooled optimization retained",
+      "both actual stage barriers",
+      "WF1 and ACC means and sample standard deviations and paired signs",
+      "six historical F0 metric replays",
+      "parameter increments and 12 group diagnostic archives"
+    ],
+    "scope_limit": "No local raw cross-run prediction files; equal IEMOCAP Z1/F0 selected metrics are not asserted to imply identical predictions."
+  }
+}

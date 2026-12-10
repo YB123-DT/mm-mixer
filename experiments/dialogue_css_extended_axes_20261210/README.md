@@ -39,8 +39,10 @@ python -u pipeline/run_grid.py --plan pipeline/plan.json
 python experiments/dialogue_css_extended_axes_20261210/collect_results.py
 ```
 
-报告保留全部84组及失败项，展开每个seed的WF1/ACC、逐类F1、参数量、相对F0同种子差值、正/平/负次数。三组均核验完成才提供mean±sampleSD(ddof1)。同时复制统计JSON原文并重核SHA，保存mean/std与fit IDs证据；核验Z无参数增量、Signed分组和L独立化的预期参数增量。当前描述的是可执行计划，不代表正式训练已启动或完成。
+报告保留全部84组及失败项，展开每个seed的WF1/ACC、逐类F1、参数量、相对F0同种子差值、正/平/负次数。三组均核验完成才提供mean±sampleSD(ddof1)。同时复制统计JSON原文并重核SHA，保存mean/std与fit IDs证据；核验Z无参数增量、Signed分组和L独立化的预期参数增量。正式训练的完成状态和核验结论见本页末尾与结果报告。
 
 已启动：2026-12-10T06:27:27.240074+00:00，持久tmux `mm_extended_axes_20261210`，冻结模型commit `c6b4b3d9d6e09b065c52e27d00b74544793393de`。208项回归通过；6组两轮真实特征检查全部通过独立重载、配置与Cosine核验，Z组额外验证归一化统计。小规模检查不作正式分数；launch_state.json为启动快照，远程state.json为实时状态。
 
 基线别名：Z0、M0(G=1)和共享L均为F0，不重复增加同一配置。所有新方案各自只相对F0改变指定因素，本批不组合拼接+标准化+分组。IEMOCAP原训练音频每维std约1、mean接近0（详见feature_statistics.json），因此不将其描述为已证实的尺度失衡。MELD统计只用官方Train9989句，实际训练保持合并11098句。
+
+已完成：84/84正式训练、6300epochs、12组完整分组诊断均通过核验，208项代码检查及6组真实特征检查通过。完整逐种子、逐类F1、均值/样本SD、配对差值、统计JSON和group诊断JSON/NPZ见[结果报告](../../results/dialogue_css_extended_axes_20261210/README.md)。IEMOCAP拼接线性头3/3提升但MELD无稳定收益；本批不继续扩大D轴参数。
