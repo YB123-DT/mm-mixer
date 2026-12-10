@@ -1,0 +1,998 @@
+{
+  "cohort": "long_prefix",
+  "pooling": "For each seed and head, pool two blocks and three modalities; history ratios are ratio-of-sums; decay means average six block-modality scalars for each relation. Then average three seeds, sample SD.",
+  "heads": [
+    {
+      "dataset": "iemocap",
+      "head": 0,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 15.923161384902485,
+          "history_recent2_fraction": 0.10549080030309506,
+          "history_far4_fraction": 0.8436941088610359,
+          "intra_decay_mean": 0.004985646965603034,
+          "inter_decay_mean": 0.005016934592276812,
+          "intra_decay_min": 0.0049123335629701614,
+          "intra_decay_max": 0.005050141364336014,
+          "inter_decay_min": 0.004925595596432686,
+          "inter_decay_max": 0.005105574149638414
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 15.847190055887944,
+          "history_recent2_fraction": 0.10624478629622464,
+          "history_far4_fraction": 0.8429582038270409,
+          "intra_decay_mean": 0.004975899045045177,
+          "inter_decay_mean": 0.005004026849443714,
+          "intra_decay_min": 0.004917357582598925,
+          "intra_decay_max": 0.005012324545532465,
+          "inter_decay_min": 0.0049373684450984,
+          "inter_decay_max": 0.005077296867966652
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 15.98507103029539,
+          "history_recent2_fraction": 0.1036721869343514,
+          "history_far4_fraction": 0.8465774800665405,
+          "intra_decay_mean": 0.004989997949451208,
+          "inter_decay_mean": 0.005019068795566757,
+          "intra_decay_min": 0.004941012244671583,
+          "intra_decay_max": 0.005064697470515966,
+          "inter_decay_min": 0.0049514444544911385,
+          "inter_decay_max": 0.0050836182199418545
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 15.918474157028607,
+        "sample_sd": 0.06905988962301463
+      },
+      "history_recent2_fraction": {
+        "mean": 0.1051359245112237,
+        "sample_sd": 0.001322505005631316
+      },
+      "history_far4_fraction": {
+        "mean": 0.8444099309182058,
+        "sample_sd": 0.0019128750710905981
+      },
+      "intra_decay_mean": {
+        "mean": 0.0049838479866998065,
+        "sample_sd": 7.219558170919535e-06
+      },
+      "inter_decay_mean": {
+        "mean": 0.005013343412429094,
+        "sample_sd": 8.138640262115106e-06
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "head": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 15.427067409066105,
+          "history_recent2_fraction": 0.10954926004117548,
+          "history_far4_fraction": 0.8382962749257251,
+          "intra_decay_mean": 0.00965028659751018,
+          "inter_decay_mean": 0.009695524349808693,
+          "intra_decay_min": 0.009507304057478905,
+          "intra_decay_max": 0.009832206182181835,
+          "inter_decay_min": 0.009542271494865417,
+          "inter_decay_max": 0.009859125129878521
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 15.293551797783326,
+          "history_recent2_fraction": 0.1110616754431212,
+          "history_far4_fraction": 0.8361510407052417,
+          "intra_decay_mean": 0.009631351102143526,
+          "inter_decay_mean": 0.009672851456950108,
+          "intra_decay_min": 0.009501566179096699,
+          "intra_decay_max": 0.009830293245613575,
+          "inter_decay_min": 0.009432971477508545,
+          "inter_decay_max": 0.009846614673733711
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 15.501872300820988,
+          "history_recent2_fraction": 0.1075272715647418,
+          "history_far4_fraction": 0.8416553872694639,
+          "intra_decay_mean": 0.009632345288991928,
+          "inter_decay_mean": 0.009658114518970251,
+          "intra_decay_min": 0.009545953944325447,
+          "intra_decay_max": 0.009793810546398163,
+          "inter_decay_min": 0.009519629180431366,
+          "inter_decay_max": 0.009853232651948929
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 15.407497169223474,
+        "sample_sd": 0.10553010808337926
+      },
+      "history_recent2_fraction": {
+        "mean": 0.1093794023496795,
+        "sample_sd": 0.0017733136835867754
+      },
+      "history_far4_fraction": {
+        "mean": 0.8387009009668103,
+        "sample_sd": 0.0027743917260562253
+      },
+      "intra_decay_mean": {
+        "mean": 0.009637994329548545,
+        "sample_sd": 1.0657016027146673e-05
+      },
+      "inter_decay_mean": {
+        "mean": 0.009675496775243018,
+        "sample_sd": 1.884468472788309e-05
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "head": 2,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 14.621103363348785,
+          "history_recent2_fraction": 0.11601737434525361,
+          "history_far4_fraction": 0.8292129770323975,
+          "intra_decay_mean": 0.018548205494880676,
+          "inter_decay_mean": 0.018615863906840485,
+          "intra_decay_min": 0.01839899830520153,
+          "intra_decay_max": 0.018699273467063904,
+          "inter_decay_min": 0.018353572115302086,
+          "inter_decay_max": 0.018790872767567635
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 14.295249937098205,
+          "history_recent2_fraction": 0.11903884369789476,
+          "history_far4_fraction": 0.8244118872159294,
+          "intra_decay_mean": 0.01861023126790921,
+          "inter_decay_mean": 0.018711495213210583,
+          "intra_decay_min": 0.018429245799779892,
+          "intra_decay_max": 0.018820863217115402,
+          "inter_decay_min": 0.018401136621832848,
+          "inter_decay_max": 0.019052034243941307
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 14.51182312700623,
+          "history_recent2_fraction": 0.1160022352885674,
+          "history_far4_fraction": 0.8294125658303622,
+          "intra_decay_mean": 0.018630140150586765,
+          "inter_decay_mean": 0.018656206627686817,
+          "intra_decay_min": 0.018436169251799583,
+          "intra_decay_max": 0.018921779468655586,
+          "inter_decay_min": 0.01839044690132141,
+          "inter_decay_max": 0.019031617790460587
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 14.476058809151073,
+        "sample_sd": 0.165844591933364
+      },
+      "history_recent2_fraction": {
+        "mean": 0.11701948444390525,
+        "sample_sd": 0.0017488327951133923
+      },
+      "history_far4_fraction": {
+        "mean": 0.827679143359563,
+        "sample_sd": 0.0028312860952492895
+      },
+      "intra_decay_mean": {
+        "mean": 0.018596192304458883,
+        "sample_sd": 4.273337480808799e-05
+      },
+      "inter_decay_mean": {
+        "mean": 0.018661188582579296,
+        "sample_sd": 4.8009911429057105e-05
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "head": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 12.620043509495488,
+          "history_recent2_fraction": 0.1358222803084138,
+          "history_far4_fraction": 0.8013315541102337,
+          "intra_decay_mean": 0.03590458010633787,
+          "inter_decay_mean": 0.035975899547338486,
+          "intra_decay_min": 0.035484638065099716,
+          "intra_decay_max": 0.036473747342824936,
+          "inter_decay_min": 0.03555792197585106,
+          "inter_decay_max": 0.03672609105706215
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 12.589447850915244,
+          "history_recent2_fraction": 0.13785244156071036,
+          "history_far4_fraction": 0.7986699853824036,
+          "intra_decay_mean": 0.0360322700192531,
+          "inter_decay_mean": 0.03617513676484426,
+          "intra_decay_min": 0.035790808498859406,
+          "intra_decay_max": 0.03636721521615982,
+          "inter_decay_min": 0.03535020351409912,
+          "inter_decay_max": 0.03675846382975578
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 12.730203983066511,
+          "history_recent2_fraction": 0.13478477482878376,
+          "history_far4_fraction": 0.8037935972557533,
+          "intra_decay_mean": 0.03606997864941756,
+          "inter_decay_mean": 0.03615458061297735,
+          "intra_decay_min": 0.03571390360593796,
+          "intra_decay_max": 0.036561716347932816,
+          "inter_decay_min": 0.035583823919296265,
+          "inter_decay_max": 0.03664137050509453
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 12.646565114492414,
+        "sample_sd": 0.0740312017547736
+      },
+      "history_recent2_fraction": {
+        "mean": 0.13615316556596932,
+        "sample_sd": 0.0015603712970934135
+      },
+      "history_far4_fraction": {
+        "mean": 0.8012650455827969,
+        "sample_sd": 0.0025624533547654524
+      },
+      "intra_decay_mean": {
+        "mean": 0.03600227625833617,
+        "sample_sd": 8.668269021942699e-05
+      },
+      "inter_decay_mean": {
+        "mean": 0.0361018723083867,
+        "sample_sd": 0.00010957869884004115
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "head": 4,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 10.110315818710683,
+          "history_recent2_fraction": 0.1725574119227784,
+          "history_far4_fraction": 0.7513408863900753,
+          "intra_decay_mean": 0.06949507817626,
+          "inter_decay_mean": 0.06968802710374196,
+          "intra_decay_min": 0.0691218376159668,
+          "intra_decay_max": 0.06984198838472366,
+          "inter_decay_min": 0.06920266151428223,
+          "inter_decay_max": 0.07057413458824158
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 9.891623051214811,
+          "history_recent2_fraction": 0.17647899415077478,
+          "history_far4_fraction": 0.7455317793473842,
+          "intra_decay_mean": 0.06979886814951897,
+          "inter_decay_mean": 0.06993319715062778,
+          "intra_decay_min": 0.06905584037303925,
+          "intra_decay_max": 0.07049301266670227,
+          "inter_decay_min": 0.06904816627502441,
+          "inter_decay_max": 0.07084255665540695
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 10.017208105035547,
+          "history_recent2_fraction": 0.1718823046888962,
+          "history_far4_fraction": 0.752299854776644,
+          "intra_decay_mean": 0.06961572046081226,
+          "inter_decay_mean": 0.06977642700076103,
+          "intra_decay_min": 0.06902391463518143,
+          "intra_decay_max": 0.0701047033071518,
+          "inter_decay_min": 0.06909270584583282,
+          "inter_decay_max": 0.07070397585630417
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 10.006382324987014,
+        "sample_sd": 0.10974757297542075
+      },
+      "history_recent2_fraction": {
+        "mean": 0.1736395702541498,
+        "sample_sd": 0.002482073426160834
+      },
+      "history_far4_fraction": {
+        "mean": 0.7497241735047012,
+        "sample_sd": 0.0036622440756097128
+      },
+      "intra_decay_mean": {
+        "mean": 0.0696365555955304,
+        "sample_sd": 0.00015296295006377969
+      },
+      "inter_decay_mean": {
+        "mean": 0.0697992170850436,
+        "sample_sd": 0.0001241637182461247
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "head": 5,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 6.9210455645831015,
+          "history_recent2_fraction": 0.2522087695961295,
+          "history_far4_fraction": 0.6453638807288706,
+          "intra_decay_mean": 0.13398451606432596,
+          "inter_decay_mean": 0.13527607172727585,
+          "intra_decay_min": 0.1336079239845276,
+          "intra_decay_max": 0.13481397926807404,
+          "inter_decay_min": 0.13446612656116486,
+          "inter_decay_max": 0.13668839633464813
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 6.916961911598714,
+          "history_recent2_fraction": 0.2507792044906807,
+          "history_far4_fraction": 0.6469392246927811,
+          "intra_decay_mean": 0.13424735019604364,
+          "inter_decay_mean": 0.13533149907986322,
+          "intra_decay_min": 0.133612722158432,
+          "intra_decay_max": 0.13545899093151093,
+          "inter_decay_min": 0.13434672355651855,
+          "inter_decay_max": 0.1369638442993164
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 6.947215237743675,
+          "history_recent2_fraction": 0.24994905086574387,
+          "history_far4_fraction": 0.6493050810674349,
+          "intra_decay_mean": 0.133974127471447,
+          "inter_decay_mean": 0.1350382516781489,
+          "intra_decay_min": 0.13278430700302124,
+          "intra_decay_max": 0.1346973180770874,
+          "inter_decay_min": 0.13295701146125793,
+          "inter_decay_max": 0.13725364208221436
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 6.928407571308497,
+        "sample_sd": 0.01641539804503446
+      },
+      "history_recent2_fraction": {
+        "mean": 0.250979008317518,
+        "sample_sd": 0.001143032528858218
+      },
+      "history_far4_fraction": {
+        "mean": 0.6472027288296955,
+        "sample_sd": 0.00198376935398323
+      },
+      "intra_decay_mean": {
+        "mean": 0.1340686645772722,
+        "sample_sd": 0.00015483343786889704
+      },
+      "inter_decay_mean": {
+        "mean": 0.13521527416176266,
+        "sample_sd": 0.00015579078160243926
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "head": 6,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 4.412766097288895,
+          "history_recent2_fraction": 0.38818192753040426,
+          "history_far4_fraction": 0.4779219266604262,
+          "intra_decay_mean": 0.2582291215658188,
+          "inter_decay_mean": 0.26102571189403534,
+          "intra_decay_min": 0.25581976771354675,
+          "intra_decay_max": 0.2599397897720337,
+          "inter_decay_min": 0.25979816913604736,
+          "inter_decay_max": 0.2636892795562744
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 4.450604517295541,
+          "history_recent2_fraction": 0.382529934213245,
+          "history_far4_fraction": 0.48362842043724624,
+          "intra_decay_mean": 0.25814129908879596,
+          "inter_decay_mean": 0.26171037554740906,
+          "intra_decay_min": 0.2572173476219177,
+          "intra_decay_max": 0.2594485878944397,
+          "inter_decay_min": 0.2595847249031067,
+          "inter_decay_max": 0.26384153962135315
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 4.452931350635854,
+          "history_recent2_fraction": 0.3837179949179852,
+          "history_far4_fraction": 0.4839924830688361,
+          "intra_decay_mean": 0.25861378014087677,
+          "inter_decay_mean": 0.26142558455467224,
+          "intra_decay_min": 0.2576204836368561,
+          "intra_decay_max": 0.26214635372161865,
+          "inter_decay_min": 0.25986337661743164,
+          "inter_decay_max": 0.263340026140213
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 4.438767321740096,
+        "sample_sd": 0.022547755832227106
+      },
+      "history_recent2_fraction": {
+        "mean": 0.3848099522205448,
+        "sample_sd": 0.00298002268066255
+      },
+      "history_far4_fraction": {
+        "mean": 0.48184761005550286,
+        "sample_sd": 0.003404611283056456
+      },
+      "intra_decay_mean": {
+        "mean": 0.2583280669318305,
+        "sample_sd": 0.00025130106493057643
+      },
+      "inter_decay_mean": {
+        "mean": 0.26138722399870556,
+        "sample_sd": 0.0003439400074915933
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "head": 7,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 2.808334648191265,
+          "history_recent2_fraction": 0.5791449291014746,
+          "history_far4_fraction": 0.27074947371955077,
+          "intra_decay_mean": 0.4959006408850352,
+          "inter_decay_mean": 0.504225899775823,
+          "intra_decay_min": 0.4925471544265747,
+          "intra_decay_max": 0.5051405429840088,
+          "inter_decay_min": 0.5019854307174683,
+          "inter_decay_max": 0.5060759782791138
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 2.8279192460334137,
+          "history_recent2_fraction": 0.5757220311379434,
+          "history_far4_fraction": 0.27419470277055175,
+          "intra_decay_mean": 0.4943018704652786,
+          "inter_decay_mean": 0.503816748658816,
+          "intra_decay_min": 0.4912005364894867,
+          "intra_decay_max": 0.4976988434791565,
+          "inter_decay_min": 0.49992331862449646,
+          "inter_decay_max": 0.5086424946784973
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 2.83942933854213,
+          "history_recent2_fraction": 0.5750483239180788,
+          "history_far4_fraction": 0.27557430682894174,
+          "intra_decay_mean": 0.4939371943473816,
+          "inter_decay_mean": 0.5026590526103973,
+          "intra_decay_min": 0.4915471374988556,
+          "intra_decay_max": 0.49805086851119995,
+          "inter_decay_min": 0.5012232065200806,
+          "inter_decay_max": 0.5048189759254456
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 2.825227744255603,
+        "sample_sd": 0.01572110296286528
+      },
+      "history_recent2_fraction": {
+        "mean": 0.576638428052499,
+        "sample_sd": 0.0021966749841320606
+      },
+      "history_far4_fraction": {
+        "mean": 0.27350616110634807,
+        "sample_sd": 0.0024850192858159254
+      },
+      "intra_decay_mean": {
+        "mean": 0.49471323523256516,
+        "sample_sd": 0.001044364067449431
+      },
+      "inter_decay_mean": {
+        "mean": 0.5035672336816788,
+        "sample_sd": 0.000812678166811709
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 0,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 4.969557863148985,
+          "history_recent2_fraction": 0.2818698478301127,
+          "history_far4_fraction": 0.5850645760596846,
+          "intra_decay_mean": 0.005014414976661404,
+          "inter_decay_mean": 0.00501009061311682,
+          "intra_decay_min": 0.0049610016867518425,
+          "intra_decay_max": 0.005065658129751682,
+          "inter_decay_min": 0.00492682121694088,
+          "inter_decay_max": 0.005128985270857811
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 4.989301252409831,
+          "history_recent2_fraction": 0.2824082606321859,
+          "history_far4_fraction": 0.5883673122974267,
+          "intra_decay_mean": 0.005010402295738459,
+          "inter_decay_mean": 0.005001666645208995,
+          "intra_decay_min": 0.004969068802893162,
+          "intra_decay_max": 0.005059597548097372,
+          "inter_decay_min": 0.004966320935636759,
+          "inter_decay_max": 0.005030251108109951
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 5.009628853260144,
+          "history_recent2_fraction": 0.27723603150732,
+          "history_far4_fraction": 0.5903720877409533,
+          "intra_decay_mean": 0.005009296427791317,
+          "inter_decay_mean": 0.005009691929444671,
+          "intra_decay_min": 0.0049932305701076984,
+          "intra_decay_max": 0.005026993341743946,
+          "inter_decay_min": 0.004993055015802383,
+          "inter_decay_max": 0.005029935389757156
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 4.98949598960632,
+        "sample_sd": 0.02003620483160201
+      },
+      "history_recent2_fraction": {
+        "mean": 0.2805047133232062,
+        "sample_sd": 0.0028435334878435738
+      },
+      "history_far4_fraction": {
+        "mean": 0.5879346586993549,
+        "sample_sd": 0.0026800768484586636
+      },
+      "intra_decay_mean": {
+        "mean": 0.00501137123339706,
+        "sample_sd": 2.693328010762518e-06
+      },
+      "inter_decay_mean": {
+        "mean": 0.005007149729256828,
+        "sample_sd": 4.752672424469913e-06
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 4.911196712728281,
+          "history_recent2_fraction": 0.28789231578962404,
+          "history_far4_fraction": 0.5773046528778787,
+          "intra_decay_mean": 0.009775614055494467,
+          "inter_decay_mean": 0.009716946010788282,
+          "intra_decay_min": 0.009676976129412651,
+          "intra_decay_max": 0.009834049269557,
+          "inter_decay_min": 0.009607362560927868,
+          "inter_decay_max": 0.00988306850194931
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 4.942187629428706,
+          "history_recent2_fraction": 0.28664250242011347,
+          "history_far4_fraction": 0.583270509450781,
+          "intra_decay_mean": 0.009705019649118185,
+          "inter_decay_mean": 0.009685342976202568,
+          "intra_decay_min": 0.009646875783801079,
+          "intra_decay_max": 0.009765585884451866,
+          "inter_decay_min": 0.009612132795155048,
+          "inter_decay_max": 0.009741343557834625
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 4.947510588156381,
+          "history_recent2_fraction": 0.28267380560396915,
+          "history_far4_fraction": 0.5833391687785909,
+          "intra_decay_mean": 0.00967244803905487,
+          "inter_decay_mean": 0.00966702246417602,
+          "intra_decay_min": 0.009606203995645046,
+          "intra_decay_max": 0.009701855480670929,
+          "inter_decay_min": 0.009629449807107449,
+          "inter_decay_max": 0.009680957533419132
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 4.933631643437789,
+        "sample_sd": 0.019610661879688233
+      },
+      "history_recent2_fraction": {
+        "mean": 0.2857362079379022,
+        "sample_sd": 0.002724745750673055
+      },
+      "history_far4_fraction": {
+        "mean": 0.5813047770357502,
+        "sample_sd": 0.003464379235103202
+      },
+      "intra_decay_mean": {
+        "mean": 0.00971769391455584,
+        "sample_sd": 5.273788477263643e-05
+      },
+      "inter_decay_mean": {
+        "mean": 0.00968977048372229,
+        "sample_sd": 2.5254548970721856e-05
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 2,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 4.884681818840831,
+          "history_recent2_fraction": 0.2893069502478235,
+          "history_far4_fraction": 0.5756531697958338,
+          "intra_decay_mean": 0.01872434311856826,
+          "inter_decay_mean": 0.01871535989145438,
+          "intra_decay_min": 0.018581107258796692,
+          "intra_decay_max": 0.018871424719691277,
+          "inter_decay_min": 0.018517030403017998,
+          "inter_decay_max": 0.018961025401949883
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 4.896143584317397,
+          "history_recent2_fraction": 0.2901747361501933,
+          "history_far4_fraction": 0.5792778628242645,
+          "intra_decay_mean": 0.018700618607302506,
+          "inter_decay_mean": 0.018681422496835392,
+          "intra_decay_min": 0.01855156011879444,
+          "intra_decay_max": 0.01877926103770733,
+          "inter_decay_min": 0.018572261556982994,
+          "inter_decay_max": 0.018847988918423653
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 4.844108807393862,
+          "history_recent2_fraction": 0.292982052515104,
+          "history_far4_fraction": 0.5708921119903279,
+          "intra_decay_mean": 0.018652727516988914,
+          "inter_decay_mean": 0.01870047797759374,
+          "intra_decay_min": 0.018582770600914955,
+          "intra_decay_max": 0.018755614757537842,
+          "inter_decay_min": 0.018628878518939018,
+          "inter_decay_max": 0.018760215491056442
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 4.87497807018403,
+        "sample_sd": 0.027340931876332828
+      },
+      "history_recent2_fraction": {
+        "mean": 0.2908212463043736,
+        "sample_sd": 0.0019209569759201482
+      },
+      "history_far4_fraction": {
+        "mean": 0.5752743815368088,
+        "sample_sd": 0.004205688370659292
+      },
+      "intra_decay_mean": {
+        "mean": 0.018692563080953226,
+        "sample_sd": 3.6481052972273817e-05
+      },
+      "inter_decay_mean": {
+        "mean": 0.018699086788627837,
+        "sample_sd": 1.7011415092089336e-05
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 4.773816689239764,
+          "history_recent2_fraction": 0.2996513179284128,
+          "history_far4_fraction": 0.5629332673395958,
+          "intra_decay_mean": 0.036153681576251984,
+          "inter_decay_mean": 0.036222999915480614,
+          "intra_decay_min": 0.03565535694360733,
+          "intra_decay_max": 0.03672854229807854,
+          "inter_decay_min": 0.035734981298446655,
+          "inter_decay_max": 0.036820825189352036
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 4.7784837733545595,
+          "history_recent2_fraction": 0.301267469833545,
+          "history_far4_fraction": 0.5655414681843998,
+          "intra_decay_mean": 0.03605740269025167,
+          "inter_decay_mean": 0.03619917295873165,
+          "intra_decay_min": 0.035827115178108215,
+          "intra_decay_max": 0.03652594983577728,
+          "inter_decay_min": 0.035774312913417816,
+          "inter_decay_max": 0.03666799142956734
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 4.758389213872446,
+          "history_recent2_fraction": 0.2996399823972161,
+          "history_far4_fraction": 0.5625741717327394,
+          "intra_decay_mean": 0.03601239249110222,
+          "inter_decay_mean": 0.03599381633102894,
+          "intra_decay_min": 0.03585398942232132,
+          "intra_decay_max": 0.036250658333301544,
+          "inter_decay_min": 0.035899486392736435,
+          "inter_decay_max": 0.036090392619371414
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 4.77022989215559,
+        "sample_sd": 0.010516494909775204
+      },
+      "history_recent2_fraction": {
+        "mean": 0.30018625671972465,
+        "sample_sd": 0.0009363751767799747
+      },
+      "history_far4_fraction": {
+        "mean": 0.5636829690855784,
+        "sample_sd": 0.0016194911512434984
+      },
+      "intra_decay_mean": {
+        "mean": 0.03607449225253529,
+        "sample_sd": 7.21781909575094e-05
+      },
+      "inter_decay_mean": {
+        "mean": 0.036138663068413734,
+        "sample_sd": 0.00012600541244424507
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 4,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 4.537599430742212,
+          "history_recent2_fraction": 0.32101041593274393,
+          "history_far4_fraction": 0.5374917602548253,
+          "intra_decay_mean": 0.06957066059112549,
+          "inter_decay_mean": 0.06993968163927396,
+          "intra_decay_min": 0.06939174979925156,
+          "intra_decay_max": 0.06971502304077148,
+          "inter_decay_min": 0.069240041077137,
+          "inter_decay_max": 0.07045060396194458
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 4.528340281396988,
+          "history_recent2_fraction": 0.32546801775855017,
+          "history_far4_fraction": 0.536984189667726,
+          "intra_decay_mean": 0.06975260997811954,
+          "inter_decay_mean": 0.06976724043488503,
+          "intra_decay_min": 0.06919027864933014,
+          "intra_decay_max": 0.07016398757696152,
+          "inter_decay_min": 0.0692543014883995,
+          "inter_decay_max": 0.07026879489421844
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 4.506714209929957,
+          "history_recent2_fraction": 0.32418268334954964,
+          "history_far4_fraction": 0.5335567167867413,
+          "intra_decay_mean": 0.06965483352541924,
+          "inter_decay_mean": 0.06954489399989446,
+          "intra_decay_min": 0.0692930594086647,
+          "intra_decay_max": 0.06999750435352325,
+          "inter_decay_min": 0.06923354417085648,
+          "inter_decay_max": 0.0698351338505745
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 4.524217974023053,
+        "sample_sd": 0.015849898413533965
+      },
+      "history_recent2_fraction": {
+        "mean": 0.32355370568028125,
+        "sample_sd": 0.002294398219727015
+      },
+      "history_far4_fraction": {
+        "mean": 0.5360108889030976,
+        "sample_sd": 0.002140473676022966
+      },
+      "intra_decay_mean": {
+        "mean": 0.06965936803155476,
+        "sample_sd": 9.105941009196856e-05
+      },
+      "inter_decay_mean": {
+        "mean": 0.06975060535801782,
+        "sample_sd": 0.00019791883282925188
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 5,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 4.1140162235312445,
+          "history_recent2_fraction": 0.36562766771933086,
+          "history_far4_fraction": 0.48505278951069764,
+          "intra_decay_mean": 0.1347403277953466,
+          "inter_decay_mean": 0.13428078095118204,
+          "intra_decay_min": 0.1341864913702011,
+          "intra_decay_max": 0.1358327716588974,
+          "inter_decay_min": 0.132884681224823,
+          "inter_decay_max": 0.1359688639640808
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 4.139282090875559,
+          "history_recent2_fraction": 0.3655707453038051,
+          "history_far4_fraction": 0.48966907314129476,
+          "intra_decay_mean": 0.13429861515760422,
+          "inter_decay_mean": 0.13483343770106634,
+          "intra_decay_min": 0.1339641958475113,
+          "intra_decay_max": 0.13469038903713226,
+          "inter_decay_min": 0.13417138159275055,
+          "inter_decay_max": 0.1357320100069046
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 4.088060696750607,
+          "history_recent2_fraction": 0.36715713973395503,
+          "history_far4_fraction": 0.48277805591263057,
+          "intra_decay_mean": 0.13422055542469025,
+          "inter_decay_mean": 0.13435461620489755,
+          "intra_decay_min": 0.13394564390182495,
+          "intra_decay_max": 0.13455478847026825,
+          "inter_decay_min": 0.1339338719844818,
+          "inter_decay_max": 0.13465239107608795
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 4.1137863370524705,
+        "sample_sd": 0.02561147086503944
+      },
+      "history_recent2_fraction": {
+        "mean": 0.366118517585697,
+        "sample_sd": 0.0008999233386719152
+      },
+      "history_far4_fraction": {
+        "mean": 0.48583330618820764,
+        "sample_sd": 0.0035111870249732013
+      },
+      "intra_decay_mean": {
+        "mean": 0.13441983279254702,
+        "sample_sd": 0.0002802875587504241
+      },
+      "inter_decay_mean": {
+        "mean": 0.13448961161904865,
+        "sample_sd": 0.00030004198402813515
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 6,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 3.4802743970010006,
+          "history_recent2_fraction": 0.4455407212819559,
+          "history_far4_fraction": 0.3951905803398163,
+          "intra_decay_mean": 0.2602905680735906,
+          "inter_decay_mean": 0.26144951581954956,
+          "intra_decay_min": 0.25908154249191284,
+          "intra_decay_max": 0.2626468539237976,
+          "inter_decay_min": 0.25868576765060425,
+          "inter_decay_max": 0.2657226324081421
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 3.4870440050448317,
+          "history_recent2_fraction": 0.44736809795484345,
+          "history_far4_fraction": 0.3979773095087949,
+          "intra_decay_mean": 0.25905949870745343,
+          "inter_decay_mean": 0.2595825543006261,
+          "intra_decay_min": 0.25765877962112427,
+          "intra_decay_max": 0.26092246174812317,
+          "inter_decay_min": 0.257891446352005,
+          "inter_decay_max": 0.2635830044746399
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 3.422532440463673,
+          "history_recent2_fraction": 0.45233646210543843,
+          "history_far4_fraction": 0.38783812968313647,
+          "intra_decay_mean": 0.25906379024187726,
+          "inter_decay_mean": 0.2587604224681854,
+          "intra_decay_min": 0.25839513540267944,
+          "intra_decay_max": 0.25965139269828796,
+          "inter_decay_min": 0.25799885392189026,
+          "inter_decay_max": 0.25999265909194946
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 3.463283614169835,
+        "sample_sd": 0.035453497952799014
+      },
+      "history_recent2_fraction": {
+        "mean": 0.4484150937807459,
+        "sample_sd": 0.0035167703265325326
+      },
+      "history_far4_fraction": {
+        "mean": 0.39366867317724924,
+        "sample_sd": 0.005238119218084336
+      },
+      "intra_decay_mean": {
+        "mean": 0.2594712856743071,
+        "sample_sd": 0.0007095226153187171
+      },
+      "inter_decay_mean": {
+        "mean": 0.259930830862787,
+        "sample_sd": 0.0013779616053797275
+      }
+    },
+    {
+      "dataset": "meld",
+      "head": 7,
+      "per_seed": [
+        {
+          "seed": 0,
+          "history_weighted_mean_lag": 2.7601418550722623,
+          "history_recent2_fraction": 0.5703793371108266,
+          "history_far4_fraction": 0.27135967392508004,
+          "intra_decay_mean": 0.49804192781448364,
+          "inter_decay_mean": 0.502379889289538,
+          "intra_decay_min": 0.49332714080810547,
+          "intra_decay_max": 0.5046015977859497,
+          "inter_decay_min": 0.4964365065097809,
+          "inter_decay_max": 0.5106787085533142
+        },
+        {
+          "seed": 1,
+          "history_weighted_mean_lag": 2.742221132789273,
+          "history_recent2_fraction": 0.5780248051706643,
+          "history_far4_fraction": 0.268254785774205,
+          "intra_decay_mean": 0.49936747550964355,
+          "inter_decay_mean": 0.5006753951311111,
+          "intra_decay_min": 0.4957657754421234,
+          "intra_decay_max": 0.5039632320404053,
+          "inter_decay_min": 0.4979580342769623,
+          "inter_decay_max": 0.5047228336334229
+        },
+        {
+          "seed": 42,
+          "history_weighted_mean_lag": 2.6322984611119877,
+          "history_recent2_fraction": 0.5945567168187107,
+          "history_far4_fraction": 0.2485230841118149,
+          "intra_decay_mean": 0.5002783934275309,
+          "inter_decay_mean": 0.49959154427051544,
+          "intra_decay_min": 0.4992562532424927,
+          "intra_decay_max": 0.5013835430145264,
+          "inter_decay_min": 0.49837353825569153,
+          "inter_decay_max": 0.5014739036560059
+        }
+      ],
+      "history_weighted_mean_lag": {
+        "mean": 2.711553816324508,
+        "sample_sd": 0.06921955337318383
+      },
+      "history_recent2_fraction": {
+        "mean": 0.5809869530334005,
+        "sample_sd": 0.012357878553996893
+      },
+      "history_far4_fraction": {
+        "mean": 0.2627125146037,
+        "sample_sd": 0.012386082345535633
+      },
+      "intra_decay_mean": {
+        "mean": 0.49922926558388603,
+        "sample_sd": 0.0011246204236404044
+      },
+      "inter_decay_mean": {
+        "mean": 0.5008822762303882,
+        "sample_sd": 0.0014056375166470127
+      }
+    }
+  ]
+}

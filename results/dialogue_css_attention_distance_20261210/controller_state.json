@@ -1,0 +1,190 @@
+{
+  "state": "completed",
+  "jobs": [
+    {
+      "id": "iemocap_F1_linear_seed0",
+      "dataset": "iemocap",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_F1_linear_seed0",
+      "state": "completed",
+      "pid": 688162,
+      "started_at": "2026-12-10T11:18:50.439066+00:00",
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/pipeline/attention_distance.py",
+        "worker",
+        "--job-id",
+        "iemocap_F1_linear_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/runs/iemocap_F1_linear_seed0"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T11:18:59.460853+00:00"
+    },
+    {
+      "id": "iemocap_F1_linear_seed1",
+      "dataset": "iemocap",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_F1_linear_seed1",
+      "state": "completed",
+      "pid": 688163,
+      "started_at": "2026-12-10T11:18:50.440035+00:00",
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/pipeline/attention_distance.py",
+        "worker",
+        "--job-id",
+        "iemocap_F1_linear_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/runs/iemocap_F1_linear_seed1"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T11:18:59.460970+00:00"
+    },
+    {
+      "id": "iemocap_F1_linear_seed42",
+      "dataset": "iemocap",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_F1_linear_seed42",
+      "state": "completed",
+      "pid": 688457,
+      "started_at": "2026-12-10T11:18:59.463234+00:00",
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/pipeline/attention_distance.py",
+        "worker",
+        "--job-id",
+        "iemocap_F1_linear_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/runs/iemocap_F1_linear_seed42"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T11:19:08.489779+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed0",
+      "dataset": "meld",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed0",
+      "state": "completed",
+      "pid": 688458,
+      "started_at": "2026-12-10T11:18:59.464913+00:00",
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/pipeline/attention_distance.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/runs/meld_F1_linear_seed0"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T11:19:11.499623+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed1",
+      "dataset": "meld",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed1",
+      "state": "completed",
+      "pid": 688696,
+      "started_at": "2026-12-10T11:19:08.491138+00:00",
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/pipeline/attention_distance.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/runs/meld_F1_linear_seed1"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T11:19:20.533822+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed42",
+      "dataset": "meld",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed42",
+      "state": "completed",
+      "pid": 688810,
+      "started_at": "2026-12-10T11:19:11.501346+00:00",
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/pipeline/attention_distance.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/runs/meld_F1_linear_seed42"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T11:19:23.543486+00:00"
+    }
+  ],
+  "workers": 2,
+  "controller_pid": 688157,
+  "started_at": "2026-12-10T11:18:50.437684+00:00",
+  "command": [
+    "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_AttentionDistance_20261210/pipeline/attention_distance.py",
+    "controller",
+    "--workers",
+    "2"
+  ],
+  "script_sha256": "a8b283df5d64c60834789067e8c0872656eef96ccd51397e3fde4a345e81cb1a",
+  "finished_at": "2026-12-10T11:19:23.543566+00:00"
+}

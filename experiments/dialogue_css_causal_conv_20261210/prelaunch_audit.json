@@ -1,0 +1,11 @@
+{
+  "state": "passed",
+  "auditor": "extended_verify",
+  "source_commit": "4fa7607858c9fc267891df2f9e57e6d11ae298b5",
+  "code_regressions_passed": 312,
+  "real_feature_probes_verified": 2,
+  "cuda_zero_init_checks": 4,
+  "attention_checkpoint_replays_verified": 6,
+  "attention_masks_uniform_and_aggregates_recomputed": true,
+  "main_worktree_unchanged": true
+}

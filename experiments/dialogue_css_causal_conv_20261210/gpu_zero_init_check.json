@@ -1,0 +1,56 @@
+{
+  "state": "verified",
+  "host_gpu_index": 2,
+  "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "source_commit": "4fa7607858c9fc267891df2f9e57e6d11ae298b5",
+  "checks": [
+    {
+      "dataset": "iemocap",
+      "training": false,
+      "max_absolute_deltas": {
+        "logits": 0.0,
+        "hidden": 0.0,
+        "fused": 0.0,
+        "routes": 0.0
+      },
+      "cuda_rng_exact": true,
+      "common_initial_parameters_exact": true
+    },
+    {
+      "dataset": "iemocap",
+      "training": true,
+      "max_absolute_deltas": {
+        "logits": 0.0,
+        "hidden": 0.0,
+        "fused": 0.0,
+        "routes": 0.0
+      },
+      "cuda_rng_exact": true,
+      "common_initial_parameters_exact": true
+    },
+    {
+      "dataset": "meld",
+      "training": false,
+      "max_absolute_deltas": {
+        "logits": 0.0,
+        "hidden": 0.0,
+        "fused": 0.0,
+        "routes": 0.0
+      },
+      "cuda_rng_exact": true,
+      "common_initial_parameters_exact": true
+    },
+    {
+      "dataset": "meld",
+      "training": true,
+      "max_absolute_deltas": {
+        "logits": 0.0,
+        "hidden": 0.0,
+        "fused": 0.0,
+        "routes": 0.0
+      },
+      "cuda_rng_exact": true,
+      "common_initial_parameters_exact": true
+    }
+  ]
+}
