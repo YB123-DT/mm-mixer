@@ -1,0 +1,191 @@
+{
+  "state": "planned_not_launched",
+  "supported_by_current_cli": false,
+  "reason": "current CLI supports test selection only and couples auxiliary supervision with both entropy inputs",
+  "datasets": {
+    "iemocap": {
+      "training": {
+        "action": "train",
+        "server": "biggpu",
+        "device": "cuda:0",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "dev",
+        "seed": 2025,
+        "batch_size": 32,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": true,
+        "auxiliary_entropy": true,
+        "threads": 1,
+        "dataset": "iemocap",
+        "lr": 0.0005,
+        "epochs": 100,
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": "experiments/dialogue_css_restructure_20261210/splits/iemocap.json",
+        "dev_ids": "experiments/dialogue_css_restructure_20261210/splits/iemocap.json",
+        "test_ids": "experiments/dialogue_css_restructure_20261210/splits/iemocap.json"
+      },
+      "input_dims": {
+        "t": 1024,
+        "a": 1582,
+        "v": 342
+      },
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "checkpoint_selection": "strict_peak_dev_wf1_first_tie",
+      "test_policy": "evaluate_once_after_training_by_reloading_best_dev",
+      "split_status": "manifest_recorded; dev_training_entry_not_implemented",
+      "baseline_status": "requires_retraining_under_new_dev_protocol",
+      "split_policy": "hold_out_whole_dialogues_from_original_train_only; keep_original_test",
+      "split_manifest": "experiments/dialogue_css_restructure_20261210/splits/iemocap.json",
+      "split_manifest_sha256": "b0fb610f55cbf46b5b7ad9140e080c1508cca095960c81745ec2e1a3d9e0703d",
+      "model": {
+        "dataset": "iemocap",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "missing_threshold": 1e-06,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "speaker_decoupling": true,
+        "dynamic_modality": true,
+        "auxiliary_entropy": true,
+        "temporal_modalities": "tav"
+      }
+    },
+    "meld": {
+      "training": {
+        "action": "train",
+        "server": "biggpu",
+        "device": "cuda:0",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "dev",
+        "seed": 2025,
+        "batch_size": 32,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": true,
+        "auxiliary_entropy": true,
+        "threads": 1,
+        "dataset": "meld",
+        "lr": 0.0003,
+        "epochs": 50,
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": "experiments/dialogue_css_restructure_20261210/splits/meld.json",
+        "dev_ids": "experiments/dialogue_css_restructure_20261210/splits/meld.json",
+        "test_ids": "experiments/dialogue_css_restructure_20261210/splits/meld.json"
+      },
+      "input_dims": {
+        "t": 1024,
+        "a": 300,
+        "v": 342
+      },
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "checkpoint_selection": "strict_peak_dev_wf1_first_tie",
+      "test_policy": "evaluate_once_after_training_by_reloading_best_dev",
+      "split_status": "manifest_recorded; dev_training_entry_not_implemented",
+      "baseline_status": "requires_retraining_under_new_dev_protocol",
+      "split_policy": "restore_official_train_dev_test_from_verified_annotation_mapping; field12_is_not_dev",
+      "split_manifest": "experiments/dialogue_css_restructure_20261210/splits/meld.json",
+      "split_manifest_sha256": "441b73c1b953ab8b5dda685b67f1d7ac2338fd5f56ac15c98914741d41b58bd7",
+      "model": {
+        "dataset": "meld",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "missing_threshold": 1e-06,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "speaker_decoupling": true,
+        "dynamic_modality": true,
+        "auxiliary_entropy": true,
+        "temporal_modalities": "tav"
+      }
+    }
+  },
+  "proposed_stage1_variants": {
+    "A0": {
+      "auxiliary_supervision": false,
+      "router_entropy": "none",
+      "fusion_entropy": "none"
+    },
+    "A1": {
+      "auxiliary_supervision": true,
+      "router_entropy": "none",
+      "fusion_entropy": "none"
+    },
+    "A2": {
+      "auxiliary_supervision": true,
+      "router_entropy": "concat",
+      "fusion_entropy": "none"
+    },
+    "A3": {
+      "auxiliary_supervision": true,
+      "router_entropy": "none",
+      "fusion_entropy": "concat"
+    },
+    "A4": {
+      "auxiliary_supervision": true,
+      "router_entropy": "concat",
+      "fusion_entropy": "concat"
+    },
+    "A5": {
+      "auxiliary_supervision": true,
+      "router_entropy": "bias",
+      "fusion_entropy": "none"
+    },
+    "A6": {
+      "auxiliary_supervision": true,
+      "router_entropy": "none",
+      "fusion_entropy": "bias"
+    }
+  },
+  "bias_specification": {
+    "source_entropy": "normalized_raw_auxiliary_entropy_detached",
+    "router": "scores[target,source] - softplus(beta_router) * entropy[source]",
+    "fusion": "score[source] - softplus(beta_fusion) * entropy[source]",
+    "effective_beta_initial": 1.0,
+    "learnable": true,
+    "router_beta_sharing": "one_scalar_per_block"
+  },
+  "source_reference": "033704964fc2219f6add41f1bc5d860c3ecc9a3c"
+}
