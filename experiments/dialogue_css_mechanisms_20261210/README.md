@@ -30,6 +30,6 @@ N2为数值稳定去除消息的类别无关常数，概率/CE与原公式相同
 
 ## 当前状态
 
-实现与309项回归检查通过；12个真实特征两轮probe均重载精确核验通过；N1/N2两数据集train/eval共8项CUDA零初始化输出及RNG逐位一致。正式36组队列已在biggpu的tmux `mm_mechanisms_20261210` 启动，源代码冻结在935cc6d，PID与可见GPU见launch_state.json。正式结果尚未全部完成，probe分数不进入正式表格。
+实现与309项回归检查通过；12个真实特征两轮probe均重载精确核验通过；N1/N2两数据集train/eval共8项CUDA零初始化输出及RNG逐位一致。正式36组队列已在biggpu的tmux `mm_mechanisms_20261210` 启动，源代码冻结在935cc6d，PID与可见GPU见launch_state.json。启动记录保留为历史快照。现已36/36完成，共2700epochs；完整分数及独立复算记录见 ../../results/dialogue_css_mechanisms_20261210/README.md。probe分数不进入正式表格。
 
 用户2026-12-10要求节省token：后续默认主agent独立完成，确有必要时最多1个子agent。本轮4个已停3个，剩下1个完成退出；没有子agent继续监控。

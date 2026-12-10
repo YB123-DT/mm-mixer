@@ -1,0 +1,15 @@
+{
+  "state": "passed",
+  "formal_runs": 36,
+  "formal_epochs": 2700,
+  "unique_checkpoints": 36,
+  "source_commit": "935cc6d82e5fc1579f95f0ea3c7981c6471ffb4b",
+  "all_frozen_files_match": true,
+  "all_saved_metrics_independently_recomputed": true,
+  "all_class_f1_exact": true,
+  "all_strict_first_peak_epochs_verified": true,
+  "all_fresh_replays_verified": true,
+  "bad_gpu4_excluded": true,
+  "maximum_metric_error": 0,
+  "checked_at": 1796905455.8809917
+}
