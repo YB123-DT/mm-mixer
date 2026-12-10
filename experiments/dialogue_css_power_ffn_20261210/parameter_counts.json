@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "parameters": 2608258,
+      "classifier_weight_shape": [
+        6,
+        768
+      ],
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared"
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "T3a",
+      "parameters": 4712578,
+      "classifier_weight_shape": [
+        6,
+        768
+      ],
+      "temporal_sharing": "shared",
+      "ffn_sharing": "modality"
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "T3b",
+      "parameters": 6028422,
+      "classifier_weight_shape": [
+        6,
+        768
+      ],
+      "temporal_sharing": "full",
+      "ffn_sharing": "modality"
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "parameters": 2278271,
+      "classifier_weight_shape": [
+        7,
+        768
+      ],
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared"
+    },
+    {
+      "dataset": "meld",
+      "variant": "T3a",
+      "parameters": 4382591,
+      "classifier_weight_shape": [
+        7,
+        768
+      ],
+      "temporal_sharing": "shared",
+      "ffn_sharing": "modality"
+    },
+    {
+      "dataset": "meld",
+      "variant": "T3b",
+      "parameters": 5698435,
+      "classifier_weight_shape": [
+        7,
+        768
+      ],
+      "temporal_sharing": "full",
+      "ffn_sharing": "modality"
+    }
+  ],
+  "private_ffn_includes_pre_layernorm": true,
+  "ffn_parameter_delta": 2104320,
+  "full_temporal_parameter_delta": 1315844,
+  "initialization_verification": {
+    "shared_path_old_58ded2b": "state, RNG, outputs and gradients bitwise equal",
+    "private_branch_parameters": "deep copies with unchanged RNG and full-tensor dropout layout",
+    "private_D256_float_roundoff": {
+      "max_logit_difference": 3.58e-07,
+      "max_hidden_difference": 9.54e-07,
+      "atol": 2e-06,
+      "rtol": 1e-06
+    },
+    "code_regressions_passed": 233
+  }
+}

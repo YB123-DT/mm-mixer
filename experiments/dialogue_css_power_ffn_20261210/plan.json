@@ -1,0 +1,279 @@
+{
+  "protocol": "f1linear_audio_power_ffn_three_seed_controls",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "selection": "test",
+  "class_weight": false,
+  "separate_auxiliary_mask": true,
+  "auxiliary_context": "projection",
+  "fixed": {
+    "layers": 2,
+    "dropout": 0.5,
+    "heads": 8,
+    "ffn_ratio": 4,
+    "attention_dropout": 0.1,
+    "auxiliary_weight": 0.3,
+    "modality_dropout": 0.1,
+    "weight_decay": 0.0001,
+    "threads": 1,
+    "lr_scheduler": "cosine"
+  },
+  "minimum_free_mib": 8000,
+  "poll_seconds": 5,
+  "max_own_per_gpu": 3,
+  "max_total_processes_per_gpu": 4,
+  "datasets": {
+    "iemocap": {
+      "batch_size": 32,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+      "lr": 0.0005,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_dialogues": 120,
+      "train_utterances": 5810,
+      "test_dialogues": 31,
+      "test_utterances": 1623,
+      "train_class_counts": [
+        504,
+        839,
+        1324,
+        933,
+        742,
+        1468
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "train_ids_sha256": "75af0659d109728b9961e18348950f90a66c6c094afdd17779acfdf518affec3",
+      "test_ids_sha256": "ce38bd2e36646d3e65b72ba12c9a357620bab60a0694b9603481a3e10e4248f1",
+      "input_dims": {
+        "t": 1024,
+        "a": 1582,
+        "v": 342
+      },
+      "normalization_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/normalization/iemocap.json",
+      "normalization_fit_scope": "original_train_only",
+      "normalization_fit_ids_sha256": "7d8184acd04677ba5970c41d0e70a727d1994d62ff83350c63fe3432ec116b5a",
+      "normalization_fit_dialogues": 120,
+      "normalization_fit_utterances": 5810,
+      "normalization_original_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/normalization/iemocap.json",
+      "normalization_sha256": "39c3f0575bf552a35e98ed70c66a206ee3da0e8b86e2c860dec68d89a6b54f72",
+      "normalization_counts": {
+        "t": 5810,
+        "a": 5810,
+        "v": 5789
+      },
+      "reference_parameter_count": 2608258
+    },
+    "meld": {
+      "batch_size": 32,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+      "lr": 0.0003,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "train_dialogues": 1152,
+      "train_utterances": 11098,
+      "test_dialogues": 280,
+      "test_utterances": 2610,
+      "train_class_counts": [
+        5180,
+        1355,
+        308,
+        794,
+        1906,
+        293,
+        1262
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "train_ids_sha256": "d2fa8014878156c9cf00c60eaa1859dff88c0510167f0e12ef1d04796914694c",
+      "test_ids_sha256": "d3c8de339008e3c7d575116bee823accb15ce58b19f7f2fc4ceae77076fe7344",
+      "input_dims": {
+        "t": 1024,
+        "a": 300,
+        "v": 342
+      },
+      "normalization_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/normalization/meld.json",
+      "normalization_fit_scope": "official_train_only",
+      "normalization_fit_ids_sha256": "404a0174a02ee91a4399be8381907caecc28f518e6e2ae2d9efb6666fa7f8e20",
+      "normalization_fit_dialogues": 1038,
+      "normalization_fit_utterances": 9989,
+      "normalization_original_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/normalization/meld.json",
+      "normalization_sha256": "c024184bd28b88f4557d52999f9316d5f1f6da6a92f85756a95a3962bc4a33a2",
+      "normalization_counts": {
+        "t": 9989,
+        "a": 9988,
+        "v": 6582
+      },
+      "reference_parameter_count": 2278271
+    }
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62"
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-e4cafb17-818e-216a-b94a-7440063a9153"
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e"
+    }
+  ],
+  "launch_stagger_seconds": 5,
+  "max_external_utilization": 90,
+  "dim": 256,
+  "variants": {
+    "ZA": {
+      "stage": 0,
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "a",
+      "ffn_sharing": "shared",
+      "class_weight": false,
+      "class_weight_power": null
+    },
+    "W015": {
+      "stage": 1,
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "a",
+      "ffn_sharing": "shared",
+      "class_weight": true,
+      "class_weight_power": 0.15
+    },
+    "W025": {
+      "stage": 1,
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "a",
+      "ffn_sharing": "shared",
+      "class_weight": true,
+      "class_weight_power": 0.25
+    },
+    "T3a": {
+      "stage": 2,
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "",
+      "ffn_sharing": "modality",
+      "class_weight": false,
+      "class_weight_power": null
+    },
+    "T3b": {
+      "stage": 2,
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "full",
+      "normalization_modalities": "",
+      "ffn_sharing": "modality",
+      "class_weight": false,
+      "class_weight_power": null
+    }
+  },
+  "temporal_modalities": "tav",
+  "max_own_utilization_for_consolidation": 80,
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "decay_initialization": {
+    "effective_min": 0.005,
+    "effective_max": 0.5,
+    "scale": "logspace across8heads",
+    "shape_per_block": [
+      3,
+      2,
+      8
+    ],
+    "output_inter_initialization": "clone output_intra without extra random draws"
+  },
+  "common_model": {
+    "policy": {
+      "auxiliary_supervision": false,
+      "router_entropy": "none",
+      "fusion_entropy": "none"
+    },
+    "structure": {
+      "temporal_upgrade": true,
+      "route_groups": 1,
+      "modality_embedding": "none"
+    },
+    "modality_mixing": "static",
+    "dynamic_modality": false,
+    "causal": true,
+    "auxiliary_entropy": false
+  },
+  "normalization": {
+    "epsilon": 1e-06,
+    "missing_threshold": 1e-06,
+    "statistics": "per-feature population std ddof0; float64 fitting; physical-missing rows excluded",
+    "physical_mask": "computed from raw features before normalization and passed through batch",
+    "meld_training": "original CSS train+dev remains merged",
+    "meld_statistics": "official train only; dev/test excluded"
+  },
+  "normalization_manifest": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/normalization/original_manifest.json",
+  "normalization_fit_ids_file": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/normalization/fit_ids.json",
+  "normalization_manifest_sha256": "90fbd685a41832e430025f3ae5c5561d21e4b0d0c83bcc68bed46b93e3cb6bfd",
+  "normalization_source_commit": "c6b4b3d9d6e09b065c52e27d00b74544793393de",
+  "normalization_fit_ids_file_sha256": "fc4263acfdbe37fe73930da251b8fdb00a030d15da5983906c4772c14fb0ff7c",
+  "queue_reference_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/pipeline/extended_queue_reference.py",
+  "queue_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
+  "raw_reference_summary": "results/dialogue_css_extended_axes_20261210/summary.json",
+  "raw_reference_snapshot": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/reference/extended_summary.json",
+  "raw_reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08",
+  "raw_reference_variant": "F1_linear",
+  "stage_gate": "ZA6 completed+verified before W015/W02512; all18 before T3a/T3b12; negative results never gate",
+  "class_weight_formula": "weights=count**(-rho); divide by arithmetic class mean; weighted CE denominator is sum of target weights per batch",
+  "comparisons": {
+    "ZA-F1_linear": "only add audio Z-score",
+    "W015-ZA": "only add power0.15 class weights",
+    "W025-ZA": "only add power0.25 class weights",
+    "T3a-F1_linear": "only modality-specific FFN",
+    "T3b-T3a": "only full modality-specific temporal parameters"
+  },
+  "ffn_parameter_delta": 2104320,
+  "full_temporal_parameter_delta": 1315844
+}

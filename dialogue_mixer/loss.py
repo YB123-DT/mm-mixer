@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from numbers import Real
 
 import torch
 import torch.nn.functional as F
@@ -27,6 +28,28 @@ def balanced_class_weights(labels, num_classes):
     if (counts == 0).any():
         raise ValueError("every class must occur in the supplied training labels")
     return labels.numel() / (num_classes * counts)
+
+
+def power_class_weights(labels, num_classes, power):
+    """Mean-one ``n_c**(-power)`` weights from the supplied training labels.
+
+    CE still divides by the sum of target weights; class-mean normalization
+    fixes the reported vector's scale without adding a loss multiplier.
+    """
+    if (isinstance(power, bool) or not isinstance(power, Real)
+            or not math.isfinite(power) or power < 0):
+        raise ValueError("class weight power must be finite and nonnegative")
+    # Reuse the original strict integer/range/missing-class validation.
+    reference = balanced_class_weights(labels, num_classes)
+    if power == 0:
+        return torch.ones_like(reference)
+    counts = torch.bincount(torch.as_tensor(labels).long(), minlength=num_classes).double()
+    log_counts = counts.log()
+    relative = (float(power) * (log_counts.min() - log_counts)).exp()
+    weights = (relative / relative.mean()).to(reference.dtype)
+    if not torch.isfinite(weights).all() or (weights <= 0).any():
+        raise ValueError("class weight power produces unrepresentable positive weights")
+    return weights
 
 
 def dialogue_loss(output, labels, auxiliary_weight=0.3, class_weights=None):

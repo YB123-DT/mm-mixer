@@ -55,6 +55,7 @@ class MixerConfig:
     classifier_head: str = "linear"
     static_groups: int = 1
     temporal_sharing: str = "shared"
+    ffn_sharing: str = "shared"
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -106,6 +107,8 @@ class MixerConfig:
             raise ValueError("temporal_sharing must be shared, qkv, gate, output, or full")
         if self.temporal_sharing != "shared" and not self.temporal_upgrade:
             raise ValueError("modality-specific temporal parameters require temporal_upgrade")
+        if self.ffn_sharing not in ("shared", "modality"):
+            raise ValueError("ffn_sharing must be shared or modality")
 
     @property
     def modality_mixing_mode(self):
@@ -341,6 +344,7 @@ class DialogueMixerBlock(nn.Module):
     def __init__(self, config, reverse=False):
         super().__init__()
         self.reverse = reverse
+        self.ffn_sharing = config.ffn_sharing
         if config.temporal_sharing == "shared":
             self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
         else:
@@ -355,6 +359,27 @@ class DialogueMixerBlock(nn.Module):
             nn.Dropout(config.dropout), nn.Linear(config.ffn_ratio * config.dim, config.dim),
             nn.Dropout(config.dropout),
         )
+        if self.ffn_sharing == "modality":
+            # Clone only after constructing the original shared path so later
+            # blocks, M mixing and the classifier consume the same RNG draws.
+            self.norm = nn.ModuleList(copy.deepcopy(self.norm) for _ in MODALITIES)
+            self.ffn = nn.ModuleList(copy.deepcopy(self.ffn) for _ in MODALITIES)
+
+    def _feature_update(self, value):
+        if self.ffn_sharing == "shared":
+            return self.ffn(self.norm(value))
+        # Splitting affine kernels by modality preserves the copied function;
+        # float32 GEMMs may differ from the shared kernel by rounding ULPs.
+        normalized = torch.stack([norm(value[:, :, modality])
+                                  for modality, norm in enumerate(self.norm)], dim=2)
+        hidden = torch.stack([branch[1](branch[0](normalized[:, :, modality]))
+                              for modality, branch in enumerate(self.ffn)], dim=2)
+        # Apply each dropout once to the complete [B,L,3,*] tensor, preserving
+        # the shared path's mask layout and random-number consumption.
+        hidden = self.ffn[0][2](hidden)
+        update = torch.stack([branch[3](hidden[:, :, modality])
+                              for modality, branch in enumerate(self.ffn)], dim=2)
+        return self.ffn[0][4](update)
 
     def forward(self, value, available, speakers, uncertainty, temporal_done=False, modality_embed=None):
         modality_args = () if modality_embed is None else (modality_embed,)
@@ -368,7 +393,7 @@ class DialogueMixerBlock(nn.Module):
         else:
             value = self.temporal(value, available, speakers)
             value, route = self.modality(value, available, uncertainty, *modality_args)
-        value = (value + self.ffn(self.norm(value))) * available.unsqueeze(-1)
+        value = (value + self._feature_update(value)) * available.unsqueeze(-1)
         return value, route
 
 

@@ -37,6 +37,11 @@ model.load_state_dict(checkpoint['model'], strict=True)
 for path, expected in config['source_sha256'].items():
     assert hashlib.sha256((Path(args.code)/'dialogue_mixer'/path).read_bytes()).hexdigest() == expected
 training = config['training']
+effective_ffn_sharing = getattr(model.config, 'ffn_sharing', 'shared')
+if 'effective_ffn_sharing' in config:
+    assert config['effective_ffn_sharing'] == effective_ffn_sharing
+if 'ffn_sharing' in training:
+    assert training['ffn_sharing'] == effective_ffn_sharing
 schedule_verified = False
 if training.get('lr_scheduler', 'none') == 'cosine':
     budget, base_lr = training['epochs'], training['lr']
@@ -81,18 +86,51 @@ else:
     assert not training.get('normalization_modalities', '')
 data = CSSDialogueDataset(training['pickle'], training['dataset'], 'test',
                           dialogue_ids=training['test_ids'], **preprocessing)
+class_weight_verified = False
 if 'class_weight_policy' in config:
+    # The recorded training subset is authoritative, including an explicit
+    # subset that excludes otherwise available CSS training dialogues.
     train_labels = torch.cat([torch.as_tensor(data.labels[d], dtype=torch.long)
                               for d in config['train_dialogue_ids']])
     counts = torch.bincount(train_labels, minlength=model.config.classes)
     assert counts.tolist() == config['train_class_counts']
-    if training['class_weight']:
-        from dialogue_mixer.loss import balanced_class_weights
-        expected_weights = balanced_class_weights(train_labels, model.config.classes)
-        torch.testing.assert_close(torch.tensor(config['class_weights']), expected_weights)
-        assert config['class_weight_policy'] == 'train_balanced_N_over_Cn'
+    power = training.get('class_weight_power')
+    policy = config['class_weight_policy']
+    if policy == 'train_power_mean_one':
+        assert training['class_weight'] is True
+        assert isinstance(power, (int, float)) and not isinstance(power, bool)
+        assert math.isfinite(power) and power >= 0
+        recorded_power = config['class_weight_power']
+        assert isinstance(recorded_power, (int, float)) and not isinstance(recorded_power, bool)
+        assert math.isfinite(recorded_power) and recorded_power == power
+        assert (counts > 0).all()
+        # Recompute independently of the loss helper, stably in log space.
+        log_counts = counts.double().log()
+        relative = (power * (log_counts.min() - log_counts)).exp()
+        expected_weights = relative / relative.mean()
+    elif training['class_weight']:
+        assert policy == 'train_balanced_N_over_Cn'
+        assert power is None and config.get('class_weight_power') is None
+        assert (counts > 0).all()
+        expected_weights = train_labels.numel() / (model.config.classes * counts.float())
     else:
-        assert config['class_weights'] is None and config['class_weight_policy'] == 'none'
+        assert power is None and config.get('class_weight_power') is None
+        assert config['class_weights'] is None and policy == 'none'
+        assert config.get('class_weight_ratio') is None
+    if training['class_weight']:
+        weights = torch.tensor(config['class_weights'], dtype=torch.float64)
+        assert weights.shape == (model.config.classes,)
+        assert torch.isfinite(weights).all() and (weights > 0).all()
+        torch.testing.assert_close(weights, expected_weights.double(), rtol=2e-6, atol=1e-7)
+        if policy == 'train_power_mean_one':
+            assert math.isclose(weights.mean().item(), 1., rel_tol=1e-6, abs_tol=1e-7)
+            assert 'class_weight_ratio' in config
+        if 'class_weight_ratio' in config:
+            assert math.isclose(config['class_weight_ratio'], (weights.max()/weights.min()).item(),
+                                rel_tol=2e-6, abs_tol=1e-7)
+    class_weight_verified = True
+else:
+    assert training.get('class_weight_power') is None and config.get('class_weight_power') is None
 loader = DataLoader(data, batch_size=training['batch_size'], shuffle=False, collate_fn=collate_dialogues)
 model.to(training['device'])
 replay = evaluate(model, loader, torch.device(training['device']))
@@ -108,5 +146,7 @@ if schedule_verified:
     result['lr_schedule_verified'] = True
 if normalization_verified:
     result['normalization_verified'] = True
+if class_weight_verified:
+    result['class_weight_verified'] = True
 (root/'verification.json').write_text(json.dumps(result, indent=2)+'\n')
 print(json.dumps(result))

@@ -4,9 +4,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import random
 import subprocess
 from dataclasses import asdict
+from numbers import Real
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +17,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader
 
 from .data import CSSDialogueDataset, CLASS_NAMES, collate_dialogues
-from .loss import balanced_class_weights, dialogue_loss
+from .loss import balanced_class_weights, dialogue_loss, power_class_weights
 from .model import DialogueMMMixer, MixerConfig
 
 
@@ -67,6 +69,13 @@ def validate_biggpu_devices(visible, inventory):
 
 
 def run_training(args, config):
+    power = getattr(args, "class_weight_power", None)
+    if power is not None:
+        if not args.class_weight:
+            raise ValueError("class_weight_power requires class_weight=True")
+        if isinstance(power, bool) or not isinstance(power, Real) or not math.isfinite(power) or power < 0:
+            raise ValueError("class weight power must be finite and nonnegative")
+        power = float(power)
     destination = Path(args.output)
     if destination.exists() and any(destination.iterdir()):
         raise FileExistsError("use an empty output directory for a new run")
@@ -124,7 +133,15 @@ def run_training(args, config):
     scheduler = make_lr_scheduler(optimizer, getattr(args, "lr_scheduler", "none"), args.epochs)
     train_labels = torch.cat([train[i]["labels"] for i in range(len(train))])
     class_counts = torch.bincount(train_labels, minlength=config.classes)
-    class_weights = balanced_class_weights(train_labels, config.classes).to(device) if args.class_weight else None
+    class_weights = None
+    weight_policy = "none"
+    if args.class_weight:
+        if power is None:
+            class_weights = balanced_class_weights(train_labels, config.classes).to(device)
+            weight_policy = "train_balanced_N_over_Cn"
+        else:
+            class_weights = power_class_weights(train_labels, config.classes, power).to(device)
+            weight_policy = "train_power_mean_one"
     destination.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256()
     with Path(args.pickle).open("rb") as stream:
@@ -151,11 +168,15 @@ def run_training(args, config):
                                            "classifier_head": config.classifier_head},
                "effective_static_groups": config.static_groups,
                "effective_temporal_sharing": config.temporal_sharing,
+               "effective_ffn_sharing": config.ffn_sharing,
                "normalization": normalization,
                "parameter_count": sum(p.numel() for p in model.parameters()),
                "classes": CLASS_NAMES[args.dataset], "pickle_sha256": digest.hexdigest(),
                "train_dialogue_ids": train.dialogue_ids, "test_dialogue_ids": test.dialogue_ids,
-               "class_weight_policy": "train_balanced_N_over_Cn" if class_weights is not None else "none",
+               "class_weight_policy": weight_policy,
+               "class_weight_power": power,
+               "class_weight_ratio": (float((class_weights.double().max() / class_weights.double().min()).item())
+                                      if class_weights is not None else None),
                "train_class_counts": class_counts.tolist(),
                "class_weights": class_weights.cpu().tolist() if class_weights is not None else None,
                "source_commit": commit, "source_sha256": {
@@ -234,6 +255,7 @@ def main():
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--auxiliary-weight", type=float, default=0.3)
     parser.add_argument("--class-weight", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--class-weight-power", type=float, default=None)
     parser.add_argument("--separate-auxiliary-mask", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--auxiliary-context", choices=("projection", "first_l"), default="first_l")
     parser.add_argument("--temporal-axis", action=argparse.BooleanOptionalAction, default=True)
@@ -252,10 +274,16 @@ def main():
     parser.add_argument("--classifier-head", choices=("linear", "mlp"), default="linear")
     parser.add_argument("--static-groups", type=int, choices=(1, 16, 256), default=1)
     parser.add_argument("--temporal-sharing", choices=("shared", "qkv", "gate", "output", "full"), default="shared")
+    parser.add_argument("--ffn-sharing", choices=("shared", "modality"), default="shared")
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
     parser.add_argument("--normalization-modalities", choices=("", "a", "v", "av", "tav"), default="")
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
+    if args.class_weight_power is not None:
+        if not args.class_weight:
+            raise ValueError("--class-weight-power requires --class-weight")
+        if not math.isfinite(args.class_weight_power) or args.class_weight_power < 0:
+            raise ValueError("class weight power must be finite and nonnegative")
     if args.normalization_modalities and not args.normalization_stats:
         parser.error("normalization modalities require --normalization-stats")
     config = MixerConfig(args.dataset, args.dim, args.layers, args.heads, args.ffn_ratio,
@@ -271,7 +299,8 @@ def main():
                          modality_embedding=args.modality_embedding,
                          modality_mixing=args.modality_mixing,
                          fusion_mode=args.fusion_mode, classifier_head=args.classifier_head,
-                         static_groups=args.static_groups, temporal_sharing=args.temporal_sharing)
+                         static_groups=args.static_groups, temporal_sharing=args.temporal_sharing,
+                         ffn_sharing=args.ffn_sharing)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {
