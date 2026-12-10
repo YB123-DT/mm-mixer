@@ -1,0 +1,32 @@
+{
+  "state": "verified",
+  "fresh_runs": 6,
+  "historical_baseline_runs": 6,
+  "formal_epochs": 450,
+  "source_commit": "4fa7607858c9fc267891df2f9e57e6d11ae298b5",
+  "branch": "experiment/causal-dwconv-k3-20261210",
+  "main_base_commit": "8c3612068d19e980208e63faf545cdd782a7442f",
+  "code_regressions_passed": 312,
+  "real_feature_probes_verified": 2,
+  "cuda_zero_start_checks": 4,
+  "attention_checkpoint_replays_preceded_training": 6,
+  "added_parameters": 1536,
+  "main_not_merged": true,
+  "independent_final_audit": {
+    "state": "passed",
+    "auditor": "extended_verify",
+    "all_fresh_ids_pids_outputs_checkpoint_hashes_unique": true,
+    "full_budget_epochs": 450,
+    "frozen_source_modules": 9,
+    "all_saved_prediction_metrics_recomputed": true,
+    "original_CSS_Test_labels_verified": true,
+    "all_reference_scores_epochs_parameters_verified": true,
+    "attention_prerequisite_immutability_and_order_verified": true,
+    "complete_three_seed_groups_recomputed": 4,
+    "maximum_summary_roundoff": 5.55e-17,
+    "trained_nonzero_conv_weight_tensors": 12,
+    "all_three_taps_nonzero_in_each_tensor": true,
+    "main_HEAD_and_source_unchanged": true
+  },
+  "minimum_trained_tap_norm": 0.05753870348927433
+}

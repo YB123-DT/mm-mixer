@@ -1,0 +1,215 @@
+{
+  "source_commit": "4fa7607858c9fc267891df2f9e57e6d11ae298b5",
+  "tap_order": [
+    "lag2",
+    "lag1",
+    "current"
+  ],
+  "interpretation": "Parameter magnitude only; not input contribution or performance attribution",
+  "rows": [
+    {
+      "dataset": "iemocap",
+      "seed": 0,
+      "block": 0,
+      "tap_norms": [
+        0.12407783092934363,
+        0.11494189728825854,
+        0.06535666375666187
+      ],
+      "tap_squared_norm_fractions": [
+        0.4682493294389005,
+        0.4018329093045956,
+        0.12991776125650398
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "e4aa872995e5cef3832163d3c217bbd8dbfb04ca4265988054ba09362815425b"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 0,
+      "block": 1,
+      "tap_norms": [
+        0.13645108448698162,
+        0.1292325052807173,
+        0.061491341250375406
+      ],
+      "tap_squared_norm_fractions": [
+        0.47617297375289347,
+        0.42712430599349194,
+        0.09670272025361464
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "9406502c0460fdd3b7bd9ffe7beb40285d689e78256b303953867aab0b296fe2"
+    },
+    {
+      "dataset": "meld",
+      "seed": 0,
+      "block": 0,
+      "tap_norms": [
+        0.14049799670024382,
+        0.1266141900567006,
+        0.09448677541129293
+      ],
+      "tap_squared_norm_fractions": [
+        0.4416176587876146,
+        0.35865007801910403,
+        0.19973226319328138
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "104bcbf5019f5824ac10c7cb90be6ade2f4a54f7930cdc8424925bc2e5d474a7"
+    },
+    {
+      "dataset": "meld",
+      "seed": 0,
+      "block": 1,
+      "tap_norms": [
+        0.13737601015820936,
+        0.1297464676024137,
+        0.13563502364719737
+      ],
+      "tap_squared_norm_fractions": [
+        0.3488181356026377,
+        0.31114895330265185,
+        0.34003291109471045
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "352c57014617b955d98fc5cc4a4dc3e32f400b618dc138d3b1fe9a826ce3ef3e"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 1,
+      "block": 0,
+      "tap_norms": [
+        0.1331378856395768,
+        0.12978301392659677,
+        0.06660746269761404
+      ],
+      "tap_squared_norm_fractions": [
+        0.45443650967190735,
+        0.4318228458494102,
+        0.11374064447868255
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "7abc61be08ec79ba1f7f73e77d8d8daeca40c0ff98d102c225e37a8663b31edb"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 1,
+      "block": 1,
+      "tap_norms": [
+        0.14741216786245945,
+        0.14838944715180075,
+        0.05926473318770072
+      ],
+      "tap_squared_norm_fractions": [
+        0.459783942206207,
+        0.46590048994382,
+        0.07431556784997312
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "66748a25a97c848fcb2ecb963eeb229d59c22fe39d2cb0bdcb895a25fde1e65a"
+    },
+    {
+      "dataset": "meld",
+      "seed": 1,
+      "block": 0,
+      "tap_norms": [
+        0.09734732989866518,
+        0.09666840550659533,
+        0.06509167364018098
+      ],
+      "tap_squared_norm_fractions": [
+        0.41098172630101526,
+        0.40526913978367335,
+        0.18374913391531145
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "00c50b531ce4e22053504e6ebb38d6c16d436ec9bf76e1dc4628bfade32a487a"
+    },
+    {
+      "dataset": "meld",
+      "seed": 1,
+      "block": 1,
+      "tap_norms": [
+        0.09017283064458198,
+        0.090838543062236,
+        0.10506815941260304
+      ],
+      "tap_squared_norm_fractions": [
+        0.2965177669322118,
+        0.3009120885261282,
+        0.4025701445416599
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "9b81449fe726f8a86d89d4f3b6167ef2c20903c5dd225b8bfb78c002ba2d606c"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 42,
+      "block": 0,
+      "tap_norms": [
+        0.11689037188822612,
+        0.10679515444099905,
+        0.05753870348927433
+      ],
+      "tap_squared_norm_fractions": [
+        0.481455680453624,
+        0.4018851238308013,
+        0.11665919571557472
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "0ea5a759ac43e043fd04044ff5ae55bbaa312ef183505b1076120e927f8d0a77"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 42,
+      "block": 1,
+      "tap_norms": [
+        0.12936999115860628,
+        0.12154847963311335,
+        0.05916611707497859
+      ],
+      "tap_squared_norm_fractions": [
+        0.47803466893739105,
+        0.42197950600622613,
+        0.09998582505638268
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "3730e67f7a8c9b318d42fdf192a4feb48959179e916c9006eeffbde6ff756786"
+    },
+    {
+      "dataset": "meld",
+      "seed": 42,
+      "block": 0,
+      "tap_norms": [
+        0.10231114902713341,
+        0.10106919736908125,
+        0.07075361928768895
+      ],
+      "tap_squared_norm_fractions": [
+        0.4074787881100289,
+        0.39764608885632957,
+        0.19487512303364146
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "3df59443b48abbfb852120cf49c3167fe08acc3690eb3e359274f87cafe0d4b5"
+    },
+    {
+      "dataset": "meld",
+      "seed": 42,
+      "block": 1,
+      "tap_norms": [
+        0.11038519342404379,
+        0.10766082119686393,
+        0.09822965222774897
+      ],
+      "tap_squared_norm_fractions": [
+        0.3645463260302372,
+        0.3467739424815752,
+        0.2886797314881876
+      ],
+      "nonzero_scalars": 768,
+      "weight_sha256": "9e7d13e968486e3e2d8ac90fa2ac0d20b63d89d628ce6aa60cb689d6079cc011"
+    }
+  ]
+}

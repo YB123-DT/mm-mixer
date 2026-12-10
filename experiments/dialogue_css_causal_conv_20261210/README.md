@@ -45,3 +45,7 @@ python experiments/dialogue_css_causal_conv_20261210/collect_results.py
 入口由父代理在诊断、快照与probe验收后执行，本目录创建不启动训练。Collector保存L0六条历史与L1六条新结果，逐seed WF1/ACC/Macro F1/全类F1/参数、配对差值和正平负数、完整三种子的mean±sample SD（ddof=1）。不足三次不生成均值SD；失败、缺失和负结果完整保留。PR已有则保留，不从F1反推。Attention局部比例及性能结果均属实测证据，不预设局部卷积必然改善表现。
 
 正式6组已启动：2026-12-10T11:35:46.512127+00:00，biggpu tmux `mm_causal_conv_20261210`，controller PID `718396`，frozen source `4fa7607858c9fc267891df2f9e57e6d11ae298b5`。312项回归、2组真实特征两轮probe、4项CUDA零初始化输出/RNG检查及独立启动审计通过。6条基线attention精确重放已先完成，gate/summary SHA均锁定；不按mass选实验。launch_state.json是启动快照。
+
+已完成：6/6正式Conv训练、450epochs及全部重载，完整单seed/逐类/参数/配对见[训练结果](../../results/dialogue_css_causal_conv_20261210/README.md)，[基线Attention统计](../../results/dialogue_css_attention_distance_20261210/README.md)。此实验仅在独立分支，不自动进入main。
+
+正式结果和独立终验已完成。IEMOCAP/MELD平均WF1差值仅+0.064945/+0.059811pp，均保持所有预定种子，没有扩kernel或调参。Conv确实学习非零历史tap；小差值与Attention分配均不足以证明严格冗余或预测机制。本分支不自动合并main。

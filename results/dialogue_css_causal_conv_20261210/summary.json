@@ -1,0 +1,1398 @@
+{
+  "runs": [
+    {
+      "id": "iemocap_L1_seed0",
+      "dataset": "iemocap",
+      "variant": "L1",
+      "seed": 0,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared",
+      "temporal_conv": true,
+      "normalization_modalities": "",
+      "class_weight": false,
+      "class_weight_power": null,
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 15,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7139079704878543,
+      "macro_f1": 0.6972590773735234,
+      "accuracy": 0.714109673444239,
+      "class_f1": [
+        0.5294117647058824,
+        0.803030303030303,
+        0.7455470737913485,
+        0.6824925816023739,
+        0.7171903881700555,
+        0.7058823529411764
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2609794
+    },
+    {
+      "id": "meld_L1_seed0",
+      "dataset": "meld",
+      "variant": "L1",
+      "seed": 0,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared",
+      "temporal_conv": true,
+      "normalization_modalities": "",
+      "class_weight": false,
+      "class_weight_power": null,
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 10,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6586427814791136,
+      "macro_f1": 0.5029413014866628,
+      "accuracy": 0.664367816091954,
+      "class_f1": [
+        0.7947932618683,
+        0.5735294117647058,
+        0.25862068965517243,
+        0.4166666666666667,
+        0.6265060240963856,
+        0.3076923076923077,
+        0.5427807486631016
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2279807
+    },
+    {
+      "id": "iemocap_L1_seed1",
+      "dataset": "iemocap",
+      "variant": "L1",
+      "seed": 1,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared",
+      "temporal_conv": true,
+      "normalization_modalities": "",
+      "class_weight": false,
+      "class_weight_power": null,
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 17,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7247611318690398,
+      "macro_f1": 0.707857574571927,
+      "accuracy": 0.7245841035120147,
+      "class_f1": [
+        0.512280701754386,
+        0.7939262472885031,
+        0.7461538461538462,
+        0.7126436781609194,
+        0.7848932676518883,
+        0.6972477064220184
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2609794
+    },
+    {
+      "id": "meld_L1_seed1",
+      "dataset": "meld",
+      "variant": "L1",
+      "seed": 1,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared",
+      "temporal_conv": true,
+      "normalization_modalities": "",
+      "class_weight": false,
+      "class_weight_power": null,
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 6,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6597814592084594,
+      "macro_f1": 0.5014072361944095,
+      "accuracy": 0.660536398467433,
+      "class_f1": [
+        0.7892628205128206,
+        0.5961199294532629,
+        0.2268041237113402,
+        0.43059490084985835,
+        0.6431372549019607,
+        0.2905982905982906,
+        0.5333333333333333
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2279807
+    },
+    {
+      "id": "iemocap_L1_seed42",
+      "dataset": "iemocap",
+      "variant": "L1",
+      "seed": 42,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared",
+      "temporal_conv": true,
+      "normalization_modalities": "",
+      "class_weight": false,
+      "class_weight_power": null,
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 14,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.713690547197186,
+      "macro_f1": 0.6961318212564634,
+      "accuracy": 0.7122612446087492,
+      "class_f1": [
+        0.5170068027210885,
+        0.7886710239651417,
+        0.7329842931937173,
+        0.6666666666666666,
+        0.7900000000000001,
+        0.6814621409921671
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2609794
+    },
+    {
+      "id": "meld_L1_seed42",
+      "dataset": "meld",
+      "variant": "L1",
+      "seed": 42,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "ffn_sharing": "shared",
+      "temporal_conv": true,
+      "normalization_modalities": "",
+      "class_weight": false,
+      "class_weight_power": null,
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 7,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.656507258087428,
+      "macro_f1": 0.5080452028684076,
+      "accuracy": 0.6586206896551724,
+      "class_f1": [
+        0.7888758323540933,
+        0.5741444866920152,
+        0.288,
+        0.39755351681957185,
+        0.6384615384615385,
+        0.33333333333333337,
+        0.5359477124183006
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2279807
+    }
+  ],
+  "reference_runs": [
+    {
+      "id": "iemocap_F1_linear_seed0",
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "seed": 0,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 15,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7127980713519622,
+      "macro_f1": 0.6959837720115201,
+      "accuracy": 0.7128773875539125,
+      "class_f1": [
+        0.525974025974026,
+        0.803030303030303,
+        0.7442455242966753,
+        0.6824925816023739,
+        0.7134935304990757,
+        0.7066666666666667
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2608258,
+      "reference_source": "results/dialogue_css_extended_axes_20261210/summary.json",
+      "reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08"
+    },
+    {
+      "id": "meld_F1_linear_seed0",
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "seed": 0,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 10,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6577486111961718,
+      "macro_f1": 0.5040403059704808,
+      "accuracy": 0.6628352490421456,
+      "class_f1": [
+        0.7927858787413661,
+        0.574585635359116,
+        0.2564102564102564,
+        0.42011834319526625,
+        0.625668449197861,
+        0.319327731092437,
+        0.5393858477970628
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2278271,
+      "reference_source": "results/dialogue_css_extended_axes_20261210/summary.json",
+      "reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08"
+    },
+    {
+      "id": "iemocap_F1_linear_seed1",
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "seed": 1,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 17,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7211362877170894,
+      "macro_f1": 0.7039340457831925,
+      "accuracy": 0.7202711028958718,
+      "class_f1": [
+        0.5051194539249148,
+        0.7939262472885031,
+        0.7435897435897436,
+        0.7089337175792507,
+        0.777408637873754,
+        0.6946264744429882
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2608258,
+      "reference_source": "results/dialogue_css_extended_axes_20261210/summary.json",
+      "reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08"
+    },
+    {
+      "id": "meld_F1_linear_seed1",
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "seed": 1,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 6,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.6589155096472312,
+      "macro_f1": 0.50108501062229,
+      "accuracy": 0.6593869731800767,
+      "class_f1": [
+        0.7876354877559213,
+        0.5950704225352113,
+        0.2268041237113402,
+        0.4318181818181818,
+        0.6449086161879896,
+        0.2905982905982906,
+        0.5307599517490952
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2278271,
+      "reference_source": "results/dialogue_css_extended_axes_20261210/summary.json",
+      "reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08"
+    },
+    {
+      "id": "iemocap_F1_linear_seed42",
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "seed": 42,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "",
+      "dim": 256,
+      "lr": 0.0005,
+      "epochs": 100,
+      "batch_size": 32,
+      "epoch": 14,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.7164769481939525,
+      "macro_f1": 0.6994689792148093,
+      "accuracy": 0.7147258163894024,
+      "class_f1": [
+        0.523489932885906,
+        0.7913043478260869,
+        0.733509234828496,
+        0.6721763085399448,
+        0.7906197654941374,
+        0.6857142857142857
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "parameter_count": 2608258,
+      "reference_source": "results/dialogue_css_extended_axes_20261210/summary.json",
+      "reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08"
+    },
+    {
+      "id": "meld_F1_linear_seed42",
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "seed": 42,
+      "stage": 0,
+      "state": "completed",
+      "fusion_mode": "concat",
+      "classifier_head": "linear",
+      "static_groups": 1,
+      "temporal_sharing": "shared",
+      "normalization_modalities": "",
+      "dim": 256,
+      "lr": 0.0003,
+      "epochs": 50,
+      "batch_size": 32,
+      "epoch": 2,
+      "selection": "strict_peak_test_wf1",
+      "weighted_f1": 0.656473059225397,
+      "macro_f1": 0.4865162702693295,
+      "accuracy": 0.6655172413793103,
+      "class_f1": [
+        0.7975029262582911,
+        0.5975820379965457,
+        0.288659793814433,
+        0.37662337662337664,
+        0.6346396965865992,
+        0.17777777777777776,
+        0.5328282828282829
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "parameter_count": 2278271,
+      "reference_source": "results/dialogue_css_extended_axes_20261210/summary.json",
+      "reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08"
+    }
+  ],
+  "groups": [
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "n": 3,
+      "complete": true,
+      "weighted_f1": {
+        "mean": 0.716803769087668,
+        "sd": 0.0041787045792141845
+      },
+      "accuracy": {
+        "mean": 0.7159581022797289,
+        "sd": 0.003847811459271951
+      },
+      "macro_f1": {
+        "mean": 0.699795599003174,
+        "sd": 0.003985188028907703
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "n": 3,
+      "complete": true,
+      "weighted_f1": {
+        "mean": 0.7174532165180267,
+        "sd": 0.006329773953705677
+      },
+      "accuracy": {
+        "mean": 0.7169850071883344,
+        "sd": 0.006645590341903239
+      },
+      "macro_f1": {
+        "mean": 0.7004161577339713,
+        "sd": 0.006469056345829759
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "n": 3,
+      "complete": true,
+      "weighted_f1": {
+        "mean": 0.6577123933562666,
+        "sd": 0.001221627936290376
+      },
+      "accuracy": {
+        "mean": 0.6625798212005108,
+        "sd": 0.0030731058532607654
+      },
+      "macro_f1": {
+        "mean": 0.49721386228736675,
+        "sd": 0.009381487029625995
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "n": 3,
+      "complete": true,
+      "weighted_f1": {
+        "mean": 0.658310499591667,
+        "sd": 0.001662199351697799
+      },
+      "accuracy": {
+        "mean": 0.6611749680715198,
+        "sd": 0.0029262935472259763
+      },
+      "macro_f1": {
+        "mean": 0.5041312468498267,
+        "sd": 0.0034752881703196317
+      }
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "dataset": "iemocap",
+      "comparison": "L1-F1_linear",
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "weighted_f1_pp": 0.11098991358921007,
+          "accuracy_pp": 0.12322858903265343,
+          "macro_f1_pp": 0.1275305362003376,
+          "class_f1_pp": {
+            "happiness": 0.3437738731856377,
+            "sadness": 0.0,
+            "neutral": 0.13015494946732042,
+            "anger": 0.0,
+            "excited": 0.3696857670979825,
+            "frustration": -0.07843137254902599
+          }
+        },
+        {
+          "seed": 1,
+          "weighted_f1_pp": 0.36248441519504127,
+          "accuracy_pp": 0.4313000616142926,
+          "macro_f1_pp": 0.3923528788734476,
+          "class_f1_pp": {
+            "happiness": 0.7161247829471251,
+            "sadness": 0.0,
+            "neutral": 0.2564102564102555,
+            "anger": 0.37099605816687253,
+            "excited": 0.7484629778134244,
+            "frustration": 0.2621231979030192
+          }
+        },
+        {
+          "seed": 42,
+          "weighted_f1_pp": -0.2786400996766414,
+          "accuracy_pp": -0.24645717806531797,
+          "macro_f1_pp": -0.3337157958345882,
+          "class_f1_pp": {
+            "happiness": -0.6483130164817497,
+            "sadness": -0.263332386094528,
+            "neutral": -0.052494163477867506,
+            "anger": -0.5509641873278182,
+            "excited": -0.06197654941372255,
+            "frustration": -0.4252144722118656
+          }
+        }
+      ],
+      "positive_seeds": 2,
+      "tied_seeds": 0,
+      "negative_seeds": 1,
+      "all_positive": false,
+      "weighted_f1": {
+        "mean_pp": 0.06494474303586999,
+        "sd_pp": 0.32303293824442614,
+        "positive_seeds": 2,
+        "tied_seeds": 0,
+        "negative_seeds": 1
+      },
+      "accuracy": {
+        "mean_pp": 0.10269049086054267,
+        "sd_pp": 0.339345073769941,
+        "positive_seeds": 2,
+        "tied_seeds": 0,
+        "negative_seeds": 1
+      },
+      "macro_f1": {
+        "mean_pp": 0.062055873079732336,
+        "sd_pp": 0.36743588383708314,
+        "positive_seeds": 2,
+        "tied_seeds": 0,
+        "negative_seeds": 1
+      }
+    },
+    {
+      "dataset": "meld",
+      "comparison": "L1-F1_linear",
+      "n": 3,
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 0,
+          "weighted_f1_pp": 0.08941702829418086,
+          "accuracy_pp": 0.15325670498084198,
+          "macro_f1_pp": -0.10990044838179447,
+          "class_f1_pp": {
+            "neutral": 0.2007383126933937,
+            "surprise": -0.1056223594410155,
+            "fear": 0.22104332449160435,
+            "sadness": -0.34516765285995676,
+            "joy": 0.08375748985245401,
+            "disgust": -1.1635423400129297,
+            "anger": 0.3394900866038775
+          }
+        },
+        {
+          "seed": 1,
+          "weighted_f1_pp": 0.08659495612282075,
+          "accuracy_pp": 0.11494252873562871,
+          "macro_f1_pp": 0.03222255721194722,
+          "class_f1_pp": {
+            "neutral": 0.16273327568993023,
+            "surprise": 0.10495069180516126,
+            "fear": 0.0,
+            "sadness": -0.12232809683234702,
+            "joy": -0.17713612860288386,
+            "disgust": 0.0,
+            "anger": 0.25733815842381436
+          }
+        },
+        {
+          "seed": 42,
+          "weighted_f1_pp": 0.0034198862031042943,
+          "accuracy_pp": -0.6896551724137945,
+          "macro_f1_pp": 2.1528932599078123,
+          "class_f1_pp": {
+            "neutral": -0.8627093904197802,
+            "surprise": -2.3437551304530513,
+            "fear": -0.06597938144330406,
+            "sadness": 2.0930140196195213,
+            "joy": 0.382184187493928,
+            "disgust": 15.55555555555556,
+            "anger": 0.3119429590017764
+          }
+        }
+      ],
+      "positive_seeds": 3,
+      "tied_seeds": 0,
+      "negative_seeds": 0,
+      "all_positive": true,
+      "weighted_f1": {
+        "mean_pp": 0.0598106235400353,
+        "sd_pp": 0.04885619168423947,
+        "positive_seeds": 3,
+        "tied_seeds": 0,
+        "negative_seeds": 0
+      },
+      "accuracy": {
+        "mean_pp": -0.14048531289910793,
+        "sd_pp": 0.4759807191209248,
+        "positive_seeds": 2,
+        "tied_seeds": 0,
+        "negative_seeds": 1
+      },
+      "macro_f1": {
+        "mean_pp": 0.6917384562459884,
+        "sd_pp": 1.2673909252388418,
+        "positive_seeds": 2,
+        "tied_seeds": 0,
+        "negative_seeds": 1
+      }
+    }
+  ],
+  "class_f1_statistics": [
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "class_name": "happiness",
+      "n": 3,
+      "complete": true,
+      "mean": 0.5181944709282822,
+      "sd": 0.011391212922528175,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.525974025974026
+        },
+        {
+          "seed": 1,
+          "f1": 0.5051194539249148
+        },
+        {
+          "seed": 42,
+          "f1": 0.523489932885906
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "class_name": "sadness",
+      "n": 3,
+      "complete": true,
+      "mean": 0.7960869660482977,
+      "sd": 0.0061543509431959105,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.803030303030303
+        },
+        {
+          "seed": 1,
+          "f1": 0.7939262472885031
+        },
+        {
+          "seed": 42,
+          "f1": 0.7913043478260869
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "class_name": "neutral",
+      "n": 3,
+      "complete": true,
+      "mean": 0.7404481675716383,
+      "sd": 0.0060182308691413425,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7442455242966753
+        },
+        {
+          "seed": 1,
+          "f1": 0.7435897435897436
+        },
+        {
+          "seed": 42,
+          "f1": 0.733509234828496
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "class_name": "anger",
+      "n": 3,
+      "complete": true,
+      "mean": 0.6878675359071899,
+      "sd": 0.018959018438591598,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.6824925816023739
+        },
+        {
+          "seed": 1,
+          "f1": 0.7089337175792507
+        },
+        {
+          "seed": 42,
+          "f1": 0.6721763085399448
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "class_name": "excited",
+      "n": 3,
+      "complete": true,
+      "mean": 0.7605073112889891,
+      "sd": 0.04124748672794539,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7134935304990757
+        },
+        {
+          "seed": 1,
+          "f1": 0.777408637873754
+        },
+        {
+          "seed": 42,
+          "f1": 0.7906197654941374
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "class_name": "frustration",
+      "n": 3,
+      "complete": true,
+      "mean": 0.6956691422746468,
+      "sd": 0.010515033716008988,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7066666666666667
+        },
+        {
+          "seed": 1,
+          "f1": 0.6946264744429882
+        },
+        {
+          "seed": 42,
+          "f1": 0.6857142857142857
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "class_name": "happiness",
+      "n": 3,
+      "complete": true,
+      "mean": 0.5195664230604523,
+      "sd": 0.008847715618920879,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.5294117647058824
+        },
+        {
+          "seed": 1,
+          "f1": 0.512280701754386
+        },
+        {
+          "seed": 42,
+          "f1": 0.5170068027210885
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "class_name": "sadness",
+      "n": 3,
+      "complete": true,
+      "mean": 0.7952091914279826,
+      "sd": 0.007265100348003706,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.803030303030303
+        },
+        {
+          "seed": 1,
+          "f1": 0.7939262472885031
+        },
+        {
+          "seed": 42,
+          "f1": 0.7886710239651417
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "class_name": "neutral",
+      "n": 3,
+      "complete": true,
+      "mean": 0.7415617377129706,
+      "sd": 0.007434477724468965,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7455470737913485
+        },
+        {
+          "seed": 1,
+          "f1": 0.7461538461538462
+        },
+        {
+          "seed": 42,
+          "f1": 0.7329842931937173
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "class_name": "anger",
+      "n": 3,
+      "complete": true,
+      "mean": 0.68726764214332,
+      "sd": 0.023357489138666834,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.6824925816023739
+        },
+        {
+          "seed": 1,
+          "f1": 0.7126436781609194
+        },
+        {
+          "seed": 42,
+          "f1": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "class_name": "excited",
+      "n": 3,
+      "complete": true,
+      "mean": 0.7640278852739814,
+      "sd": 0.040642748800235017,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7171903881700555
+        },
+        {
+          "seed": 1,
+          "f1": 0.7848932676518883
+        },
+        {
+          "seed": 42,
+          "f1": 0.7900000000000001
+        }
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "class_name": "frustration",
+      "n": 3,
+      "complete": true,
+      "mean": 0.6948640667851206,
+      "sd": 0.01238337560391258,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7058823529411764
+        },
+        {
+          "seed": 1,
+          "f1": 0.6972477064220184
+        },
+        {
+          "seed": 42,
+          "f1": 0.6814621409921671
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "class_name": "neutral",
+      "n": 3,
+      "complete": true,
+      "mean": 0.7926414309185261,
+      "sd": 0.004935304907465695,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7927858787413661
+        },
+        {
+          "seed": 1,
+          "f1": 0.7876354877559213
+        },
+        {
+          "seed": 42,
+          "f1": 0.7975029262582911
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "class_name": "surprise",
+      "n": 3,
+      "complete": true,
+      "mean": 0.5890793652969577,
+      "sd": 0.012614602993741796,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.574585635359116
+        },
+        {
+          "seed": 1,
+          "f1": 0.5950704225352113
+        },
+        {
+          "seed": 42,
+          "f1": 0.5975820379965457
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "class_name": "fear",
+      "n": 3,
+      "complete": true,
+      "mean": 0.25729139131200984,
+      "sd": 0.030937247453708266,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.2564102564102564
+        },
+        {
+          "seed": 1,
+          "f1": 0.2268041237113402
+        },
+        {
+          "seed": 42,
+          "f1": 0.288659793814433
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "class_name": "sadness",
+      "n": 3,
+      "complete": true,
+      "mean": 0.4095199672122749,
+      "sd": 0.029083686324652164,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.42011834319526625
+        },
+        {
+          "seed": 1,
+          "f1": 0.4318181818181818
+        },
+        {
+          "seed": 42,
+          "f1": 0.37662337662337664
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "class_name": "joy",
+      "n": 3,
+      "complete": true,
+      "mean": 0.6350722539908166,
+      "sd": 0.009627374298476475,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.625668449197861
+        },
+        {
+          "seed": 1,
+          "f1": 0.6449086161879896
+        },
+        {
+          "seed": 42,
+          "f1": 0.6346396965865992
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "class_name": "disgust",
+      "n": 3,
+      "complete": true,
+      "mean": 0.26256793315616844,
+      "sd": 0.07482227625911553,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.319327731092437
+        },
+        {
+          "seed": 1,
+          "f1": 0.2905982905982906
+        },
+        {
+          "seed": 42,
+          "f1": 0.17777777777777776
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "class_name": "anger",
+      "n": 3,
+      "complete": true,
+      "mean": 0.5343246941248136,
+      "sd": 0.004503438212507678,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.5393858477970628
+        },
+        {
+          "seed": 1,
+          "f1": 0.5307599517490952
+        },
+        {
+          "seed": 42,
+          "f1": 0.5328282828282829
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "class_name": "neutral",
+      "n": 3,
+      "complete": true,
+      "mean": 0.790977304911738,
+      "sd": 0.003310375443888422,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.7947932618683
+        },
+        {
+          "seed": 1,
+          "f1": 0.7892628205128206
+        },
+        {
+          "seed": 42,
+          "f1": 0.7888758323540933
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "class_name": "surprise",
+      "n": 3,
+      "complete": true,
+      "mean": 0.581264609303328,
+      "sd": 0.012868759919252019,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.5735294117647058
+        },
+        {
+          "seed": 1,
+          "f1": 0.5961199294532629
+        },
+        {
+          "seed": 42,
+          "f1": 0.5741444866920152
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "class_name": "fear",
+      "n": 3,
+      "complete": true,
+      "mean": 0.25780827112217086,
+      "sd": 0.030606026148273662,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.25862068965517243
+        },
+        {
+          "seed": 1,
+          "f1": 0.2268041237113402
+        },
+        {
+          "seed": 42,
+          "f1": 0.288
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "class_name": "sadness",
+      "n": 3,
+      "complete": true,
+      "mean": 0.4149383614453656,
+      "sd": 0.01658835567085238,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.4166666666666667
+        },
+        {
+          "seed": 1,
+          "f1": 0.43059490084985835
+        },
+        {
+          "seed": 42,
+          "f1": 0.39755351681957185
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "class_name": "joy",
+      "n": 3,
+      "complete": true,
+      "mean": 0.6360349391532949,
+      "sd": 0.008577047725129797,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.6265060240963856
+        },
+        {
+          "seed": 1,
+          "f1": 0.6431372549019607
+        },
+        {
+          "seed": 42,
+          "f1": 0.6384615384615385
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "class_name": "disgust",
+      "n": 3,
+      "complete": true,
+      "mean": 0.31054131054131057,
+      "sd": 0.02150949981558619,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.3076923076923077
+        },
+        {
+          "seed": 1,
+          "f1": 0.2905982905982906
+        },
+        {
+          "seed": 42,
+          "f1": 0.33333333333333337
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "class_name": "anger",
+      "n": 3,
+      "complete": true,
+      "mean": 0.5373539314715785,
+      "sd": 0.004878165958906709,
+      "per_seed": [
+        {
+          "seed": 0,
+          "f1": 0.5427807486631016
+        },
+        {
+          "seed": 1,
+          "f1": 0.5333333333333333
+        },
+        {
+          "seed": 42,
+          "f1": 0.5359477124183006
+        }
+      ]
+    }
+  ],
+  "parameter_checks": [
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "seed": 0,
+      "added_parameters": 1536
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "seed": 0,
+      "added_parameters": 1536
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "seed": 1,
+      "added_parameters": 1536
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "seed": 1,
+      "added_parameters": 1536
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "L1",
+      "seed": 42,
+      "added_parameters": 1536
+    },
+    {
+      "dataset": "meld",
+      "variant": "L1",
+      "seed": 42,
+      "added_parameters": 1536
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "reference_summary": "results/dialogue_css_extended_axes_20261210/summary.json",
+  "reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08",
+  "standard_deviation": "sample standard deviation, ddof=1",
+  "precision_recall": "preserved if available in metrics; otherwise separate inference diagnostics, not inferred from F1"
+}
