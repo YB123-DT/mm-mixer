@@ -1,0 +1,378 @@
+{
+  "state": "completed",
+  "jobs": [
+    {
+      "id": "iemocap_F1_linear_seed0",
+      "dataset": "iemocap",
+      "model": "F1_linear",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_F1_linear_seed0",
+      "state": "completed",
+      "pid": 489602,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "iemocap_F1_linear_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/iemocap_F1_linear_seed0"
+      ],
+      "started_at": "2026-12-10T09:28:48.639979+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:30:06.362000+00:00"
+    },
+    {
+      "id": "iemocap_F1_linear_seed1",
+      "dataset": "iemocap",
+      "model": "F1_linear",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_F1_linear_seed1",
+      "state": "completed",
+      "pid": 492081,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "iemocap_F1_linear_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/iemocap_F1_linear_seed1"
+      ],
+      "started_at": "2026-12-10T09:30:06.363562+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:30:24.002167+00:00"
+    },
+    {
+      "id": "iemocap_F1_linear_seed42",
+      "dataset": "iemocap",
+      "model": "F1_linear",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/iemocap_F1_linear_seed42",
+      "state": "completed",
+      "pid": 492326,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "iemocap_F1_linear_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/iemocap_F1_linear_seed42"
+      ],
+      "started_at": "2026-12-10T09:30:24.004201+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:30:42.759471+00:00"
+    },
+    {
+      "id": "iemocap_T3a_seed0",
+      "dataset": "iemocap",
+      "model": "T3a",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/iemocap_T3a_seed0",
+      "state": "completed",
+      "pid": 493480,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "iemocap_T3a_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/iemocap_T3a_seed0"
+      ],
+      "started_at": "2026-12-10T09:30:42.761486+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:31:00.591592+00:00"
+    },
+    {
+      "id": "iemocap_T3a_seed1",
+      "dataset": "iemocap",
+      "model": "T3a",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/iemocap_T3a_seed1",
+      "state": "completed",
+      "pid": 493961,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "iemocap_T3a_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/iemocap_T3a_seed1"
+      ],
+      "started_at": "2026-12-10T09:31:00.593566+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:31:18.336363+00:00"
+    },
+    {
+      "id": "iemocap_T3a_seed42",
+      "dataset": "iemocap",
+      "model": "T3a",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/iemocap_T3a_seed42",
+      "state": "completed",
+      "pid": 494923,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "iemocap_T3a_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/iemocap_T3a_seed42"
+      ],
+      "started_at": "2026-12-10T09:31:18.338263+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:31:36.085163+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed0",
+      "dataset": "meld",
+      "model": "F1_linear",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed0",
+      "state": "completed",
+      "pid": 495944,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/meld_F1_linear_seed0"
+      ],
+      "started_at": "2026-12-10T09:31:36.344787+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:31:54.856727+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed1",
+      "dataset": "meld",
+      "model": "F1_linear",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed1",
+      "state": "completed",
+      "pid": 496330,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/meld_F1_linear_seed1"
+      ],
+      "started_at": "2026-12-10T09:31:54.858864+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:32:13.709669+00:00"
+    },
+    {
+      "id": "meld_F1_linear_seed42",
+      "dataset": "meld",
+      "model": "F1_linear",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_ExtendedAxes_20261210/runs/meld_F1_linear_seed42",
+      "state": "completed",
+      "pid": 497086,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "meld_F1_linear_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/meld_F1_linear_seed42"
+      ],
+      "started_at": "2026-12-10T09:32:13.711766+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:32:29.679321+00:00"
+    },
+    {
+      "id": "meld_T3a_seed0",
+      "dataset": "meld",
+      "model": "T3a",
+      "seed": 0,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/meld_T3a_seed0",
+      "state": "completed",
+      "pid": 498128,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "meld_T3a_seed0",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/meld_T3a_seed0"
+      ],
+      "started_at": "2026-12-10T09:32:29.681377+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:32:45.395218+00:00"
+    },
+    {
+      "id": "meld_T3a_seed1",
+      "dataset": "meld",
+      "model": "T3a",
+      "seed": 1,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/meld_T3a_seed1",
+      "state": "completed",
+      "pid": 498759,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "meld_T3a_seed1",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/meld_T3a_seed1"
+      ],
+      "started_at": "2026-12-10T09:32:45.396401+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:33:04.104824+00:00"
+    },
+    {
+      "id": "meld_T3a_seed42",
+      "dataset": "meld",
+      "model": "T3a",
+      "seed": 42,
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/runs/meld_T3a_seed42",
+      "state": "completed",
+      "pid": 499998,
+      "command": [
+        "/data2/yb/reproduction_envs/s0/bin/python",
+        "-u",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+        "worker",
+        "--job-id",
+        "meld_T3a_seed42",
+        "--code",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_PowerFFN_20261210/code",
+        "--output",
+        "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/runs/meld_T3a_seed42"
+      ],
+      "started_at": "2026-12-10T09:33:04.106932+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "finished_at": "2026-12-10T09:33:19.490638+00:00"
+    }
+  ],
+  "workers": 1,
+  "controller_pid": 489522,
+  "command": [
+    "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BiasLogits_20261210/pipeline/cache_logits.py",
+    "controller",
+    "--workers",
+    "1"
+  ],
+  "source_commit": "ed4ccf7eed7bd518123c767904628ce452b6c854",
+  "script_sha256": "ab7b0cdeed752b0103f9e62f4b5d86b94bae62ffaf2e98b8cd7bed6371bf5051",
+  "started_at": "2026-12-10T09:28:48.639007+00:00",
+  "bias_fitted": false,
+  "finished_at": "2026-12-10T09:33:19.490729+00:00"
+}

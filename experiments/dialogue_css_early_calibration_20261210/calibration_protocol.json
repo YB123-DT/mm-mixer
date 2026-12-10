@@ -1,0 +1,17 @@
+{
+  "fit_data_choice": "pending_user_answer",
+  "real_bias_fitting_performed": false,
+  "current_diagnostic_fit_mode": "none",
+  "allowed_independent_work": [
+    "frozen Train/Test logit caching",
+    "margin AP/AUROC",
+    "all fixed single-class bias points",
+    "class-by-modality input sensitivity"
+  ],
+  "forbidden_without_clarification": [
+    "fit real bias on assumed data source",
+    "treat pooled training Dev as unseen calibration"
+  ],
+  "test_delta_selected_as_model": false,
+  "original_checkpoint_test_selection_exposure_disclosed": true
+}

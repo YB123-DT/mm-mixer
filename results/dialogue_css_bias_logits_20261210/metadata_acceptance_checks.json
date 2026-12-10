@@ -1,0 +1,235 @@
+{
+  "state": "completed",
+  "checks": [
+    {
+      "id": "iemocap_F1_linear_seed0",
+      "split": "train",
+      "samples": 5810,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 155763
+    },
+    {
+      "id": "iemocap_F1_linear_seed0",
+      "split": "test",
+      "samples": 1623,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 44528
+    },
+    {
+      "id": "iemocap_F1_linear_seed1",
+      "split": "train",
+      "samples": 5810,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 156201
+    },
+    {
+      "id": "iemocap_F1_linear_seed1",
+      "split": "test",
+      "samples": 1623,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 44611
+    },
+    {
+      "id": "iemocap_F1_linear_seed42",
+      "split": "train",
+      "samples": 5810,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 155881
+    },
+    {
+      "id": "iemocap_F1_linear_seed42",
+      "split": "test",
+      "samples": 1623,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 44546
+    },
+    {
+      "id": "iemocap_T3a_seed0",
+      "split": "train",
+      "samples": 5810,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 155875
+    },
+    {
+      "id": "iemocap_T3a_seed0",
+      "split": "test",
+      "samples": 1623,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 44537
+    },
+    {
+      "id": "iemocap_T3a_seed1",
+      "split": "train",
+      "samples": 5810,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 156527
+    },
+    {
+      "id": "iemocap_T3a_seed1",
+      "split": "test",
+      "samples": 1623,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 44663
+    },
+    {
+      "id": "iemocap_T3a_seed42",
+      "split": "train",
+      "samples": 5810,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 155930
+    },
+    {
+      "id": "iemocap_T3a_seed42",
+      "split": "test",
+      "samples": 1623,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 44537
+    },
+    {
+      "id": "meld_F1_linear_seed0",
+      "split": "train",
+      "samples": 11098,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 302649
+    },
+    {
+      "id": "meld_F1_linear_seed0",
+      "split": "test",
+      "samples": 2610,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 72354
+    },
+    {
+      "id": "meld_F1_linear_seed1",
+      "split": "train",
+      "samples": 11098,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 303372
+    },
+    {
+      "id": "meld_F1_linear_seed1",
+      "split": "test",
+      "samples": 2610,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 72481
+    },
+    {
+      "id": "meld_F1_linear_seed42",
+      "split": "train",
+      "samples": 11098,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 303278
+    },
+    {
+      "id": "meld_F1_linear_seed42",
+      "split": "test",
+      "samples": 2610,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 72507
+    },
+    {
+      "id": "meld_T3a_seed0",
+      "split": "train",
+      "samples": 11098,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 302799
+    },
+    {
+      "id": "meld_T3a_seed0",
+      "split": "test",
+      "samples": 2610,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 72375
+    },
+    {
+      "id": "meld_T3a_seed1",
+      "split": "train",
+      "samples": 11098,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 302429
+    },
+    {
+      "id": "meld_T3a_seed1",
+      "split": "test",
+      "samples": 2610,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 72255
+    },
+    {
+      "id": "meld_T3a_seed42",
+      "split": "train",
+      "samples": 11098,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 303020
+    },
+    {
+      "id": "meld_T3a_seed42",
+      "split": "test",
+      "samples": 2610,
+      "npz_sha256_verified": true,
+      "source_label_and_original_utterance_alignment_exact": true,
+      "class_counts_verified": true,
+      "bytes": 72425
+    }
+  ],
+  "source_commit": "ed4ccf7eed7bd518123c767904628ce452b6c854",
+  "source_files_verified": 8,
+  "test_prediction_replays": 12,
+  "complete_checkpoints": 12,
+  "split_caches": 24,
+  "raw_arrays_downloaded": false,
+  "bias_fitted": false,
+  "generated_at": "2026-12-10T09:34:30.917395+00:00",
+  "controller_pid": 489522,
+  "started_at": "2026-12-10T09:28:48.639007+00:00",
+  "finished_at": "2026-12-10T09:33:19.490729+00:00",
+  "script_sha256": "ab7b0cdeed752b0103f9e62f4b5d86b94bae62ffaf2e98b8cd7bed6371bf5051",
+  "manifest_sha256": "fa87f0c904b8271876bf34166160cfa74c1bb5a5e946c4d97a6400aec78f0b24",
+  "total_cache_bytes": 3455543
+}

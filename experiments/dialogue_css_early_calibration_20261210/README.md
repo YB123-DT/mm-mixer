@@ -31,3 +31,7 @@ python experiments/dialogue_css_early_calibration_20261210/collect_results.py
 ```
 
 上述入口由父代理在准备完快照后运行；创建此目录本身不启动训练。Collector保存六条新训练和18条历史参考、逐seed WF1/ACC/Macro/所有类别F1/参数、四种配对及2×2双差，完整三种子计算mean±sample SD（ddof=1）；不足三次不捏造均值SD。保留所有失败、缺失和负结果。PR若训练产物已有则保留，否则由同目录独立纯推理诊断另存，不从F1反推。历史批次、容量与对照局限在报告中明确标注。
+
+Early-only正式队列已启动：2026-12-10T09:32:31.972239+00:00，biggpu tmux `mm_early_calibration_20261210`，PID `498201`，source `5ae71291d92aa67a80c3a08c71f8b7bbbe008631`。268项核心检查和2组真实特征两轮检查通过；新缓存/偏置/干预代码集成后全树288项回归通过。launch_state.json是启动快照，实时状态以远端state.json为准。
+
+类别偏置拟合数据来源尚待用户选择。当前只运行fit=none的margin AP/AUROC与固定delta曲线，不按测试最优点选择偏置，不将已合并训练的MELD Dev当独立校准集。
