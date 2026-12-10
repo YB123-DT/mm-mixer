@@ -107,8 +107,8 @@ class MixerConfig:
             raise ValueError("temporal_sharing must be shared, qkv, gate, output, or full")
         if self.temporal_sharing != "shared" and not self.temporal_upgrade:
             raise ValueError("modality-specific temporal parameters require temporal_upgrade")
-        if self.ffn_sharing not in ("shared", "modality", "exit", "adapter32"):
-            raise ValueError("ffn_sharing must be shared, modality, exit, or adapter32")
+        if self.ffn_sharing not in ("shared", "modality", "exit", "early", "adapter32"):
+            raise ValueError("ffn_sharing must be shared, modality, exit, early, or adapter32")
 
     @property
     def modality_mixing_mode(self):
@@ -341,10 +341,14 @@ class MaskedModalityIdentity(nn.Module):
 
 
 class DialogueMixerBlock(nn.Module):
-    def __init__(self, config, reverse=False, is_last=False):
+    def __init__(self, config, reverse=False, is_last=False, is_first=False):
         super().__init__()
         self.reverse = reverse
-        self.ffn_sharing = ("modality" if is_last else "shared") if config.ffn_sharing == "exit" else config.ffn_sharing
+        self.ffn_sharing = config.ffn_sharing
+        if config.ffn_sharing == "exit":
+            self.ffn_sharing = "modality" if is_last else "shared"
+        elif config.ffn_sharing == "early":
+            self.ffn_sharing = "modality" if is_first else "shared"
         if config.temporal_sharing == "shared":
             self.temporal = SpeakerTemporalMixing(config) if config.temporal_axis else MaskedTemporalIdentity()
         else:
@@ -425,7 +429,8 @@ class DialogueMMMixer(nn.Module):
         self.uses_auxiliary_heads = config.use_auxiliary_supervision or self.uses_entropy
         # Keep dormant heads in explicit A0 so A0/A1 have identical seeded main weights.
         self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES}) if config.auxiliary_entropy or self.uses_auxiliary_heads else None
-        self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1, is_last=i == config.layers - 1)
+        self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1,
+                                                       is_last=i == config.layers - 1, is_first=i == 0)
                                     for i in range(config.layers))
         if self.weighted_fusion:
             self.aggregate_norm = nn.LayerNorm(config.dim)

@@ -1,0 +1,78 @@
+{
+  "rows": [
+    {
+      "dataset": "iemocap",
+      "variant": "F1_linear",
+      "parameter_count": 2608258,
+      "effective_block_ffn_modes": [
+        "shared",
+        "shared"
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "E",
+      "parameter_count": 3660418,
+      "effective_block_ffn_modes": [
+        "modality",
+        "shared"
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "S1",
+      "parameter_count": 3660418,
+      "effective_block_ffn_modes": [
+        "shared",
+        "modality"
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "T3a",
+      "parameter_count": 4712578,
+      "effective_block_ffn_modes": [
+        "modality",
+        "modality"
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "F1_linear",
+      "parameter_count": 2278271,
+      "effective_block_ffn_modes": [
+        "shared",
+        "shared"
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "E",
+      "parameter_count": 3330431,
+      "effective_block_ffn_modes": [
+        "modality",
+        "shared"
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "S1",
+      "parameter_count": 3330431,
+      "effective_block_ffn_modes": [
+        "shared",
+        "modality"
+      ]
+    },
+    {
+      "dataset": "meld",
+      "variant": "T3a",
+      "parameter_count": 4382591,
+      "effective_block_ffn_modes": [
+        "modality",
+        "modality"
+      ]
+    }
+  ],
+  "E_S1_parameter_matched": true,
+  "code_regressions_passed": 268
+}
