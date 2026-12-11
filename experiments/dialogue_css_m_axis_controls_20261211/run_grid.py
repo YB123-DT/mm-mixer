@@ -20,7 +20,7 @@ def make_jobs(p):
 
 
 def parameter_delta(j):
- return {'none':-132114,'identity':-18,'diagonal':-12,'off_diagonal':-6,'full':0}[j['m_axis_variant']]
+ return {'none':-132114,'identity':-18,'diagonal':-12,'off_diagonal':-6,'full':0,'softmax':0}[j['m_axis_variant']]
 
 
 def build_command(p,j,out):return base.build_command(p,j,out)+['--m-axis-variant',j['m_axis_variant']]
@@ -35,14 +35,15 @@ def validate_result(p,j,v,c):
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--plan',required=True);a=parser.parse_args();pp=Path(a.plan).resolve();p=json.loads(pp.read_text())
- assert p['protocol']=='f1linear_m_axis_five_controls' and p['server']=='biggpu' and p['seeds']==[0,1,42]
- assert list(p['variants'])==['M0','M1','M2','M3','M4'] and {g['index']:g['uuid'] for g in p['gpus']}==HEALTHY and 4 not in HEALTHY
+ assert p['protocol'] in ('f1linear_m_axis_five_controls','f1linear_m_axis_softmax') and p['server']=='biggpu' and p['seeds']==[0,1,42]
+ expected_variants={'M5':'softmax'} if p['protocol']=='f1linear_m_axis_softmax' else dict(M0='none',M1='identity',M2='diagonal',M3='off_diagonal',M4='full')
+ assert p['variants']==expected_variants and {g['index']:g['uuid'] for g in p['gpus']}==HEALTHY and 4 not in HEALTHY
  r=Path(p['root']);code=Path(p['code_root']);verifier=r/'pipeline/verify_result.py';commit=(r/'source_commit.txt').read_text().strip();assert commit==p['source_commit']
  assert hashlib.sha256(Path(p['reference_snapshot']).read_bytes()).hexdigest()==p['reference_sha256']
  proof_path=Path(p['probe_verification']['path']);assert hashlib.sha256(proof_path.read_bytes()).hexdigest()==p['probe_verification']['sha256']
- proof=json.loads(proof_path.read_text());assert proof['state']=='verified' and proof['source_commit']==commit and len(proof['runs'])==10
+ proof=json.loads(proof_path.read_text());assert proof['state']=='verified' and proof['source_commit']==commit and len(proof['runs'])==2*len(expected_variants)
  assert {(r['dataset'],r['variant']) for r in proof['runs']}=={(ds,v) for ds in ('iemocap','meld') for v in p['variants']}
- jobs=make_jobs(p);assert len(jobs)==len({j['id'] for j in jobs})==30 and sum(j['epochs'] for j in jobs)==2250
+ jobs=make_jobs(p);assert len(jobs)==len({j['id'] for j in jobs})==p['expected_fresh_runs'] and sum(j['epochs'] for j in jobs)==p['expected_fresh_epochs']
  if (r/'state.json').exists():raise FileExistsError('inspect existing queue before resubmission')
  files=[pp,Path(__file__).resolve(),REF,base.REF,verifier,proof_path,Path(p['reference_snapshot']),*(code/'dialogue_mixer').glob('*.py')]
  def hashes():return {str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}

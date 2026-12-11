@@ -307,7 +307,7 @@ def main():
     parser.add_argument("--gated-static-m", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--input-dropout", type=float, default=0.)
     parser.add_argument("--synergy-mode", choices=("none", "relay_no_l", "relay_l", "private_l"), default="none")
-    parser.add_argument("--m-axis-variant", choices=("full", "none", "identity", "diagonal", "off_diagonal"), default="full")
+    parser.add_argument("--m-axis-variant", choices=("full", "none", "identity", "diagonal", "off_diagonal", "softmax"), default="full")
     parser.add_argument("--av-classifier-weight-decay", type=float, default=None)
     parser.add_argument("--rdrop-alpha", type=float, default=0.)
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")

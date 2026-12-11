@@ -1,4 +1,4 @@
-"""Separate Value-only, diagonal and cross-only M updates without Softmax."""
+"""Constrain M updates while preserving the original Value pathway."""
 import torch
 from torch import nn
 
@@ -25,6 +25,8 @@ class _ControlRoute(nn.Module):
             self.register_buffer("fixed_weight", torch.eye(3, dtype=weight.dtype, device=weight.device))
         elif mode == "diagonal":
             self.weight = nn.Parameter(weight.detach().diagonal().clone())
+        elif mode == "softmax":
+            self.weight = nn.Parameter(weight.detach().clone())
         else:
             self.register_buffer("off_diagonal", ~torch.eye(3, dtype=torch.bool, device=weight.device))
             self.weight = nn.Parameter(weight.detach()[self.off_diagonal].clone())
@@ -34,6 +36,8 @@ class _ControlRoute(nn.Module):
             return self.fixed_weight
         if self.mode == "diagonal":
             return torch.diag(self.weight)
+        if self.mode == "softmax":
+            return self.weight
         return self.weight.new_zeros(3, 3).masked_scatter(self.off_diagonal, self.weight)
 
 
@@ -49,6 +53,11 @@ class ConstrainedModalityUpdate(nn.Module):
         x = self.norm(value) * available.unsqueeze(-1)
         allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
         route = self.mixer().expand(*value.shape[:2], 3, 3) * allowed
+        if self.mixer.mode == "softmax":
+            # Normalize over available source modalities; empty target rows
+            # stay zero without all-minus-infinity Softmax NaNs.
+            logits = self.mixer().expand(*value.shape[:2], 3, 3)
+            route = logits.masked_fill(~allowed, torch.finfo(logits.dtype).min).softmax(-1) * allowed
         update = route @ self.value(x)
         return (value + self.dropout(update)) * available.unsqueeze(-1), route
 
@@ -58,6 +67,6 @@ def make_m_axis_control(original, mode):
     # draws. Adopt only needed modules/coefficients; discard unused parameters.
     if mode == "none":
         return NoModalityUpdate(original)
-    if mode in ("identity", "diagonal", "off_diagonal"):
+    if mode in ("identity", "diagonal", "off_diagonal", "softmax"):
         return ConstrainedModalityUpdate(original, mode)
     raise ValueError("expected a non-full M-axis control")
