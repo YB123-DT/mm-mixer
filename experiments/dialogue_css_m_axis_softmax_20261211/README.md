@@ -9,3 +9,7 @@ M5与M4的可训练参数量严格相同：IEMOCAP 2608258，MELD 2278271。每�
 配方不变：D256/2层/8头/FFN4D、BS32段对话、Cosine、AdamW weight_decay1e-4、共享升级L/FFN、Concat Linear。IEMOCAP lr5e-4/dropout0.5/modality_dropout0.1/100epochs；MELD lr6.25e-5/dropout0.4/modality_dropout0/50epochs。均无类别权重/ρ、Z-score、Aux/Entropy、S或其他新模块。MELD仍合并Train+Dev；保留既定Test峰值WF1选轮，属探索性实验。
 
 服务器biggpu，禁用宿主机GPU4。使用已有冻结队列，独立目录和配置，每组训练与预测重载核验通过后才记完成。先报告单种子WF1/ACC/Macro及逐类指标，再给配对差值；不预设Signed胜出。
+
+## 启动核验
+
+361项回归测试、2组实际特征两轮试跑（含精确重载）和4项实际特征CUDA初始化/随机流/梯度检查通过。冻结代码ec5b3db；6组正式实验450epochs已在biggpu启动，任务和GPU见launch_state.json。源码、计划及校验证据均保留，正式结果另存results/。

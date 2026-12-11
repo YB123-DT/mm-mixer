@@ -1,0 +1,53 @@
+{
+  "state": "verified",
+  "source_commit": "ec5b3db0ae9acacdd6f0f78c39b29c525f8ccb44",
+  "records": [
+    {
+      "dataset": "iemocap",
+      "training": false,
+      "same_initial_state": true,
+      "parameter_count": 2608258,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "row_stochastic_or_masked_zero": true
+    },
+    {
+      "dataset": "iemocap",
+      "training": true,
+      "same_initial_state": true,
+      "parameter_count": 2608258,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "row_stochastic_or_masked_zero": true,
+      "route_gradient_norms": [
+        0.07871992886066437,
+        0.03923507779836655
+      ]
+    },
+    {
+      "dataset": "meld",
+      "training": false,
+      "same_initial_state": true,
+      "parameter_count": 2278271,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "row_stochastic_or_masked_zero": true
+    },
+    {
+      "dataset": "meld",
+      "training": true,
+      "same_initial_state": true,
+      "parameter_count": 2278271,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "row_stochastic_or_masked_zero": true,
+      "route_gradient_norms": [
+        0.16800883412361145,
+        0.07578220218420029
+      ]
+    }
+  ],
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121"
+}

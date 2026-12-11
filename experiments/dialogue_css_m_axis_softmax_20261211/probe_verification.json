@@ -1,0 +1,71 @@
+{
+  "state": "verified",
+  "source_commit": "ec5b3db0ae9acacdd6f0f78c39b29c525f8ccb44",
+  "runs": [
+    {
+      "dataset": "iemocap",
+      "variant": "M5",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/probes/iemocap_M5",
+      "parameter_count": 2608258,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.11702127659574467,
+          "macro_f1": 0.07801418439716312,
+          "accuracy": 0.25,
+          "class_f1": [
+            0.0,
+            0.46808510638297873,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "da1be8cac81d91e2743e80dd4aaec823771494471a68369e741019d3c2192d98",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "M5",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/probes/meld_M5",
+      "parameter_count": 2278271,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.0,
+          "macro_f1": 0.0,
+          "accuracy": 0.0,
+          "class_f1": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "ef52a179b8867010938be89ef81944cde8b7510af486f583039a14eb23167c6d",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    }
+  ],
+  "completed_at": 1796968202.9390604,
+  "scope": "two epochs, two training and two test dialogues; not formal scores"
+}

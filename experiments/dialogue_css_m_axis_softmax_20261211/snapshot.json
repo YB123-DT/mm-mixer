@@ -1,0 +1,15 @@
+{
+  "source_commit": "ec5b3db0ae9acacdd6f0f78c39b29c525f8ccb44",
+  "archive_sha256": "53ccb25f132a334fd41f152e0109f1f290fa9dbc7dde5c4e14e79a627632aca3",
+  "files": {
+    "experiments/dialogue_css_m_axis_controls_20261211/run_grid.py": "9f8c048a5339c240ee0ae22c0516b66bcdf3db08cd050602d89392bf1376a825",
+    "experiments/dialogue_css_m_axis_controls_20261211/verify_result.py": "ed124a8b6d381c6d7ce57df11f36b593edd121c93a0ebe7db3a9fff176d066ce",
+    "experiments/dialogue_css_regularization_synergy_20261211/run_grid.py": "570aa61e7bdfe41b764f1a3631ea92ddb89ff476122db249e041f8000107afc9",
+    "experiments/dialogue_css_extended_axes_20261210/run_grid.py": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
+    "experiments/dialogue_css_m_axis_softmax_20261211/probe.py": "adc090ef9a668ccd25dc28a14b779c4b6a69ff4f8afd01ee05e102a6d88624dd",
+    "experiments/dialogue_css_m_axis_softmax_20261211/cuda_check.py": "ebdfd1b21490a32861ccca8e1608aef065723f38144559d295a75f6855d3fac1",
+    "experiments/dialogue_css_m_axis_softmax_20261211/plan.json": "7493867aea8712133c718232feb85da0af7ffc9b6d6443272a050294b1fcf2dd",
+    "experiments/dialogue_css_m_axis_softmax_20261211/m4_reference.json": "00be5455bf8a0ee204c77d66bd69181228272cf451dc51d8af2ea23b9db90b7d"
+  },
+  "tests": "361 dialogue-mixer tests pass"
+}

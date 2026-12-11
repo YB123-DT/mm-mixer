@@ -1,0 +1,45 @@
+{
+  "state": "running",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211",
+  "tmux": "mm_m_axis_softmax_20261211",
+  "source_commit": "ec5b3db0ae9acacdd6f0f78c39b29c525f8ccb44",
+  "controller_pid": 2633180,
+  "total_runs": 6,
+  "total_epochs": 450,
+  "counts": {
+    "running": 4,
+    "queued": 2
+  },
+  "active": [
+    {
+      "id": "iemocap_M5_seed0",
+      "state": "running",
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/runs/iemocap_M5_seed0"
+    },
+    {
+      "id": "meld_M5_seed0",
+      "state": "running",
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/runs/meld_M5_seed0"
+    },
+    {
+      "id": "iemocap_M5_seed1",
+      "state": "running",
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/runs/iemocap_M5_seed1"
+    },
+    {
+      "id": "meld_M5_seed1",
+      "state": "running",
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/runs/meld_M5_seed1"
+    }
+  ],
+  "checked_at": 1796968246.452295
+}

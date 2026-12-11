@@ -170,7 +170,7 @@
   "source_base_commit": "edd46f772c9869326b1ae6ca7ffbc0b1040fc5a0",
   "probe_verification": {
     "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/diagnostics/probe_verification.json",
-    "sha256": "PENDING"
+    "sha256": "14b5a5dcd8ec18be99391b40737df7c06d6a6905205c1cb0311de059724f452f"
   },
   "expected_fresh_runs": 6,
   "expected_fresh_epochs": 450,
@@ -223,6 +223,6 @@
   },
   "reference_snapshot": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisSoftmax_20261211/reference/m4_reference.json",
   "reference_sha256": "00be5455bf8a0ee204c77d66bd69181228272cf451dc51d8af2ea23b9db90b7d",
-  "source_commit": "PENDING",
+  "source_commit": "ec5b3db0ae9acacdd6f0f78c39b29c525f8ccb44",
   "resource_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd"
 }
