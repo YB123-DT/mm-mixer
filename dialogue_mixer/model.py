@@ -62,8 +62,13 @@ class MixerConfig:
     input_dropout: float = 0.0
     synergy_mode: str = "none"
     m_axis_variant: str = "full"
+    block_order: str = "O0"
 
     def __post_init__(self):
+        if self.block_order not in {"O0", "O1", "O2", "O3"}:
+            raise ValueError("block_order must be O0, O1, O2 or O3")
+        if self.block_order != "O0" and self.layers != 2:
+            raise ValueError("non-default block order controls require two layers")
         if self.dataset not in {"iemocap", "meld"}:
             raise ValueError("dataset must be iemocap or meld")
         if min(self.dim, self.layers, self.heads, self.ffn_ratio) < 1 or self.dim % self.heads:
@@ -485,7 +490,11 @@ class DialogueMMMixer(nn.Module):
         self.uses_auxiliary_heads = config.use_auxiliary_supervision or self.uses_entropy
         # Keep dormant heads in explicit A0 so A0/A1 have identical seeded main weights.
         self.auxiliary = nn.ModuleDict({m: nn.Linear(config.dim, config.classes) for m in MODALITIES}) if config.auxiliary_entropy or self.uses_auxiliary_heads else None
-        self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=i % 2 == 1,
+        if config.block_order in {"O2", "O3"} and self.uses_auxiliary_heads and config.auxiliary_context == "first_l":
+            raise ValueError("M-first blocks cannot reuse first-L auxiliary context")
+        reverse_pattern = {"O0": (False, True), "O1": (False, False),
+                           "O2": (True, True), "O3": (True, False)}[config.block_order]
+        self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=reverse_pattern[i % 2],
                                                        is_last=i == config.layers - 1, is_first=i == 0)
                                     for i in range(config.layers))
         if self.weighted_fusion:
