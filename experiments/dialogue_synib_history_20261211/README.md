@@ -1,5 +1,7 @@
 # History consistency and independent no-L controls
 
+Completed: six no-L seed0 controls (450 formal epochs), six exact same-checkpoint L-bypass replays, and strict-prefix history analysis. Results: `results/dialogue_synib_history_20261211/README.md`.
+
 Scope: fixed IEMOCAP TV35/AV31 and MELD margin>=.05 AV54 cohorts from the previous stability audit; independent causal unimodal seed0 models. First evaluate strictly earlier history consistency, then compare the same weights with L skipped, and train six matched no-L references (T/A/V x two datasets, seed0). No tuning, new M-axis mechanism, or extra seeds.
 
 History diagnostics use two separate sources: previous observed emotion labels as an oracle diagnostic, and previous independently predicted probabilities as an inference-available proxy. Never use the current or future target label to compute history scores. Report missing previous turns, ties, incorrect-history cases, continuation/shift groups and comparison denominators.

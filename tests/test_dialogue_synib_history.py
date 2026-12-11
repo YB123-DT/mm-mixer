@@ -21,4 +21,13 @@ class NoLTests(unittest.TestCase):
    torch.testing.assert_close(old['logits'][:,1:],local(changed)['logits'][:,1:],rtol=0,atol=0)
    self.assertFalse(old['available'][0,2]);self.assertEqual(old['hidden'][0,2].count_nonzero(),0)
    local.train();local(batch)['logits'].square().mean().backward();self.assertTrue(all(p.grad is not None and torch.isfinite(p.grad).all() for p in local.parameters()))
+class HistoryRankingTests(unittest.TestCase):
+ def module(self):
+  spec=importlib.util.spec_from_file_location('history_analysis',ROOT/'experiments/dialogue_synib_history_20261211/analyze_history.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+ def test_strict_prefix_and_first_turn(self):
+  m=self.module();self.assertEqual(m.previous_indices([0,1,0,1,0],2),[0]);self.assertEqual(m.previous_indices([0,1,0,1,0],0),[])
+  self.assertEqual(m.previous_indices([0,1,0,0,1],2),[0])
+ def test_missing_history_ties_and_wrong_history_remain_visible(self):
+  m=self.module();rows=[dict(label=0,T=dict(prediction=0),A=dict(prediction=1),score=s) for s in [[1.,0.],[0.,1.],[.5,.5],None]]
+  r=m.rank_history(rows,lambda x:x['score']);self.assertEqual((r['eligible'],r['history_available'],r['correct_side_preferred'],r['wrong_side_preferred'],r['ties']),(4,3,1,1,1));self.assertEqual(r['win_rate_excluding_ties'],.5)
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,47 @@
+{
+  "state": "verified",
+  "runs": [
+    {
+      "job": "iemocap_T_noL_seed0",
+      "epochs": 100,
+      "exact_replay": true,
+      "source_commit": "559fb1c6fc090f035a8f126cb1c65fd9ea595526",
+      "checkpoint_sha256": "1e0e3bc2253359749c364ca5d8f8a6dbc4a0a9661db1e4ef92322377c5605b5e"
+    },
+    {
+      "job": "iemocap_A_noL_seed0",
+      "epochs": 100,
+      "exact_replay": true,
+      "source_commit": "559fb1c6fc090f035a8f126cb1c65fd9ea595526",
+      "checkpoint_sha256": "59c5eecd1fdd020d5a5f2cf14db861e50b4c03aa1c2c6362354c867056a3f673"
+    },
+    {
+      "job": "iemocap_V_noL_seed0",
+      "epochs": 100,
+      "exact_replay": true,
+      "source_commit": "559fb1c6fc090f035a8f126cb1c65fd9ea595526",
+      "checkpoint_sha256": "7ddde3b97f6b09cd61845bf2804505262dcccabeeb7b723a24420d470e097e59"
+    },
+    {
+      "job": "meld_T_noL_seed0",
+      "epochs": 50,
+      "exact_replay": true,
+      "source_commit": "559fb1c6fc090f035a8f126cb1c65fd9ea595526",
+      "checkpoint_sha256": "e3e2ebdabd3d98dc1c9e50762c821d1f6c15946162f10186d06f66b23fe69a10"
+    },
+    {
+      "job": "meld_A_noL_seed0",
+      "epochs": 50,
+      "exact_replay": true,
+      "source_commit": "559fb1c6fc090f035a8f126cb1c65fd9ea595526",
+      "checkpoint_sha256": "35c53d22c68fb5f29bda0a120c349ed27867e8f6f781a14b72551e3d7241d6a3"
+    },
+    {
+      "job": "meld_V_noL_seed0",
+      "epochs": 50,
+      "exact_replay": true,
+      "source_commit": "559fb1c6fc090f035a8f126cb1c65fd9ea595526",
+      "checkpoint_sha256": "c25ef224979384974fa6e0327e6a35469f22f25bfdb4b6c69b9f1e606ca1c9a9"
+    }
+  ]
+}

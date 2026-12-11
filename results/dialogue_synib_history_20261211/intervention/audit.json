@@ -1,0 +1,58 @@
+{
+  "state": "verified",
+  "training": false,
+  "server": "biggpu",
+  "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+  "script_sha256": "72ba5fb229b2051bcb86452e2460f4bef00e789250870c3b34d8158810b5e7e0",
+  "metadata_sha256": "955be834e6cf75f7e3c6f5a178280035997f88df262b75b8d9c3dd8747e2092c",
+  "runs": [
+    {
+      "job": "iemocap_T_seed0",
+      "n": 1623,
+      "checkpoint_sha256": "039902f31740c3f9f5f76cf77642257dabe343ef5904a38eaa27d2df913d2bb4",
+      "full_replay_exact": true,
+      "skipped_L": true,
+      "output_sha256": "b8490da0293a178320fe802b88fc28d302514b2e106058c92b65fd512156fdc4"
+    },
+    {
+      "job": "iemocap_A_seed0",
+      "n": 1623,
+      "checkpoint_sha256": "5b7a4ced16080d276fcdb891247f0bd73eedeb46fc27172b97b1f6c1ce5c3a1c",
+      "full_replay_exact": true,
+      "skipped_L": true,
+      "output_sha256": "17f4e7f8794b1e78301a336fd1eb4d93ea401d888be8d4bb6cfc32e2c1ed38fc"
+    },
+    {
+      "job": "iemocap_V_seed0",
+      "n": 1623,
+      "checkpoint_sha256": "1067e79a1d1488003f983cbf5ba633c46589cb1fbfa5fd1067b2589457ccf2fa",
+      "full_replay_exact": true,
+      "skipped_L": true,
+      "output_sha256": "bb8f744fd1f12dc590ecd7ef6c5c142b81b1e46ddcecc05865f9dbf19e50f9ea"
+    },
+    {
+      "job": "meld_T_seed0",
+      "n": 2610,
+      "checkpoint_sha256": "9f671ca053f3a3a3d1b2e2c1f14f8e143c14be085f891cfa028a3e811ff3f9d6",
+      "full_replay_exact": true,
+      "skipped_L": true,
+      "output_sha256": "4af73a3506eaf3213dcdd076aafbe38cc4db6dc98abf2f3449c746742a3857b0"
+    },
+    {
+      "job": "meld_A_seed0",
+      "n": 2610,
+      "checkpoint_sha256": "7d77674d45cf0e265fe8b360ba1c6a85b4d9a8ca012ca3000965f8a66d1a5e73",
+      "full_replay_exact": true,
+      "skipped_L": true,
+      "output_sha256": "f16732b10990a621b5acb4d4a3b948a9e18c667fbf074065658326dede3cf571"
+    },
+    {
+      "job": "meld_V_seed0",
+      "n": 2610,
+      "checkpoint_sha256": "1dace1d1282c30d24369d534fb8a44f01c6aa0a866ee31457d73b2f54d510ac0",
+      "full_replay_exact": true,
+      "skipped_L": true,
+      "output_sha256": "8efe626a09b6789b498e853a8f7e06d06e5756c3826e092434ad7c2b9215e7e0"
+    }
+  ]
+}

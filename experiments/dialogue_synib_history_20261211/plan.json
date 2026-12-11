@@ -1,0 +1,133 @@
+{
+  "server": "biggpu",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "model_code": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/code",
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62"
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-e4cafb17-818e-216a-b94a-7440063a9153"
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e"
+    }
+  ],
+  "minimum_free_mib": 8000,
+  "max_own_per_gpu": 3,
+  "max_total_processes_per_gpu": 4,
+  "max_external_utilization": 90,
+  "max_own_utilization_for_consolidation": 80,
+  "resource_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueSynIB_History_20261211",
+  "reference_source_commit": "559fb1c6fc090f035a8f126cb1c65fd9ea595526",
+  "launch_stagger_seconds": 5,
+  "poll_seconds": 3,
+  "protocol": "independent_no_l_once_seed0",
+  "jobs": [
+    {
+      "id": "iemocap_T_noL_seed0",
+      "dataset": "iemocap",
+      "modality": "t",
+      "seed": 0,
+      "epochs": 100,
+      "lr": 0.0005,
+      "dropout": 0.5,
+      "baseline_run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/runs/iemocap_M4_seed0",
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_utterances": 5810,
+      "test_utterances": 1623,
+      "reference_id": "iemocap_T_seed0"
+    },
+    {
+      "id": "iemocap_A_noL_seed0",
+      "dataset": "iemocap",
+      "modality": "a",
+      "seed": 0,
+      "epochs": 100,
+      "lr": 0.0005,
+      "dropout": 0.5,
+      "baseline_run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/runs/iemocap_M4_seed0",
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_utterances": 5810,
+      "test_utterances": 1623,
+      "reference_id": "iemocap_A_seed0"
+    },
+    {
+      "id": "iemocap_V_noL_seed0",
+      "dataset": "iemocap",
+      "modality": "v",
+      "seed": 0,
+      "epochs": 100,
+      "lr": 0.0005,
+      "dropout": 0.5,
+      "baseline_run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/runs/iemocap_M4_seed0",
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_utterances": 5810,
+      "test_utterances": 1623,
+      "reference_id": "iemocap_V_seed0"
+    },
+    {
+      "id": "meld_T_noL_seed0",
+      "dataset": "meld",
+      "modality": "t",
+      "seed": 0,
+      "epochs": 50,
+      "lr": 6.25e-05,
+      "dropout": 0.4,
+      "baseline_run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/runs/meld_M4_seed0",
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "train_utterances": 11098,
+      "test_utterances": 2610,
+      "reference_id": "meld_T_seed0"
+    },
+    {
+      "id": "meld_A_noL_seed0",
+      "dataset": "meld",
+      "modality": "a",
+      "seed": 0,
+      "epochs": 50,
+      "lr": 6.25e-05,
+      "dropout": 0.4,
+      "baseline_run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/runs/meld_M4_seed0",
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "train_utterances": 11098,
+      "test_utterances": 2610,
+      "reference_id": "meld_A_seed0"
+    },
+    {
+      "id": "meld_V_noL_seed0",
+      "dataset": "meld",
+      "modality": "v",
+      "seed": 0,
+      "epochs": 50,
+      "lr": 6.25e-05,
+      "dropout": 0.4,
+      "baseline_run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/runs/meld_M4_seed0",
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "train_utterances": 11098,
+      "test_utterances": 2610,
+      "reference_id": "meld_V_seed0"
+    }
+  ],
+  "reference_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueSynIB_NegativeFollowup_20261211/unimodal"
+}
