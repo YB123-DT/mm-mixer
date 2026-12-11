@@ -1,0 +1,23 @@
+{
+  "state": "verified",
+  "source_commit": "47fa4ce91e6637684c36c188bbdbecf3d00ae1e3",
+  "prior_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211",
+  "model_sha256": {
+    "mechanism_training.py": "658136161e0508771424327a7e316c118c0df741c2f24df15ba26150448ac7ab",
+    "__main__.py": "073701da964262260a3b7792670ea18892804f653904d4c5d4384183fc72fd98",
+    "__init__.py": "58a1519b72d4d8dbf06d73873695e4755561673a5f3b5f1362cd9f34709c0117",
+    "speaker_transition.py": "10b871723ee66d550158a8e74969204b2ad9d3b1d88d27283f25adb65bdd3e6e",
+    "loss.py": "49c802cfa6c17fecdd87a1c11d3fb5b6f563245ef491086f0bfaa9e7bf5b214f",
+    "data.py": "beafb88ff6453f33987773aed436463d7ce3f028a54e5231ac7e49bcb21aec5d",
+    "normalization.py": "73de73790c69f6f8abbb53b1f23c7230b91e940465dcf4b11b10e861ae960b21",
+    "temporal_specialization.py": "0ffaba032691093200b2513b54a14ec6c880b2fff227a906c911172ae89f17ed",
+    "train.py": "ed6534e0d7b638a4ac97ec1147027547820cfc303276884a73679c4b64eddbb2",
+    "model.py": "35d8604f5f85148dde3e8c4d843655bd88836ff044dd77355d270e8b4f8a5452",
+    "synergy.py": "29d1a96c94c9170d03d28d93d734b4129f5c7a6f2a2c2e1e7cd4cd72ffc2621f",
+    "gated_modality.py": "a2e4b19a8b350cafb73d15e6e53a964a9835f876312f4b3fe186247b4bb4b14b",
+    "temporal_mechanisms.py": "c259456169bfb2ec7619b491281209d5eb66a31cb805268a07ee9e13f1cff421"
+  },
+  "verifier_sha256": "19f0fee89ae4340fa3a12d7d6fe2bf441932bd2bdfa5151d9f8ab81594865b63",
+  "reference_run": "meld_D40_LR1_seed0",
+  "scope": "exact unchanged model and verifier from fully audited previous grid"
+}

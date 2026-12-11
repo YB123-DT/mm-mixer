@@ -7,3 +7,7 @@
 沿用用户指定strict peak Test WF1选轮（首次并列保留），配置比较基于全部3种子的mean WF1、再mean ACC；完全并列优先保留已有1e-4配方。属于Test筛选的探索性结果，不称独立Dev泛化验证。
 
 服务器biggpu，宿主GPU4禁止。沿用63组实验已核验的冻结模型commit47fa4ce及verifier，启动时逐文件核对源SHA；不改模型代码，不重新做无关训练probe。每个run独立目录、日志、完整配置/数据SHA/源码SHA/优化器与调度器checkpoint；全部50轮和精确预测重载核验通过才标完成。健康卡资源允许时一张卡并发多个run，资源忙则排队。
+
+## 启动记录
+
+LR单变量命令与配置防漂移检查通过，冻结模型/verifier逐文件SHA与63组正式实验一致。12组600epochs队列已在biggpu的tmux `mm_meld_lr_refine_20261211` 启动，模型源码47fa4ce，pipeline源码d10a4e3；PID/GPU/有效LR配置见launch_state.json。正式结果尚在运行。
