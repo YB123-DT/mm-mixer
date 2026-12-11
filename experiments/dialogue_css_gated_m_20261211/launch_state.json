@@ -1,0 +1,66 @@
+{
+  "state": "running",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211",
+  "tmux": "mm_gated_m_20261211",
+  "controller_pid": 2292974,
+  "source_commit": "f9de391c8c4540891cf44bfd59cc6610a50db5fe",
+  "total_runs": 6,
+  "checked_at": 1796956325.1636462,
+  "active": [
+    {
+      "id": "iemocap_GatedM_seed0",
+      "state": "running",
+      "pid": 2292980,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211/runs/iemocap_GatedM_seed0",
+      "config_verified": true
+    },
+    {
+      "id": "meld_GatedM_seed0",
+      "state": "running",
+      "pid": 2293147,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211/runs/meld_GatedM_seed0",
+      "config_verified": true
+    },
+    {
+      "id": "iemocap_GatedM_seed1",
+      "state": "running",
+      "pid": 2293294,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211/runs/iemocap_GatedM_seed1",
+      "config_verified": true
+    },
+    {
+      "id": "meld_GatedM_seed1",
+      "state": "running",
+      "pid": 2293478,
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211/runs/meld_GatedM_seed1",
+      "config_verified": true
+    },
+    {
+      "id": "iemocap_GatedM_seed42",
+      "state": "running",
+      "pid": 2294169,
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211/runs/iemocap_GatedM_seed42",
+      "config_verified": true
+    },
+    {
+      "id": "meld_GatedM_seed42",
+      "state": "running",
+      "pid": 2294361,
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211/runs/meld_GatedM_seed42",
+      "config_verified": true
+    }
+  ]
+}

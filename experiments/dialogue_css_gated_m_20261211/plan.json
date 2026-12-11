@@ -198,6 +198,6 @@
   "source_base_commit": "a09f13b",
   "probe_verification": {
     "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211/diagnostics/probe_verification.json",
-    "sha256": null
+    "sha256": "214d7af77343e2db7073b282fa5561aec5629a7892c2a16cbd17dca3808a4c1e"
   }
 }

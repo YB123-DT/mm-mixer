@@ -1,0 +1,59 @@
+{
+  "state": "verified",
+  "records": [
+    {
+      "dataset": "iemocap",
+      "training": false,
+      "max_logit_difference": 0.0,
+      "cuda_rng_exact": true,
+      "shared_initial_weights_exact": true,
+      "gate_updates": []
+    },
+    {
+      "dataset": "iemocap",
+      "training": true,
+      "max_logit_difference": 0.0,
+      "cuda_rng_exact": true,
+      "shared_initial_weights_exact": true,
+      "gate_updates": [
+        {
+          "gradient_norm": 0.044600389897823334,
+          "weight_norm_after_step": 0.001499985926784575
+        },
+        {
+          "gradient_norm": 0.06583045423030853,
+          "weight_norm_after_step": 0.0014999780105426908
+        }
+      ]
+    },
+    {
+      "dataset": "meld",
+      "training": false,
+      "max_logit_difference": 0.0,
+      "cuda_rng_exact": true,
+      "shared_initial_weights_exact": true,
+      "gate_updates": []
+    },
+    {
+      "dataset": "meld",
+      "training": true,
+      "max_logit_difference": 0.0,
+      "cuda_rng_exact": true,
+      "shared_initial_weights_exact": true,
+      "gate_updates": [
+        {
+          "gradient_norm": 0.055246371775865555,
+          "weight_norm_after_step": 0.000899998820386827
+        },
+        {
+          "gradient_norm": 0.061457499861717224,
+          "weight_norm_after_step": 0.0008999980636872351
+        }
+      ]
+    }
+  ],
+  "source_commit": "f9de391c8c4540891cf44bfd59cc6610a50db5fe",
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121"
+}

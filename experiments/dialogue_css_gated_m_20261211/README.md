@@ -11,3 +11,7 @@
 启动前：本地mask/公式/前后向/参数更新/CLI测试；两数据集实际特征各2epoch、2训练与2测试对话probe，并核验重载；实际特征CUDA train/eval零初始化检查。Probe分数不是正式结果。每run独立日志/配置/环境/数据SHA/源码SHA/checkpoint，健康卡按资源逐步并发。重载和完整训练预算通过后才记录完成。
 
 不预设涨分，不把旧Clean C1约2.90pp当作F1-linear本次消融收益，不把门控乘积本身声称为新发明。
+
+## 启动状态
+
+318项回归检查通过；两数据集真实特征两轮probe通过精确重载；4项实际特征CUDA train/eval初始化输出、共享权重和RNG一致，训练门控有非零梯度且两层均更新。正式6组450epochs队列已在biggpu tmux `mm_gated_m_20261211` 启动；冻结模型commit为f9de391。PID/GPU/输出路径见launch_state.json。结果仍在运行，probe分数不作正式结果。

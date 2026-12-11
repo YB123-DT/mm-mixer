@@ -1,0 +1,7 @@
+{
+  "source_commit": "f9de391c8c4540891cf44bfd59cc6610a50db5fe",
+  "archive_sha256": "63d58158baf1a32f0175e8364ac3771677df32b3bc3405f9ccb984293dadec69",
+  "test_count": 318,
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_GatedM_20261211"
+}
