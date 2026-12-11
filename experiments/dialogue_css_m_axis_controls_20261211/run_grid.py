@@ -23,10 +23,14 @@ def parameter_delta(j):
  return {'none':-132114,'identity':-18,'diagonal':-12,'off_diagonal':-6,'full':0,'softmax':0,'gelu_residual':192,'swiglu_residual':288}[j['m_axis_variant']]
 
 
-def build_command(p,j,out):return base.build_command(p,j,out)+['--m-axis-variant',j['m_axis_variant']]
+def build_command(p,j,out):
+ cmd=base.build_command(p,j,out)+['--m-axis-variant',j['m_axis_variant']]
+ if 'nonlinear_up_lr_multiplier' in p:cmd+=['--nonlinear-up-lr-multiplier',str(p['nonlinear_up_lr_multiplier'])]
+ return cmd
 def validate_result(p,j,v,c):
  assert c['model']['m_axis_variant']==c['training']['m_axis_variant']==c['effective_m_axis_variant']==j['m_axis_variant']
  assert c['parameter_count']==j['reference_parameter_count']+parameter_delta(j)
+ assert c['training'].get('nonlinear_up_lr_multiplier',1.)==p.get('nonlinear_up_lr_multiplier',1.)
  legacy=dict(c,model={k:v for k,v in c['model'].items() if k!='m_axis_variant'})
  matched=dict(j,reference_parameter_count=c['parameter_count'])
  base.validate_result(p,matched,v,legacy)
@@ -38,7 +42,8 @@ def main():
  protocols={
   'f1linear_m_axis_five_controls':dict(M0='none',M1='identity',M2='diagonal',M3='off_diagonal',M4='full'),
   'f1linear_m_axis_softmax':dict(M5='softmax'),
-  'f1linear_m_axis_nonlinear':dict(M_GELU='gelu_residual',M_SwiGLU='swiglu_residual')}
+  'f1linear_m_axis_nonlinear':dict(M_GELU='gelu_residual',M_SwiGLU='swiglu_residual'),
+  'f1linear_m_axis_up_lr':dict(M_GELU='gelu_residual',M_SwiGLU='swiglu_residual')}
  assert p['protocol'] in protocols and p['server']=='biggpu' and p['seeds']==[0,1,42]
  expected_variants=protocols[p['protocol']]
  assert p['variants']==expected_variants and {g['index']:g['uuid'] for g in p['gpus']}==HEALTHY and 4 not in HEALTHY

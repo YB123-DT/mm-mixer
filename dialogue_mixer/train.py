@@ -137,7 +137,10 @@ def run_training(args, config):
     test_loader = DataLoader(test, batch_size=args.batch_size, shuffle=False, collate_fn=collate_dialogues)
     device = torch.device(args.device)
     model = build_model(config).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    from .nonlinear_training import make_optimizer
+    optimizer, nonlinear_lr_policy = make_optimizer(
+        model, lr=args.lr, weight_decay=args.weight_decay,
+        up_lr_multiplier=getattr(args, "nonlinear_up_lr_multiplier", 1.))
     scheduler = make_lr_scheduler(optimizer, getattr(args, "lr_scheduler", "none"), args.epochs)
     train_labels = torch.cat([train[i]["labels"] for i in range(len(train))])
     class_counts = torch.bincount(train_labels, minlength=config.classes)
@@ -200,6 +203,8 @@ def run_training(args, config):
                "source_commit": commit, "source_sha256": {
                    p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).resolve().parent.glob("*.py")},
                "environment": {"torch": torch.__version__, "numpy": np.__version__, "device": str(device)}}
+    if nonlinear_lr_policy is not None:
+        payload["nonlinear_up_lr_policy"] = nonlinear_lr_policy
     if scheduler is not None:
         payload["lr_scheduler"] = {"name": "cosine", "T_max": args.epochs, "eta_min": 0.,
                                    "step_unit": "epoch", "step_timing": "after_training_and_evaluation"}
@@ -207,6 +212,7 @@ def run_training(args, config):
     best, best_metrics, history = float("-inf"), None, []
     for epoch in range(1, args.epochs + 1):
         applied_lr = optimizer.param_groups[0]["lr"] if scheduler is not None else None
+        applied_group_lrs = [g["lr"] for g in optimizer.param_groups]
         model.train()
         total, count = 0.0, 0
         for batch in train_loader:
@@ -237,6 +243,9 @@ def run_training(args, config):
         if scheduler is not None:
             scheduler.step()
             row.update(learning_rate=applied_lr, next_learning_rate=optimizer.param_groups[0]["lr"])
+        if nonlinear_lr_policy is not None:
+            row.update(learning_rates=applied_group_lrs,
+                       next_learning_rates=[g["lr"] for g in optimizer.param_groups])
         history.append(row)
         (destination / "history.json").write_text(json.dumps(history, indent=2) + "\n")
         if is_improvement(metrics["weighted_f1"], best):
@@ -308,6 +317,7 @@ def main():
     parser.add_argument("--input-dropout", type=float, default=0.)
     parser.add_argument("--synergy-mode", choices=("none", "relay_no_l", "relay_l", "private_l"), default="none")
     parser.add_argument("--m-axis-variant", choices=("full", "none", "identity", "diagonal", "off_diagonal", "softmax", "gelu_residual", "swiglu_residual"), default="full")
+    parser.add_argument("--nonlinear-up-lr-multiplier", type=float, default=1.)
     parser.add_argument("--av-classifier-weight-decay", type=float, default=None)
     parser.add_argument("--rdrop-alpha", type=float, default=0.)
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
