@@ -1,0 +1,10 @@
+{
+  "state": "passed",
+  "runs": 6,
+  "epochs": 450,
+  "unique_checkpoints": 6,
+  "all_frozen_files_match": true,
+  "all_metrics_and_class_f1_recomputed": true,
+  "all_strict_first_peaks_verified": true,
+  "source_commit": "9cf100a19242f763b83801e585e744ebfd266fa3"
+}

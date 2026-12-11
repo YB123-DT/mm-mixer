@@ -16,4 +16,4 @@
 
 ## 启动状态
 
-326项回归检查、两个真实特征两轮probe精确重载核验、两数据集CUDA eval初始输出等价及train可用性/梯度检查通过。正式6组450epochs队列已在biggpu tmux `mm_input_speaker_20261211` 启动，冻结源码9cf100a。日志和进程见launch_state.json，该文件是启动历史快照；正式结果尚未完成。Embedding未实现/未启动，等待用户对局部槽位与全局身份的选择。
+326项回归检查、两个真实特征两轮probe精确重载核验、两数据集CUDA eval初始输出等价及train可用性/梯度检查通过。正式6组450epochs队列已在biggpu tmux `mm_input_speaker_20261211` 启动，冻结源码9cf100a。日志和进程见launch_state.json，该文件是启动历史快照；现已6/6完成，共450epochs；全部精确重载与独立复算通过，结果见 ../../results/dialogue_css_input_speaker_20261211/README.md。Embedding未实现/未启动，等待用户对局部槽位与全局身份的选择。
