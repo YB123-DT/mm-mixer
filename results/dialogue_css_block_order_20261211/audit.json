@@ -1,0 +1,132 @@
+{
+  "state": "verified",
+  "checks": [
+    {
+      "id": "iemocap_O1_seed0",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O1_seed0",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O1_seed1",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O1_seed1",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O1_seed42",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O1_seed42",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O2_seed0",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O2_seed0",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O2_seed1",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O2_seed1",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O2_seed42",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O2_seed42",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O3_seed0",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O3_seed0",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O3_seed1",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O3_seed1",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_O3_seed42",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_O3_seed42",
+      "exact_replay": true,
+      "only_order_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    }
+  ],
+  "epochs": 1350
+}
