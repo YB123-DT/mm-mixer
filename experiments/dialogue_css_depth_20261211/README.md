@@ -1,5 +1,7 @@
 # F1-linear stacking depth: O0 versus O2
 
+Completed:24 formal runs (1800epochs),8 actual-feature train/reload probes,12 depth/order capacity/FLOP/gradient checks and12 exact depth2 checkpoint replays. Full individual-seed and class results are in `results/dialogue_css_depth_20261211/README.md`. Default remains O0,2layers.
+
 User confirmed increasing depth to3/4. Keep current O0 alternating order and O2 all-MLD. Reuse twelve existing two-layer runs (six O0 M4 references + six O2 controls). New matrix: O0/O2 x layers3/4 x IEMOCAP/MELD x seeds0/1/42 =24 formal runs,1800epochs. Do not add width/LR/dropout search. Older RunA capacity results are not current F1-linear and are not reused as this baseline.
 
 O0 depth3=LMD/MLD/LMD; depth4=LMD/MLD/LMD/MLD. O2 repeats MLD for every layer. Dim256,FFN4D and all other recipes/budgets/data/splits frozen. Existing historical exploratory Test-WF1 selection retained; new results not treated as independent-Dev confirmation. Default remains O0,2layers.

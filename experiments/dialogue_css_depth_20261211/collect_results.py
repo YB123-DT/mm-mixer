@@ -55,6 +55,7 @@ print(json.dumps(dict(state=state,artifacts=artifacts,controls=json.loads((root/
     source=refs if depth==2 else rows;values=[x['weighted_f1']*100 for x in source if x['dataset']==ds and x['block_order']==order and x['layers']==depth]
     assert len(values)==3;mean=statistics.mean(values);sd=statistics.stdev(values);aggregates.append(dict(dataset=ds,block_order=order,layers=depth,mean_wf1=mean,sample_sd=sd,mean_delta_vs_depth2_pp=mean-base_mean));lines.append(f"| {ds} | {order} | {depth} | {mean:.4f}±{sd:.4f} | {mean-base_mean:+.4f} |")
  (dest/'aggregates.json').write_text(json.dumps(aggregates,indent=2)+'\n')
+ lines+=['','本轮固定配方下，三层O0/O2在两个数据集的均值都低于同顺序两层。四层O0的IEMOCAP均值+0.2031点、MELD +0.0387点，但IEMOCAP seed1/42下降，增益集中在seed0；四层O2的IEMOCAP/MELD均值分别下降0.5611/0.0533点。最高单seed达到IEMOCAP72.3472、MELD66.7119，不应拿这两个单独最好数代替三seed比较。每加一层多921146参数，本轮不支持直接把更深模型设为统一默认。不能据固定LR/dropout的一轮比较断言任何更深配方都无效；未额外调参。']
  for ds in ['iemocap','meld']:
   classes=next(x['classes'] for x in rows if x['dataset']==ds);lines+=['',f'逐类F1 — {ds}','','| 顺序 | 深度 | Seed | '+' | '.join(classes)+' |','|---|---:|---:|'+'---:|'*len(classes)]
   for order in ['O0','O2']:

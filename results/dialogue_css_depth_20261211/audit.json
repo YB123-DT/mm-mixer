@@ -1,0 +1,174 @@
+{
+  "state": "verified",
+  "checks": [
+    {
+      "id": "iemocap_D3_O0_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D3_O0_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D3_O0_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D3_O0_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D3_O0_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D3_O0_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D3_O2_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D3_O2_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D3_O2_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D3_O2_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D3_O2_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D3_O2_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D4_O0_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D4_O0_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D4_O0_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D4_O0_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D4_O0_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D4_O0_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D4_O2_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D4_O2_seed0",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D4_O2_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D4_O2_seed1",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    },
+    {
+      "id": "iemocap_D4_O2_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 100
+    },
+    {
+      "id": "meld_D4_O2_seed42",
+      "exact_replay": true,
+      "only_depth_changes": true,
+      "source_hashes_verified": true,
+      "epochs": 50
+    }
+  ],
+  "epochs": 1800
+}

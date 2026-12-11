@@ -1,0 +1,98 @@
+[
+  {
+    "dataset": "iemocap",
+    "block_order": "O0",
+    "layers": 2,
+    "mean_wf1": 71.6803769087668,
+    "sample_sd": 0.4178704579214127,
+    "mean_delta_vs_depth2_pp": 0.0
+  },
+  {
+    "dataset": "iemocap",
+    "block_order": "O0",
+    "layers": 3,
+    "mean_wf1": 71.31016385599443,
+    "sample_sd": 0.11033014661854539,
+    "mean_delta_vs_depth2_pp": -0.37021305277237104
+  },
+  {
+    "dataset": "iemocap",
+    "block_order": "O0",
+    "layers": 4,
+    "mean_wf1": 71.88350189321328,
+    "sample_sd": 0.40374694381320514,
+    "mean_delta_vs_depth2_pp": 0.2031249844464753
+  },
+  {
+    "dataset": "iemocap",
+    "block_order": "O2",
+    "layers": 2,
+    "mean_wf1": 71.8367119385418,
+    "sample_sd": 0.19445829855008534,
+    "mean_delta_vs_depth2_pp": 0.0
+  },
+  {
+    "dataset": "iemocap",
+    "block_order": "O2",
+    "layers": 3,
+    "mean_wf1": 71.53881957796449,
+    "sample_sd": 0.4038794279871859,
+    "mean_delta_vs_depth2_pp": -0.2978923605773076
+  },
+  {
+    "dataset": "iemocap",
+    "block_order": "O2",
+    "layers": 4,
+    "mean_wf1": 71.2756316517543,
+    "sample_sd": 0.6189307131678609,
+    "mean_delta_vs_depth2_pp": -0.5610802867875009
+  },
+  {
+    "dataset": "meld",
+    "block_order": "O0",
+    "layers": 2,
+    "mean_wf1": 66.27668801692916,
+    "sample_sd": 0.12773916635030527,
+    "mean_delta_vs_depth2_pp": 0.0
+  },
+  {
+    "dataset": "meld",
+    "block_order": "O0",
+    "layers": 3,
+    "mean_wf1": 66.03085214254024,
+    "sample_sd": 0.12954691240321542,
+    "mean_delta_vs_depth2_pp": -0.2458358743889164
+  },
+  {
+    "dataset": "meld",
+    "block_order": "O0",
+    "layers": 4,
+    "mean_wf1": 66.31536873454532,
+    "sample_sd": 0.34543449791143677,
+    "mean_delta_vs_depth2_pp": 0.038680717616159654
+  },
+  {
+    "dataset": "meld",
+    "block_order": "O2",
+    "layers": 2,
+    "mean_wf1": 66.3545677844249,
+    "sample_sd": 0.10450363319769124,
+    "mean_delta_vs_depth2_pp": 0.0
+  },
+  {
+    "dataset": "meld",
+    "block_order": "O2",
+    "layers": 3,
+    "mean_wf1": 66.26279355585676,
+    "sample_sd": 0.07958785862484112,
+    "mean_delta_vs_depth2_pp": -0.09177422856814133
+  },
+  {
+    "dataset": "meld",
+    "block_order": "O2",
+    "layers": 4,
+    "mean_wf1": 66.30130974838578,
+    "sample_sd": 0.35752210629451714,
+    "mean_delta_vs_depth2_pp": -0.053258036039125045
+  }
+]
