@@ -60,6 +60,7 @@ class MixerConfig:
     speaker_transition: bool = False
     gated_static_m: bool = False
     input_dropout: float = 0.0
+    synergy_mode: str = "none"
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -129,6 +130,20 @@ class MixerConfig:
             raise ValueError("gated static M requires single-group static signed mixing")
         if isinstance(self.input_dropout, bool) or not 0 <= self.input_dropout < 1:
             raise ValueError("input_dropout must be in [0, 1)")
+        if self.synergy_mode not in ("none", "relay_no_l", "relay_l", "private_l"):
+            raise ValueError("unknown synergy_mode")
+        if self.synergy_mode != "none" and not (
+                self.modality_mixing_mode == "static" and self.static_groups == 1
+                and self.route_groups == 1 and self.fusion_mode == "concat"
+                and self.classifier_head == "linear" and self.temporal_upgrade
+                and self.temporal_axis and self.speaker_decoupling and self.causal
+                and self.temporal_sharing == "shared" and self.ffn_sharing == "shared"
+                and self.temporal_modalities == "tav" and self.modality_embedding == "none"
+                and not self.auxiliary_entropy and not self.use_auxiliary_supervision
+                and self.router_entropy_mode == self.fusion_entropy_mode == "none"
+                and self.temporal_mechanism == "none" and not self.speaker_transition
+                and not self.gated_static_m and self.input_dropout == 0.):
+            raise ValueError("synergy requires the isolated causal F1-linear static/shared recipe")
 
     @property
     def modality_mixing_mode(self):
@@ -446,6 +461,8 @@ class DialogueMixerBlock(nn.Module):
 class DialogueMMMixer(nn.Module):
     def __init__(self, config: MixerConfig):
         super().__init__()
+        if type(self) is DialogueMMMixer and config.synergy_mode != "none":
+            raise ValueError("use build_model for synergy configurations")
         self.config = config
         self.projections = nn.ModuleDict({
             m: nn.Sequential(nn.LayerNorm(width), nn.Linear(width, config.dim), nn.GELU(), nn.Dropout(config.dropout))
@@ -595,3 +612,10 @@ class DialogueMMMixer(nn.Module):
         if not self.config.use_auxiliary_supervision and aux_logits is not None:
             output["auxiliary_supervision"] = False
         return output
+
+
+def build_model(config: MixerConfig):
+    if config.synergy_mode == "none":
+        return DialogueMMMixer(config)
+    from .synergy import SynergyDialogueMMMixer
+    return SynergyDialogueMMMixer(config)

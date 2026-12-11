@@ -18,7 +18,7 @@ from torch.utils.data import DataLoader
 
 from .data import CSSDialogueDataset, CLASS_NAMES, collate_dialogues
 from .loss import balanced_class_weights, dialogue_loss, power_class_weights
-from .model import DialogueMMMixer, MixerConfig
+from .model import DialogueMMMixer, MixerConfig, build_model
 
 
 @torch.no_grad()
@@ -136,7 +136,7 @@ def run_training(args, config):
     train_loader = DataLoader(train, batch_size=args.batch_size, shuffle=True, collate_fn=collate_dialogues)
     test_loader = DataLoader(test, batch_size=args.batch_size, shuffle=False, collate_fn=collate_dialogues)
     device = torch.device(args.device)
-    model = DialogueMMMixer(config).to(device)
+    model = build_model(config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     scheduler = make_lr_scheduler(optimizer, getattr(args, "lr_scheduler", "none"), args.epochs)
     train_labels = torch.cat([train[i]["labels"] for i in range(len(train))])
@@ -179,6 +179,7 @@ def run_training(args, config):
                "effective_ffn_sharing": config.ffn_sharing,
                "effective_gated_static_m": config.gated_static_m,
                "effective_input_dropout": config.input_dropout,
+               "effective_synergy_mode": config.synergy_mode,
                "effective_mechanism_policy": {
                    "temporal_mechanism": config.temporal_mechanism,
                    "speaker_transition": config.speaker_transition,
@@ -304,6 +305,7 @@ def main():
     parser.add_argument("--speaker-transition", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--gated-static-m", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--input-dropout", type=float, default=0.)
+    parser.add_argument("--synergy-mode", choices=("none", "relay_no_l", "relay_l", "private_l"), default="none")
     parser.add_argument("--av-classifier-weight-decay", type=float, default=None)
     parser.add_argument("--rdrop-alpha", type=float, default=0.)
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
@@ -333,7 +335,8 @@ def main():
                          static_groups=args.static_groups, temporal_sharing=args.temporal_sharing,
                          ffn_sharing=args.ffn_sharing, temporal_mechanism=args.temporal_mechanism,
                          speaker_transition=args.speaker_transition,
-                         gated_static_m=args.gated_static_m, input_dropout=args.input_dropout)
+                         gated_static_m=args.gated_static_m, input_dropout=args.input_dropout,
+                         synergy_mode=args.synergy_mode)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

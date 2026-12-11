@@ -1,0 +1,275 @@
+{
+  "protocol": "f1linear_regularization_synergy_power_stages",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211",
+  "code_root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/code",
+  "python": "/data2/yb/reproduction_envs/s0/bin/python",
+  "selection": "test",
+  "class_weight": false,
+  "separate_auxiliary_mask": true,
+  "auxiliary_context": "projection",
+  "fixed": {
+    "layers": 2,
+    "heads": 8,
+    "ffn_ratio": 4,
+    "attention_dropout": 0.1,
+    "auxiliary_weight": 0.3,
+    "weight_decay": 0.0001,
+    "threads": 1,
+    "lr_scheduler": "cosine"
+  },
+  "minimum_free_mib": 8000,
+  "poll_seconds": 5,
+  "max_own_per_gpu": 3,
+  "max_total_processes_per_gpu": 4,
+  "datasets": {
+    "iemocap": {
+      "batch_size": 32,
+      "epochs": 100,
+      "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+      "lr": 0.0005,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "train_dialogues": 120,
+      "train_utterances": 5810,
+      "test_dialogues": 31,
+      "test_utterances": 1623,
+      "train_class_counts": [
+        504,
+        839,
+        1324,
+        933,
+        742,
+        1468
+      ],
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "train_ids_sha256": "75af0659d109728b9961e18348950f90a66c6c094afdd17779acfdf518affec3",
+      "test_ids_sha256": "ce38bd2e36646d3e65b72ba12c9a357620bab60a0694b9603481a3e10e4248f1",
+      "input_dims": {
+        "t": 1024,
+        "a": 1582,
+        "v": 342
+      },
+      "reference_parameter_count": 2608258
+    },
+    "meld": {
+      "batch_size": 32,
+      "epochs": 50,
+      "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+      "lr": 0.0003,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "train_dialogues": 1152,
+      "train_utterances": 11098,
+      "test_dialogues": 280,
+      "test_utterances": 2610,
+      "train_class_counts": [
+        5180,
+        1355,
+        308,
+        794,
+        1906,
+        293,
+        1262
+      ],
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "train_ids_sha256": "d2fa8014878156c9cf00c60eaa1859dff88c0510167f0e12ef1d04796914694c",
+      "test_ids_sha256": "d3c8de339008e3c7d575116bee823accb15ce58b19f7f2fc4ceae77076fe7344",
+      "input_dims": {
+        "t": 1024,
+        "a": 300,
+        "v": 342
+      },
+      "reference_parameter_count": 2278271
+    }
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-fa1e8bfd-85d8-9599-f804-7c88b9c71b62"
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-e4cafb17-818e-216a-b94a-7440063a9153"
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e"
+    }
+  ],
+  "launch_stagger_seconds": 5,
+  "max_external_utilization": 90,
+  "dim": 256,
+  "temporal_modalities": "tav",
+  "max_own_utilization_for_consolidation": 80,
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "decay_initialization": {
+    "effective_min": 0.005,
+    "effective_max": 0.5,
+    "scale": "logspace across8heads",
+    "shape_per_block": [
+      3,
+      2,
+      8
+    ],
+    "output_inter_initialization": "clone output_intra without extra random draws"
+  },
+  "common_model": {
+    "policy": {
+      "auxiliary_supervision": false,
+      "router_entropy": "none",
+      "fusion_entropy": "none"
+    },
+    "structure": {
+      "temporal_upgrade": true,
+      "route_groups": 1,
+      "modality_embedding": "none"
+    },
+    "modality_mixing": "static",
+    "dynamic_modality": false,
+    "causal": true,
+    "auxiliary_entropy": false
+  },
+  "queue_reference_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/pipeline/extended_queue_reference.py",
+  "queue_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
+  "raw_reference_summary": "results/dialogue_css_extended_axes_20261210/summary.json",
+  "raw_reference_snapshot": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/reference/extended_summary.json",
+  "raw_reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08",
+  "raw_reference_variant": "F1_linear",
+  "stage_gate": "8 actual-feature two-epoch probes (base and3S modes on bothdatasets), CUDA relay-initial equivalence, finite branch updates; loss helper already tested; no score gate",
+  "metrics": "WF1, ACC, Macro F1 and all class F1; precision/recall only if produced, otherwise separate inference diagnostics",
+  "source_base_commit": "83dc974",
+  "probe_verification": {
+    "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/diagnostics/probe_verification.json",
+    "sha256": null
+  },
+  "modes": [
+    "relay_no_l",
+    "relay_l",
+    "private_l"
+  ],
+  "rho_values": [
+    0.1,
+    0.15
+  ],
+  "meld_dropout_grid": [
+    0.2,
+    0.3,
+    0.4
+  ],
+  "meld_lr_grid": [
+    0.0001,
+    0.0002,
+    0.0003
+  ],
+  "stages": [
+    {
+      "stage": 0,
+      "name": "modality_dropout0",
+      "runs": 6,
+      "epochs": 450
+    },
+    {
+      "stage": 1,
+      "name": "MELD_dropout_lr",
+      "runs": 27,
+      "epochs": 1350
+    },
+    {
+      "stage": 2,
+      "name": "selected_base_S_controls",
+      "runs": 18,
+      "epochs": 1350
+    },
+    {
+      "stage": 3,
+      "name": "selected_S_power_weights",
+      "runs": 12,
+      "epochs": 900
+    }
+  ],
+  "base_recipes": {
+    "iemocap": {
+      "lr": 0.0005,
+      "dropout": 0.5,
+      "modality_dropout": 0.1
+    },
+    "meld": {
+      "lr": 0.0003,
+      "dropout": 0.5,
+      "modality_dropout": 0.1
+    }
+  },
+  "selection_rules": {
+    "base": "Require all stages0/1 complete. Per dataset maximize mean WF1 over seeds0/1/42, tie mean ACC, then earlier candidate. Include old F1-linear, MD0; MELD also nine MD0 dropout/LR points. IEM no new LR search.",
+    "S": "Require all18 S runs complete. Choose one shared mode across datasets by equal-dataset mean delta WF1 versus selected bases; tie mean delta ACC, fewer parameters, mode order. Keep results even if every S mode loses.",
+    "power": "Run both rho0.10/0.15 on the selected S mode and respective selected recipes; no Audio Z-score; no automatic extra search."
+  },
+  "expected_fresh_runs": 63,
+  "expected_fresh_epochs": 4050,
+  "model_fixed": {
+    "dim": 256,
+    "layers": 2,
+    "heads": 8,
+    "ffn_ratio": 4,
+    "attention_dropout": 0.1,
+    "causal": true,
+    "missing_threshold": 1e-06,
+    "separate_auxiliary_mask": true,
+    "auxiliary_context": "projection",
+    "temporal_axis": true,
+    "speaker_decoupling": true,
+    "dynamic_modality": false,
+    "auxiliary_entropy": false,
+    "temporal_modalities": "tav",
+    "auxiliary_supervision": false,
+    "router_entropy": "none",
+    "fusion_entropy": "none",
+    "temporal_upgrade": true,
+    "route_groups": 1,
+    "modality_embedding": "none",
+    "modality_mixing": "static",
+    "fusion_mode": "concat",
+    "classifier_head": "linear",
+    "static_groups": 1,
+    "temporal_sharing": "shared",
+    "ffn_sharing": "shared",
+    "temporal_mechanism": "none",
+    "speaker_transition": false,
+    "gated_static_m": false,
+    "input_dropout": 0.0
+  }
+}
