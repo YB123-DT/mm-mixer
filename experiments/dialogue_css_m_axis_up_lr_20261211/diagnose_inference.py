@@ -1,5 +1,5 @@
 """Compare learned branch magnitudes at LR multipliers 1 and 10, no training."""
-import json,math,sys
+import json,math,sys,os
 from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
@@ -40,5 +40,5 @@ for j in state['jobs'].values():
   for h in hooks:h.remove()
   del model
  records.append(entry)
-proof=dict(state='verified',source_commit=p['source_commit'],records=records,scope='descriptive best-checkpoint output norms and post-training inference interventions; not separately trained removal ablations',gpu_index=2,gpu_uuid='GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4')
+proof=dict(state='verified',source_commit=p['source_commit'],records=records,scope='descriptive best-checkpoint output norms and post-training inference interventions; not separately trained removal ablations',gpu_index=next(g['index'] for g in p['gpus'] if g['uuid']==os.environ['CUDA_VISIBLE_DEVICES']),gpu_uuid=os.environ['CUDA_VISIBLE_DEVICES'])
 (root/'diagnostics/inference_diagnostics.json').write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps(proof,indent=2))

@@ -11,3 +11,7 @@ IEMOCAP基础LR5e-4，W2为5e-3；MELD基础LR6.25e-5，W2为6.25e-4。D256/2层
 ## 启动核验
 
 368项回归、4组实际特征两轮试跑及精确重载、8项CUDA检查通过。试跑核对W2优化器分组及整个Cosine进度的10倍LR。冻结源码efff399，12组900epochs已在biggpu启动，PID/GPU见launch_state.json；正式结果尚在运行。
+
+## 完成记录
+
+12/12组900epochs完成，所有优化器分组、两组Cosine、更新及精确预测重载检查通过。[结果目录](../../results/dialogue_css_m_axis_up_lr_20261211/README.md)包含对倍率1及M4的逐种子差值；[分析](../../results/dialogue_css_m_axis_up_lr_20261211/ANALYSIS.md)包含24次旧/新checkpoint推理的支路量级及禁用干预。输出LR提高确实增强了支路，但本批未得到稳定的双数据集性能提升。没有追加倍率搜索或更改主模型默认倍率。
