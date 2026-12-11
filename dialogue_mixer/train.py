@@ -180,6 +180,7 @@ def run_training(args, config):
                "effective_gated_static_m": config.gated_static_m,
                "effective_input_dropout": config.input_dropout,
                "effective_synergy_mode": config.synergy_mode,
+               "effective_m_axis_variant": config.m_axis_variant,
                "effective_mechanism_policy": {
                    "temporal_mechanism": config.temporal_mechanism,
                    "speaker_transition": config.speaker_transition,
@@ -306,6 +307,7 @@ def main():
     parser.add_argument("--gated-static-m", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--input-dropout", type=float, default=0.)
     parser.add_argument("--synergy-mode", choices=("none", "relay_no_l", "relay_l", "private_l"), default="none")
+    parser.add_argument("--m-axis-variant", choices=("full", "none", "identity", "diagonal", "off_diagonal"), default="full")
     parser.add_argument("--av-classifier-weight-decay", type=float, default=None)
     parser.add_argument("--rdrop-alpha", type=float, default=0.)
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
@@ -336,7 +338,7 @@ def main():
                          ffn_sharing=args.ffn_sharing, temporal_mechanism=args.temporal_mechanism,
                          speaker_transition=args.speaker_transition,
                          gated_static_m=args.gated_static_m, input_dropout=args.input_dropout,
-                         synergy_mode=args.synergy_mode)
+                         synergy_mode=args.synergy_mode, m_axis_variant=args.m_axis_variant)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

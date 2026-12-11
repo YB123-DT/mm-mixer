@@ -61,6 +61,7 @@ class MixerConfig:
     gated_static_m: bool = False
     input_dropout: float = 0.0
     synergy_mode: str = "none"
+    m_axis_variant: str = "full"
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -144,6 +145,12 @@ class MixerConfig:
                 and self.temporal_mechanism == "none" and not self.speaker_transition
                 and not self.gated_static_m and self.input_dropout == 0.):
             raise ValueError("synergy requires the isolated causal F1-linear static/shared recipe")
+        if self.m_axis_variant not in ("full", "none", "identity", "diagonal", "off_diagonal"):
+            raise ValueError("unknown m_axis_variant")
+        if self.m_axis_variant != "full" and not (
+                self.modality_mixing_mode == "static" and self.static_groups == 1
+                and not self.gated_static_m and self.synergy_mode == "none"):
+            raise ValueError("M-axis controls require single-group static mixing without gate or synergy")
 
     @property
     def modality_mixing_mode(self):
@@ -400,6 +407,9 @@ class DialogueMixerBlock(nn.Module):
             from .gated_modality import GatedSignedModalityMixing
             modality_class = GatedSignedModalityMixing
         self.modality = MaskedModalityIdentity() if config.modality_mixing_mode == "none" else modality_class(config)
+        if config.m_axis_variant != "full":
+            from .m_axis_controls import make_m_axis_control
+            self.modality = make_m_axis_control(self.modality, config.m_axis_variant)
         self.norm = nn.LayerNorm(config.dim)
         self.ffn = nn.Sequential(
             nn.Linear(config.dim, config.ffn_ratio * config.dim), nn.GELU(),
