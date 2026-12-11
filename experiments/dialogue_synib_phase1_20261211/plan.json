@@ -4,7 +4,7 @@
   "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueSynIB_Phase1_20261211",
   "python": "/data2/yb/reproduction_envs/s0/bin/python",
   "model_code": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/code",
-  "analysis_source_commit": "PENDING",
+  "analysis_source_commit": "3faf0a3874236c6f8c6b261fb6663a781f2c46ad",
   "training_runs": 0,
   "combinations": [
     "TAV",

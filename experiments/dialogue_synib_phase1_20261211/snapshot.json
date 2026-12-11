@@ -1,0 +1,12 @@
+{
+  "analysis_source_commit": "3faf0a3874236c6f8c6b261fb6663a781f2c46ad",
+  "files": {
+    "experiments/dialogue_synib_phase1_20261211/analysis.py": "0710e0c4eea6d5041a0cc9a7d95d615fad85c1a475b07674148b4a7a221ed8c6",
+    "experiments/dialogue_synib_phase1_20261211/evaluate.py": "f526c4efa736e8cc8977ed304e88685e886afb6c09aabac543b9b9d4bd6cf79a",
+    "experiments/dialogue_synib_phase1_20261211/run.py": "508995a28e672d9eed7d9e5d658239988bcdf1aa37c3c7a74fae389c907db3bd",
+    "experiments/dialogue_synib_phase1_20261211/plan.json": "9d1957b30ed645bc0a185d00f2943bd179cda5f83e98c7ceb3981eadf141dd55",
+    "experiments/dialogue_css_extended_axes_20261210/run_grid.py": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd"
+  },
+  "category_tests": 5,
+  "training_runs": 0
+}
