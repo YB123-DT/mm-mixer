@@ -13,3 +13,7 @@ M5与M4的可训练参数量严格相同：IEMOCAP 2608258，MELD 2278271。每�
 ## 启动核验
 
 361项回归测试、2组实际特征两轮试跑（含精确重载）和4项实际特征CUDA初始化/随机流/梯度检查通过。冻结代码ec5b3db；6组正式实验450epochs已在biggpu启动，任务和GPU见launch_state.json。源码、计划及校验证据均保留，正式结果另存results/。
+
+## 完成记录
+
+6/6组450epochs完成，全部预测精确重载核验通过。M4/M5的IEMOCAP平均WF1为71.6804/71.6653，Signed仅1个种子较高；MELD为66.2767/66.1559，Signed三种子较高，其中seed1仅差0.0036pp。完整分数见[结果](../../results/dialogue_css_m_axis_softmax_20261211/README.md)，归因边界与六组总表见[分析](../../results/dialogue_css_m_axis_softmax_20261211/ANALYSIS.md)。
