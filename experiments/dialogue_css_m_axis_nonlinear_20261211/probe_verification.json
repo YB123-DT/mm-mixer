@@ -1,0 +1,138 @@
+{
+  "state": "verified",
+  "source_commit": "c05caac4f167a8136d4bdce56d072811ddf18f1e",
+  "runs": [
+    {
+      "dataset": "iemocap",
+      "variant": "M_GELU",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisNonlinear_20261211/probes/iemocap_M_GELU",
+      "parameter_count": 2608450,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.10784313725490198,
+          "macro_f1": 0.07189542483660132,
+          "accuracy": 0.25,
+          "class_f1": [
+            0.0,
+            0.4313725490196079,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "fcaff1045a8f62a5e1cf18b28c06e6676cc5db8b338d40d41dfc8d50fb8b6688",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true,
+        "nonlinear_output_weights_updated": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "M_GELU",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisNonlinear_20261211/probes/meld_M_GELU",
+      "parameter_count": 2278463,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.0,
+          "macro_f1": 0.0,
+          "accuracy": 0.0,
+          "class_f1": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "22fb504d9826cdc28c97755636e67ec5567e382336faf8471710262e2f3fcdeb",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true,
+        "nonlinear_output_weights_updated": true
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "variant": "M_SwiGLU",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisNonlinear_20261211/probes/iemocap_M_SwiGLU",
+      "parameter_count": 2608546,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.10784313725490198,
+          "macro_f1": 0.07189542483660132,
+          "accuracy": 0.25,
+          "class_f1": [
+            0.0,
+            0.4313725490196079,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "0538e004cff8a7cc6445a847db85f6572c243d76ee4ec4027436e04b361d757d",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true,
+        "nonlinear_output_weights_updated": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "M_SwiGLU",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisNonlinear_20261211/probes/meld_M_SwiGLU",
+      "parameter_count": 2278559,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.0,
+          "macro_f1": 0.0,
+          "accuracy": 0.0,
+          "class_f1": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "c30fb2acdbf565aaab370c7af204d845dc1c5e795a35c61075cc31f507854be6",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true,
+        "nonlinear_output_weights_updated": true
+      }
+    }
+  ],
+  "completed_at": 1796969258.752857,
+  "scope": "two epochs, two training and two test dialogues; not formal scores"
+}

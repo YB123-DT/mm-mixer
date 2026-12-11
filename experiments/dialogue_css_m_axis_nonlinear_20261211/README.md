@@ -12,3 +12,7 @@
 IEMOCAP参数量：M4=2608258，GELU=2608450，SwiGLU=2608546；MELD：2278271、2278463、2278559。原M4配方固定：D256/2层/8头/FFN4D、BS32段对话、Cosine、AdamW weight_decay1e-4。IEMOCAP lr5e-4/dropout0.5/modality_dropout0.1/100epochs；MELD lr6.25e-5/dropout0.4/modality_dropout0/50epochs。仍用原CSS，MELD训练合并Train+Dev，保留既定探索性Test峰值WF1选轮。
 
 每个方案两数据集各seed0/1/42，12组新训练900epochs；M4复用已精确复现的六次同配方训练。biggpu，禁用宿主GPU4，冻结代码/配置、独立目录。真实特征小规模核验后启动，所有种子和负结果保留，不预设SwiGLU胜出。训后保留学习到的W_lin/W1/Wg/Wv/W2及更新核验，后续再决定是否有可解释的模式值得画图。
+
+## 启动核验
+
+365项回归、4组实际特征两轮精确重载及8项CUDA检查通过；新增分支初始logits/hidden精确等价M4，默认CPU/CUDA随机流一致，首步W2及第二步输入矩阵梯度正常。冻结源码c05caac，12组900epochs已在biggpu启动，具体GPU/PID见launch_state.json。
