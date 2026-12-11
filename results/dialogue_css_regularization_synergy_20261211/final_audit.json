@@ -1,0 +1,286 @@
+{
+  "state": "passed",
+  "runs": 63,
+  "epochs": 4050,
+  "unique_checkpoints": 63,
+  "source_commit": "47fa4ce91e6637684c36c188bbdbecf3d00ae1e3",
+  "all_frozen_source_hashes_match": true,
+  "all_saved_metrics_and_class_f1_recomputed": true,
+  "all_strict_first_peaks_verified": true,
+  "all_fresh_replays_verified": true,
+  "all_S_readout_and_write_paths_updated": true,
+  "S_runs": [
+    {
+      "id": "iemocap_S_noL_seed0",
+      "mode": "relay_no_l",
+      "readout_norm": 0.16058656573295593,
+      "write_update_norms": [
+        0.025053003802895546,
+        0.010177206248044968
+      ]
+    },
+    {
+      "id": "meld_S_noL_seed0",
+      "mode": "relay_no_l",
+      "readout_norm": 0.09849057346582413,
+      "write_update_norms": [
+        0.012125972658395767,
+        0.007785297464579344
+      ]
+    },
+    {
+      "id": "iemocap_S_noL_seed1",
+      "mode": "relay_no_l",
+      "readout_norm": 0.14276964962482452,
+      "write_update_norms": [
+        0.01393031980842352,
+        0.012051369994878769
+      ]
+    },
+    {
+      "id": "meld_S_noL_seed1",
+      "mode": "relay_no_l",
+      "readout_norm": 0.1033189669251442,
+      "write_update_norms": [
+        0.015200885944068432,
+        0.01236725877970457
+      ]
+    },
+    {
+      "id": "iemocap_S_noL_seed42",
+      "mode": "relay_no_l",
+      "readout_norm": 0.1445208489894867,
+      "write_update_norms": [
+        0.015488775447010994,
+        0.008004366420209408
+      ]
+    },
+    {
+      "id": "meld_S_noL_seed42",
+      "mode": "relay_no_l",
+      "readout_norm": 0.07543554157018661,
+      "write_update_norms": [
+        0.007265762891620398,
+        0.006564564537256956
+      ]
+    },
+    {
+      "id": "iemocap_S_L_seed0",
+      "mode": "relay_l",
+      "readout_norm": 0.14275242388248444,
+      "write_update_norms": [
+        0.013570401817560196,
+        0.005536607466638088
+      ]
+    },
+    {
+      "id": "meld_S_L_seed0",
+      "mode": "relay_l",
+      "readout_norm": 0.06545419245958328,
+      "write_update_norms": [
+        0.006032408215105534,
+        0.005505183711647987
+      ]
+    },
+    {
+      "id": "iemocap_S_L_seed1",
+      "mode": "relay_l",
+      "readout_norm": 0.15376634895801544,
+      "write_update_norms": [
+        0.019070109352469444,
+        0.014889025129377842
+      ]
+    },
+    {
+      "id": "meld_S_L_seed1",
+      "mode": "relay_l",
+      "readout_norm": 0.1005106046795845,
+      "write_update_norms": [
+        0.016667440533638,
+        0.011844866909086704
+      ]
+    },
+    {
+      "id": "iemocap_S_L_seed42",
+      "mode": "relay_l",
+      "readout_norm": 0.14982441067695618,
+      "write_update_norms": [
+        0.01831359975039959,
+        0.008267590776085854
+      ]
+    },
+    {
+      "id": "meld_S_L_seed42",
+      "mode": "relay_l",
+      "readout_norm": 0.07340031862258911,
+      "write_update_norms": [
+        0.007235086522996426,
+        0.006456650793552399
+      ]
+    },
+    {
+      "id": "iemocap_S_private_seed0",
+      "mode": "private_l",
+      "readout_norm": 0.12708410620689392,
+      "write_update_norms": [
+        0.006975780241191387,
+        0.006089968141168356
+      ]
+    },
+    {
+      "id": "meld_S_private_seed0",
+      "mode": "private_l",
+      "readout_norm": 0.07642170786857605,
+      "write_update_norms": [
+        0.008251731283962727,
+        0.006785959471017122
+      ]
+    },
+    {
+      "id": "iemocap_S_private_seed1",
+      "mode": "private_l",
+      "readout_norm": 0.15414519608020782,
+      "write_update_norms": [
+        0.01183251105248928,
+        0.016835127025842667
+      ]
+    },
+    {
+      "id": "meld_S_private_seed1",
+      "mode": "private_l",
+      "readout_norm": 0.07663370668888092,
+      "write_update_norms": [
+        0.008049101568758488,
+        0.007507707923650742
+      ]
+    },
+    {
+      "id": "iemocap_S_private_seed42",
+      "mode": "private_l",
+      "readout_norm": 0.14859257638454437,
+      "write_update_norms": [
+        0.016362721100449562,
+        0.009088356979191303
+      ]
+    },
+    {
+      "id": "meld_S_private_seed42",
+      "mode": "private_l",
+      "readout_norm": 0.07250282913446426,
+      "write_update_norms": [
+        0.0075568933971226215,
+        0.006736121606081724
+      ]
+    },
+    {
+      "id": "iemocap_R010_seed0",
+      "mode": "relay_no_l",
+      "readout_norm": 0.16145649552345276,
+      "write_update_norms": [
+        0.024663075804710388,
+        0.010544488206505775
+      ]
+    },
+    {
+      "id": "meld_R010_seed0",
+      "mode": "relay_no_l",
+      "readout_norm": 0.08944685757160187,
+      "write_update_norms": [
+        0.01052976492792368,
+        0.007220113649964333
+      ]
+    },
+    {
+      "id": "iemocap_R010_seed1",
+      "mode": "relay_no_l",
+      "readout_norm": 0.16551491618156433,
+      "write_update_norms": [
+        0.027978379279375076,
+        0.01998325064778328
+      ]
+    },
+    {
+      "id": "meld_R010_seed1",
+      "mode": "relay_no_l",
+      "readout_norm": 0.09215264767408371,
+      "write_update_norms": [
+        0.012293364852666855,
+        0.009531035088002682
+      ]
+    },
+    {
+      "id": "iemocap_R010_seed42",
+      "mode": "relay_no_l",
+      "readout_norm": 0.14365321397781372,
+      "write_update_norms": [
+        0.015473149716854095,
+        0.008004682138562202
+      ]
+    },
+    {
+      "id": "meld_R010_seed42",
+      "mode": "relay_no_l",
+      "readout_norm": 0.07417184859514236,
+      "write_update_norms": [
+        0.007272480987012386,
+        0.006570438854396343
+      ]
+    },
+    {
+      "id": "iemocap_R015_seed0",
+      "mode": "relay_no_l",
+      "readout_norm": 0.16210608184337616,
+      "write_update_norms": [
+        0.02479872666299343,
+        0.010722906328737736
+      ]
+    },
+    {
+      "id": "meld_R015_seed0",
+      "mode": "relay_no_l",
+      "readout_norm": 0.08885297924280167,
+      "write_update_norms": [
+        0.01049892045557499,
+        0.007157377898693085
+      ]
+    },
+    {
+      "id": "iemocap_R015_seed1",
+      "mode": "relay_no_l",
+      "readout_norm": 0.1561231166124344,
+      "write_update_norms": [
+        0.022850293666124344,
+        0.017220651730895042
+      ]
+    },
+    {
+      "id": "meld_R015_seed1",
+      "mode": "relay_no_l",
+      "readout_norm": 0.10308308154344559,
+      "write_update_norms": [
+        0.01660686545073986,
+        0.012909317389130592
+      ]
+    },
+    {
+      "id": "iemocap_R015_seed42",
+      "mode": "relay_no_l",
+      "readout_norm": 0.14321526885032654,
+      "write_update_norms": [
+        0.015537506900727749,
+        0.007908559404313564
+      ]
+    },
+    {
+      "id": "meld_R015_seed42",
+      "mode": "relay_no_l",
+      "readout_norm": 0.06693010032176971,
+      "write_update_norms": [
+        0.0065172226168215275,
+        0.005582214333117008
+      ]
+    }
+  ],
+  "bad_gpu4_excluded": true,
+  "checked_at": 1796963475.9174113
+}

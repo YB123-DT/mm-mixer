@@ -23,4 +23,4 @@ S_noL仍保留原TAV的历史建模，其S可从TAV读到已含历史的信息�
 
 ## 启动状态
 
-343项检查（342项全量回归加两数据集rho/S CLI重载集成）通过，8组实际特征两轮probe均精确重载，8项CUDA relay初始化输出/CPU+CUDA RNG逐位一致与分支梯度更新通过，2项private跨模态隔离检查通过。正式63组4050epochs已在biggpu持久tmux `mm_reg_synergy_20261211` 启动；冻结源码47fa4ce。前6组MD0正在运行，后续按完整3seed选择规则自动继续，不等待额外确认、不预设涨分。启动快照见launch_state.json；正式结果尚未完成。
+343项检查（342项全量回归加两数据集rho/S CLI重载集成）通过，8组实际特征两轮probe均精确重载，8项CUDA relay初始化输出/CPU+CUDA RNG逐位一致与分支梯度更新通过，2项private跨模态隔离检查通过。正式63组4050epochs已在biggpu持久tmux `mm_reg_synergy_20261211` 启动；冻结源码47fa4ce。四个阶段现均完成，共63/63组4050epochs；完整分数和选中配方见 ../../results/dialogue_css_regularization_synergy_20261211/ANALYSIS.md。启动快照见launch_state.json；正式结果已完成，并全部通过精确重载和独立复算。
