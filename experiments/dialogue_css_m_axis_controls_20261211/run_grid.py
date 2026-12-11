@@ -25,6 +25,7 @@ def parameter_delta(j):
 
 def build_command(p,j,out):
  cmd=base.build_command(p,j,out)+['--m-axis-variant',j['m_axis_variant']]
+ if p['model_fixed']['causal'] is False:cmd[cmd.index('--causal')]='--no-causal'
  if 'nonlinear_up_lr_multiplier' in p:cmd+=['--nonlinear-up-lr-multiplier',str(p['nonlinear_up_lr_multiplier'])]
  return cmd
 def validate_result(p,j,v,c):
@@ -43,7 +44,8 @@ def main():
   'f1linear_m_axis_five_controls':dict(M0='none',M1='identity',M2='diagonal',M3='off_diagonal',M4='full'),
   'f1linear_m_axis_softmax':dict(M5='softmax'),
   'f1linear_m_axis_nonlinear':dict(M_GELU='gelu_residual',M_SwiGLU='swiglu_residual'),
-  'f1linear_m_axis_up_lr':dict(M_GELU='gelu_residual',M_SwiGLU='swiglu_residual')}
+  'f1linear_m_axis_up_lr':dict(M_GELU='gelu_residual',M_SwiGLU='swiglu_residual'),
+  'f1linear_bidirectional':dict(BI='full')}
  assert p['protocol'] in protocols and p['server']=='biggpu' and p['seeds']==[0,1,42]
  expected_variants=protocols[p['protocol']]
  assert p['variants']==expected_variants and {g['index']:g['uuid'] for g in p['gpus']}==HEALTHY and 4 not in HEALTHY

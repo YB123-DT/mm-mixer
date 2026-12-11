@@ -1,0 +1,9 @@
+# 当前M4/F1-linear双向对照
+
+只将当前M4的causal=True改为False。模型保持升级L、Static Signed M、共享FFN、Concat+Linear，参数量不变：IEMOCAP2608258、MELD2278271。不添加方向编码、双分支或其它新结构。本实验测试当前配方能否利用未来上下文，不冒充历史加权求和C4。
+
+IEMOCAP LR5e-4/dropout0.5/modality_dropout0.1/100epochs；MELD LR6.25e-5/dropout0.4/modality_dropout0/50epochs。D256、2层、8头、FFN4D、attention dropout0.1、BS32段对话、AdamW weight_decay1e-4、Cosine。无Aux/Entropy、类别权重/ρ、Z-score、非线性M支路或W2加速。原CSS及MELD Train+Dev合并、既定探索性Test峰值WF1选轮均保留。
+
+两数据集各seed0/1/42，共6组450epochs。因果M4参考为已精确复现的六次同配方训练，见m4_reference.json。完整报告每个seed的WF1/ACC/Macro、逐类、参数和选轮，差值为双向减因果；不预设未来必然有益。双向输入协议单列，不能与因果公平榜混用。
+
+服务器biggpu，禁用宿主GPU4；冻结源码/配置、独立目录。启动前检查已有状态及同配置记录，真实特征试跑通过后启动正式训练。小规模检查不作性能证据。
