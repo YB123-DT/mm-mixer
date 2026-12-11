@@ -10,4 +10,4 @@
 
 ## 启动记录
 
-LR单变量命令与配置防漂移检查通过，冻结模型/verifier逐文件SHA与63组正式实验一致。12组600epochs队列已在biggpu的tmux `mm_meld_lr_refine_20261211` 启动，模型源码47fa4ce，pipeline源码d10a4e3；PID/GPU/有效LR配置见launch_state.json。正式结果尚在运行。
+LR单变量命令与配置防漂移检查通过，冻结模型/verifier逐文件SHA与63组正式实验一致。12组600epochs队列已在biggpu的tmux `mm_meld_lr_refine_20261211` 启动，模型源码47fa4ce，pipeline源码d10a4e3；PID/GPU/有效LR配置见launch_state.json。现已12/12完成，共600epochs，精确重载和独立审计通过，结果见 ../../results/dialogue_css_meld_lr_refine_20261211/README.md。

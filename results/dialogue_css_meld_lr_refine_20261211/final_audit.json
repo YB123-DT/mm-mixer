@@ -1,0 +1,13 @@
+{
+  "state": "passed",
+  "formal_runs": 12,
+  "formal_epochs": 600,
+  "unique_checkpoints": 12,
+  "source_commit": "47fa4ce91e6637684c36c188bbdbecf3d00ae1e3",
+  "all_frozen_source_hashes_match": true,
+  "all_metrics_and_class_f1_independently_recomputed": true,
+  "all_strict_first_peak_epochs_verified": true,
+  "all_effective_configs_lr_only": true,
+  "bad_gpu4_excluded": true,
+  "checked_at": 1796964733.9415555
+}
