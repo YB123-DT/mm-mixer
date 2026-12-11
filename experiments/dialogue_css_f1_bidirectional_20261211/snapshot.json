@@ -1,0 +1,15 @@
+{
+  "source_commit": "5622c8896a6aefad27415e464acce98f1f940de6",
+  "archive_sha256": "c355a4b33abafab5b13c04fae315c4f16dd6afc8540d0a79fcce89b2f70d0d23",
+  "files": {
+    "experiments/dialogue_css_m_axis_controls_20261211/run_grid.py": "e9c1b10d0eb5ce2c0ffc9be1ebb7c6500c81ce3c3d4377f3bf6e327ad76dbc2d",
+    "experiments/dialogue_css_regularization_synergy_20261211/run_grid.py": "570aa61e7bdfe41b764f1a3631ea92ddb89ff476122db249e041f8000107afc9",
+    "experiments/dialogue_css_extended_axes_20261210/run_grid.py": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
+    "experiments/dialogue_css_f1_bidirectional_20261211/probe.py": "3936623082553bfcee3baec218dfd7762929ca3abecaffa0440665276873ef6e",
+    "experiments/dialogue_css_f1_bidirectional_20261211/verify_result.py": "ed124a8b6d381c6d7ce57df11f36b593edd121c93a0ebe7db3a9fff176d066ce",
+    "experiments/dialogue_css_f1_bidirectional_20261211/plan.json": "9188bc483b4e742bb754bb9189530452562f9a5449eb8c85cf8a198fa6cf2822",
+    "experiments/dialogue_css_f1_bidirectional_20261211/diagnose_errors.py": "4135704ba608dc35f733fa15fc45ba1fbc5bd45e4a680a3483887ce5b037be09",
+    "experiments/dialogue_css_f1_bidirectional_20261211/m4_reference.json": "00be5455bf8a0ee204c77d66bd69181228272cf451dc51d8af2ea23b9db90b7d"
+  },
+  "tests": "370 dialogue-mixer tests pass"
+}

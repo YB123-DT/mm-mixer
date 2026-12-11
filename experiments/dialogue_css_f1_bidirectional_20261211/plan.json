@@ -170,7 +170,7 @@
   "source_base_commit": "ab3e5a8e2810f9822993bc20c3f686804bd572ce",
   "probe_verification": {
     "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_F1Bidirectional_20261211/diagnostics/probe_verification.json",
-    "sha256": "PENDING"
+    "sha256": "251dcb1d6756c629b2c1618c2d32b6a5631a5ef65d7425ed215bafb1d03e3c1e"
   },
   "expected_fresh_runs": 6,
   "expected_fresh_epochs": 450,
@@ -223,6 +223,6 @@
   },
   "reference_snapshot": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_F1Bidirectional_20261211/reference/m4_reference.json",
   "reference_sha256": "00be5455bf8a0ee204c77d66bd69181228272cf451dc51d8af2ea23b9db90b7d",
-  "source_commit": "PENDING",
+  "source_commit": "5622c8896a6aefad27415e464acce98f1f940de6",
   "resource_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd"
 }

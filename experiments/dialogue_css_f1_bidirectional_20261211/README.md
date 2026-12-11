@@ -7,3 +7,7 @@ IEMOCAP LR5e-4/dropout0.5/modality_dropout0.1/100epochs；MELD LR6.25e-5/dropout
 两数据集各seed0/1/42，共6组450epochs。因果M4参考为已精确复现的六次同配方训练，见m4_reference.json。完整报告每个seed的WF1/ACC/Macro、逐类、参数和选轮，差值为双向减因果；不预设未来必然有益。双向输入协议单列，不能与因果公平榜混用。
 
 服务器biggpu，禁用宿主GPU4；冻结源码/配置、独立目录。启动前检查已有状态及同配置记录，真实特征试跑通过后启动正式训练。小规模检查不作性能证据。
+
+## 启动核验
+
+370项回归检查、当前F1-linear完整模型的未来敏感性/同种子初始化检查及2组真实特征两轮精确重载通过。试跑记录model/training.causal均为False。冻结代码5622c88，6组450epochs已在biggpu启动，PID/GPU见launch_state.json；正式结果尚在运行。
