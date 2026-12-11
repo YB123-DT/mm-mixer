@@ -7,3 +7,7 @@
 全3seed mean Test WF1优先，其次mean ACC，完全并列保留7.5e-5候选；另行保存的用户指定65.89/66.09/66.28及CURRENT_BASELINE.md原样保留。配对差值相对7.5e-5，不能挑不同seed各自最佳LR后凑平均。仍属Test筛选探索性结果。
 
 biggpu执行，GPU4禁止。复用原47fa4ce模型/verifier，逐文件SHA核对不变，每run独立配置/日志/checkpoint/源码和数据SHA。全部50轮及精确重载核验通过才标完成，资源允许时健康GPU并发。
+
+## 启动记录
+
+精确小数LR命令、冻结配方、21条历史参考及完整3seed选择检查通过。源码/verifier复用SHA一致。9组450epochs已在biggpu tmux `mm_meld_lr_refine2_20261211` 启动；模型源码47fa4ce，pipeline源码aa86781，PID/GPU与有效LR配置见launch_state.json。正式结果尚在运行。

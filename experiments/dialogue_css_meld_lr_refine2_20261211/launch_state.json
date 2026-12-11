@@ -1,0 +1,106 @@
+{
+  "state": "running",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211",
+  "tmux": "mm_meld_lr_refine2_20261211",
+  "controller_pid": 2543968,
+  "source_commit": "47fa4ce91e6637684c36c188bbdbecf3d00ae1e3",
+  "total_runs": 9,
+  "total_epochs": 450,
+  "counts": {
+    "running": 9
+  },
+  "active": [
+    {
+      "id": "meld_LR0p000025_seed0",
+      "state": "running",
+      "pid": 2543974,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p000025_seed0",
+      "lr": 2.5e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p000025_seed1",
+      "state": "running",
+      "pid": 2544112,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p000025_seed1",
+      "lr": 2.5e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p000025_seed42",
+      "state": "running",
+      "pid": 2544240,
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p000025_seed42",
+      "lr": 2.5e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p0000625_seed0",
+      "state": "running",
+      "pid": 2544378,
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p0000625_seed0",
+      "lr": 6.25e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p0000625_seed1",
+      "state": "running",
+      "pid": 2544514,
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p0000625_seed1",
+      "lr": 6.25e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p0000625_seed42",
+      "state": "running",
+      "pid": 2544739,
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p0000625_seed42",
+      "lr": 6.25e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p0000875_seed0",
+      "state": "running",
+      "pid": 2545430,
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p0000875_seed0",
+      "lr": 8.75e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p0000875_seed1",
+      "state": "running",
+      "pid": 2545599,
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p0000875_seed1",
+      "lr": 8.75e-05,
+      "effective_config_verified": true
+    },
+    {
+      "id": "meld_LR0p0000875_seed42",
+      "state": "running",
+      "pid": 2545738,
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MELDLRRefine2_20261211/runs/meld_LR0p0000875_seed42",
+      "lr": 8.75e-05,
+      "effective_config_verified": true
+    }
+  ],
+  "checked_at": 1796965064.1160426
+}
