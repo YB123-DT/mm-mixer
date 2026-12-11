@@ -1,0 +1,1311 @@
+{
+  "state": "verified",
+  "id": "iemocap_seed42",
+  "dataset": "iemocap",
+  "seed": 42,
+  "classes": [
+    "happiness",
+    "sadness",
+    "neutral",
+    "anger",
+    "excited",
+    "frustration"
+  ],
+  "checkpoint": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/runs/iemocap_M4_seed42/best_test.pt",
+  "checkpoint_sha256": "b0520caa5c410b74475ab794830c6710e7b37d93dd52585efc050c321ed64d0a",
+  "selected_epoch": 14,
+  "model_source_commit": "c2f95014b3d84ed663ad0987c94fa730ae7cad9d",
+  "analysis_source_commit": "3faf0a3874236c6f8c6b261fb6663a781f2c46ad",
+  "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+  "parameter_count": 2608258,
+  "gpu": {
+    "index": 3,
+    "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+  },
+  "original_tav_predictions_exact": true,
+  "original_tav_metrics_exact": true,
+  "repeat_tav_logits_exact": true,
+  "parameters_unchanged": true,
+  "state_sha256": "9f6cc864e35cf9eea66bfeeddd1d4c2880afa93a7ed8bb72ebba04266c563485",
+  "sample_csv_sha256": "869ae643811a3f22839693d99f0171e06788b3e270f54420bed78ffdc391726d",
+  "test_dialogue_ids": [
+    "Ses05F_impro08",
+    "Ses05M_impro02",
+    "Ses05F_impro01",
+    "Ses05F_script01_2",
+    "Ses05F_impro05",
+    "Ses05M_script01_2",
+    "Ses05F_impro04",
+    "Ses05M_impro08",
+    "Ses05F_script03_2",
+    "Ses05F_script02_2",
+    "Ses05M_impro04",
+    "Ses05M_script03_2",
+    "Ses05M_impro05",
+    "Ses05M_impro03",
+    "Ses05M_script01_3",
+    "Ses05F_impro02",
+    "Ses05F_script02_1",
+    "Ses05F_impro03",
+    "Ses05F_impro06",
+    "Ses05M_script02_2",
+    "Ses05F_script03_1",
+    "Ses05M_script03_1",
+    "Ses05M_script02_1",
+    "Ses05M_script01_1b",
+    "Ses05F_script01_3",
+    "Ses05F_script01_1",
+    "Ses05M_impro01",
+    "Ses05F_impro07",
+    "Ses05M_impro07",
+    "Ses05M_script01_1",
+    "Ses05M_impro06"
+  ],
+  "scope": "Fixed causal M4; raw-feature removal for every utterance of the dialogue; full-history modality deletion, not target-only deletion; all valid Test utterances retained. Classification evidence excludes target rows with no retained physical modality. No retraining, no dev claim.",
+  "elapsed_seconds": 1.0812184810638428,
+  "metrics": [
+    {
+      "inputs": "TAV",
+      "n": 1623,
+      "signal_available_n": 1623,
+      "no_signal_n": 0,
+      "weighted_f1": 0.7164769481939525,
+      "accuracy": 0.7147258163894024,
+      "macro_f1": 0.6994689792148093,
+      "class_f1": [
+        0.523489932885906,
+        0.7913043478260869,
+        0.733509234828496,
+        0.6721763085399448,
+        0.7906197654941374,
+        0.6857142857142857
+      ],
+      "confusion_matrix": [
+        [
+          78,
+          4,
+          15,
+          0,
+          46,
+          1
+        ],
+        [
+          7,
+          182,
+          20,
+          3,
+          1,
+          32
+        ],
+        [
+          22,
+          21,
+          278,
+          8,
+          8,
+          47
+        ],
+        [
+          0,
+          1,
+          5,
+          122,
+          0,
+          42
+        ],
+        [
+          47,
+          0,
+          12,
+          1,
+          236,
+          3
+        ],
+        [
+          0,
+          7,
+          44,
+          59,
+          7,
+          264
+        ]
+      ],
+      "eligible_accuracy": 0.7147258163894024
+    },
+    {
+      "inputs": "TA",
+      "n": 1623,
+      "signal_available_n": 1623,
+      "no_signal_n": 0,
+      "weighted_f1": 0.688464431156347,
+      "accuracy": 0.6882316697473814,
+      "macro_f1": 0.6754799859797763,
+      "class_f1": [
+        0.5163636363636365,
+        0.7789473684210526,
+        0.6930022573363431,
+        0.6722689075630252,
+        0.7156673114119924,
+        0.6766304347826086
+      ],
+      "confusion_matrix": [
+        [
+          71,
+          5,
+          44,
+          0,
+          24,
+          0
+        ],
+        [
+          4,
+          185,
+          24,
+          2,
+          0,
+          30
+        ],
+        [
+          7,
+          26,
+          307,
+          8,
+          2,
+          34
+        ],
+        [
+          0,
+          1,
+          10,
+          120,
+          0,
+          39
+        ],
+        [
+          49,
+          1,
+          58,
+          3,
+          185,
+          3
+        ],
+        [
+          0,
+          12,
+          59,
+          54,
+          7,
+          249
+        ]
+      ],
+      "eligible_accuracy": 0.6882316697473814
+    },
+    {
+      "inputs": "TV",
+      "n": 1623,
+      "signal_available_n": 1623,
+      "no_signal_n": 0,
+      "weighted_f1": 0.6366028223920963,
+      "accuracy": 0.6438693776956254,
+      "macro_f1": 0.6073909299209652,
+      "class_f1": [
+        0.27586206896551724,
+        0.6997635933806147,
+        0.6498002663115846,
+        0.6571428571428571,
+        0.7077363896848137,
+        0.6540404040404041
+      ],
+      "confusion_matrix": [
+        [
+          32,
+          2,
+          8,
+          0,
+          98,
+          4
+        ],
+        [
+          7,
+          148,
+          42,
+          6,
+          2,
+          40
+        ],
+        [
+          10,
+          15,
+          244,
+          14,
+          41,
+          60
+        ],
+        [
+          0,
+          1,
+          7,
+          115,
+          0,
+          47
+        ],
+        [
+          37,
+          2,
+          11,
+          1,
+          247,
+          1
+        ],
+        [
+          2,
+          10,
+          55,
+          44,
+          11,
+          259
+        ]
+      ],
+      "eligible_accuracy": 0.6438693776956254
+    },
+    {
+      "inputs": "AV",
+      "n": 1623,
+      "signal_available_n": 1623,
+      "no_signal_n": 0,
+      "weighted_f1": 0.5584059865448174,
+      "accuracy": 0.5526802218114603,
+      "macro_f1": 0.5527866655469651,
+      "class_f1": [
+        0.4946808510638298,
+        0.6045454545454545,
+        0.5635036496350364,
+        0.5025641025641026,
+        0.6532846715328468,
+        0.4981412639405204
+      ],
+      "confusion_matrix": [
+        [
+          93,
+          5,
+          7,
+          0,
+          36,
+          3
+        ],
+        [
+          28,
+          133,
+          24,
+          3,
+          6,
+          51
+        ],
+        [
+          38,
+          34,
+          193,
+          18,
+          10,
+          91
+        ],
+        [
+          0,
+          2,
+          10,
+          98,
+          10,
+          50
+        ],
+        [
+          68,
+          3,
+          14,
+          5,
+          179,
+          30
+        ],
+        [
+          5,
+          18,
+          53,
+          96,
+          8,
+          201
+        ]
+      ],
+      "eligible_accuracy": 0.5526802218114603
+    },
+    {
+      "inputs": "T",
+      "n": 1623,
+      "signal_available_n": 1623,
+      "no_signal_n": 0,
+      "weighted_f1": 0.6356005631333037,
+      "accuracy": 0.636475662353666,
+      "macro_f1": 0.613269636309662,
+      "class_f1": [
+        0.38095238095238093,
+        0.6821345707656612,
+        0.6593137254901962,
+        0.6409495548961425,
+        0.6589785831960462,
+        0.6572890025575447
+      ],
+      "confusion_matrix": [
+        [
+          52,
+          5,
+          19,
+          0,
+          65,
+          3
+        ],
+        [
+          9,
+          147,
+          44,
+          3,
+          4,
+          38
+        ],
+        [
+          8,
+          16,
+          269,
+          14,
+          28,
+          49
+        ],
+        [
+          0,
+          2,
+          8,
+          108,
+          0,
+          52
+        ],
+        [
+          57,
+          3,
+          34,
+          3,
+          200,
+          2
+        ],
+        [
+          3,
+          13,
+          58,
+          39,
+          11,
+          257
+        ]
+      ],
+      "eligible_accuracy": 0.636475662353666
+    },
+    {
+      "inputs": "A",
+      "n": 1623,
+      "signal_available_n": 1623,
+      "no_signal_n": 0,
+      "weighted_f1": 0.44450555925339463,
+      "accuracy": 0.4658040665434381,
+      "macro_f1": 0.4288275805515836,
+      "class_f1": [
+        0.2297872340425532,
+        0.6071428571428572,
+        0.5576923076923077,
+        0.4662576687116564,
+        0.30645161290322587,
+        0.4056338028169014
+      ],
+      "confusion_matrix": [
+        [
+          27,
+          17,
+          68,
+          7,
+          5,
+          20
+        ],
+        [
+          29,
+          153,
+          27,
+          7,
+          0,
+          29
+        ],
+        [
+          7,
+          49,
+          261,
+          23,
+          5,
+          39
+        ],
+        [
+          0,
+          2,
+          15,
+          114,
+          1,
+          38
+        ],
+        [
+          16,
+          10,
+          95,
+          62,
+          57,
+          59
+        ],
+        [
+          12,
+          28,
+          86,
+          106,
+          5,
+          144
+        ]
+      ],
+      "eligible_accuracy": 0.4658040665434381
+    },
+    {
+      "inputs": "V",
+      "n": 1623,
+      "signal_available_n": 1565,
+      "no_signal_n": 58,
+      "weighted_f1": 0.270344733761718,
+      "accuracy": 0.32224276032039434,
+      "macro_f1": 0.23156459227996629,
+      "class_f1": [
+        0.09523809523809525,
+        0.13138686131386862,
+        0.15934959349593494,
+        0.0,
+        0.6173800259403371,
+        0.3860329776915616
+      ],
+      "confusion_matrix": [
+        [
+          10,
+          6,
+          3,
+          0,
+          116,
+          9
+        ],
+        [
+          13,
+          27,
+          47,
+          9,
+          20,
+          129
+        ],
+        [
+          8,
+          28,
+          49,
+          12,
+          67,
+          220
+        ],
+        [
+          13,
+          14,
+          43,
+          0,
+          13,
+          87
+        ],
+        [
+          10,
+          36,
+          9,
+          0,
+          238,
+          6
+        ],
+        [
+          12,
+          55,
+          80,
+          17,
+          18,
+          199
+        ]
+      ],
+      "eligible_accuracy": 0.331629392971246
+    }
+  ],
+  "summary": {
+    "n": 1623,
+    "categories": {
+      "text_sufficient": 927,
+      "av_single_sufficient": 172,
+      "bimodal_candidate": 54,
+      "strict_trimodal_candidate": 7,
+      "negative_transfer": 322,
+      "unresolved": 141
+    },
+    "tav_correct": 1160,
+    "text_correct": 1033,
+    "tav_raw_correct": 1160,
+    "text_negative": 106,
+    "text_rescued": 233,
+    "joint_candidates": 61,
+    "subset_oracle_correct": 1475,
+    "seven_input_oracle_correct": 1482,
+    "dialogues": 31,
+    "by_label": {
+      "happiness": {
+        "n": 144,
+        "categories": {
+          "text_sufficient": 46,
+          "av_single_sufficient": 6,
+          "bimodal_candidate": 24,
+          "strict_trimodal_candidate": 2,
+          "negative_transfer": 33,
+          "unresolved": 33
+        },
+        "tav_correct": 78,
+        "text_correct": 52,
+        "tav_raw_correct": 78,
+        "text_negative": 6,
+        "text_rescued": 32,
+        "joint_candidates": 26,
+        "subset_oracle_correct": 109,
+        "seven_input_oracle_correct": 111
+      },
+      "sadness": {
+        "n": 245,
+        "categories": {
+          "text_sufficient": 139,
+          "av_single_sufficient": 33,
+          "bimodal_candidate": 8,
+          "strict_trimodal_candidate": 2,
+          "negative_transfer": 40,
+          "unresolved": 23
+        },
+        "tav_correct": 182,
+        "text_correct": 147,
+        "tav_raw_correct": 182,
+        "text_negative": 8,
+        "text_rescued": 43,
+        "joint_candidates": 10,
+        "subset_oracle_correct": 220,
+        "seven_input_oracle_correct": 222
+      },
+      "neutral": {
+        "n": 384,
+        "categories": {
+          "text_sufficient": 245,
+          "av_single_sufficient": 30,
+          "bimodal_candidate": 3,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 75,
+          "unresolved": 31
+        },
+        "tav_correct": 278,
+        "text_correct": 269,
+        "tav_raw_correct": 278,
+        "text_negative": 24,
+        "text_rescued": 33,
+        "joint_candidates": 3,
+        "subset_oracle_correct": 353,
+        "seven_input_oracle_correct": 353
+      },
+      "anger": {
+        "n": 170,
+        "categories": {
+          "text_sufficient": 102,
+          "av_single_sufficient": 19,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 30,
+          "unresolved": 18
+        },
+        "tav_correct": 122,
+        "text_correct": 108,
+        "tav_raw_correct": 122,
+        "text_negative": 6,
+        "text_rescued": 20,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 152,
+        "seven_input_oracle_correct": 152
+      },
+      "excited": {
+        "n": 299,
+        "categories": {
+          "text_sufficient": 178,
+          "av_single_sufficient": 50,
+          "bimodal_candidate": 5,
+          "strict_trimodal_candidate": 3,
+          "negative_transfer": 50,
+          "unresolved": 13
+        },
+        "tav_correct": 236,
+        "text_correct": 200,
+        "tav_raw_correct": 236,
+        "text_negative": 22,
+        "text_rescued": 58,
+        "joint_candidates": 8,
+        "subset_oracle_correct": 283,
+        "seven_input_oracle_correct": 286
+      },
+      "frustration": {
+        "n": 381,
+        "categories": {
+          "text_sufficient": 217,
+          "av_single_sufficient": 34,
+          "bimodal_candidate": 13,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 94,
+          "unresolved": 23
+        },
+        "tav_correct": 264,
+        "text_correct": 257,
+        "tav_raw_correct": 264,
+        "text_negative": 40,
+        "text_rescued": 47,
+        "joint_candidates": 13,
+        "subset_oracle_correct": 358,
+        "seven_input_oracle_correct": 358
+      }
+    },
+    "by_physical": {
+      "TAV": {
+        "n": 1565,
+        "categories": {
+          "text_sufficient": 892,
+          "av_single_sufficient": 168,
+          "bimodal_candidate": 54,
+          "strict_trimodal_candidate": 7,
+          "negative_transfer": 310,
+          "unresolved": 134
+        },
+        "tav_correct": 1121,
+        "text_correct": 994,
+        "tav_raw_correct": 1121,
+        "text_negative": 102,
+        "text_rescued": 229,
+        "joint_candidates": 61,
+        "subset_oracle_correct": 1424,
+        "seven_input_oracle_correct": 1431
+      },
+      "TA": {
+        "n": 58,
+        "categories": {
+          "text_sufficient": 35,
+          "av_single_sufficient": 4,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 12,
+          "unresolved": 7
+        },
+        "tav_correct": 39,
+        "text_correct": 39,
+        "tav_raw_correct": 39,
+        "text_negative": 4,
+        "text_rescued": 4,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 51,
+        "seven_input_oracle_correct": 51
+      }
+    },
+    "by_dialogue": {
+      "Ses05F_impro08": {
+        "n": 59,
+        "categories": {
+          "text_sufficient": 40,
+          "av_single_sufficient": 4,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 11,
+          "unresolved": 4
+        },
+        "tav_correct": 44,
+        "text_correct": 48,
+        "tav_raw_correct": 44,
+        "text_negative": 8,
+        "text_rescued": 4,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 55,
+        "seven_input_oracle_correct": 55
+      },
+      "Ses05M_impro02": {
+        "n": 29,
+        "categories": {
+          "text_sufficient": 11,
+          "av_single_sufficient": 1,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 10,
+          "unresolved": 6
+        },
+        "tav_correct": 13,
+        "text_correct": 18,
+        "tav_raw_correct": 13,
+        "text_negative": 7,
+        "text_rescued": 2,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 23,
+        "seven_input_oracle_correct": 23
+      },
+      "Ses05F_impro01": {
+        "n": 44,
+        "categories": {
+          "text_sufficient": 36,
+          "av_single_sufficient": 1,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 5,
+          "unresolved": 2
+        },
+        "tav_correct": 37,
+        "text_correct": 37,
+        "tav_raw_correct": 37,
+        "text_negative": 1,
+        "text_rescued": 1,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 42,
+        "seven_input_oracle_correct": 42
+      },
+      "Ses05F_script01_2": {
+        "n": 28,
+        "categories": {
+          "text_sufficient": 15,
+          "av_single_sufficient": 3,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 7,
+          "unresolved": 2
+        },
+        "tav_correct": 19,
+        "text_correct": 16,
+        "tav_raw_correct": 19,
+        "text_negative": 1,
+        "text_rescued": 4,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 26,
+        "seven_input_oracle_correct": 26
+      },
+      "Ses05F_impro05": {
+        "n": 91,
+        "categories": {
+          "text_sufficient": 52,
+          "av_single_sufficient": 4,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 31,
+          "unresolved": 4
+        },
+        "tav_correct": 56,
+        "text_correct": 58,
+        "tav_raw_correct": 56,
+        "text_negative": 6,
+        "text_rescued": 4,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 87,
+        "seven_input_oracle_correct": 87
+      },
+      "Ses05M_script01_2": {
+        "n": 23,
+        "categories": {
+          "text_sufficient": 11,
+          "av_single_sufficient": 2,
+          "bimodal_candidate": 3,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 3,
+          "unresolved": 4
+        },
+        "tav_correct": 16,
+        "text_correct": 11,
+        "tav_raw_correct": 16,
+        "text_negative": 0,
+        "text_rescued": 5,
+        "joint_candidates": 3,
+        "subset_oracle_correct": 19,
+        "seven_input_oracle_correct": 19
+      },
+      "Ses05F_impro04": {
+        "n": 84,
+        "categories": {
+          "text_sufficient": 47,
+          "av_single_sufficient": 12,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 19,
+          "unresolved": 6
+        },
+        "tav_correct": 59,
+        "text_correct": 50,
+        "tav_raw_correct": 59,
+        "text_negative": 3,
+        "text_rescued": 12,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 78,
+        "seven_input_oracle_correct": 78
+      },
+      "Ses05M_impro08": {
+        "n": 54,
+        "categories": {
+          "text_sufficient": 41,
+          "av_single_sufficient": 4,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 5,
+          "unresolved": 3
+        },
+        "tav_correct": 46,
+        "text_correct": 42,
+        "tav_raw_correct": 46,
+        "text_negative": 1,
+        "text_rescued": 5,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 51,
+        "seven_input_oracle_correct": 51
+      },
+      "Ses05F_script03_2": {
+        "n": 59,
+        "categories": {
+          "text_sufficient": 38,
+          "av_single_sufficient": 4,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 14,
+          "unresolved": 2
+        },
+        "tav_correct": 43,
+        "text_correct": 41,
+        "tav_raw_correct": 43,
+        "text_negative": 3,
+        "text_rescued": 5,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 57,
+        "seven_input_oracle_correct": 57
+      },
+      "Ses05F_script02_2": {
+        "n": 59,
+        "categories": {
+          "text_sufficient": 32,
+          "av_single_sufficient": 3,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 12,
+          "unresolved": 11
+        },
+        "tav_correct": 36,
+        "text_correct": 37,
+        "tav_raw_correct": 36,
+        "text_negative": 5,
+        "text_rescued": 4,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 48,
+        "seven_input_oracle_correct": 48
+      },
+      "Ses05M_impro04": {
+        "n": 75,
+        "categories": {
+          "text_sufficient": 52,
+          "av_single_sufficient": 3,
+          "bimodal_candidate": 3,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 9,
+          "unresolved": 8
+        },
+        "tav_correct": 58,
+        "text_correct": 57,
+        "tav_raw_correct": 58,
+        "text_negative": 5,
+        "text_rescued": 6,
+        "joint_candidates": 3,
+        "subset_oracle_correct": 67,
+        "seven_input_oracle_correct": 67
+      },
+      "Ses05M_script03_2": {
+        "n": 64,
+        "categories": {
+          "text_sufficient": 44,
+          "av_single_sufficient": 5,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 6,
+          "unresolved": 9
+        },
+        "tav_correct": 49,
+        "text_correct": 45,
+        "tav_raw_correct": 49,
+        "text_negative": 1,
+        "text_rescued": 5,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 55,
+        "seven_input_oracle_correct": 55
+      },
+      "Ses05M_impro05": {
+        "n": 42,
+        "categories": {
+          "text_sufficient": 34,
+          "av_single_sufficient": 3,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 1,
+          "unresolved": 3
+        },
+        "tav_correct": 38,
+        "text_correct": 35,
+        "tav_raw_correct": 38,
+        "text_negative": 1,
+        "text_rescued": 4,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 39,
+        "seven_input_oracle_correct": 39
+      },
+      "Ses05M_impro03": {
+        "n": 58,
+        "categories": {
+          "text_sufficient": 18,
+          "av_single_sufficient": 4,
+          "bimodal_candidate": 10,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 22,
+          "unresolved": 4
+        },
+        "tav_correct": 32,
+        "text_correct": 25,
+        "tav_raw_correct": 32,
+        "text_negative": 7,
+        "text_rescued": 14,
+        "joint_candidates": 10,
+        "subset_oracle_correct": 54,
+        "seven_input_oracle_correct": 54
+      },
+      "Ses05M_script01_3": {
+        "n": 43,
+        "categories": {
+          "text_sufficient": 25,
+          "av_single_sufficient": 1,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 11,
+          "unresolved": 5
+        },
+        "tav_correct": 27,
+        "text_correct": 29,
+        "tav_raw_correct": 27,
+        "text_negative": 4,
+        "text_rescued": 2,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 38,
+        "seven_input_oracle_correct": 38
+      },
+      "Ses05F_impro02": {
+        "n": 49,
+        "categories": {
+          "text_sufficient": 24,
+          "av_single_sufficient": 6,
+          "bimodal_candidate": 4,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 5,
+          "unresolved": 10
+        },
+        "tav_correct": 34,
+        "text_correct": 25,
+        "tav_raw_correct": 34,
+        "text_negative": 1,
+        "text_rescued": 10,
+        "joint_candidates": 4,
+        "subset_oracle_correct": 39,
+        "seven_input_oracle_correct": 39
+      },
+      "Ses05F_script02_1": {
+        "n": 43,
+        "categories": {
+          "text_sufficient": 27,
+          "av_single_sufficient": 3,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 8,
+          "unresolved": 4
+        },
+        "tav_correct": 31,
+        "text_correct": 28,
+        "tav_raw_correct": 31,
+        "text_negative": 1,
+        "text_rescued": 4,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 39,
+        "seven_input_oracle_correct": 39
+      },
+      "Ses05F_impro03": {
+        "n": 83,
+        "categories": {
+          "text_sufficient": 31,
+          "av_single_sufficient": 15,
+          "bimodal_candidate": 9,
+          "strict_trimodal_candidate": 2,
+          "negative_transfer": 15,
+          "unresolved": 11
+        },
+        "tav_correct": 57,
+        "text_correct": 36,
+        "tav_raw_correct": 57,
+        "text_negative": 5,
+        "text_rescued": 26,
+        "joint_candidates": 11,
+        "subset_oracle_correct": 70,
+        "seven_input_oracle_correct": 72
+      },
+      "Ses05F_impro06": {
+        "n": 52,
+        "categories": {
+          "text_sufficient": 30,
+          "av_single_sufficient": 12,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 5,
+          "unresolved": 5
+        },
+        "tav_correct": 42,
+        "text_correct": 33,
+        "tav_raw_correct": 42,
+        "text_negative": 3,
+        "text_rescued": 12,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 47,
+        "seven_input_oracle_correct": 47
+      },
+      "Ses05M_script02_2": {
+        "n": 58,
+        "categories": {
+          "text_sufficient": 32,
+          "av_single_sufficient": 9,
+          "bimodal_candidate": 7,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 6,
+          "unresolved": 4
+        },
+        "tav_correct": 48,
+        "text_correct": 34,
+        "tav_raw_correct": 48,
+        "text_negative": 2,
+        "text_rescued": 16,
+        "joint_candidates": 7,
+        "subset_oracle_correct": 54,
+        "seven_input_oracle_correct": 54
+      },
+      "Ses05F_script03_1": {
+        "n": 37,
+        "categories": {
+          "text_sufficient": 10,
+          "av_single_sufficient": 11,
+          "bimodal_candidate": 2,
+          "strict_trimodal_candidate": 3,
+          "negative_transfer": 8,
+          "unresolved": 3
+        },
+        "tav_correct": 26,
+        "text_correct": 11,
+        "tav_raw_correct": 26,
+        "text_negative": 1,
+        "text_rescued": 16,
+        "joint_candidates": 5,
+        "subset_oracle_correct": 31,
+        "seven_input_oracle_correct": 34
+      },
+      "Ses05M_script03_1": {
+        "n": 43,
+        "categories": {
+          "text_sufficient": 15,
+          "av_single_sufficient": 10,
+          "bimodal_candidate": 1,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 15,
+          "unresolved": 2
+        },
+        "tav_correct": 26,
+        "text_correct": 17,
+        "tav_raw_correct": 26,
+        "text_negative": 2,
+        "text_rescued": 11,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 41,
+        "seven_input_oracle_correct": 41
+      },
+      "Ses05M_script02_1": {
+        "n": 34,
+        "categories": {
+          "text_sufficient": 28,
+          "av_single_sufficient": 1,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 1,
+          "negative_transfer": 1,
+          "unresolved": 3
+        },
+        "tav_correct": 30,
+        "text_correct": 28,
+        "tav_raw_correct": 30,
+        "text_negative": 0,
+        "text_rescued": 2,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 30,
+        "seven_input_oracle_correct": 31
+      },
+      "Ses05M_script01_1b": {
+        "n": 44,
+        "categories": {
+          "text_sufficient": 23,
+          "av_single_sufficient": 7,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 1,
+          "negative_transfer": 9,
+          "unresolved": 4
+        },
+        "tav_correct": 31,
+        "text_correct": 25,
+        "tav_raw_correct": 31,
+        "text_negative": 2,
+        "text_rescued": 8,
+        "joint_candidates": 1,
+        "subset_oracle_correct": 39,
+        "seven_input_oracle_correct": 40
+      },
+      "Ses05F_script01_3": {
+        "n": 44,
+        "categories": {
+          "text_sufficient": 27,
+          "av_single_sufficient": 2,
+          "bimodal_candidate": 2,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 10,
+          "unresolved": 3
+        },
+        "tav_correct": 31,
+        "text_correct": 29,
+        "tav_raw_correct": 31,
+        "text_negative": 2,
+        "text_rescued": 4,
+        "joint_candidates": 2,
+        "subset_oracle_correct": 41,
+        "seven_input_oracle_correct": 41
+      },
+      "Ses05F_script01_1": {
+        "n": 53,
+        "categories": {
+          "text_sufficient": 21,
+          "av_single_sufficient": 14,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 14,
+          "unresolved": 4
+        },
+        "tav_correct": 35,
+        "text_correct": 26,
+        "tav_raw_correct": 35,
+        "text_negative": 5,
+        "text_rescued": 14,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 49,
+        "seven_input_oracle_correct": 49
+      },
+      "Ses05M_impro01": {
+        "n": 40,
+        "categories": {
+          "text_sufficient": 21,
+          "av_single_sufficient": 1,
+          "bimodal_candidate": 2,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 14,
+          "unresolved": 2
+        },
+        "tav_correct": 24,
+        "text_correct": 29,
+        "tav_raw_correct": 24,
+        "text_negative": 8,
+        "text_rescued": 3,
+        "joint_candidates": 2,
+        "subset_oracle_correct": 38,
+        "seven_input_oracle_correct": 38
+      },
+      "Ses05F_impro07": {
+        "n": 68,
+        "categories": {
+          "text_sufficient": 45,
+          "av_single_sufficient": 11,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 10,
+          "unresolved": 2
+        },
+        "tav_correct": 56,
+        "text_correct": 51,
+        "tav_raw_correct": 56,
+        "text_negative": 6,
+        "text_rescued": 11,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 66,
+        "seven_input_oracle_correct": 66
+      },
+      "Ses05M_impro07": {
+        "n": 83,
+        "categories": {
+          "text_sufficient": 46,
+          "av_single_sufficient": 8,
+          "bimodal_candidate": 3,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 20,
+          "unresolved": 6
+        },
+        "tav_correct": 57,
+        "text_correct": 54,
+        "tav_raw_correct": 57,
+        "text_negative": 8,
+        "text_rescued": 11,
+        "joint_candidates": 3,
+        "subset_oracle_correct": 77,
+        "seven_input_oracle_correct": 77
+      },
+      "Ses05M_script01_1": {
+        "n": 52,
+        "categories": {
+          "text_sufficient": 26,
+          "av_single_sufficient": 7,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 15,
+          "unresolved": 4
+        },
+        "tav_correct": 33,
+        "text_correct": 33,
+        "tav_raw_correct": 33,
+        "text_negative": 7,
+        "text_rescued": 7,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 48,
+        "seven_input_oracle_correct": 48
+      },
+      "Ses05M_impro06": {
+        "n": 28,
+        "categories": {
+          "text_sufficient": 25,
+          "av_single_sufficient": 1,
+          "bimodal_candidate": 0,
+          "strict_trimodal_candidate": 0,
+          "negative_transfer": 1,
+          "unresolved": 1
+        },
+        "tav_correct": 26,
+        "text_correct": 25,
+        "tav_raw_correct": 26,
+        "text_negative": 0,
+        "text_rescued": 1,
+        "joint_candidates": 0,
+        "subset_oracle_correct": 27,
+        "seven_input_oracle_correct": 27
+      }
+    }
+  }
+}
