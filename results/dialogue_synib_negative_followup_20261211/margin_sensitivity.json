@@ -1,0 +1,138 @@
+{
+  "state": "verified",
+  "thresholds": [
+    0,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "scope": "Minimum true-vs-best-other probability margin across all three seeds; not calibrated confidence or causal attribution",
+  "datasets": {
+    "iemocap": {
+      "V_added_to_TA": {
+        "stable_count": 3,
+        "robust_margin_counts": {
+          "0": 3,
+          "0.02": 2,
+          "0.05": 1,
+          "0.1": 0
+        },
+        "labels": {
+          "happiness": 2,
+          "neutral": 1
+        }
+      },
+      "A_added_to_TV": {
+        "stable_count": 35,
+        "robust_margin_counts": {
+          "0": 35,
+          "0.02": 32,
+          "0.05": 31,
+          "0.1": 26
+        },
+        "labels": {
+          "frustration": 13,
+          "sadness": 1,
+          "anger": 5,
+          "neutral": 1,
+          "excited": 15
+        }
+      },
+      "T_added_to_AV": {
+        "stable_count": 31,
+        "robust_margin_counts": {
+          "0": 31,
+          "0.02": 28,
+          "0.05": 21,
+          "0.1": 17
+        },
+        "labels": {
+          "neutral": 5,
+          "anger": 8,
+          "frustration": 8,
+          "happiness": 4,
+          "excited": 1,
+          "sadness": 5
+        }
+      },
+      "AV_added_to_T": {
+        "stable_count": 24,
+        "robust_margin_counts": {
+          "0": 24,
+          "0.02": 20,
+          "0.05": 18,
+          "0.1": 14
+        },
+        "labels": {
+          "frustration": 9,
+          "sadness": 1,
+          "anger": 4,
+          "neutral": 4,
+          "excited": 6
+        }
+      }
+    },
+    "meld": {
+      "V_added_to_TA": {
+        "stable_count": 1,
+        "robust_margin_counts": {
+          "0": 1,
+          "0.02": 1,
+          "0.05": 1,
+          "0.1": 1
+        },
+        "labels": {
+          "neutral": 1
+        }
+      },
+      "A_added_to_TV": {
+        "stable_count": 9,
+        "robust_margin_counts": {
+          "0": 9,
+          "0.02": 7,
+          "0.05": 3,
+          "0.1": 3
+        },
+        "labels": {
+          "neutral": 3,
+          "sadness": 2,
+          "fear": 1,
+          "disgust": 2,
+          "surprise": 1
+        }
+      },
+      "T_added_to_AV": {
+        "stable_count": 112,
+        "robust_margin_counts": {
+          "0": 112,
+          "0.02": 83,
+          "0.05": 54,
+          "0.1": 15
+        },
+        "labels": {
+          "neutral": 52,
+          "anger": 29,
+          "joy": 22,
+          "sadness": 9
+        }
+      },
+      "AV_added_to_T": {
+        "stable_count": 13,
+        "robust_margin_counts": {
+          "0": 13,
+          "0.02": 10,
+          "0.05": 8,
+          "0.1": 5
+        },
+        "labels": {
+          "joy": 1,
+          "neutral": 4,
+          "surprise": 3,
+          "sadness": 2,
+          "fear": 1,
+          "disgust": 2
+        }
+      }
+    }
+  }
+}

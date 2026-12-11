@@ -1,0 +1,11 @@
+{
+  "source_commit": "a78f519ab31dbad76449fcc7a742e725fe0a4e34",
+  "files": {
+    "experiments/dialogue_synib_negative_followup_20261211/margins.py": "0eb47eb7b6bcaebf279e1a37d49708e54a708e1c9ab842b918431d8e5317f6b0",
+    "experiments/dialogue_synib_negative_followup_20261211/margin_queue.py": "877a485640532c0795949dd9a29e2940aafc5021e0170fefeeec8c49f8edc494",
+    "experiments/dialogue_synib_negative_followup_20261211/margin_plan.json": "fb5706189f54a460e9fa82b89d203495713d7e172080414600726fc717d11f82",
+    "experiments/dialogue_synib_negative_followup_20261211/phase1_analysis_reference.py": "0710e0c4eea6d5041a0cc9a7d95d615fad85c1a475b07674148b4a7a221ed8c6",
+    "experiments/dialogue_css_extended_axes_20261210/run_grid.py": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd"
+  },
+  "training_runs": 0
+}

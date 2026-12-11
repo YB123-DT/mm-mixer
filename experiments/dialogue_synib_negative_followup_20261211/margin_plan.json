@@ -4,7 +4,7 @@
   "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueSynIB_NegativeFollowup_20261211/margins",
   "python": "/data2/yb/reproduction_envs/s0/bin/python",
   "model_code": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/code",
-  "analysis_source_commit": "PENDING",
+  "analysis_source_commit": "a78f519ab31dbad76449fcc7a742e725fe0a4e34",
   "training_runs": 0,
   "combinations": [
     "TAV",
