@@ -78,5 +78,5 @@ def main():
   try:text=text.encode('latin1').decode('cp1252')
   except (UnicodeEncodeError,UnicodeDecodeError):pass
   lines.extend([f"## {e['dataset']} #{e['rank']} — {e['dialogue_id']}:{e['utterance_index']}",'',f"> {text}",'',f"真标签：{e['true_label']}；"+'；'.join(f"{k}→{v['predicted_label']}（{v['confidence']:.4f}）" for k,v in e['models'].items()),''])
- (DEST/'utterance_audit_20.md').write_text('\n'.join(lines)+'\n');print(json.dumps({k:v['overconfident_errors'] for k,v in errors.items()},indent=2))
+ (DEST/'utterance_audit_20.md').write_text('\n'.join(lines).rstrip()+'\n');print(json.dumps({k:v['overconfident_errors'] for k,v in errors.items()},indent=2))
 if __name__=='__main__':main()

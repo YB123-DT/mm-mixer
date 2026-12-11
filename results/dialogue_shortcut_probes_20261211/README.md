@@ -148,4 +148,3 @@ centered配置兼容字段train_input_available统计的是中心化后非零向
 - [Russell (1980), A Circumplex Model of Affect](https://pdodds.w3.uvm.edu/research/papers/others/1980/russell1980a.pdf)：维度框架背景；本次有限近邻例对不是论文提供的数据集角坐标。
 - [Guo et al. (2017), On Calibration of Modern Neural Networks](https://proceedings.mlr.press/v70/guo17a.html)：温度缩放方法；当前缺未见拟合集，未执行该项。
 - [NRC-VAD原作者资源页](https://saifmohammad.com/WebPages/nrc-vad.html)、[Mohammad (2018)](https://aclanthology.org/P18-1017/)：核查过可作为标签词VA范数来源，但本次官方zip下载返回406，未使用或转载词典，未伪造词典角距结果。
-
