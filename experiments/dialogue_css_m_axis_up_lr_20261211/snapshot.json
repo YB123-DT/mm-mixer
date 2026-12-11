@@ -1,0 +1,17 @@
+{
+  "source_commit": "efff399f9c8765c1965043a47fa8bfe3c46d2bb7",
+  "archive_sha256": "0338bcb5b19b906002e418701f2178998fbe1e2c401511b5bced2f2b79aa5e69",
+  "files": {
+    "experiments/dialogue_css_m_axis_controls_20261211/run_grid.py": "2d635c55bc0ded5d03baf7bd8d616956a2548641a0c92f63bf0476f2e68734d7",
+    "experiments/dialogue_css_regularization_synergy_20261211/run_grid.py": "570aa61e7bdfe41b764f1a3631ea92ddb89ff476122db249e041f8000107afc9",
+    "experiments/dialogue_css_extended_axes_20261210/run_grid.py": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
+    "experiments/dialogue_css_m_axis_up_lr_20261211/probe.py": "3c4bfa12be9522c11ed32a42cd51e15cc188100a99a32d9e1a107876a0abf085",
+    "experiments/dialogue_css_m_axis_up_lr_20261211/cuda_check.py": "8bbddac75b95e2b382830ea97b215a584c57d8aa7b3d264e3b22b1a8e2c65384",
+    "experiments/dialogue_css_m_axis_up_lr_20261211/verify_result.py": "d1227e9dc438df913e506c959d2f06f34c76a1b5a8056ad878f4180a9a7cc734",
+    "experiments/dialogue_css_m_axis_up_lr_20261211/plan.json": "97f6ce2b86b18cef967deb9a686c72ad65e07666d8518bc1dd71e348c5cb9fbc",
+    "experiments/dialogue_css_m_axis_up_lr_20261211/diagnose_inference.py": "50da8e8837632055d257f7a0b22632f77ff870de070e3db06526fc2f0ae00272",
+    "experiments/dialogue_css_m_axis_up_lr_20261211/m4_reference.json": "00be5455bf8a0ee204c77d66bd69181228272cf451dc51d8af2ea23b9db90b7d",
+    "experiments/dialogue_css_m_axis_up_lr_20261211/nonlinear_reference.json": "b739c6b5e2de1d6b088bdc58246066648aca52a4dee957ba031023f87b8def96"
+  },
+  "tests": "368 dialogue-mixer tests pass"
+}

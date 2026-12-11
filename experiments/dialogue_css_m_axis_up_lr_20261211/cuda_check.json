@@ -1,0 +1,113 @@
+{
+  "state": "verified",
+  "source_commit": "efff399f9c8765c1965043a47fa8bfe3c46d2bb7",
+  "records": [
+    {
+      "dataset": "iemocap",
+      "training": false,
+      "mode": "gelu_residual",
+      "parameter_count": 2608450,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "iemocap",
+      "training": false,
+      "mode": "swiglu_residual",
+      "parameter_count": 2608546,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "iemocap",
+      "training": true,
+      "mode": "gelu_residual",
+      "parameter_count": 2608450,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "first_step_up_gradient_norms": [
+        0.20773786306381226,
+        0.23120589554309845
+      ],
+      "second_step_down_gradient_norms": [
+        2.6359497496741824e-05,
+        3.604773519327864e-05
+      ]
+    },
+    {
+      "dataset": "iemocap",
+      "training": true,
+      "mode": "swiglu_residual",
+      "parameter_count": 2608546,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "first_step_up_gradient_norms": [
+        0.07976919412612915,
+        0.09464207291603088
+      ],
+      "second_step_down_gradient_norms": [
+        3.890851985488553e-06,
+        6.0161346482345834e-06
+      ]
+    },
+    {
+      "dataset": "meld",
+      "training": false,
+      "mode": "gelu_residual",
+      "parameter_count": 2278463,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "meld",
+      "training": false,
+      "mode": "swiglu_residual",
+      "parameter_count": 2278559,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "meld",
+      "training": true,
+      "mode": "gelu_residual",
+      "parameter_count": 2278463,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "first_step_up_gradient_norms": [
+        0.2151395082473755,
+        0.175970196723938
+      ],
+      "second_step_down_gradient_norms": [
+        1.4496715266432147e-05,
+        1.4386867405846715e-05
+      ]
+    },
+    {
+      "dataset": "meld",
+      "training": true,
+      "mode": "swiglu_residual",
+      "parameter_count": 2278559,
+      "initial_logits_and_hidden_exact": true,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "first_step_up_gradient_norms": [
+        0.07790161669254303,
+        0.09637541323900223
+      ],
+      "second_step_down_gradient_norms": [
+        3.3750561669876333e-06,
+        3.931005267077126e-06
+      ]
+    }
+  ],
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121"
+}

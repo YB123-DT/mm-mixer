@@ -1,0 +1,59 @@
+{
+  "state": "running",
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisUpLR_20261211",
+  "tmux": "mm_m_axis_up_lr_20261211",
+  "source_commit": "efff399f9c8765c1965043a47fa8bfe3c46d2bb7",
+  "controller_pid": 2715488,
+  "total_runs": 12,
+  "total_epochs": 900,
+  "counts": {
+    "running": 6,
+    "queued": 6
+  },
+  "active": [
+    {
+      "id": "iemocap_M_GELU_seed0",
+      "state": "running",
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisUpLR_20261211/runs/iemocap_M_GELU_seed0"
+    },
+    {
+      "id": "meld_M_GELU_seed0",
+      "state": "running",
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisUpLR_20261211/runs/meld_M_GELU_seed0"
+    },
+    {
+      "id": "iemocap_M_GELU_seed1",
+      "state": "running",
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisUpLR_20261211/runs/iemocap_M_GELU_seed1"
+    },
+    {
+      "id": "meld_M_GELU_seed1",
+      "state": "running",
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisUpLR_20261211/runs/meld_M_GELU_seed1"
+    },
+    {
+      "id": "iemocap_M_GELU_seed42",
+      "state": "running",
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisUpLR_20261211/runs/iemocap_M_GELU_seed42"
+    },
+    {
+      "id": "meld_M_GELU_seed42",
+      "state": "running",
+      "gpu_index": 7,
+      "gpu_uuid": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisUpLR_20261211/runs/meld_M_GELU_seed42"
+    }
+  ],
+  "checked_at": 1796971025.5398717
+}
