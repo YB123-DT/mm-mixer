@@ -67,8 +67,8 @@ class MixerConfig:
     def __post_init__(self):
         if self.block_order not in {"O0", "O1", "O2", "O3"}:
             raise ValueError("block_order must be O0, O1, O2 or O3")
-        if self.block_order != "O0" and self.layers != 2:
-            raise ValueError("non-default block order controls require two layers")
+        if self.block_order != "O0" and self.layers not in (2, 3, 4):
+            raise ValueError("non-default block order controls require two, three or four layers")
         if self.dataset not in {"iemocap", "meld"}:
             raise ValueError("dataset must be iemocap or meld")
         if min(self.dim, self.layers, self.heads, self.ffn_ratio) < 1 or self.dim % self.heads:

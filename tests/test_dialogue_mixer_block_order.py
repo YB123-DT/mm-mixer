@@ -26,6 +26,6 @@ class OrderTests(unittest.TestCase):
   self.assertEqual(len(set(counts)),1)
  def test_invalid_order_layers_and_first_l_aux_guard(self):
   with self.assertRaises(ValueError):self.config('bad')
-  with self.assertRaises(ValueError):self.config('O1',layers=3)
+  with self.assertRaises(ValueError):self.config('O1',layers=5)
   with self.assertRaises(ValueError):DialogueMMMixer(self.config('O2',auxiliary_supervision=True,auxiliary_context='first_l'))
 if __name__=='__main__':unittest.main()
