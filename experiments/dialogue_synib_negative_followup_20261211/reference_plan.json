@@ -39,7 +39,7 @@
   "max_own_utilization_for_consolidation": 80,
   "resource_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
   "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueSynIB_NegativeFollowup_20261211/unimodal",
-  "reference_source_commit": "PENDING",
+  "reference_source_commit": "0fbfe59c613c8a39518fea4463530c3083875441",
   "launch_stagger_seconds": 5,
   "poll_seconds": 3,
   "protocol": "independent_unimodal_once_seed0",

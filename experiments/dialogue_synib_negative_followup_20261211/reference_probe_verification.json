@@ -1,0 +1,30 @@
+{
+  "state": "verified",
+  "reference_source_commit": "0fbfe59c613c8a39518fea4463530c3083875441",
+  "jobs": [
+    {
+      "id": "iemocap_T_seed0",
+      "state": "verified"
+    },
+    {
+      "id": "iemocap_A_seed0",
+      "state": "verified"
+    },
+    {
+      "id": "iemocap_V_seed0",
+      "state": "verified"
+    },
+    {
+      "id": "meld_T_seed0",
+      "state": "verified"
+    },
+    {
+      "id": "meld_A_seed0",
+      "state": "verified"
+    },
+    {
+      "id": "meld_V_seed0",
+      "state": "verified"
+    }
+  ]
+}
