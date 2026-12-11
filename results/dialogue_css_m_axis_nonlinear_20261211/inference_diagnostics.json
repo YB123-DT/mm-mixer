@@ -1,0 +1,106 @@
+{
+  "state": "verified",
+  "source_commit": "c05caac4f167a8136d4bdce56d072811ddf18f1e",
+  "prediction_comparison": [
+    {
+      "id": "iemocap_M_GELU_seed0",
+      "changed_predictions_vs_M4": 10,
+      "samples": 1623
+    },
+    {
+      "id": "meld_M_GELU_seed0",
+      "changed_predictions_vs_M4": 1,
+      "samples": 2610
+    },
+    {
+      "id": "iemocap_M_GELU_seed1",
+      "changed_predictions_vs_M4": 7,
+      "samples": 1623
+    },
+    {
+      "id": "meld_M_GELU_seed1",
+      "changed_predictions_vs_M4": 1,
+      "samples": 2610
+    },
+    {
+      "id": "iemocap_M_GELU_seed42",
+      "changed_predictions_vs_M4": 6,
+      "samples": 1623
+    },
+    {
+      "id": "meld_M_GELU_seed42",
+      "changed_predictions_vs_M4": 124,
+      "samples": 2610
+    },
+    {
+      "id": "iemocap_M_SwiGLU_seed0",
+      "changed_predictions_vs_M4": 2,
+      "samples": 1623
+    },
+    {
+      "id": "meld_M_SwiGLU_seed0",
+      "changed_predictions_vs_M4": 0,
+      "samples": 2610
+    },
+    {
+      "id": "iemocap_M_SwiGLU_seed1",
+      "changed_predictions_vs_M4": 1,
+      "samples": 1623
+    },
+    {
+      "id": "meld_M_SwiGLU_seed1",
+      "changed_predictions_vs_M4": 0,
+      "samples": 2610
+    },
+    {
+      "id": "iemocap_M_SwiGLU_seed42",
+      "changed_predictions_vs_M4": 0,
+      "samples": 1623
+    },
+    {
+      "id": "meld_M_SwiGLU_seed42",
+      "changed_predictions_vs_M4": 0,
+      "samples": 2610
+    }
+  ],
+  "meld_swiglu": [
+    {
+      "id": "meld_M_SwiGLU_seed0",
+      "samples": 2610,
+      "replayed_predictions_exact": true,
+      "nonlinear_to_linear_l2_percent": [
+        0.17233981538851356,
+        0.28580212461023563
+      ],
+      "max_logit_change_when_branch_disabled": 0.003507375717163086,
+      "changed_predictions_when_branch_disabled": 0,
+      "scope": "post-training inference branch intervention, not separately trained ablation"
+    },
+    {
+      "id": "meld_M_SwiGLU_seed1",
+      "samples": 2610,
+      "replayed_predictions_exact": true,
+      "nonlinear_to_linear_l2_percent": [
+        0.4793588582604207,
+        0.25025063209528536
+      ],
+      "max_logit_change_when_branch_disabled": 0.005858898162841797,
+      "changed_predictions_when_branch_disabled": 0,
+      "scope": "post-training inference branch intervention, not separately trained ablation"
+    },
+    {
+      "id": "meld_M_SwiGLU_seed42",
+      "samples": 2610,
+      "replayed_predictions_exact": true,
+      "nonlinear_to_linear_l2_percent": [
+        0.2782970801008242,
+        0.3038496396678299
+      ],
+      "max_logit_change_when_branch_disabled": 0.004051685333251953,
+      "changed_predictions_when_branch_disabled": 0,
+      "scope": "post-training inference branch intervention, not separately trained ablation"
+    }
+  ],
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4"
+}

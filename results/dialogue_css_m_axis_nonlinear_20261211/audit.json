@@ -1,0 +1,115 @@
+{
+  "state": "passed",
+  "checks": [
+    {
+      "id": "iemocap_M_GELU_seed0",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "meld_M_GELU_seed0",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "iemocap_M_GELU_seed1",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "meld_M_GELU_seed1",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "iemocap_M_GELU_seed42",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "meld_M_GELU_seed42",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "iemocap_M_SwiGLU_seed0",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "meld_M_SwiGLU_seed0",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "iemocap_M_SwiGLU_seed1",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "meld_M_SwiGLU_seed1",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "iemocap_M_SwiGLU_seed42",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    },
+    {
+      "id": "meld_M_SwiGLU_seed42",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "matched_recipe_and_expected_parameters": true,
+      "branch_output_weights_updated": true
+    }
+  ],
+  "epochs": 900,
+  "independent_history_and_macro_checks": "passed"
+}

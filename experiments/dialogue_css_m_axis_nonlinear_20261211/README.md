@@ -16,3 +16,7 @@ IEMOCAP参数量：M4=2608258，GELU=2608450，SwiGLU=2608546；MELD：2278271�
 ## 启动核验
 
 365项回归、4组实际特征两轮精确重载及8项CUDA检查通过；新增分支初始logits/hidden精确等价M4，默认CPU/CUDA随机流一致，首步W2及第二步输入矩阵梯度正常。冻结源码c05caac，12组900epochs已在biggpu启动，具体GPU/PID见launch_state.json。
+
+## 完成记录
+
+12/12组900epochs完整完成，全部精确预测重载、参数更新和配置核验通过。[结果目录](../../results/dialogue_css_m_axis_nonlinear_20261211/README.md)保留全部单种子、逐类和每轮指标；[分析](../../results/dialogue_css_m_axis_nonlinear_20261211/ANALYSIS.md)保留无稳定收益的结果。GELU在两个数据集均仅1个seed提高；SwiGLU的MELD三个seed均与M4逐条预测相同。额外推理核验显示SwiGLU支路确实执行/更新，但输出L2仅为原线性M更新的约0.17%～0.48%，改变logits而未改变argmax。没有追加调参或改主模型默认路径。
