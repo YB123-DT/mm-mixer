@@ -14,4 +14,4 @@
 
 ## 启动状态
 
-318项回归检查通过；两数据集真实特征两轮probe通过精确重载；4项实际特征CUDA train/eval初始化输出、共享权重和RNG一致，训练门控有非零梯度且两层均更新。正式6组450epochs队列已在biggpu tmux `mm_gated_m_20261211` 启动；冻结模型commit为f9de391。PID/GPU/输出路径见launch_state.json。结果仍在运行，probe分数不作正式结果。
+318项回归检查通过；两数据集真实特征两轮probe通过精确重载；4项实际特征CUDA train/eval初始化输出、共享权重和RNG一致，训练门控有非零梯度且两层均更新。正式6组450epochs队列已在biggpu tmux `mm_gated_m_20261211` 启动；冻结模型commit为f9de391。PID/GPU/输出路径见launch_state.json。启动记录保留为历史快照。现已6/6完成，共450epochs，全部精确重载核验和独立复算通过；完整结果见 ../../results/dialogue_css_gated_m_20261211/README.md。probe分数不作正式结果。
