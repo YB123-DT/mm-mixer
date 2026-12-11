@@ -23,3 +23,7 @@ M1/M2/M3保持原LayerNorm、ValueProjection、Dropout及残差；所有组保�
 ## 启动记录
 
 357项回归、10组实际特征两轮probe精确重载和20项CUDA检查通过；M4初始输出对原47fa4ce逐位一致，各控制保持默认CPU/CUDA随机流、矩阵约束和有效梯度。正式30组2250epochs已在biggpu tmux `mm_m_axis_controls_20261211` 启动，冻结源码c2f9501；PID/GPU和有效配置见launch_state.json。结果尚在运行，M4也为新训练，后续与历史同配方进行复现核对。
+
+## 完成记录
+
+30/30组、2250个epoch全部完成，30组预测精确重载通过；M4六次复跑的全部记录指标及选轮与历史同配方完全一致。结果、每轮指标和核验见[结果目录](../../results/dialogue_css_m_axis_controls_20261211/README.md)，逐种子解释见[ANALYSIS.md](../../results/dialogue_css_m_axis_controls_20261211/ANALYSIS.md)。IEMOCAP的M4相对M0、M2均三种子提升；MELD的M4相对M0三种子小幅提升，相对M2则方向不一致，M3在两个种子优于M4。保留所有负结果，不据此自动修改主模型。
