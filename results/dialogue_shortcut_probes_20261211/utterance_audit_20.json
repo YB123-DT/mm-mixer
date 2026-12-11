@@ -1,0 +1,972 @@
+[
+  {
+    "dataset": "iemocap",
+    "rank": 1,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05M_impro03",
+    "utterance_index": 0,
+    "original_text": "Guess what?",
+    "true_label": "excited",
+    "models": {
+      "T": {
+        "predicted_label": "excited",
+        "confidence": 0.999852180480957,
+        "probabilities": {
+          "happiness": 0.0001395071594743058,
+          "sadness": 1.0162910513145107e-08,
+          "neutral": 1.6656963452987839e-06,
+          "anger": 1.1392378382879542e-06,
+          "excited": 0.999852180480957,
+          "frustration": 5.526456789084477e-06
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.9998681545257568,
+        "probabilities": {
+          "happiness": 1.2465549843909685e-05,
+          "sadness": 6.307342914624314e-08,
+          "neutral": 0.9998681545257568,
+          "anger": 5.262069180389517e-07,
+          "excited": 4.1537568904459476e-05,
+          "frustration": 7.726403418928385e-05
+        }
+      },
+      "M4": {
+        "predicted_label": "excited",
+        "confidence": 0.9220024347305298,
+        "probabilities": {
+          "happiness": 0.010661168023943901,
+          "sadness": 5.342067015590146e-05,
+          "neutral": 0.06721901148557663,
+          "anger": 6.519393082271563e-06,
+          "excited": 0.9220024347305298,
+          "frustration": 5.745928501710296e-05
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 2,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05F_impro07",
+    "utterance_index": 0,
+    "original_text": "So guess what.",
+    "true_label": "excited",
+    "models": {
+      "T": {
+        "predicted_label": "excited",
+        "confidence": 0.9989548921585083,
+        "probabilities": {
+          "happiness": 0.0006537571316584945,
+          "sadness": 2.341668547956033e-08,
+          "neutral": 0.00038485549157485366,
+          "anger": 3.78121569610812e-07,
+          "excited": 0.9989548921585083,
+          "frustration": 6.080798812035937e-06
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.999849796295166,
+        "probabilities": {
+          "happiness": 1.509784055997443e-06,
+          "sadness": 4.230876982092013e-09,
+          "neutral": 0.999849796295166,
+          "anger": 5.124911126586085e-07,
+          "excited": 9.760261309565976e-05,
+          "frustration": 5.044398130849004e-05
+        }
+      },
+      "M4": {
+        "predicted_label": "excited",
+        "confidence": 0.8044835925102234,
+        "probabilities": {
+          "happiness": 0.038361065089702606,
+          "sadness": 1.4436088235925126e-07,
+          "neutral": 0.157154843211174,
+          "anger": 7.654722189442964e-09,
+          "excited": 0.8044835925102234,
+          "frustration": 3.6773707279280643e-07
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 3,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05M_impro03",
+    "utterance_index": 56,
+    "original_text": "That's incredible yeah ,Congratulations.",
+    "true_label": "happiness",
+    "models": {
+      "T": {
+        "predicted_label": "happiness",
+        "confidence": 0.5738697648048401,
+        "probabilities": {
+          "happiness": 0.5738697648048401,
+          "sadness": 3.609847044572234e-05,
+          "neutral": 0.0005631048115901649,
+          "anger": 8.695355404597649e-07,
+          "excited": 0.42552635073661804,
+          "frustration": 3.8128691812744364e-06
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.9991241097450256,
+        "probabilities": {
+          "happiness": 0.00031106462120078504,
+          "sadness": 0.0001270430802833289,
+          "neutral": 0.9991241097450256,
+          "anger": 7.193904821178876e-06,
+          "excited": 1.3688370017916895e-05,
+          "frustration": 0.00041684950701892376
+        }
+      },
+      "M4": {
+        "predicted_label": "happiness",
+        "confidence": 0.5754351615905762,
+        "probabilities": {
+          "happiness": 0.5754351615905762,
+          "sadness": 2.7355499696568586e-05,
+          "neutral": 0.0882280021905899,
+          "anger": 5.837094363414508e-08,
+          "excited": 0.33630889654159546,
+          "frustration": 5.294896254781634e-07
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 4,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05M_impro07",
+    "utterance_index": 0,
+    "original_text": "Guess what?",
+    "true_label": "excited",
+    "models": {
+      "T": {
+        "predicted_label": "excited",
+        "confidence": 0.999852180480957,
+        "probabilities": {
+          "happiness": 0.0001395071594743058,
+          "sadness": 1.0162910513145107e-08,
+          "neutral": 1.6656963452987839e-06,
+          "anger": 1.1392378382879542e-06,
+          "excited": 0.999852180480957,
+          "frustration": 5.526456789084477e-06
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.9990360736846924,
+        "probabilities": {
+          "happiness": 0.0008491112967021763,
+          "sadness": 3.699974331539124e-05,
+          "neutral": 0.9990360736846924,
+          "anger": 5.523327128997835e-09,
+          "excited": 5.1334725867491215e-05,
+          "frustration": 2.6521040126681328e-05
+        }
+      },
+      "M4": {
+        "predicted_label": "excited",
+        "confidence": 0.92153400182724,
+        "probabilities": {
+          "happiness": 0.07697776705026627,
+          "sadness": 1.0036886806119583e-06,
+          "neutral": 0.0014868960715830326,
+          "anger": 7.369103371956953e-08,
+          "excited": 0.92153400182724,
+          "frustration": 2.6395412078272784e-07
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 5,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05F_script03_2",
+    "utterance_index": 38,
+    "original_text": "You better turn that off I think.",
+    "true_label": "frustration",
+    "models": {
+      "T": {
+        "predicted_label": "anger",
+        "confidence": 0.9959697723388672,
+        "probabilities": {
+          "happiness": 2.5854089926724555e-06,
+          "sadness": 1.3006596418563277e-05,
+          "neutral": 0.002211938612163067,
+          "anger": 0.9959697723388672,
+          "excited": 8.154268471116666e-06,
+          "frustration": 0.0017945278668776155
+        }
+      },
+      "A": {
+        "predicted_label": "anger",
+        "confidence": 0.9987693428993225,
+        "probabilities": {
+          "happiness": 1.9535638884349282e-08,
+          "sadness": 5.522319668216369e-08,
+          "neutral": 1.651451748330146e-05,
+          "anger": 0.9987693428993225,
+          "excited": 1.3752381846643402e-06,
+          "frustration": 0.0012127520749345422
+        }
+      },
+      "M4": {
+        "predicted_label": "anger",
+        "confidence": 0.9989411234855652,
+        "probabilities": {
+          "happiness": 2.470516768937614e-08,
+          "sadness": 9.046691218372871e-08,
+          "neutral": 0.00017212990496773273,
+          "anger": 0.9989411234855652,
+          "excited": 4.488452987061464e-07,
+          "frustration": 0.0008863003458827734
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 6,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05M_impro02",
+    "utterance_index": 22,
+    "original_text": "I'll miss you, baby.",
+    "true_label": "sadness",
+    "models": {
+      "T": {
+        "predicted_label": "sadness",
+        "confidence": 0.9827806949615479,
+        "probabilities": {
+          "happiness": 5.5520140449516475e-06,
+          "sadness": 0.9827806949615479,
+          "neutral": 0.00011586833716137335,
+          "anger": 0.0005440906388685107,
+          "excited": 1.0569922324066283e-06,
+          "frustration": 0.01655282825231552
+        }
+      },
+      "A": {
+        "predicted_label": "frustration",
+        "confidence": 0.9985419511795044,
+        "probabilities": {
+          "happiness": 1.0595870207907865e-06,
+          "sadness": 4.869888289249502e-05,
+          "neutral": 0.0004910834832116961,
+          "anger": 0.0007816081051714718,
+          "excited": 0.0001356675784336403,
+          "frustration": 0.9985419511795044
+        }
+      },
+      "M4": {
+        "predicted_label": "frustration",
+        "confidence": 0.7689016461372375,
+        "probabilities": {
+          "happiness": 0.000221313486690633,
+          "sadness": 0.23025576770305634,
+          "neutral": 0.00012295979831833392,
+          "anger": 0.0004858639440499246,
+          "excited": 1.240302935912041e-05,
+          "frustration": 0.7689016461372375
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 7,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05F_script03_2",
+    "utterance_index": 7,
+    "original_text": "What of it?",
+    "true_label": "frustration",
+    "models": {
+      "T": {
+        "predicted_label": "anger",
+        "confidence": 0.963252067565918,
+        "probabilities": {
+          "happiness": 9.428583325643558e-06,
+          "sadness": 0.0005157873383723199,
+          "neutral": 0.034380316734313965,
+          "anger": 0.963252067565918,
+          "excited": 0.00029417744372040033,
+          "frustration": 0.0015481436857953668
+        }
+      },
+      "A": {
+        "predicted_label": "anger",
+        "confidence": 0.9981344938278198,
+        "probabilities": {
+          "happiness": 3.067242104748402e-08,
+          "sadness": 2.5494779265500256e-07,
+          "neutral": 3.348136669956148e-05,
+          "anger": 0.9981344938278198,
+          "excited": 0.0007703762967139482,
+          "frustration": 0.001061377814039588
+        }
+      },
+      "M4": {
+        "predicted_label": "anger",
+        "confidence": 0.9979415535926819,
+        "probabilities": {
+          "happiness": 6.062890065550164e-07,
+          "sadness": 2.0850995952059748e-06,
+          "neutral": 0.0008133167284540832,
+          "anger": 0.9979415535926819,
+          "excited": 7.85072406870313e-05,
+          "frustration": 0.0011639384320005774
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 8,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05M_impro07",
+    "utterance_index": 78,
+    "original_text": "All right.  Wow.  So exciting.",
+    "true_label": "excited",
+    "models": {
+      "T": {
+        "predicted_label": "excited",
+        "confidence": 0.9598720669746399,
+        "probabilities": {
+          "happiness": 0.03848498687148094,
+          "sadness": 3.7709783100581262e-06,
+          "neutral": 0.0016220518155023456,
+          "anger": 1.929754034790676e-06,
+          "excited": 0.9598720669746399,
+          "frustration": 1.5129049643292092e-05
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.998083233833313,
+        "probabilities": {
+          "happiness": 0.0008630566881038249,
+          "sadness": 2.1036697944509797e-05,
+          "neutral": 0.998083233833313,
+          "anger": 2.6548559617367573e-05,
+          "excited": 4.421050471137278e-05,
+          "frustration": 0.0009620223427191377
+        }
+      },
+      "M4": {
+        "predicted_label": "excited",
+        "confidence": 0.6056921482086182,
+        "probabilities": {
+          "happiness": 0.3454030454158783,
+          "sadness": 3.4337083434365923e-06,
+          "neutral": 0.048898909240961075,
+          "anger": 3.9814661789705497e-08,
+          "excited": 0.6056921482086182,
+          "frustration": 2.4819071313686436e-06
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 9,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05M_impro08",
+    "utterance_index": 49,
+    "original_text": "Great.  Well, that makes me very happy.  That makes us all happy here at D.S.L. Extreme.  Is there anything else I can help you with?",
+    "true_label": "happiness",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9755297899246216,
+        "probabilities": {
+          "happiness": 0.003872773377224803,
+          "sadness": 0.00013068478438071907,
+          "neutral": 0.9755297899246216,
+          "anger": 0.001051704864948988,
+          "excited": 0.004161398857831955,
+          "frustration": 0.015253609977662563
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.998079776763916,
+        "probabilities": {
+          "happiness": 0.00013212613703217357,
+          "sadness": 1.2052383908667252e-06,
+          "neutral": 0.998079776763916,
+          "anger": 5.3787854994880036e-05,
+          "excited": 0.0002858233347069472,
+          "frustration": 0.0014473064802587032
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.9983799457550049,
+        "probabilities": {
+          "happiness": 0.0007620969554409385,
+          "sadness": 5.295580649544718e-06,
+          "neutral": 0.9983799457550049,
+          "anger": 6.281420064624399e-05,
+          "excited": 0.0003080116293858737,
+          "frustration": 0.00048191900714300573
+        }
+      }
+    }
+  },
+  {
+    "dataset": "iemocap",
+    "rank": 10,
+    "ranked_model": "A",
+    "dialogue_id": "Ses05M_impro03",
+    "utterance_index": 23,
+    "original_text": "Oh, Then you had a whole weekend of camping?",
+    "true_label": "happiness",
+    "models": {
+      "T": {
+        "predicted_label": "happiness",
+        "confidence": 0.9440233111381531,
+        "probabilities": {
+          "happiness": 0.9440233111381531,
+          "sadness": 4.802732291864231e-05,
+          "neutral": 0.0003980995388701558,
+          "anger": 4.549264644992945e-07,
+          "excited": 0.05552506446838379,
+          "frustration": 5.001421868655598e-06
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.9980789422988892,
+        "probabilities": {
+          "happiness": 0.001301590702496469,
+          "sadness": 4.992534013581462e-05,
+          "neutral": 0.9980789422988892,
+          "anger": 2.8362919124447217e-07,
+          "excited": 0.00028134489548392594,
+          "frustration": 0.000287988455966115
+        }
+      },
+      "M4": {
+        "predicted_label": "happiness",
+        "confidence": 0.9773129224777222,
+        "probabilities": {
+          "happiness": 0.9773129224777222,
+          "sadness": 1.2565715223900042e-05,
+          "neutral": 0.006070493254810572,
+          "anger": 3.5767004913367373e-09,
+          "excited": 0.016603928059339523,
+          "frustration": 1.5078398973855656e-07
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 1,
+    "ranked_model": "T",
+    "dialogue_id": "1363",
+    "utterance_index": 0,
+    "original_text": "Chandler, we said we would meet at the coffeehouse at six.",
+    "true_label": "anger",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9894724488258362,
+        "probabilities": {
+          "neutral": 0.9894724488258362,
+          "surprise": 0.0003289100422989577,
+          "fear": 0.00040247320430353284,
+          "sadness": 0.0008050892502069473,
+          "joy": 0.006195885129272938,
+          "disgust": 0.00016492328722961247,
+          "anger": 0.0026302544865757227
+        }
+      },
+      "A": {
+        "predicted_label": "anger",
+        "confidence": 0.6779254674911499,
+        "probabilities": {
+          "neutral": 0.14816665649414062,
+          "surprise": 0.04036249220371246,
+          "fear": 0.024377543479204178,
+          "sadness": 0.02315729297697544,
+          "joy": 0.06921558827161789,
+          "disgust": 0.016794992610812187,
+          "anger": 0.6779254674911499
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.9873491525650024,
+        "probabilities": {
+          "neutral": 0.9873491525650024,
+          "surprise": 0.00014119375555310398,
+          "fear": 0.0004230911727063358,
+          "sadness": 0.0007550324080511928,
+          "joy": 0.004327386151999235,
+          "disgust": 7.627357263118029e-05,
+          "anger": 0.006927926559001207
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 2,
+    "ranked_model": "T",
+    "dialogue_id": "1260",
+    "utterance_index": 7,
+    "original_text": "Yeah.",
+    "true_label": "sadness",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9868541955947876,
+        "probabilities": {
+          "neutral": 0.9868541955947876,
+          "surprise": 0.0006674107280559838,
+          "fear": 0.0006449522916227579,
+          "sadness": 0.003751982469111681,
+          "joy": 0.00572452275082469,
+          "disgust": 0.00033498459379188716,
+          "anger": 0.00202196859754622
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.7676076292991638,
+        "probabilities": {
+          "neutral": 0.7676076292991638,
+          "surprise": 0.05024537816643715,
+          "fear": 0.010880788788199425,
+          "sadness": 0.02594038099050522,
+          "joy": 0.12009762227535248,
+          "disgust": 0.011625483632087708,
+          "anger": 0.013602692633867264
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.9874927997589111,
+        "probabilities": {
+          "neutral": 0.9874927997589111,
+          "surprise": 0.0006471020169556141,
+          "fear": 0.0003362712450325489,
+          "sadness": 0.0064661563374102116,
+          "joy": 0.003912423737347126,
+          "disgust": 0.00016461295308545232,
+          "anger": 0.0009807189926505089
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 3,
+    "ranked_model": "T",
+    "dialogue_id": "1402",
+    "utterance_index": 0,
+    "original_text": "Eh.",
+    "true_label": "joy",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9830893278121948,
+        "probabilities": {
+          "neutral": 0.9830893278121948,
+          "surprise": 0.0014164331369102001,
+          "fear": 0.0005857493379153311,
+          "sadness": 0.006318321451544762,
+          "joy": 0.0049771820195019245,
+          "disgust": 0.0008077153470367193,
+          "anger": 0.0028052744455635548
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.7330074906349182,
+        "probabilities": {
+          "neutral": 0.7330074906349182,
+          "surprise": 0.04393875226378441,
+          "fear": 0.016664257273077965,
+          "sadness": 0.002173322020098567,
+          "joy": 0.08594094961881638,
+          "disgust": 0.002920448314398527,
+          "anger": 0.11535480618476868
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.991919755935669,
+        "probabilities": {
+          "neutral": 0.991919755935669,
+          "surprise": 0.0004016104503534734,
+          "fear": 0.00023942350526340306,
+          "sadness": 0.00124421960208565,
+          "joy": 0.001184877473860979,
+          "disgust": 0.0002635178389027715,
+          "anger": 0.004746663849800825
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 4,
+    "ranked_model": "T",
+    "dialogue_id": "1305",
+    "utterance_index": 2,
+    "original_text": "Yeah, yeah. You can do it to.",
+    "true_label": "surprise",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9811834096908569,
+        "probabilities": {
+          "neutral": 0.9811834096908569,
+          "surprise": 0.00060076336376369,
+          "fear": 0.0007448861724697053,
+          "sadness": 0.002945269923657179,
+          "joy": 0.012492121197283268,
+          "disgust": 0.0003029124636668712,
+          "anger": 0.0017307422822341323
+        }
+      },
+      "A": {
+        "predicted_label": "joy",
+        "confidence": 0.27459126710891724,
+        "probabilities": {
+          "neutral": 0.26412737369537354,
+          "surprise": 0.13323599100112915,
+          "fear": 0.0382843092083931,
+          "sadness": 0.010675138793885708,
+          "joy": 0.27459126710891724,
+          "disgust": 0.022696662694215775,
+          "anger": 0.2563892602920532
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.9799783825874329,
+        "probabilities": {
+          "neutral": 0.9799783825874329,
+          "surprise": 0.0006488095386885107,
+          "fear": 0.00043537584133446217,
+          "sadness": 0.0017608540365472436,
+          "joy": 0.01480343472212553,
+          "disgust": 0.00021144347556401044,
+          "anger": 0.0021616611629724503
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 5,
+    "ranked_model": "T",
+    "dialogue_id": "1273",
+    "utterance_index": 9,
+    "original_text": "No.",
+    "true_label": "disgust",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9810085296630859,
+        "probabilities": {
+          "neutral": 0.9810085296630859,
+          "surprise": 0.000975523260422051,
+          "fear": 0.0007085906690917909,
+          "sadness": 0.002528891433030367,
+          "joy": 0.012406397610902786,
+          "disgust": 0.00048233612324111164,
+          "anger": 0.0018896921537816525
+        }
+      },
+      "A": {
+        "predicted_label": "joy",
+        "confidence": 0.25593170523643494,
+        "probabilities": {
+          "neutral": 0.24684841930866241,
+          "surprise": 0.14026013016700745,
+          "fear": 0.0306621715426445,
+          "sadness": 0.051009371876716614,
+          "joy": 0.25593170523643494,
+          "disgust": 0.05713728815317154,
+          "anger": 0.21815091371536255
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.9804835319519043,
+        "probabilities": {
+          "neutral": 0.9804835319519043,
+          "surprise": 0.0011977344984188676,
+          "fear": 0.0006582707865163684,
+          "sadness": 0.0023424956016242504,
+          "joy": 0.012227404862642288,
+          "disgust": 0.00043130843550898135,
+          "anger": 0.002659176243469119
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 6,
+    "ranked_model": "T",
+    "dialogue_id": "1407",
+    "utterance_index": 6,
+    "original_text": "All right, all right.",
+    "true_label": "anger",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9800823330879211,
+        "probabilities": {
+          "neutral": 0.9800823330879211,
+          "surprise": 0.0003682729147840291,
+          "fear": 0.0009114164276979864,
+          "sadness": 0.002816307358443737,
+          "joy": 0.0077763330191373825,
+          "disgust": 0.0006745150894857943,
+          "anger": 0.007370914798229933
+        }
+      },
+      "A": {
+        "predicted_label": "anger",
+        "confidence": 0.3445366621017456,
+        "probabilities": {
+          "neutral": 0.178217351436615,
+          "surprise": 0.11349724978208542,
+          "fear": 0.039232298731803894,
+          "sadness": 0.007696245796978474,
+          "joy": 0.28884804248809814,
+          "disgust": 0.02797219716012478,
+          "anger": 0.3445366621017456
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.9638850688934326,
+        "probabilities": {
+          "neutral": 0.9638850688934326,
+          "surprise": 0.00029702490428462625,
+          "fear": 0.0012287822319194674,
+          "sadness": 0.002744198078289628,
+          "joy": 0.004340147599577904,
+          "disgust": 0.000372787268133834,
+          "anger": 0.027131911367177963
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 7,
+    "ranked_model": "T",
+    "dialogue_id": "1194",
+    "utterance_index": 1,
+    "original_text": "Oh yeah, that was great. Thanks to you, the hottest cocktail waitress there is quitting to teach the third grade!",
+    "true_label": "anger",
+    "models": {
+      "T": {
+        "predicted_label": "joy",
+        "confidence": 0.9795843362808228,
+        "probabilities": {
+          "neutral": 0.007816081866621971,
+          "surprise": 0.004373451694846153,
+          "fear": 0.0007298163836821914,
+          "sadness": 0.0007515570032410324,
+          "joy": 0.9795843362808228,
+          "disgust": 0.0014663317706435919,
+          "anger": 0.005278316326439381
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.5353611707687378,
+        "probabilities": {
+          "neutral": 0.5353611707687378,
+          "surprise": 0.06106676533818245,
+          "fear": 0.024892451241612434,
+          "sadness": 0.018010564148426056,
+          "joy": 0.09162823855876923,
+          "disgust": 0.010154970921576023,
+          "anger": 0.25888583064079285
+        }
+      },
+      "M4": {
+        "predicted_label": "joy",
+        "confidence": 0.9805524945259094,
+        "probabilities": {
+          "neutral": 0.006660990417003632,
+          "surprise": 0.004175739828497171,
+          "fear": 0.00035929831210523844,
+          "sadness": 0.001350178848952055,
+          "joy": 0.9805524945259094,
+          "disgust": 0.0005324502126313746,
+          "anger": 0.006368840113282204
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 8,
+    "ranked_model": "T",
+    "dialogue_id": "1300",
+    "utterance_index": 0,
+    "original_text": "Shut-out!!",
+    "true_label": "surprise",
+    "models": {
+      "T": {
+        "predicted_label": "anger",
+        "confidence": 0.979580819606781,
+        "probabilities": {
+          "neutral": 0.002050762763246894,
+          "surprise": 0.0009380140108987689,
+          "fear": 0.0009994072606787086,
+          "sadness": 0.007634291425347328,
+          "joy": 0.002661190927028656,
+          "disgust": 0.006135490257292986,
+          "anger": 0.979580819606781
+        }
+      },
+      "A": {
+        "predicted_label": "anger",
+        "confidence": 0.5400119423866272,
+        "probabilities": {
+          "neutral": 0.11717715859413147,
+          "surprise": 0.11600656807422638,
+          "fear": 0.05332836136221886,
+          "sadness": 0.02882416918873787,
+          "joy": 0.12207598239183426,
+          "disgust": 0.022575771436095238,
+          "anger": 0.5400119423866272
+        }
+      },
+      "M4": {
+        "predicted_label": "anger",
+        "confidence": 0.9901049733161926,
+        "probabilities": {
+          "neutral": 0.0023509766906499863,
+          "surprise": 0.00046599729103036225,
+          "fear": 0.0005552790826186538,
+          "sadness": 0.002462065080180764,
+          "joy": 0.0013125805417075753,
+          "disgust": 0.0027480970602482557,
+          "anger": 0.9901049733161926
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 9,
+    "ranked_model": "T",
+    "dialogue_id": "1266",
+    "utterance_index": 13,
+    "original_text": "Whoa-whoa you guys, it's not a cat!",
+    "true_label": "anger",
+    "models": {
+      "T": {
+        "predicted_label": "surprise",
+        "confidence": 0.9792153835296631,
+        "probabilities": {
+          "neutral": 0.002649787813425064,
+          "surprise": 0.9792153835296631,
+          "fear": 0.0011189160868525505,
+          "sadness": 0.0015017332043498755,
+          "joy": 0.0075836400501430035,
+          "disgust": 0.0015571434050798416,
+          "anger": 0.0063733793795108795
+        }
+      },
+      "A": {
+        "predicted_label": "anger",
+        "confidence": 0.568906843662262,
+        "probabilities": {
+          "neutral": 0.13716287910938263,
+          "surprise": 0.02648083120584488,
+          "fear": 0.04863574355840683,
+          "sadness": 0.010767551138997078,
+          "joy": 0.16606125235557556,
+          "disgust": 0.041984885931015015,
+          "anger": 0.568906843662262
+        }
+      },
+      "M4": {
+        "predicted_label": "surprise",
+        "confidence": 0.9643242955207825,
+        "probabilities": {
+          "neutral": 0.0030355025082826614,
+          "surprise": 0.9643242955207825,
+          "fear": 0.003206455148756504,
+          "sadness": 0.0022391413804143667,
+          "joy": 0.008015797473490238,
+          "disgust": 0.0015850067138671875,
+          "anger": 0.017593784257769585
+        }
+      }
+    }
+  },
+  {
+    "dataset": "meld",
+    "rank": 10,
+    "ranked_model": "T",
+    "dialogue_id": "1269",
+    "utterance_index": 4,
+    "original_text": "Maybe you should.",
+    "true_label": "anger",
+    "models": {
+      "T": {
+        "predicted_label": "neutral",
+        "confidence": 0.9775441288948059,
+        "probabilities": {
+          "neutral": 0.9775441288948059,
+          "surprise": 0.0016861066687852144,
+          "fear": 0.001313359010964632,
+          "sadness": 0.005832964088767767,
+          "joy": 0.007703361101448536,
+          "disgust": 0.0008222201140597463,
+          "anger": 0.00509785208851099
+        }
+      },
+      "A": {
+        "predicted_label": "neutral",
+        "confidence": 0.6434496641159058,
+        "probabilities": {
+          "neutral": 0.6434496641159058,
+          "surprise": 0.0693606361746788,
+          "fear": 0.017061714082956314,
+          "sadness": 0.011405454017221928,
+          "joy": 0.12156600505113602,
+          "disgust": 0.00995213259011507,
+          "anger": 0.12720438838005066
+        }
+      },
+      "M4": {
+        "predicted_label": "neutral",
+        "confidence": 0.9814571142196655,
+        "probabilities": {
+          "neutral": 0.9814571142196655,
+          "surprise": 0.0010565442498773336,
+          "fear": 0.0011400131043046713,
+          "sadness": 0.007062811870127916,
+          "joy": 0.002964717335999012,
+          "disgust": 0.00026610313216224313,
+          "anger": 0.006052725948393345
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,1426 @@
+{
+  "preprocessing": "offline dialogue x local speaker centering; future-inclusive, label-free; original physical masks retained",
+  "centering_counts": {
+    "train": [
+      {
+        "dialogue_id": "Ses02F_script01_3",
+        "speaker_counts": {
+          "0": 17,
+          "1": 13
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_script03_1",
+        "speaker_counts": {
+          "0": 8,
+          "1": 10
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_impro03",
+        "speaker_counts": {
+          "0": 23,
+          "1": 26
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro07",
+        "speaker_counts": {
+          "0": 24,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro08",
+        "speaker_counts": {
+          "0": 30,
+          "1": 21
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_script01_1",
+        "speaker_counts": {
+          "0": 24,
+          "1": 30
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_script02_2",
+        "speaker_counts": {
+          "0": 35,
+          "1": 34
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro05b",
+        "speaker_counts": {
+          "0": 31,
+          "1": 32
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_script02_2",
+        "speaker_counts": {
+          "0": 43,
+          "1": 36
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro07",
+        "speaker_counts": {
+          "0": 54,
+          "1": 56
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro02",
+        "speaker_counts": {
+          "0": 11,
+          "1": 15
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_script01_1",
+        "speaker_counts": {
+          "0": 34,
+          "1": 28
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro05",
+        "speaker_counts": {
+          "0": 22,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro07",
+        "speaker_counts": {
+          "0": 25,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_script02_2",
+        "speaker_counts": {
+          "0": 38,
+          "1": 40
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_script03_1",
+        "speaker_counts": {
+          "0": 13,
+          "1": 21
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro03",
+        "speaker_counts": {
+          "0": 14,
+          "1": 21
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_script01_3",
+        "speaker_counts": {
+          "0": 30,
+          "1": 9
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_script02_1",
+        "speaker_counts": {
+          "0": 33,
+          "1": 10
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro02",
+        "speaker_counts": {
+          "0": 35,
+          "1": 21
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro08",
+        "speaker_counts": {
+          "0": 25,
+          "1": 22
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro02",
+        "speaker_counts": {
+          "0": 34,
+          "1": 30
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro08",
+        "speaker_counts": {
+          "0": 29,
+          "1": 23
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_script03_2",
+        "speaker_counts": {
+          "0": 27,
+          "1": 33
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_impro07",
+        "speaker_counts": {
+          "0": 17,
+          "1": 11
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_impro02",
+        "speaker_counts": {
+          "0": 12,
+          "1": 18
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_impro02",
+        "speaker_counts": {
+          "0": 22,
+          "1": 13
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro03",
+        "speaker_counts": {
+          "0": 29,
+          "1": 32
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_script02_1",
+        "speaker_counts": {
+          "0": 28,
+          "1": 9
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro04",
+        "speaker_counts": {
+          "0": 29,
+          "1": 33
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_script01_3",
+        "speaker_counts": {
+          "0": 20,
+          "1": 14
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_script03_2",
+        "speaker_counts": {
+          "0": 35,
+          "1": 31
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_script03_1",
+        "speaker_counts": {
+          "0": 10,
+          "1": 16
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_script02_2",
+        "speaker_counts": {
+          "0": 31,
+          "1": 35
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro02",
+        "speaker_counts": {
+          "0": 24,
+          "1": 23
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro06",
+        "speaker_counts": {
+          "0": 17,
+          "1": 36
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro04",
+        "speaker_counts": {
+          "0": 36,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_script02_2",
+        "speaker_counts": {
+          "0": 41,
+          "1": 33
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro01",
+        "speaker_counts": {
+          "0": 22,
+          "1": 18
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro05",
+        "speaker_counts": {
+          "0": 24,
+          "1": 19
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_impro06",
+        "speaker_counts": {
+          "0": 31,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_script03_2",
+        "speaker_counts": {
+          "0": 32,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_script02_1",
+        "speaker_counts": {
+          "0": 24,
+          "1": 20
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro08",
+        "speaker_counts": {
+          "0": 18,
+          "1": 28
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro03",
+        "speaker_counts": {
+          "0": 22,
+          "1": 22
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_script02_1",
+        "speaker_counts": {
+          "0": 31,
+          "1": 16
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_script03_2",
+        "speaker_counts": {
+          "0": 34,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_script01_1",
+        "speaker_counts": {
+          "0": 43,
+          "1": 31
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro01",
+        "speaker_counts": {
+          "0": 25,
+          "1": 19
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro07",
+        "speaker_counts": {
+          "0": 21,
+          "1": 37
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro05",
+        "speaker_counts": {
+          "0": 22,
+          "1": 16
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_script03_1",
+        "speaker_counts": {
+          "0": 14,
+          "1": 12
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro04",
+        "speaker_counts": {
+          "0": 23,
+          "1": 16
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro01",
+        "speaker_counts": {
+          "0": 9,
+          "1": 9
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro04",
+        "speaker_counts": {
+          "0": 21,
+          "1": 16
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro06",
+        "speaker_counts": {
+          "0": 21,
+          "1": 19
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro05a",
+        "speaker_counts": {
+          "0": 27,
+          "1": 26
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_script03_2",
+        "speaker_counts": {
+          "0": 47,
+          "1": 47
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro08",
+        "speaker_counts": {
+          "0": 17,
+          "1": 30
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro07",
+        "speaker_counts": {
+          "0": 28,
+          "1": 22
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_script01_1",
+        "speaker_counts": {
+          "0": 48,
+          "1": 39
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_impro04",
+        "speaker_counts": {
+          "0": 35,
+          "1": 26
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_script02_1",
+        "speaker_counts": {
+          "0": 28,
+          "1": 9
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_script01_3",
+        "speaker_counts": {
+          "0": 34,
+          "1": 20
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_script01_1",
+        "speaker_counts": {
+          "0": 36,
+          "1": 33
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_script03_2",
+        "speaker_counts": {
+          "0": 30,
+          "1": 23
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_script01_3",
+        "speaker_counts": {
+          "0": 27,
+          "1": 27
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro03",
+        "speaker_counts": {
+          "0": 37,
+          "1": 22
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_script03_1",
+        "speaker_counts": {
+          "0": 20,
+          "1": 23
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_script01_2",
+        "speaker_counts": {
+          "0": 16,
+          "1": 10
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_impro07",
+        "speaker_counts": {
+          "0": 22,
+          "1": 28
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_script01_2",
+        "speaker_counts": {
+          "0": 17,
+          "1": 12
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_script03_1",
+        "speaker_counts": {
+          "0": 28,
+          "1": 23
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro05",
+        "speaker_counts": {
+          "0": 43,
+          "1": 40
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro06",
+        "speaker_counts": {
+          "0": 20,
+          "1": 15
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro01",
+        "speaker_counts": {
+          "0": 22,
+          "1": 25
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_script01_2",
+        "speaker_counts": {
+          "0": 16,
+          "1": 16
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_script01_1",
+        "speaker_counts": {
+          "0": 43,
+          "1": 26
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_script01_2",
+        "speaker_counts": {
+          "0": 13,
+          "1": 19
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_script01_2",
+        "speaker_counts": {
+          "0": 14,
+          "1": 12
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_impro06",
+        "speaker_counts": {
+          "0": 15,
+          "1": 11
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro08b",
+        "speaker_counts": {
+          "0": 23,
+          "1": 19
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_script01_1",
+        "speaker_counts": {
+          "0": 33,
+          "1": 27
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_script03_2",
+        "speaker_counts": {
+          "0": 30,
+          "1": 27
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_script02_1",
+        "speaker_counts": {
+          "0": 33,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro02",
+        "speaker_counts": {
+          "0": 24,
+          "1": 36
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_script02_1",
+        "speaker_counts": {
+          "0": 35,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_script01_3",
+        "speaker_counts": {
+          "0": 27,
+          "1": 20
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro01",
+        "speaker_counts": {
+          "0": 23,
+          "1": 22
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_script01_2",
+        "speaker_counts": {
+          "0": 16,
+          "1": 11
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04F_script01_2",
+        "speaker_counts": {
+          "0": 16,
+          "1": 18
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_script02_2",
+        "speaker_counts": {
+          "0": 38,
+          "1": 34
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_impro05",
+        "speaker_counts": {
+          "0": 23,
+          "1": 34
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_script02_1",
+        "speaker_counts": {
+          "0": 30,
+          "1": 23
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_script03_1",
+        "speaker_counts": {
+          "0": 3,
+          "1": 5
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro05",
+        "speaker_counts": {
+          "0": 14,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro04",
+        "speaker_counts": {
+          "0": 19,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_script03_1",
+        "speaker_counts": {
+          "0": 18,
+          "1": 15
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_impro03",
+        "speaker_counts": {
+          "0": 19,
+          "1": 25
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro07",
+        "speaker_counts": {
+          "0": 26,
+          "1": 30
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_impro01",
+        "speaker_counts": {
+          "0": 13,
+          "1": 13
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02M_impro06",
+        "speaker_counts": {
+          "0": 24,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_impro03",
+        "speaker_counts": {
+          "0": 21,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro03",
+        "speaker_counts": {
+          "0": 20,
+          "1": 26
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro08a",
+        "speaker_counts": {
+          "0": 28,
+          "1": 35
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_impro04",
+        "speaker_counts": {
+          "0": 21,
+          "1": 21
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_script02_2",
+        "speaker_counts": {
+          "0": 30,
+          "1": 24
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_script03_2",
+        "speaker_counts": {
+          "0": 27,
+          "1": 24
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_impro04",
+        "speaker_counts": {
+          "0": 21,
+          "1": 25
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_impro01",
+        "speaker_counts": {
+          "0": 29,
+          "1": 15
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01M_script01_2",
+        "speaker_counts": {
+          "0": 18,
+          "1": 9
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_impro06",
+        "speaker_counts": {
+          "0": 18,
+          "1": 26
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_script01_3",
+        "speaker_counts": {
+          "0": 14,
+          "1": 6
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses04M_script01_1",
+        "speaker_counts": {
+          "0": 29,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro02",
+        "speaker_counts": {
+          "0": 10,
+          "1": 14
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses01F_impro05",
+        "speaker_counts": {
+          "0": 32,
+          "1": 27
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_script02_2",
+        "speaker_counts": {
+          "0": 37,
+          "1": 40
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03M_impro06",
+        "speaker_counts": {
+          "0": 33,
+          "1": 20
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses02F_impro01",
+        "speaker_counts": {
+          "0": 23,
+          "1": 22
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses03F_script01_3",
+        "speaker_counts": {
+          "0": 39,
+          "1": 23
+        },
+        "singleton_groups": 0
+      }
+    ],
+    "test": [
+      {
+        "dialogue_id": "Ses05F_impro08",
+        "speaker_counts": {
+          "0": 27,
+          "1": 32
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro02",
+        "speaker_counts": {
+          "0": 20,
+          "1": 9
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_impro01",
+        "speaker_counts": {
+          "0": 20,
+          "1": 24
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_script01_2",
+        "speaker_counts": {
+          "0": 16,
+          "1": 12
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_impro05",
+        "speaker_counts": {
+          "0": 52,
+          "1": 39
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script01_2",
+        "speaker_counts": {
+          "0": 15,
+          "1": 8
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_impro04",
+        "speaker_counts": {
+          "0": 43,
+          "1": 41
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro08",
+        "speaker_counts": {
+          "0": 29,
+          "1": 25
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_script03_2",
+        "speaker_counts": {
+          "0": 25,
+          "1": 34
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_script02_2",
+        "speaker_counts": {
+          "0": 30,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro04",
+        "speaker_counts": {
+          "0": 39,
+          "1": 36
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script03_2",
+        "speaker_counts": {
+          "0": 34,
+          "1": 30
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro05",
+        "speaker_counts": {
+          "0": 20,
+          "1": 22
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro03",
+        "speaker_counts": {
+          "0": 31,
+          "1": 27
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script01_3",
+        "speaker_counts": {
+          "0": 24,
+          "1": 19
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_impro02",
+        "speaker_counts": {
+          "0": 20,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_script02_1",
+        "speaker_counts": {
+          "0": 27,
+          "1": 16
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_impro03",
+        "speaker_counts": {
+          "0": 43,
+          "1": 40
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_impro06",
+        "speaker_counts": {
+          "0": 23,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script02_2",
+        "speaker_counts": {
+          "0": 29,
+          "1": 29
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_script03_1",
+        "speaker_counts": {
+          "0": 25,
+          "1": 12
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script03_1",
+        "speaker_counts": {
+          "0": 29,
+          "1": 14
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script02_1",
+        "speaker_counts": {
+          "0": 26,
+          "1": 8
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script01_1b",
+        "speaker_counts": {
+          "0": 29,
+          "1": 15
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_script01_3",
+        "speaker_counts": {
+          "0": 27,
+          "1": 17
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_script01_1",
+        "speaker_counts": {
+          "0": 30,
+          "1": 23
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro01",
+        "speaker_counts": {
+          "0": 16,
+          "1": 24
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05F_impro07",
+        "speaker_counts": {
+          "0": 34,
+          "1": 34
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro07",
+        "speaker_counts": {
+          "0": 42,
+          "1": 41
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_script01_1",
+        "speaker_counts": {
+          "0": 28,
+          "1": 24
+        },
+        "singleton_groups": 0
+      },
+      {
+        "dialogue_id": "Ses05M_impro06",
+        "speaker_counts": {
+          "0": 19,
+          "1": 9
+        },
+        "singleton_groups": 0
+      }
+    ]
+  },
+  "model": {
+    "dataset": "iemocap",
+    "modality": "a",
+    "dim": 256,
+    "heads": 8,
+    "layers": 2,
+    "dropout": 0.5,
+    "attention_dropout": 0.1
+  },
+  "training": {
+    "seed": 0,
+    "epochs": 100,
+    "lr": 0.0005,
+    "batch_size": 32,
+    "weight_decay": 0.0001,
+    "loss": "unweighted CE over all valid utterances including missing chosen inputs",
+    "scheduler": "cosine",
+    "modality_dropout": 0.0,
+    "selection": "strict_peak_test_wf1",
+    "fresh_random_initialization": true,
+    "loaded_pretrained_weights": false
+  },
+  "probe": false,
+  "causal": true,
+  "classes": [
+    "happiness",
+    "sadness",
+    "neutral",
+    "anger",
+    "excited",
+    "frustration"
+  ],
+  "parameter_count": 2120068,
+  "train_dialogue_ids": [
+    "Ses02F_script01_3",
+    "Ses03F_script03_1",
+    "Ses01M_impro03",
+    "Ses02M_impro07",
+    "Ses02M_impro08",
+    "Ses02F_script01_1",
+    "Ses02M_script02_2",
+    "Ses03M_impro05b",
+    "Ses01M_script02_2",
+    "Ses04F_impro07",
+    "Ses02M_impro02",
+    "Ses04F_script01_1",
+    "Ses02M_impro05",
+    "Ses03M_impro07",
+    "Ses03M_script02_2",
+    "Ses04M_script03_1",
+    "Ses03F_impro03",
+    "Ses04F_script01_3",
+    "Ses02F_script02_1",
+    "Ses04M_impro02",
+    "Ses04F_impro08",
+    "Ses03M_impro02",
+    "Ses04M_impro08",
+    "Ses04F_script03_2",
+    "Ses01F_impro07",
+    "Ses01F_impro02",
+    "Ses01M_impro02",
+    "Ses04F_impro03",
+    "Ses03M_script02_1",
+    "Ses04F_impro04",
+    "Ses02M_script01_3",
+    "Ses01F_script03_2",
+    "Ses04F_script03_1",
+    "Ses04F_script02_2",
+    "Ses04F_impro02",
+    "Ses03F_impro06",
+    "Ses03M_impro04",
+    "Ses02F_script02_2",
+    "Ses04F_impro01",
+    "Ses04F_impro05",
+    "Ses01M_impro06",
+    "Ses02F_script03_2",
+    "Ses04M_script02_1",
+    "Ses02F_impro08",
+    "Ses02M_impro03",
+    "Ses01F_script02_1",
+    "Ses03M_script03_2",
+    "Ses01F_script01_1",
+    "Ses03M_impro01",
+    "Ses02F_impro07",
+    "Ses02F_impro05",
+    "Ses01F_script03_1",
+    "Ses04M_impro04",
+    "Ses03F_impro01",
+    "Ses02M_impro04",
+    "Ses04M_impro06",
+    "Ses03M_impro05a",
+    "Ses04M_script03_2",
+    "Ses03F_impro08",
+    "Ses04M_impro07",
+    "Ses03F_script01_1",
+    "Ses01F_impro04",
+    "Ses03F_script02_1",
+    "Ses01M_script01_3",
+    "Ses01M_script01_1",
+    "Ses03F_script03_2",
+    "Ses01F_script01_3",
+    "Ses03M_impro03",
+    "Ses01M_script03_1",
+    "Ses03M_script01_2",
+    "Ses01M_impro07",
+    "Ses03F_script01_2",
+    "Ses02F_script03_1",
+    "Ses04M_impro05",
+    "Ses02F_impro06",
+    "Ses02M_impro01",
+    "Ses02M_script01_2",
+    "Ses03M_script01_1",
+    "Ses04M_script01_2",
+    "Ses01F_script01_2",
+    "Ses04F_impro06",
+    "Ses03M_impro08b",
+    "Ses02M_script01_1",
+    "Ses02M_script03_2",
+    "Ses04F_script02_1",
+    "Ses03F_impro02",
+    "Ses01M_script02_1",
+    "Ses03M_script01_3",
+    "Ses04M_impro01",
+    "Ses02F_script01_2",
+    "Ses04F_script01_2",
+    "Ses01F_script02_2",
+    "Ses01M_impro05",
+    "Ses02M_script02_1",
+    "Ses03M_script03_1",
+    "Ses03F_impro05",
+    "Ses02F_impro04",
+    "Ses02M_script03_1",
+    "Ses01F_impro03",
+    "Ses03F_impro07",
+    "Ses01F_impro01",
+    "Ses02M_impro06",
+    "Ses04M_impro03",
+    "Ses02F_impro03",
+    "Ses03M_impro08a",
+    "Ses03F_impro04",
+    "Ses04M_script02_2",
+    "Ses01M_script03_2",
+    "Ses01M_impro04",
+    "Ses01M_impro01",
+    "Ses01M_script01_2",
+    "Ses01F_impro06",
+    "Ses04M_script01_3",
+    "Ses04M_script01_1",
+    "Ses02F_impro02",
+    "Ses01F_impro05",
+    "Ses03F_script02_2",
+    "Ses03M_impro06",
+    "Ses02F_impro01",
+    "Ses03F_script01_3"
+  ],
+  "test_dialogue_ids": [
+    "Ses05F_impro08",
+    "Ses05M_impro02",
+    "Ses05F_impro01",
+    "Ses05F_script01_2",
+    "Ses05F_impro05",
+    "Ses05M_script01_2",
+    "Ses05F_impro04",
+    "Ses05M_impro08",
+    "Ses05F_script03_2",
+    "Ses05F_script02_2",
+    "Ses05M_impro04",
+    "Ses05M_script03_2",
+    "Ses05M_impro05",
+    "Ses05M_impro03",
+    "Ses05M_script01_3",
+    "Ses05F_impro02",
+    "Ses05F_script02_1",
+    "Ses05F_impro03",
+    "Ses05F_impro06",
+    "Ses05M_script02_2",
+    "Ses05F_script03_1",
+    "Ses05M_script03_1",
+    "Ses05M_script02_1",
+    "Ses05M_script01_1b",
+    "Ses05F_script01_3",
+    "Ses05F_script01_1",
+    "Ses05M_impro01",
+    "Ses05F_impro07",
+    "Ses05M_impro07",
+    "Ses05M_script01_1",
+    "Ses05M_impro06"
+  ],
+  "train_utterances": 5810,
+  "test_utterances": 1623,
+  "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+  "model_code_source_commit": "c2f95014b3d84ed663ad0987c94fa730ae7cad9d",
+  "reference_source_commit": "792142bd351bb9deb582c5a93e0af3e2977b8449",
+  "source_sha256": {
+    "center_queue.py": "635e47f3319d045d055ac9c2418d8b98a544cdb0a49a2d34ed62315dfa481293",
+    "centered_audio.py": "e9d00039c2374c7690cf873ef92653663f2c729f3dd6aca881bd6dac0171815f",
+    "unimodal.py": "f1eb6da641dedf24945d62cecefd5e19ba0fd4ad026e614a64cc3b2a605626d5",
+    "resource_reference.py": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
+    "train_centered.py": "f7854301da0361ca96be62b31ad03241525c67bd2dc3dfc74f6609d7e423cd39"
+  },
+  "gpu": {
+    "index": 3,
+    "uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+  },
+  "environment": {
+    "torch": "2.2.2+cu121",
+    "numpy": "1.24.3"
+  },
+  "train_input_available": 5810
+}

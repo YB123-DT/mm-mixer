@@ -1,5 +1,7 @@
 # Four controlled shortcut probes
 
+Completed: frozen Train/Test exports, 24 fixed linear-probe/control fits, two centered-audio trainings (150 epochs), 20 utterance audits and 120 complete-dataset perturbation conditions. Independent-Dev temperature fitting remains unavailable; no fit on Test or presumed holdout. See `results/dialogue_shortcut_probes_20261211/README.md`.
+
 Fixed before inspecting results: independent causal T/A seed0 and M4 seed0 (supplement M4 seeds1/42 when cheap), original CSS pickles and full Test. High confidence >=.75. No changes to baseline checkpoints or hyperparameter search.
 
 1. Errors: preregister explicit user-example near pairs (happy/excited, anger/frustration, sadness/frustration, anger/disgust), nonneutral->neutral, opposite valence, and an OTHER bucket because the first three are not exhaustive. This is an operational grouping, not a validated Russell angular assignment. True-label top2 rate over all errors and high-confidence errors; retain all pair counts.
