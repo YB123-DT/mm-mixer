@@ -1,0 +1,287 @@
+{
+  "scope": "Historical Clean C1/C4 weighted-sum models; adjacent shift excludes first utterances",
+  "rows": [
+    {
+      "dataset": "iemocap",
+      "seed": 0,
+      "source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+      "groups": {
+        "all": {
+          "n": 1623,
+          "causal_errors": 474,
+          "bidirectional_errors": 474,
+          "causal_error_rate": 0.2920517560073937,
+          "bidirectional_error_rate": 0.2920517560073937,
+          "error_rate_change_pp": 0.0,
+          "causal_correct_bi_wrong": 102,
+          "causal_wrong_bi_correct": 102
+        },
+        "first": {
+          "n": 31,
+          "causal_errors": 13,
+          "bidirectional_errors": 10,
+          "causal_error_rate": 0.41935483870967744,
+          "bidirectional_error_rate": 0.3225806451612903,
+          "error_rate_change_pp": -9.67741935483871,
+          "causal_correct_bi_wrong": 4,
+          "causal_wrong_bi_correct": 7
+        },
+        "adjacent_shift": {
+          "n": 683,
+          "causal_errors": 248,
+          "bidirectional_errors": 251,
+          "causal_error_rate": 0.363103953147877,
+          "bidirectional_error_rate": 0.36749633967789164,
+          "error_rate_change_pp": 0.43923865300146414,
+          "causal_correct_bi_wrong": 52,
+          "causal_wrong_bi_correct": 49
+        },
+        "adjacent_same": {
+          "n": 909,
+          "causal_errors": 213,
+          "bidirectional_errors": 213,
+          "causal_error_rate": 0.23432343234323433,
+          "bidirectional_error_rate": 0.23432343234323433,
+          "error_rate_change_pp": 0.0,
+          "causal_correct_bi_wrong": 46,
+          "causal_wrong_bi_correct": 46
+        }
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 1,
+      "source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+      "groups": {
+        "all": {
+          "n": 1623,
+          "causal_errors": 463,
+          "bidirectional_errors": 475,
+          "causal_error_rate": 0.28527418361059764,
+          "bidirectional_error_rate": 0.292667898952557,
+          "error_rate_change_pp": 0.7393715341959335,
+          "causal_correct_bi_wrong": 101,
+          "causal_wrong_bi_correct": 89
+        },
+        "first": {
+          "n": 31,
+          "causal_errors": 13,
+          "bidirectional_errors": 9,
+          "causal_error_rate": 0.41935483870967744,
+          "bidirectional_error_rate": 0.2903225806451613,
+          "error_rate_change_pp": -12.903225806451612,
+          "causal_correct_bi_wrong": 1,
+          "causal_wrong_bi_correct": 5
+        },
+        "adjacent_shift": {
+          "n": 683,
+          "causal_errors": 243,
+          "bidirectional_errors": 260,
+          "causal_error_rate": 0.3557833089311859,
+          "bidirectional_error_rate": 0.3806734992679356,
+          "error_rate_change_pp": 2.4890190336749636,
+          "causal_correct_bi_wrong": 57,
+          "causal_wrong_bi_correct": 40
+        },
+        "adjacent_same": {
+          "n": 909,
+          "causal_errors": 207,
+          "bidirectional_errors": 206,
+          "causal_error_rate": 0.22772277227722773,
+          "bidirectional_error_rate": 0.22662266226622663,
+          "error_rate_change_pp": -0.11001100110011001,
+          "causal_correct_bi_wrong": 43,
+          "causal_wrong_bi_correct": 44
+        }
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 42,
+      "source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+      "groups": {
+        "all": {
+          "n": 1623,
+          "causal_errors": 459,
+          "bidirectional_errors": 469,
+          "causal_error_rate": 0.2828096118299446,
+          "bidirectional_error_rate": 0.2889710412815773,
+          "error_rate_change_pp": 0.6161429451632778,
+          "causal_correct_bi_wrong": 111,
+          "causal_wrong_bi_correct": 101
+        },
+        "first": {
+          "n": 31,
+          "causal_errors": 12,
+          "bidirectional_errors": 8,
+          "causal_error_rate": 0.3870967741935484,
+          "bidirectional_error_rate": 0.25806451612903225,
+          "error_rate_change_pp": -12.903225806451612,
+          "causal_correct_bi_wrong": 5,
+          "causal_wrong_bi_correct": 9
+        },
+        "adjacent_shift": {
+          "n": 683,
+          "causal_errors": 249,
+          "bidirectional_errors": 252,
+          "causal_error_rate": 0.3645680819912152,
+          "bidirectional_error_rate": 0.3689604685212299,
+          "error_rate_change_pp": 0.43923865300146414,
+          "causal_correct_bi_wrong": 53,
+          "causal_wrong_bi_correct": 50
+        },
+        "adjacent_same": {
+          "n": 909,
+          "causal_errors": 198,
+          "bidirectional_errors": 209,
+          "causal_error_rate": 0.21782178217821782,
+          "bidirectional_error_rate": 0.2299229922992299,
+          "error_rate_change_pp": 1.21012101210121,
+          "causal_correct_bi_wrong": 53,
+          "causal_wrong_bi_correct": 42
+        }
+      }
+    },
+    {
+      "dataset": "meld",
+      "seed": 0,
+      "source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+      "groups": {
+        "all": {
+          "n": 2610,
+          "causal_errors": 898,
+          "bidirectional_errors": 897,
+          "causal_error_rate": 0.34406130268199236,
+          "bidirectional_error_rate": 0.34367816091954023,
+          "error_rate_change_pp": -0.038314176245210725,
+          "causal_correct_bi_wrong": 75,
+          "causal_wrong_bi_correct": 76
+        },
+        "first": {
+          "n": 280,
+          "causal_errors": 87,
+          "bidirectional_errors": 84,
+          "causal_error_rate": 0.3107142857142857,
+          "bidirectional_error_rate": 0.3,
+          "error_rate_change_pp": -1.0714285714285714,
+          "causal_correct_bi_wrong": 6,
+          "causal_wrong_bi_correct": 9
+        },
+        "adjacent_shift": {
+          "n": 1353,
+          "causal_errors": 536,
+          "bidirectional_errors": 536,
+          "causal_error_rate": 0.3961566888396157,
+          "bidirectional_error_rate": 0.3961566888396157,
+          "error_rate_change_pp": 0.0,
+          "causal_correct_bi_wrong": 43,
+          "causal_wrong_bi_correct": 43
+        },
+        "adjacent_same": {
+          "n": 977,
+          "causal_errors": 275,
+          "bidirectional_errors": 277,
+          "causal_error_rate": 0.28147389969293757,
+          "bidirectional_error_rate": 0.2835209825997953,
+          "error_rate_change_pp": 0.2047082906857728,
+          "causal_correct_bi_wrong": 26,
+          "causal_wrong_bi_correct": 24
+        }
+      }
+    },
+    {
+      "dataset": "meld",
+      "seed": 1,
+      "source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+      "groups": {
+        "all": {
+          "n": 2610,
+          "causal_errors": 875,
+          "bidirectional_errors": 875,
+          "causal_error_rate": 0.33524904214559387,
+          "bidirectional_error_rate": 0.33524904214559387,
+          "error_rate_change_pp": 0.0,
+          "causal_correct_bi_wrong": 55,
+          "causal_wrong_bi_correct": 55
+        },
+        "first": {
+          "n": 280,
+          "causal_errors": 78,
+          "bidirectional_errors": 81,
+          "causal_error_rate": 0.2785714285714286,
+          "bidirectional_error_rate": 0.2892857142857143,
+          "error_rate_change_pp": 1.0714285714285714,
+          "causal_correct_bi_wrong": 9,
+          "causal_wrong_bi_correct": 6
+        },
+        "adjacent_shift": {
+          "n": 1353,
+          "causal_errors": 540,
+          "bidirectional_errors": 542,
+          "causal_error_rate": 0.3991130820399113,
+          "bidirectional_error_rate": 0.4005912786400591,
+          "error_rate_change_pp": 0.14781966001478197,
+          "causal_correct_bi_wrong": 36,
+          "causal_wrong_bi_correct": 34
+        },
+        "adjacent_same": {
+          "n": 977,
+          "causal_errors": 257,
+          "bidirectional_errors": 252,
+          "causal_error_rate": 0.263050153531218,
+          "bidirectional_error_rate": 0.2579324462640737,
+          "error_rate_change_pp": -0.5117707267144319,
+          "causal_correct_bi_wrong": 10,
+          "causal_wrong_bi_correct": 15
+        }
+      }
+    },
+    {
+      "dataset": "meld",
+      "seed": 42,
+      "source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+      "groups": {
+        "all": {
+          "n": 2610,
+          "causal_errors": 870,
+          "bidirectional_errors": 867,
+          "causal_error_rate": 0.3333333333333333,
+          "bidirectional_error_rate": 0.332183908045977,
+          "error_rate_change_pp": -0.11494252873563218,
+          "causal_correct_bi_wrong": 33,
+          "causal_wrong_bi_correct": 36
+        },
+        "first": {
+          "n": 280,
+          "causal_errors": 78,
+          "bidirectional_errors": 79,
+          "causal_error_rate": 0.2785714285714286,
+          "bidirectional_error_rate": 0.28214285714285714,
+          "error_rate_change_pp": 0.35714285714285715,
+          "causal_correct_bi_wrong": 4,
+          "causal_wrong_bi_correct": 3
+        },
+        "adjacent_shift": {
+          "n": 1353,
+          "causal_errors": 530,
+          "bidirectional_errors": 524,
+          "causal_error_rate": 0.3917220990391722,
+          "bidirectional_error_rate": 0.38728750923872873,
+          "error_rate_change_pp": -0.4434589800443459,
+          "causal_correct_bi_wrong": 15,
+          "causal_wrong_bi_correct": 21
+        },
+        "adjacent_same": {
+          "n": 977,
+          "causal_errors": 262,
+          "bidirectional_errors": 264,
+          "causal_error_rate": 0.26816786079836236,
+          "bidirectional_error_rate": 0.27021494370522003,
+          "error_rate_change_pp": 0.2047082906857728,
+          "causal_correct_bi_wrong": 14,
+          "causal_wrong_bi_correct": 12
+        }
+      }
+    }
+  ]
+}

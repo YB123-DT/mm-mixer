@@ -1,0 +1,16 @@
+{
+  "state": "verified",
+  "scope": "synthetic fixed-feature temporal module, float64; no performance causality claim",
+  "historical_source_commit": "fcf1192845067f13a533354103dbcbe793a9b250",
+  "temporal_AST_identical_to_historical": true,
+  "records": [
+    {
+      "causal": false,
+      "max_abs_difference_after_reversal_and_unreversal": 2.220446049250313e-16
+    },
+    {
+      "causal": true,
+      "max_abs_difference_after_reversal_and_unreversal": 1.3062817160889613
+    }
+  ]
+}
