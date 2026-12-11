@@ -1,0 +1,121 @@
+{
+  "scope": "Fixed causal M4, whole-dialogue raw-input removal; four buckets overlap and indicate associations, not verified modality fault",
+  "datasets": {
+    "iemocap": {
+      "n": 1623,
+      "general_3of3": 126,
+      "same_subset_3of3": 115,
+      "four_bucket_union_3of3": 71,
+      "stable_buckets": {
+        "V_added_to_TA": 3,
+        "A_added_to_TV": 35,
+        "T_added_to_AV": 31,
+        "AV_added_to_T": 24
+      },
+      "stable_subsets": {
+        "TA": 3,
+        "TV": 35,
+        "AV": 31,
+        "T": 24,
+        "A": 42,
+        "V": 36
+      },
+      "overlap_masks": {
+        "no_consistent_specified_bucket": 55,
+        "T_added_to_AV": 30,
+        "A_added_to_TV": 15,
+        "A_added_to_TV|AV_added_to_T": 20,
+        "V_added_to_TA": 1,
+        "AV_added_to_T": 3,
+        "V_added_to_TA|T_added_to_AV": 1,
+        "V_added_to_TA|AV_added_to_T": 1
+      },
+      "per_seed": {
+        "0": {
+          "general": 306,
+          "buckets": {
+            "V_added_to_TA": 36,
+            "A_added_to_TV": 115,
+            "T_added_to_AV": 98,
+            "AV_added_to_T": 91
+          }
+        },
+        "1": {
+          "general": 310,
+          "buckets": {
+            "V_added_to_TA": 32,
+            "A_added_to_TV": 118,
+            "T_added_to_AV": 109,
+            "AV_added_to_T": 109
+          }
+        },
+        "42": {
+          "general": 322,
+          "buckets": {
+            "V_added_to_TA": 55,
+            "A_added_to_TV": 105,
+            "T_added_to_AV": 116,
+            "AV_added_to_T": 106
+          }
+        }
+      }
+    },
+    "meld": {
+      "n": 2610,
+      "general_3of3": 211,
+      "same_subset_3of3": 181,
+      "four_bucket_union_3of3": 126,
+      "stable_buckets": {
+        "V_added_to_TA": 1,
+        "A_added_to_TV": 9,
+        "T_added_to_AV": 112,
+        "AV_added_to_T": 13
+      },
+      "stable_subsets": {
+        "TA": 1,
+        "TV": 9,
+        "AV": 112,
+        "T": 13,
+        "A": 98,
+        "V": 45
+      },
+      "overlap_masks": {
+        "AV_added_to_T": 4,
+        "T_added_to_AV": 112,
+        "no_consistent_specified_bucket": 85,
+        "A_added_to_TV|AV_added_to_T": 8,
+        "V_added_to_TA|AV_added_to_T": 1,
+        "A_added_to_TV": 1
+      },
+      "per_seed": {
+        "0": {
+          "general": 404,
+          "buckets": {
+            "V_added_to_TA": 29,
+            "A_added_to_TV": 48,
+            "T_added_to_AV": 236,
+            "AV_added_to_T": 53
+          }
+        },
+        "1": {
+          "general": 403,
+          "buckets": {
+            "V_added_to_TA": 15,
+            "A_added_to_TV": 51,
+            "T_added_to_AV": 229,
+            "AV_added_to_T": 47
+          }
+        },
+        "42": {
+          "general": 392,
+          "buckets": {
+            "V_added_to_TA": 16,
+            "A_added_to_TV": 43,
+            "T_added_to_AV": 212,
+            "AV_added_to_T": 45
+          }
+        }
+      }
+    }
+  }
+}
