@@ -10,4 +10,4 @@ biggpu执行，GPU4禁止。复用原47fa4ce模型/verifier，逐文件SHA核对
 
 ## 启动记录
 
-精确小数LR命令、冻结配方、21条历史参考及完整3seed选择检查通过。源码/verifier复用SHA一致。9组450epochs已在biggpu tmux `mm_meld_lr_refine2_20261211` 启动；模型源码47fa4ce，pipeline源码aa86781，PID/GPU与有效LR配置见launch_state.json。正式结果尚在运行。
+精确小数LR命令、冻结配方、21条历史参考及完整3seed选择检查通过。源码/verifier复用SHA一致。9组450epochs已在biggpu tmux `mm_meld_lr_refine2_20261211` 启动；模型源码47fa4ce，pipeline源码aa86781，PID/GPU与有效LR配置见launch_state.json。现已9/9完成，共450epochs；全部重载和独立复算通过，结果见 ../../results/dialogue_css_meld_lr_refine2_20261211/README.md。
