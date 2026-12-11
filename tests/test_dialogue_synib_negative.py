@@ -34,4 +34,13 @@ class UnimodalReferenceTests(unittest.TestCase):
    torch.testing.assert_close(out['logits'],model(extra)['logits'],atol=0,rtol=0)
    model.train();model(batch)['logits'].square().sum().backward()
    self.assertTrue(all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters()))
+
+class ReferenceArtifactTests(unittest.TestCase):
+ def test_csv_transfer_preserves_crlf_bytes(self):
+  import base64,tempfile
+  spec=importlib.util.spec_from_file_location('reference_collection',ROOT/'experiments/dialogue_synib_negative_followup_20261211/collect_references.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+  original=b'dialogue_id,label\r\nd1,2\r\n'
+  with tempfile.TemporaryDirectory() as d:
+   path=Path(d)/'samples.csv';m.restore_csv(base64.b64encode(original).decode('ascii'),path);self.assertEqual(path.read_bytes(),original)
+
 if __name__=='__main__':unittest.main()

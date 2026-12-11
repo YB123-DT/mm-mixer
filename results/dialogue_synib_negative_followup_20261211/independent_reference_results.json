@@ -1,0 +1,1082 @@
+{
+  "state": "verified",
+  "formal_training_runs": 6,
+  "reference_seed": 0,
+  "metrics": [
+    {
+      "id": "iemocap_T_seed0",
+      "dataset": "iemocap",
+      "modality": "t",
+      "seed": 0,
+      "parameter_count": 1976104,
+      "epoch": 24,
+      "weighted_f1": 0.6842783670295364,
+      "accuracy": 0.6833025261860751,
+      "macro_f1": 0.6782471467200001,
+      "class_f1": [
+        0.5993485342019543,
+        0.7500000000000001,
+        0.6711051930758989,
+        0.6609195402298852,
+        0.7122302158273381,
+        0.6758793969849246
+      ],
+      "confusion_matrix": [
+        [
+          92,
+          3,
+          10,
+          0,
+          35,
+          4
+        ],
+        [
+          3,
+          183,
+          28,
+          4,
+          1,
+          26
+        ],
+        [
+          13,
+          27,
+          252,
+          10,
+          18,
+          64
+        ],
+        [
+          1,
+          4,
+          5,
+          115,
+          0,
+          45
+        ],
+        [
+          53,
+          8,
+          31,
+          2,
+          198,
+          7
+        ],
+        [
+          1,
+          18,
+          41,
+          47,
+          5,
+          269
+        ]
+      ],
+      "no_input_n": 0,
+      "input_available_n": 1623,
+      "eligible_accuracy": 0.6833025261860751
+    },
+    {
+      "id": "iemocap_A_seed0",
+      "dataset": "iemocap",
+      "modality": "a",
+      "seed": 0,
+      "parameter_count": 2120068,
+      "epoch": 17,
+      "weighted_f1": 0.5539787691761987,
+      "accuracy": 0.5680837954405422,
+      "macro_f1": 0.5265535092708072,
+      "class_f1": [
+        0.26363636363636367,
+        0.6132723112128146,
+        0.6546227417640808,
+        0.5735660847880301,
+        0.4835164835164835,
+        0.5707070707070706
+      ],
+      "confusion_matrix": [
+        [
+          29,
+          20,
+          53,
+          1,
+          34,
+          7
+        ],
+        [
+          29,
+          134,
+          24,
+          5,
+          5,
+          48
+        ],
+        [
+          0,
+          21,
+          308,
+          17,
+          3,
+          35
+        ],
+        [
+          0,
+          0,
+          10,
+          115,
+          1,
+          44
+        ],
+        [
+          14,
+          11,
+          76,
+          37,
+          110,
+          51
+        ],
+        [
+          4,
+          6,
+          86,
+          56,
+          3,
+          226
+        ]
+      ],
+      "no_input_n": 0,
+      "input_available_n": 1623,
+      "eligible_accuracy": 0.5680837954405422
+    },
+    {
+      "id": "iemocap_V_seed0",
+      "dataset": "iemocap",
+      "modality": "v",
+      "seed": 0,
+      "parameter_count": 1800148,
+      "epoch": 55,
+      "weighted_f1": 0.34877147843564715,
+      "accuracy": 0.3536660505237215,
+      "macro_f1": 0.34594601736094405,
+      "class_f1": [
+        0.24293785310734461,
+        0.4006359300476947,
+        0.1990049751243781,
+        0.3177570093457944,
+        0.5641952983725136,
+        0.3511450381679389
+      ],
+      "confusion_matrix": [
+        [
+          43,
+          0,
+          7,
+          11,
+          75,
+          8
+        ],
+        [
+          17,
+          126,
+          50,
+          8,
+          0,
+          44
+        ],
+        [
+          44,
+          79,
+          60,
+          37,
+          19,
+          145
+        ],
+        [
+          3,
+          41,
+          9,
+          51,
+          0,
+          66
+        ],
+        [
+          84,
+          19,
+          36,
+          0,
+          156,
+          4
+        ],
+        [
+          19,
+          119,
+          57,
+          44,
+          4,
+          138
+        ]
+      ],
+      "no_input_n": 58,
+      "input_available_n": 1565,
+      "eligible_accuracy": 0.36293929712460066
+    },
+    {
+      "id": "meld_T_seed0",
+      "dataset": "meld",
+      "modality": "t",
+      "seed": 0,
+      "parameter_count": 1976361,
+      "epoch": 5,
+      "weighted_f1": 0.6579176049594414,
+      "accuracy": 0.6689655172413793,
+      "macro_f1": 0.4998633546485542,
+      "class_f1": [
+        0.7957639939485628,
+        0.5694444444444444,
+        0.23255813953488372,
+        0.38670694864048344,
+        0.6502463054187192,
+        0.33928571428571436,
+        0.5250379362670714
+      ],
+      "confusion_matrix": [
+        [
+          1052,
+          38,
+          9,
+          29,
+          71,
+          5,
+          52
+        ],
+        [
+          46,
+          164,
+          2,
+          4,
+          34,
+          4,
+          27
+        ],
+        [
+          22,
+          3,
+          10,
+          7,
+          2,
+          1,
+          5
+        ],
+        [
+          83,
+          14,
+          8,
+          64,
+          8,
+          4,
+          27
+        ],
+        [
+          85,
+          28,
+          1,
+          4,
+          264,
+          4,
+          16
+        ],
+        [
+          24,
+          6,
+          0,
+          4,
+          1,
+          19,
+          14
+        ],
+        [
+          76,
+          42,
+          6,
+          11,
+          30,
+          7,
+          173
+        ]
+      ],
+      "no_input_n": 0,
+      "input_available_n": 2610,
+      "eligible_accuracy": 0.6689655172413793
+    },
+    {
+      "id": "meld_A_seed0",
+      "dataset": "meld",
+      "modality": "a",
+      "seed": 0,
+      "parameter_count": 1789569,
+      "epoch": 25,
+      "weighted_f1": 0.41885817577460477,
+      "accuracy": 0.4739463601532567,
+      "macro_f1": 0.2117351462278743,
+      "class_f1": [
+        0.6518218623481782,
+        0.22368421052631576,
+        0.0,
+        0.06140350877192982,
+        0.18943533697632056,
+        0.0,
+        0.35580110497237566
+      ],
+      "confusion_matrix": [
+        [
+          966,
+          57,
+          0,
+          8,
+          45,
+          0,
+          180
+        ],
+        [
+          155,
+          51,
+          0,
+          2,
+          16,
+          0,
+          57
+        ],
+        [
+          32,
+          1,
+          0,
+          1,
+          1,
+          0,
+          15
+        ],
+        [
+          145,
+          16,
+          0,
+          7,
+          4,
+          0,
+          36
+        ],
+        [
+          238,
+          27,
+          0,
+          2,
+          52,
+          0,
+          83
+        ],
+        [
+          30,
+          1,
+          0,
+          0,
+          9,
+          0,
+          28
+        ],
+        [
+          142,
+          22,
+          0,
+          0,
+          20,
+          0,
+          161
+        ]
+      ],
+      "no_input_n": 0,
+      "input_available_n": 2610,
+      "eligible_accuracy": 0.4739463601532567
+    },
+    {
+      "id": "meld_V_seed0",
+      "dataset": "meld",
+      "modality": "v",
+      "seed": 0,
+      "parameter_count": 1800405,
+      "epoch": 13,
+      "weighted_f1": 0.3554946608665201,
+      "accuracy": 0.4559386973180077,
+      "macro_f1": 0.14519743067653865,
+      "class_f1": [
+        0.6231967686093479,
+        0.0,
+        0.0,
+        0.0,
+        0.16591251885369532,
+        0.0,
+        0.22727272727272724
+      ],
+      "confusion_matrix": [
+        [
+          1080,
+          0,
+          0,
+          0,
+          138,
+          0,
+          38
+        ],
+        [
+          240,
+          0,
+          0,
+          0,
+          23,
+          0,
+          18
+        ],
+        [
+          46,
+          0,
+          0,
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          185,
+          0,
+          0,
+          0,
+          15,
+          0,
+          8
+        ],
+        [
+          334,
+          0,
+          0,
+          0,
+          55,
+          0,
+          13
+        ],
+        [
+          62,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          263,
+          0,
+          0,
+          0,
+          27,
+          0,
+          55
+        ]
+      ],
+      "no_input_n": 258,
+      "input_available_n": 2352,
+      "eligible_accuracy": 0.4825680272108844
+    }
+  ],
+  "comparisons": [
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "t",
+      "m4_seed": 0,
+      "n": 1623,
+      "reference_correct_m4_wrong": 120,
+      "reference_wrong_m4_correct": 168,
+      "both_correct": 989,
+      "both_wrong": 346,
+      "margin05_reference_correct_m4_wrong": 108,
+      "reference_correct_m4_wrong_nonmajority": 83,
+      "reference_correct_m4_wrong_labels": {
+        "anger": 12,
+        "neutral": 12,
+        "frustration": 37,
+        "excited": 30,
+        "happiness": 24,
+        "sadness": 5
+      },
+      "majority_dummy_correct_m4_wrong": 116,
+      "fixed_removal_negative": 91,
+      "intersection_fixed_and_independent": 59
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "a",
+      "m4_seed": 0,
+      "n": 1623,
+      "reference_correct_m4_wrong": 146,
+      "reference_wrong_m4_correct": 381,
+      "both_correct": 776,
+      "both_wrong": 320,
+      "margin05_reference_correct_m4_wrong": 127,
+      "reference_correct_m4_wrong_nonmajority": 104,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 51,
+        "frustration": 42,
+        "excited": 18,
+        "anger": 24,
+        "sadness": 7,
+        "happiness": 4
+      },
+      "majority_dummy_correct_m4_wrong": 116,
+      "fixed_removal_negative": 93,
+      "intersection_fixed_and_independent": 67
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "v",
+      "m4_seed": 0,
+      "n": 1623,
+      "reference_correct_m4_wrong": 118,
+      "reference_wrong_m4_correct": 707,
+      "both_correct": 450,
+      "both_wrong": 348,
+      "margin05_reference_correct_m4_wrong": 102,
+      "reference_correct_m4_wrong_nonmajority": 77,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 14,
+        "frustration": 41,
+        "happiness": 13,
+        "anger": 11,
+        "excited": 29,
+        "sadness": 10
+      },
+      "majority_dummy_correct_m4_wrong": 116,
+      "fixed_removal_negative": 146,
+      "intersection_fixed_and_independent": 54
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "t",
+      "m4_seed": 1,
+      "n": 1623,
+      "reference_correct_m4_wrong": 132,
+      "reference_wrong_m4_correct": 192,
+      "both_correct": 977,
+      "both_wrong": 322,
+      "margin05_reference_correct_m4_wrong": 121,
+      "reference_correct_m4_wrong_nonmajority": 93,
+      "reference_correct_m4_wrong_labels": {
+        "anger": 14,
+        "sadness": 19,
+        "neutral": 11,
+        "frustration": 39,
+        "happiness": 30,
+        "excited": 19
+      },
+      "majority_dummy_correct_m4_wrong": 116,
+      "fixed_removal_negative": 109,
+      "intersection_fixed_and_independent": 76
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "a",
+      "m4_seed": 1,
+      "n": 1623,
+      "reference_correct_m4_wrong": 131,
+      "reference_wrong_m4_correct": 378,
+      "both_correct": 791,
+      "both_wrong": 323,
+      "margin05_reference_correct_m4_wrong": 121,
+      "reference_correct_m4_wrong_nonmajority": 91,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 52,
+        "frustration": 40,
+        "excited": 7,
+        "anger": 15,
+        "sadness": 14,
+        "happiness": 3
+      },
+      "majority_dummy_correct_m4_wrong": 116,
+      "fixed_removal_negative": 95,
+      "intersection_fixed_and_independent": 60
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "v",
+      "m4_seed": 1,
+      "n": 1623,
+      "reference_correct_m4_wrong": 128,
+      "reference_wrong_m4_correct": 729,
+      "both_correct": 440,
+      "both_wrong": 326,
+      "margin05_reference_correct_m4_wrong": 113,
+      "reference_correct_m4_wrong_nonmajority": 77,
+      "reference_correct_m4_wrong_labels": {
+        "sadness": 26,
+        "neutral": 11,
+        "frustration": 51,
+        "happiness": 15,
+        "anger": 8,
+        "excited": 17
+      },
+      "majority_dummy_correct_m4_wrong": 116,
+      "fixed_removal_negative": 131,
+      "intersection_fixed_and_independent": 62
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "t",
+      "m4_seed": 42,
+      "n": 1623,
+      "reference_correct_m4_wrong": 128,
+      "reference_wrong_m4_correct": 179,
+      "both_correct": 981,
+      "both_wrong": 335,
+      "margin05_reference_correct_m4_wrong": 112,
+      "reference_correct_m4_wrong_nonmajority": 85,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 18,
+        "anger": 9,
+        "sadness": 17,
+        "frustration": 43,
+        "excited": 15,
+        "happiness": 26
+      },
+      "majority_dummy_correct_m4_wrong": 117,
+      "fixed_removal_negative": 106,
+      "intersection_fixed_and_independent": 76
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "a",
+      "m4_seed": 42,
+      "n": 1623,
+      "reference_correct_m4_wrong": 145,
+      "reference_wrong_m4_correct": 383,
+      "both_correct": 777,
+      "both_wrong": 318,
+      "margin05_reference_correct_m4_wrong": 128,
+      "reference_correct_m4_wrong_nonmajority": 105,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 61,
+        "frustration": 40,
+        "excited": 6,
+        "anger": 21,
+        "sadness": 13,
+        "happiness": 4
+      },
+      "majority_dummy_correct_m4_wrong": 117,
+      "fixed_removal_negative": 117,
+      "intersection_fixed_and_independent": 75
+    },
+    {
+      "dataset": "iemocap",
+      "reference_seed": 0,
+      "modality": "v",
+      "m4_seed": 42,
+      "n": 1623,
+      "reference_correct_m4_wrong": 120,
+      "reference_wrong_m4_correct": 712,
+      "both_correct": 448,
+      "both_wrong": 343,
+      "margin05_reference_correct_m4_wrong": 103,
+      "reference_correct_m4_wrong_nonmajority": 70,
+      "reference_correct_m4_wrong_labels": {
+        "sadness": 20,
+        "frustration": 50,
+        "anger": 8,
+        "neutral": 10,
+        "excited": 18,
+        "happiness": 14
+      },
+      "majority_dummy_correct_m4_wrong": 117,
+      "fixed_removal_negative": 124,
+      "intersection_fixed_and_independent": 60
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "t",
+      "m4_seed": 0,
+      "n": 2610,
+      "reference_correct_m4_wrong": 72,
+      "reference_wrong_m4_correct": 72,
+      "both_correct": 1674,
+      "both_wrong": 792,
+      "margin05_reference_correct_m4_wrong": 47,
+      "reference_correct_m4_wrong_nonmajority": 31,
+      "reference_correct_m4_wrong_labels": {
+        "sadness": 2,
+        "neutral": 41,
+        "surprise": 8,
+        "disgust": 5,
+        "joy": 11,
+        "fear": 2,
+        "anger": 3
+      },
+      "majority_dummy_correct_m4_wrong": 241,
+      "fixed_removal_negative": 53,
+      "intersection_fixed_and_independent": 31
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "a",
+      "m4_seed": 0,
+      "n": 2610,
+      "reference_correct_m4_wrong": 250,
+      "reference_wrong_m4_correct": 759,
+      "both_correct": 987,
+      "both_wrong": 614,
+      "margin05_reference_correct_m4_wrong": 217,
+      "reference_correct_m4_wrong_nonmajority": 81,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 169,
+        "anger": 52,
+        "joy": 10,
+        "surprise": 16,
+        "sadness": 3
+      },
+      "majority_dummy_correct_m4_wrong": 241,
+      "fixed_removal_negative": 219,
+      "intersection_fixed_and_independent": 165
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "v",
+      "m4_seed": 0,
+      "n": 2610,
+      "reference_correct_m4_wrong": 226,
+      "reference_wrong_m4_correct": 837,
+      "both_correct": 909,
+      "both_wrong": 638,
+      "margin05_reference_correct_m4_wrong": 202,
+      "reference_correct_m4_wrong_nonmajority": 21,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 205,
+        "anger": 21
+      },
+      "majority_dummy_correct_m4_wrong": 241,
+      "fixed_removal_negative": 188,
+      "intersection_fixed_and_independent": 116
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "t",
+      "m4_seed": 1,
+      "n": 2610,
+      "reference_correct_m4_wrong": 61,
+      "reference_wrong_m4_correct": 67,
+      "both_correct": 1685,
+      "both_wrong": 797,
+      "margin05_reference_correct_m4_wrong": 36,
+      "reference_correct_m4_wrong_nonmajority": 32,
+      "reference_correct_m4_wrong_labels": {
+        "sadness": 6,
+        "surprise": 3,
+        "neutral": 29,
+        "anger": 11,
+        "joy": 8,
+        "fear": 2,
+        "disgust": 2
+      },
+      "majority_dummy_correct_m4_wrong": 223,
+      "fixed_removal_negative": 47,
+      "intersection_fixed_and_independent": 23
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "a",
+      "m4_seed": 1,
+      "n": 2610,
+      "reference_correct_m4_wrong": 241,
+      "reference_wrong_m4_correct": 756,
+      "both_correct": 996,
+      "both_wrong": 617,
+      "margin05_reference_correct_m4_wrong": 210,
+      "reference_correct_m4_wrong_nonmajority": 87,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 154,
+        "anger": 61,
+        "joy": 8,
+        "surprise": 15,
+        "sadness": 3
+      },
+      "majority_dummy_correct_m4_wrong": 223,
+      "fixed_removal_negative": 227,
+      "intersection_fixed_and_independent": 178
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "v",
+      "m4_seed": 1,
+      "n": 2610,
+      "reference_correct_m4_wrong": 215,
+      "reference_wrong_m4_correct": 832,
+      "both_correct": 920,
+      "both_wrong": 643,
+      "margin05_reference_correct_m4_wrong": 187,
+      "reference_correct_m4_wrong_nonmajority": 25,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 190,
+        "anger": 25
+      },
+      "majority_dummy_correct_m4_wrong": 223,
+      "fixed_removal_negative": 150,
+      "intersection_fixed_and_independent": 75
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "t",
+      "m4_seed": 42,
+      "n": 2610,
+      "reference_correct_m4_wrong": 58,
+      "reference_wrong_m4_correct": 67,
+      "both_correct": 1688,
+      "both_wrong": 797,
+      "margin05_reference_correct_m4_wrong": 31,
+      "reference_correct_m4_wrong_nonmajority": 39,
+      "reference_correct_m4_wrong_labels": {
+        "disgust": 7,
+        "sadness": 7,
+        "neutral": 19,
+        "joy": 11,
+        "anger": 10,
+        "fear": 2,
+        "surprise": 2
+      },
+      "majority_dummy_correct_m4_wrong": 210,
+      "fixed_removal_negative": 45,
+      "intersection_fixed_and_independent": 29
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "a",
+      "m4_seed": 42,
+      "n": 2610,
+      "reference_correct_m4_wrong": 225,
+      "reference_wrong_m4_correct": 743,
+      "both_correct": 1012,
+      "both_wrong": 630,
+      "margin05_reference_correct_m4_wrong": 195,
+      "reference_correct_m4_wrong_nonmajority": 83,
+      "reference_correct_m4_wrong_labels": {
+        "anger": 56,
+        "neutral": 142,
+        "joy": 10,
+        "surprise": 14,
+        "sadness": 3
+      },
+      "majority_dummy_correct_m4_wrong": 210,
+      "fixed_removal_negative": 199,
+      "intersection_fixed_and_independent": 101
+    },
+    {
+      "dataset": "meld",
+      "reference_seed": 0,
+      "modality": "v",
+      "m4_seed": 42,
+      "n": 2610,
+      "reference_correct_m4_wrong": 199,
+      "reference_wrong_m4_correct": 819,
+      "both_correct": 936,
+      "both_wrong": 656,
+      "margin05_reference_correct_m4_wrong": 173,
+      "reference_correct_m4_wrong_nonmajority": 22,
+      "reference_correct_m4_wrong_labels": {
+        "neutral": 177,
+        "anger": 22
+      },
+      "majority_dummy_correct_m4_wrong": 210,
+      "fixed_removal_negative": 173,
+      "intersection_fixed_and_independent": 71
+    }
+  ],
+  "any_single_unions": [
+    {
+      "dataset": "iemocap",
+      "m4_seed": 0,
+      "reference_seed": 0,
+      "n": 1623,
+      "any_independent_single_correct_m4_wrong": 284
+    },
+    {
+      "dataset": "iemocap",
+      "m4_seed": 1,
+      "reference_seed": 0,
+      "n": 1623,
+      "any_independent_single_correct_m4_wrong": 283
+    },
+    {
+      "dataset": "iemocap",
+      "m4_seed": 42,
+      "reference_seed": 0,
+      "n": 1623,
+      "any_independent_single_correct_m4_wrong": 292
+    },
+    {
+      "dataset": "meld",
+      "m4_seed": 0,
+      "reference_seed": 0,
+      "n": 2610,
+      "any_independent_single_correct_m4_wrong": 348
+    },
+    {
+      "dataset": "meld",
+      "m4_seed": 1,
+      "reference_seed": 0,
+      "n": 2610,
+      "any_independent_single_correct_m4_wrong": 336
+    },
+    {
+      "dataset": "meld",
+      "m4_seed": 42,
+      "reference_seed": 0,
+      "n": 2610,
+      "any_independent_single_correct_m4_wrong": 327
+    }
+  ],
+  "stable_full_errors": {
+    "iemocap": {
+      "n": 1623,
+      "m4_wrong_all_three": 314,
+      "independent_single_seed": 0,
+      "per_modality": {
+        "t": 57,
+        "a": 83,
+        "v": 73
+      },
+      "any_independent_single_correct": 173,
+      "any_independent_single_correct_nonmajority": 117
+    },
+    "meld": {
+      "n": 2610,
+      "m4_wrong_all_three": 781,
+      "independent_single_seed": 0,
+      "per_modality": {
+        "t": 29,
+        "a": 207,
+        "v": 188
+      },
+      "any_independent_single_correct": 286,
+      "any_independent_single_correct_nonmajority": 97
+    }
+  },
+  "original_bucket_overlap": {
+    "iemocap": {
+      "V_added_to_TA": {
+        "stable_bucket_n": 3,
+        "independent_single_correct": {
+          "t": 2,
+          "a": 1,
+          "v": 1
+        },
+        "any_independent_single_correct": 2,
+        "nontext_independent_single_correct": 2
+      },
+      "A_added_to_TV": {
+        "stable_bucket_n": 35,
+        "independent_single_correct": {
+          "t": 25,
+          "a": 6,
+          "v": 14
+        },
+        "any_independent_single_correct": 28,
+        "nontext_independent_single_correct": 17
+      },
+      "T_added_to_AV": {
+        "stable_bucket_n": 31,
+        "independent_single_correct": {
+          "t": 3,
+          "a": 18,
+          "v": 7
+        },
+        "any_independent_single_correct": 21,
+        "nontext_independent_single_correct": 21
+      },
+      "AV_added_to_T": {
+        "stable_bucket_n": 24,
+        "independent_single_correct": {
+          "t": 16,
+          "a": 6,
+          "v": 6
+        },
+        "any_independent_single_correct": 18,
+        "nontext_independent_single_correct": 10
+      }
+    },
+    "meld": {
+      "V_added_to_TA": {
+        "stable_bucket_n": 1,
+        "independent_single_correct": {
+          "t": 1,
+          "a": 0,
+          "v": 1
+        },
+        "any_independent_single_correct": 1,
+        "nontext_independent_single_correct": 1
+      },
+      "A_added_to_TV": {
+        "stable_bucket_n": 9,
+        "independent_single_correct": {
+          "t": 8,
+          "a": 1,
+          "v": 3
+        },
+        "any_independent_single_correct": 8,
+        "nontext_independent_single_correct": 3
+      },
+      "T_added_to_AV": {
+        "stable_bucket_n": 112,
+        "independent_single_correct": {
+          "t": 2,
+          "a": 75,
+          "v": 51
+        },
+        "any_independent_single_correct": 81,
+        "nontext_independent_single_correct": 80
+      },
+      "AV_added_to_T": {
+        "stable_bucket_n": 13,
+        "independent_single_correct": {
+          "t": 11,
+          "a": 1,
+          "v": 4
+        },
+        "any_independent_single_correct": 11,
+        "nontext_independent_single_correct": 4
+      }
+    }
+  },
+  "class_prior_control": {
+    "iemocap": {
+      "train_majority_class": "frustration",
+      "test_majority_n": 381,
+      "n": 1623,
+      "constant_accuracy": 0.23475046210720887,
+      "constant_weighted_f1": 0.08926140325633392
+    },
+    "meld": {
+      "train_majority_class": "neutral",
+      "test_majority_n": 1256,
+      "n": 2610,
+      "constant_accuracy": 0.4812260536398467,
+      "constant_weighted_f1": 0.31268490603810006
+    }
+  },
+  "limitations": "Independent references trained once with matched budget, not modality-wise optimized or three-seed references; eligible evidence excludes missing chosen input; classifiers differ so pairwise correctness alone is not causal attribution."
+}

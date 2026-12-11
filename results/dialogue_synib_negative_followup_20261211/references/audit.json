@@ -1,0 +1,53 @@
+{
+  "state": "verified",
+  "runs": [
+    {
+      "id": "iemocap_T_seed0",
+      "state": "verified",
+      "n": 1623,
+      "epochs": 100,
+      "exact_fresh_replay": true,
+      "independent_random_training": true
+    },
+    {
+      "id": "iemocap_A_seed0",
+      "state": "verified",
+      "n": 1623,
+      "epochs": 100,
+      "exact_fresh_replay": true,
+      "independent_random_training": true
+    },
+    {
+      "id": "iemocap_V_seed0",
+      "state": "verified",
+      "n": 1623,
+      "epochs": 100,
+      "exact_fresh_replay": true,
+      "independent_random_training": true
+    },
+    {
+      "id": "meld_T_seed0",
+      "state": "verified",
+      "n": 2610,
+      "epochs": 50,
+      "exact_fresh_replay": true,
+      "independent_random_training": true
+    },
+    {
+      "id": "meld_A_seed0",
+      "state": "verified",
+      "n": 2610,
+      "epochs": 50,
+      "exact_fresh_replay": true,
+      "independent_random_training": true
+    },
+    {
+      "id": "meld_V_seed0",
+      "state": "verified",
+      "n": 2610,
+      "epochs": 50,
+      "exact_fresh_replay": true,
+      "independent_random_training": true
+    }
+  ]
+}
