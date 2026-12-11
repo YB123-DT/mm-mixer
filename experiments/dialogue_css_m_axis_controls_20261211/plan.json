@@ -163,18 +163,14 @@
     "causal": true,
     "auxiliary_entropy": false
   },
-  "queue_reference_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/pipeline/extended_queue_reference.py",
-  "queue_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd",
-  "raw_reference_summary": "results/dialogue_css_extended_axes_20261210/summary.json",
-  "raw_reference_snapshot": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/reference/extended_summary.json",
-  "raw_reference_sha256": "0227985deffd2151a962684f4c3b5f6b9b54656d4acb25f9dd2a5b5c28e70d08",
-  "raw_reference_variant": "F1_linear",
+  "queue_reference_path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/pipeline/staged_queue_reference.py",
+  "queue_reference_sha256": "570aa61e7bdfe41b764f1a3631ea92ddb89ff476122db249e041f8000107afc9",
   "stage_gate": "10 actual-feature two-epoch probes across five modes and both datasets; constructor/RNG/mask/gradient checks; no score gate",
   "metrics": "WF1, ACC, Macro F1 and all class F1; precision/recall only if produced, otherwise separate inference diagnostics",
   "source_base_commit": "2f53a1a",
   "probe_verification": {
     "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/diagnostics/probe_verification.json",
-    "sha256": null
+    "sha256": "1ed03d533e37fca907c7a24bf3c827f1a6df6690464fb89b30bb88c8060b100f"
   },
   "expected_fresh_runs": 30,
   "expected_fresh_epochs": 2250,
@@ -230,5 +226,7 @@
     }
   },
   "reference_snapshot": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_MAxisControls_20261211/reference/m4_reference.json",
-  "reference_sha256": "8689b90c4d09fbe2af8183e924c8bce4b62c5cc93bbe6c668d80f7ce4ddfe5e8"
+  "reference_sha256": "8689b90c4d09fbe2af8183e924c8bce4b62c5cc93bbe6c668d80f7ce4ddfe5e8",
+  "source_commit": "c2f95014b3d84ed663ad0987c94fa730ae7cad9d",
+  "resource_reference_sha256": "6034eaef33f9c059bed4fae904a105b0a38b369e541013818fa8c6749a779bbd"
 }

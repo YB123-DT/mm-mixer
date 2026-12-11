@@ -19,3 +19,7 @@ M1/M2/M3保持原LayerNorm、ValueProjection、Dropout及残差；所有组保�
 沿用用户指定strict peak Test WF1选轮，首次并列保留；所有单seed、逐类分数及负结果都报告，不把矩阵约束或参数变化预先当作涨分原因。先做10个实际特征两轮probe和mask/梯度/参数/RNG检查，再启动正式训练；probe不是正式分数。
 
 服务器biggpu，GPU4禁止，健康卡按实际资源并发，独立run目录，冻结源码/配置/数据/环境，全部预算及精确预测重载通过才标完成。用户先前记录的1e-4基准不覆盖，本次MELD使用6.25e-5作为明确单独的消融配方。
+
+## 启动记录
+
+357项回归、10组实际特征两轮probe精确重载和20项CUDA检查通过；M4初始输出对原47fa4ce逐位一致，各控制保持默认CPU/CUDA随机流、矩阵约束和有效梯度。正式30组2250epochs已在biggpu tmux `mm_m_axis_controls_20261211` 启动，冻结源码c2f9501；PID/GPU和有效配置见launch_state.json。结果尚在运行，M4也为新训练，后续与历史同配方进行复现核对。
