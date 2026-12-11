@@ -1,0 +1,7 @@
+{
+  "source_commit": "9cf100a19242f763b83801e585e744ebfd266fa3",
+  "archive_sha256": "911c3129aa9950de17c108f9ea0259f582117472bb47dfc492d2f59cb22a1402",
+  "test_count": 326,
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_InputSpeaker_20261211"
+}

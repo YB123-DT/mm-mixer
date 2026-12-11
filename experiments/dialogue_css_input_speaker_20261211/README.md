@@ -13,3 +13,7 @@
 直接Linear(qmask,D)的参数为IEM512、MELD2304（无bias），分别只能叫性别编码和局部槽位编码。它不能声称提供MELD角色专属基线。若要真实角色身份，需要从官方标注构造全局ID及训练集词表/未知角色策略，不能把局部qmask静默当作真实ID。已向用户询问编码选择；该项等待回答，独立input dropout照常推进。
 
 服务器biggpu，GPU4禁用；冻结源代码/配置/特征SHA，健康卡资源允许时并发。正式前运行本地mask/前后向/默认兼容测试与两个真实特征2epoch probe，重载精确核验；probe不当作正式成绩。
+
+## 启动状态
+
+326项回归检查、两个真实特征两轮probe精确重载核验、两数据集CUDA eval初始输出等价及train可用性/梯度检查通过。正式6组450epochs队列已在biggpu tmux `mm_input_speaker_20261211` 启动，冻结源码9cf100a。日志和进程见launch_state.json，该文件是启动历史快照；正式结果尚未完成。Embedding未实现/未启动，等待用户对局部槽位与全局身份的选择。

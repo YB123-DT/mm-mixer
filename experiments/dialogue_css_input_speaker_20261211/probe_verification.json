@@ -1,0 +1,73 @@
+{
+  "state": "verified",
+  "source_commit": "9cf100a19242f763b83801e585e744ebfd266fa3",
+  "runs": [
+    {
+      "dataset": "iemocap",
+      "variant": "InputD20",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_InputSpeaker_20261211/probes/iemocap_InputD20",
+      "parameter_count": 2608258,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.10476190476190478,
+          "macro_f1": 0.06984126984126986,
+          "accuracy": 0.25,
+          "class_f1": [
+            0.0,
+            0.4190476190476191,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "d29f175157cbe368aa647d048c756dd9dbb4b58c01c40362d7017bf9c3ff9741",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "variant": "InputD20",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_InputSpeaker_20261211/probes/meld_InputD20",
+      "parameter_count": 2278271,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.055944055944055944,
+          "macro_f1": 0.07692307692307693,
+          "accuracy": 0.18181818181818182,
+          "class_f1": [
+            0.3076923076923077,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "d039cd0040a9d4764787c7fff030cb60dc6cab3aa53bed55ef85e2f9b6aa2c9e",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    }
+  ],
+  "completed_at": 1796960460.1728346,
+  "scope": "two epochs, two training dialogues and two test dialogues; not formal scores",
+  "gpu_index": 3,
+  "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a"
+}

@@ -1,0 +1,37 @@
+{
+  "state": "verified",
+  "records": [
+    {
+      "dataset": "iemocap",
+      "mode": "eval",
+      "outputs_exact": true,
+      "shared_initial_weights_exact": true
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "train",
+      "physical_mask_exact": true,
+      "modality_dropout_mask_exact": true,
+      "augmented_outputs_differ": true,
+      "finite_nonzero_gradient_norm": 3.354604721069336
+    },
+    {
+      "dataset": "meld",
+      "mode": "eval",
+      "outputs_exact": true,
+      "shared_initial_weights_exact": true
+    },
+    {
+      "dataset": "meld",
+      "mode": "train",
+      "physical_mask_exact": true,
+      "modality_dropout_mask_exact": true,
+      "augmented_outputs_differ": true,
+      "finite_nonzero_gradient_norm": 6.283442497253418
+    }
+  ],
+  "source_commit": "9cf100a19242f763b83801e585e744ebfd266fa3",
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121"
+}

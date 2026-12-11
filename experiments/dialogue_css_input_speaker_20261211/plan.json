@@ -199,7 +199,7 @@
   "source_base_commit": "22e2298",
   "probe_verification": {
     "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_InputSpeaker_20261211/diagnostics/probe_verification.json",
-    "sha256": null
+    "sha256": "6313f83e105ba9610a3024f70550ca197506234d1cb289c901aac482df151358"
   },
   "speaker_embedding_status": "pending user preference after audit: IEM qmask M/F; MELD qmask local first-appearance slots, not global character identity"
 }
