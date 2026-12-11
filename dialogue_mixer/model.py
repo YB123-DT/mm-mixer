@@ -59,6 +59,7 @@ class MixerConfig:
     temporal_mechanism: str = "none"
     speaker_transition: bool = False
     gated_static_m: bool = False
+    input_dropout: float = 0.0
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -126,6 +127,8 @@ class MixerConfig:
             raise ValueError("gated_static_m must be boolean")
         if self.gated_static_m and (self.modality_mixing_mode != "static" or self.static_groups != 1):
             raise ValueError("gated static M requires single-group static signed mixing")
+        if isinstance(self.input_dropout, bool) or not 0 <= self.input_dropout < 1:
+            raise ValueError("input_dropout must be in [0, 1)")
 
     @property
     def modality_mixing_mode(self):
@@ -448,6 +451,7 @@ class DialogueMMMixer(nn.Module):
             m: nn.Sequential(nn.LayerNorm(width), nn.Linear(width, config.dim), nn.GELU(), nn.Dropout(config.dropout))
             for m, width in config.input_dims.items()
         })
+        self.input_feature_dropout = nn.Dropout(config.input_dropout)
         # Both supported head positions precede all cross-modal mixing.
         self.weighted_fusion = config.fusion_mode != "concat"
         self.uses_entropy = config.router_entropy_mode != "none" or (self.weighted_fusion and config.fusion_entropy_mode != "none")
@@ -525,7 +529,10 @@ class DialogueMMMixer(nn.Module):
                     or ((physical.any(-1)) & ~dropped.any(-1)).any()):
                 raise ValueError("dropped override must retain a physical modality on each nonempty utterance")
         auxiliary_available = physical if self.config.separate_auxiliary_mask else dropped
-        projected = [self.projections[m](value) * physical[..., i, None] for i, (m, value) in enumerate(zip(MODALITIES, raw))]
+        # Physical presence is measured on raw features above, before feature
+        # augmentation. Feature dropout never turns a present modality missing.
+        projected = [self.projections[m](self.input_feature_dropout(value)) * physical[..., i, None]
+                     for i, (m, value) in enumerate(zip(MODALITIES, raw))]
         hidden = torch.stack(projected, dim=2)
         if self.config.modality_embedding == "input":
             hidden = (hidden + self.modality_embed) * physical.unsqueeze(-1)

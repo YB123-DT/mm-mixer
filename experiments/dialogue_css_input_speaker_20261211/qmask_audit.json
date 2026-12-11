@@ -1,0 +1,60 @@
+{
+  "state": "verified",
+  "dataset": "meld",
+  "counts": {
+    "dialogues": 1432,
+    "first_slot_zero": 1432,
+    "first_appearance_ascending": 1432
+  },
+  "distinct_official_train_speakers": 260,
+  "examples": [
+    {
+      "dialogue": 0,
+      "utterance": 0,
+      "speaker": "Chandler",
+      "qmask_slot": 0,
+      "text_exact_match": true
+    },
+    {
+      "dialogue": 0,
+      "utterance": 1,
+      "speaker": "The Interviewer",
+      "qmask_slot": 1,
+      "text_exact_match": true
+    },
+    {
+      "dialogue": 1,
+      "utterance": 0,
+      "speaker": "Joey",
+      "qmask_slot": 0,
+      "text_exact_match": true
+    },
+    {
+      "dialogue": 1,
+      "utterance": 1,
+      "speaker": "Rachel",
+      "qmask_slot": 1,
+      "text_exact_match": true
+    },
+    {
+      "dialogue": 2,
+      "utterance": 0,
+      "speaker": "Chandler",
+      "qmask_slot": 0,
+      "text_exact_match": true
+    },
+    {
+      "dialogue": 2,
+      "utterance": 1,
+      "speaker": "Monica",
+      "qmask_slot": 1,
+      "text_exact_match": true
+    }
+  ],
+  "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+  "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+  "official_train_csv": "/data2/yb/multimodalERC/MELD/Dataset/Data/train_sent_emo.csv",
+  "official_train_csv_sha256": "4e3907e95e7ad4fd413a5a58d807dee79ebdb0c16b050cd33c3a3ac35ddb9ebf",
+  "meaning": "local dialogue first-appearance slot, not global character ID",
+  "iemocap_raw_speakers": "M/F mapped to two columns by CSS dataloader and current adapter"
+}
