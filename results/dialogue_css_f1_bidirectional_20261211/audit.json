@@ -1,0 +1,55 @@
+{
+  "state": "passed",
+  "checks": [
+    {
+      "id": "iemocap_BI_seed0",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "only_causal_changes_with_same_parameters": true
+    },
+    {
+      "id": "meld_BI_seed0",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "only_causal_changes_with_same_parameters": true
+    },
+    {
+      "id": "iemocap_BI_seed1",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "only_causal_changes_with_same_parameters": true
+    },
+    {
+      "id": "meld_BI_seed1",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "only_causal_changes_with_same_parameters": true
+    },
+    {
+      "id": "iemocap_BI_seed42",
+      "state": "passed",
+      "epochs": 100,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "only_causal_changes_with_same_parameters": true
+    },
+    {
+      "id": "meld_BI_seed42",
+      "state": "passed",
+      "epochs": 50,
+      "fresh_prediction_replay_exact": true,
+      "source_hashes_verified": true,
+      "only_causal_changes_with_same_parameters": true
+    }
+  ],
+  "epochs": 450,
+  "independent_cosine_and_confusion_matrix_metrics": "passed"
+}

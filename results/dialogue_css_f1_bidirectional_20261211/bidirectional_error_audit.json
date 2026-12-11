@@ -1,0 +1,1035 @@
+{
+  "state": "verified",
+  "scope": "current F1-linear BI versus matched causal M4; Test only; adjacent-label shift excludes first utterances and may span speakers",
+  "rows": [
+    {
+      "dataset": "iemocap",
+      "seed": 0,
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "groups": {
+        "all": {
+          "n": 1623,
+          "causal_errors": 466,
+          "bidirectional_errors": 470,
+          "causal_error_rate": 0.2871226124460875,
+          "bidirectional_error_rate": 0.2895871842267406,
+          "error_rate_change_pp": 0.24645717806531114,
+          "causal_correct_bi_wrong": 108,
+          "causal_wrong_bi_correct": 104
+        },
+        "first": {
+          "n": 31,
+          "causal_errors": 13,
+          "bidirectional_errors": 7,
+          "causal_error_rate": 0.41935483870967744,
+          "bidirectional_error_rate": 0.22580645161290322,
+          "error_rate_change_pp": -19.35483870967742,
+          "causal_correct_bi_wrong": 2,
+          "causal_wrong_bi_correct": 8
+        },
+        "adjacent_shift": {
+          "n": 683,
+          "causal_errors": 242,
+          "bidirectional_errors": 259,
+          "causal_error_rate": 0.35431918008784774,
+          "bidirectional_error_rate": 0.37920937042459735,
+          "error_rate_change_pp": 2.4890190336749636,
+          "causal_correct_bi_wrong": 63,
+          "causal_wrong_bi_correct": 46
+        },
+        "adjacent_same": {
+          "n": 909,
+          "causal_errors": 211,
+          "bidirectional_errors": 204,
+          "causal_error_rate": 0.23212321232123212,
+          "bidirectional_error_rate": 0.22442244224422442,
+          "error_rate_change_pp": -0.77007700770077,
+          "causal_correct_bi_wrong": 43,
+          "causal_wrong_bi_correct": 50
+        }
+      },
+      "confusion_matrices_true_rows_pred_columns": {
+        "causal_M4": [
+          [
+            81,
+            5,
+            23,
+            0,
+            35,
+            0
+          ],
+          [
+            3,
+            212,
+            9,
+            2,
+            0,
+            19
+          ],
+          [
+            8,
+            35,
+            291,
+            9,
+            6,
+            35
+          ],
+          [
+            0,
+            4,
+            6,
+            115,
+            0,
+            45
+          ],
+          [
+            71,
+            2,
+            26,
+            2,
+            193,
+            5
+          ],
+          [
+            1,
+            25,
+            43,
+            39,
+            8,
+            265
+          ]
+        ],
+        "bidirectional": [
+          [
+            86,
+            4,
+            20,
+            0,
+            33,
+            1
+          ],
+          [
+            4,
+            197,
+            13,
+            1,
+            0,
+            30
+          ],
+          [
+            22,
+            23,
+            304,
+            4,
+            5,
+            26
+          ],
+          [
+            0,
+            1,
+            8,
+            102,
+            0,
+            59
+          ],
+          [
+            72,
+            0,
+            23,
+            0,
+            201,
+            3
+          ],
+          [
+            0,
+            14,
+            70,
+            22,
+            12,
+            263
+          ]
+        ]
+      }
+    },
+    {
+      "dataset": "meld",
+      "seed": 0,
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "groups": {
+        "all": {
+          "n": 2610,
+          "causal_errors": 864,
+          "bidirectional_errors": 876,
+          "causal_error_rate": 0.3310344827586207,
+          "bidirectional_error_rate": 0.335632183908046,
+          "error_rate_change_pp": 0.45977011494252873,
+          "causal_correct_bi_wrong": 89,
+          "causal_wrong_bi_correct": 77
+        },
+        "first": {
+          "n": 280,
+          "causal_errors": 79,
+          "bidirectional_errors": 84,
+          "causal_error_rate": 0.28214285714285714,
+          "bidirectional_error_rate": 0.3,
+          "error_rate_change_pp": 1.7857142857142858,
+          "causal_correct_bi_wrong": 15,
+          "causal_wrong_bi_correct": 10
+        },
+        "adjacent_shift": {
+          "n": 1353,
+          "causal_errors": 534,
+          "bidirectional_errors": 542,
+          "causal_error_rate": 0.3946784922394678,
+          "bidirectional_error_rate": 0.4005912786400591,
+          "error_rate_change_pp": 0.5912786400591279,
+          "causal_correct_bi_wrong": 53,
+          "causal_wrong_bi_correct": 45
+        },
+        "adjacent_same": {
+          "n": 977,
+          "causal_errors": 251,
+          "bidirectional_errors": 250,
+          "causal_error_rate": 0.2569089048106448,
+          "bidirectional_error_rate": 0.25588536335721596,
+          "error_rate_change_pp": -0.1023541453428864,
+          "causal_correct_bi_wrong": 21,
+          "causal_wrong_bi_correct": 22
+        }
+      },
+      "confusion_matrices_true_rows_pred_columns": {
+        "causal_M4": [
+          [
+            1015,
+            45,
+            10,
+            39,
+            70,
+            4,
+            73
+          ],
+          [
+            42,
+            163,
+            1,
+            5,
+            34,
+            2,
+            34
+          ],
+          [
+            19,
+            5,
+            10,
+            7,
+            2,
+            1,
+            6
+          ],
+          [
+            62,
+            14,
+            7,
+            81,
+            10,
+            3,
+            31
+          ],
+          [
+            76,
+            28,
+            0,
+            6,
+            261,
+            3,
+            28
+          ],
+          [
+            21,
+            5,
+            0,
+            3,
+            2,
+            15,
+            22
+          ],
+          [
+            63,
+            34,
+            5,
+            12,
+            23,
+            7,
+            201
+          ]
+        ],
+        "bidirectional": [
+          [
+            1015,
+            39,
+            17,
+            31,
+            83,
+            4,
+            67
+          ],
+          [
+            40,
+            167,
+            3,
+            4,
+            28,
+            3,
+            36
+          ],
+          [
+            20,
+            4,
+            11,
+            5,
+            3,
+            3,
+            4
+          ],
+          [
+            70,
+            13,
+            13,
+            67,
+            9,
+            4,
+            32
+          ],
+          [
+            83,
+            31,
+            1,
+            4,
+            249,
+            5,
+            29
+          ],
+          [
+            21,
+            5,
+            1,
+            3,
+            0,
+            18,
+            20
+          ],
+          [
+            65,
+            30,
+            8,
+            6,
+            20,
+            9,
+            207
+          ]
+        ]
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 1,
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "groups": {
+        "all": {
+          "n": 1623,
+          "causal_errors": 454,
+          "bidirectional_errors": 458,
+          "causal_error_rate": 0.2797288971041282,
+          "bidirectional_error_rate": 0.28219346888478125,
+          "error_rate_change_pp": 0.24645717806531114,
+          "causal_correct_bi_wrong": 117,
+          "causal_wrong_bi_correct": 113
+        },
+        "first": {
+          "n": 31,
+          "causal_errors": 11,
+          "bidirectional_errors": 5,
+          "causal_error_rate": 0.3548387096774194,
+          "bidirectional_error_rate": 0.16129032258064516,
+          "error_rate_change_pp": -19.35483870967742,
+          "causal_correct_bi_wrong": 2,
+          "causal_wrong_bi_correct": 8
+        },
+        "adjacent_shift": {
+          "n": 683,
+          "causal_errors": 237,
+          "bidirectional_errors": 261,
+          "causal_error_rate": 0.34699853587115664,
+          "bidirectional_error_rate": 0.3821376281112738,
+          "error_rate_change_pp": 3.513909224011713,
+          "causal_correct_bi_wrong": 74,
+          "causal_wrong_bi_correct": 50
+        },
+        "adjacent_same": {
+          "n": 909,
+          "causal_errors": 206,
+          "bidirectional_errors": 192,
+          "causal_error_rate": 0.22662266226622663,
+          "bidirectional_error_rate": 0.21122112211221122,
+          "error_rate_change_pp": -1.54015401540154,
+          "causal_correct_bi_wrong": 41,
+          "causal_wrong_bi_correct": 55
+        }
+      },
+      "confusion_matrices_true_rows_pred_columns": {
+        "causal_M4": [
+          [
+            74,
+            4,
+            11,
+            0,
+            53,
+            2
+          ],
+          [
+            7,
+            183,
+            23,
+            2,
+            0,
+            30
+          ],
+          [
+            21,
+            15,
+            290,
+            5,
+            10,
+            43
+          ],
+          [
+            0,
+            2,
+            8,
+            123,
+            0,
+            37
+          ],
+          [
+            46,
+            0,
+            14,
+            0,
+            234,
+            5
+          ],
+          [
+            1,
+            12,
+            50,
+            47,
+            6,
+            265
+          ]
+        ],
+        "bidirectional": [
+          [
+            78,
+            4,
+            11,
+            0,
+            50,
+            1
+          ],
+          [
+            4,
+            206,
+            10,
+            2,
+            0,
+            23
+          ],
+          [
+            21,
+            25,
+            298,
+            3,
+            7,
+            30
+          ],
+          [
+            0,
+            5,
+            12,
+            97,
+            1,
+            55
+          ],
+          [
+            53,
+            0,
+            18,
+            0,
+            225,
+            3
+          ],
+          [
+            2,
+            18,
+            63,
+            29,
+            8,
+            261
+          ]
+        ]
+      }
+    },
+    {
+      "dataset": "meld",
+      "seed": 1,
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "groups": {
+        "all": {
+          "n": 2610,
+          "causal_errors": 858,
+          "bidirectional_errors": 862,
+          "causal_error_rate": 0.32873563218390806,
+          "bidirectional_error_rate": 0.3302681992337165,
+          "error_rate_change_pp": 0.1532567049808429,
+          "causal_correct_bi_wrong": 71,
+          "causal_wrong_bi_correct": 67
+        },
+        "first": {
+          "n": 280,
+          "causal_errors": 80,
+          "bidirectional_errors": 77,
+          "causal_error_rate": 0.2857142857142857,
+          "bidirectional_error_rate": 0.275,
+          "error_rate_change_pp": -1.0714285714285714,
+          "causal_correct_bi_wrong": 6,
+          "causal_wrong_bi_correct": 9
+        },
+        "adjacent_shift": {
+          "n": 1353,
+          "causal_errors": 532,
+          "bidirectional_errors": 527,
+          "causal_error_rate": 0.39320029563932,
+          "bidirectional_error_rate": 0.3895048041389505,
+          "error_rate_change_pp": -0.36954915003695493,
+          "causal_correct_bi_wrong": 37,
+          "causal_wrong_bi_correct": 42
+        },
+        "adjacent_same": {
+          "n": 977,
+          "causal_errors": 246,
+          "bidirectional_errors": 258,
+          "causal_error_rate": 0.2517911975435005,
+          "bidirectional_error_rate": 0.2640736949846469,
+          "error_rate_change_pp": 1.2282497441146367,
+          "causal_correct_bi_wrong": 28,
+          "causal_wrong_bi_correct": 16
+        }
+      },
+      "confusion_matrices_true_rows_pred_columns": {
+        "causal_M4": [
+          [
+            1033,
+            40,
+            8,
+            36,
+            78,
+            8,
+            53
+          ],
+          [
+            40,
+            168,
+            2,
+            4,
+            37,
+            2,
+            28
+          ],
+          [
+            21,
+            4,
+            9,
+            7,
+            2,
+            3,
+            4
+          ],
+          [
+            69,
+            14,
+            9,
+            73,
+            12,
+            3,
+            28
+          ],
+          [
+            81,
+            24,
+            1,
+            6,
+            269,
+            5,
+            16
+          ],
+          [
+            22,
+            3,
+            1,
+            3,
+            2,
+            20,
+            17
+          ],
+          [
+            69,
+            36,
+            6,
+            11,
+            30,
+            13,
+            180
+          ]
+        ],
+        "bidirectional": [
+          [
+            1022,
+            40,
+            3,
+            32,
+            90,
+            6,
+            63
+          ],
+          [
+            40,
+            172,
+            1,
+            6,
+            30,
+            1,
+            31
+          ],
+          [
+            22,
+            4,
+            5,
+            7,
+            3,
+            1,
+            8
+          ],
+          [
+            70,
+            13,
+            3,
+            73,
+            15,
+            3,
+            31
+          ],
+          [
+            78,
+            23,
+            0,
+            3,
+            268,
+            2,
+            28
+          ],
+          [
+            22,
+            6,
+            0,
+            5,
+            1,
+            14,
+            20
+          ],
+          [
+            67,
+            39,
+            3,
+            10,
+            26,
+            6,
+            194
+          ]
+        ]
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 42,
+      "classes": [
+        "happiness",
+        "sadness",
+        "neutral",
+        "anger",
+        "excited",
+        "frustration"
+      ],
+      "groups": {
+        "all": {
+          "n": 1623,
+          "causal_errors": 463,
+          "bidirectional_errors": 453,
+          "causal_error_rate": 0.28527418361059764,
+          "bidirectional_error_rate": 0.27911275415896486,
+          "error_rate_change_pp": -0.6161429451632778,
+          "causal_correct_bi_wrong": 94,
+          "causal_wrong_bi_correct": 104
+        },
+        "first": {
+          "n": 31,
+          "causal_errors": 10,
+          "bidirectional_errors": 9,
+          "causal_error_rate": 0.3225806451612903,
+          "bidirectional_error_rate": 0.2903225806451613,
+          "error_rate_change_pp": -3.225806451612903,
+          "causal_correct_bi_wrong": 2,
+          "causal_wrong_bi_correct": 3
+        },
+        "adjacent_shift": {
+          "n": 683,
+          "causal_errors": 250,
+          "bidirectional_errors": 252,
+          "causal_error_rate": 0.36603221083455345,
+          "bidirectional_error_rate": 0.3689604685212299,
+          "error_rate_change_pp": 0.29282576866764276,
+          "causal_correct_bi_wrong": 54,
+          "causal_wrong_bi_correct": 52
+        },
+        "adjacent_same": {
+          "n": 909,
+          "causal_errors": 203,
+          "bidirectional_errors": 192,
+          "causal_error_rate": 0.22332233223322331,
+          "bidirectional_error_rate": 0.21122112211221122,
+          "error_rate_change_pp": -1.21012101210121,
+          "causal_correct_bi_wrong": 38,
+          "causal_wrong_bi_correct": 49
+        }
+      },
+      "confusion_matrices_true_rows_pred_columns": {
+        "causal_M4": [
+          [
+            78,
+            4,
+            15,
+            0,
+            46,
+            1
+          ],
+          [
+            7,
+            182,
+            20,
+            3,
+            1,
+            32
+          ],
+          [
+            22,
+            21,
+            278,
+            8,
+            8,
+            47
+          ],
+          [
+            0,
+            1,
+            5,
+            122,
+            0,
+            42
+          ],
+          [
+            47,
+            0,
+            12,
+            1,
+            236,
+            3
+          ],
+          [
+            0,
+            7,
+            44,
+            59,
+            7,
+            264
+          ]
+        ],
+        "bidirectional": [
+          [
+            76,
+            4,
+            6,
+            0,
+            56,
+            2
+          ],
+          [
+            2,
+            206,
+            9,
+            1,
+            0,
+            27
+          ],
+          [
+            19,
+            25,
+            265,
+            9,
+            9,
+            57
+          ],
+          [
+            0,
+            1,
+            5,
+            111,
+            0,
+            53
+          ],
+          [
+            53,
+            0,
+            9,
+            0,
+            234,
+            3
+          ],
+          [
+            0,
+            12,
+            36,
+            46,
+            9,
+            278
+          ]
+        ]
+      }
+    },
+    {
+      "dataset": "meld",
+      "seed": 42,
+      "classes": [
+        "neutral",
+        "surprise",
+        "fear",
+        "sadness",
+        "joy",
+        "disgust",
+        "anger"
+      ],
+      "groups": {
+        "all": {
+          "n": 2610,
+          "causal_errors": 855,
+          "bidirectional_errors": 855,
+          "causal_error_rate": 0.3275862068965517,
+          "bidirectional_error_rate": 0.3275862068965517,
+          "error_rate_change_pp": 0.0,
+          "causal_correct_bi_wrong": 61,
+          "causal_wrong_bi_correct": 61
+        },
+        "first": {
+          "n": 280,
+          "causal_errors": 79,
+          "bidirectional_errors": 76,
+          "causal_error_rate": 0.28214285714285714,
+          "bidirectional_error_rate": 0.2714285714285714,
+          "error_rate_change_pp": -1.0714285714285714,
+          "causal_correct_bi_wrong": 7,
+          "causal_wrong_bi_correct": 10
+        },
+        "adjacent_shift": {
+          "n": 1353,
+          "causal_errors": 536,
+          "bidirectional_errors": 532,
+          "causal_error_rate": 0.3961566888396157,
+          "bidirectional_error_rate": 0.39320029563932,
+          "error_rate_change_pp": -0.29563932002956395,
+          "causal_correct_bi_wrong": 37,
+          "causal_wrong_bi_correct": 41
+        },
+        "adjacent_same": {
+          "n": 977,
+          "causal_errors": 240,
+          "bidirectional_errors": 247,
+          "causal_error_rate": 0.24564994882292732,
+          "bidirectional_error_rate": 0.25281473899692936,
+          "error_rate_change_pp": 0.7164790174002047,
+          "causal_correct_bi_wrong": 17,
+          "causal_wrong_bi_correct": 10
+        }
+      },
+      "confusion_matrices_true_rows_pred_columns": {
+        "causal_M4": [
+          [
+            1046,
+            36,
+            9,
+            31,
+            69,
+            3,
+            62
+          ],
+          [
+            41,
+            173,
+            2,
+            5,
+            31,
+            1,
+            28
+          ],
+          [
+            21,
+            4,
+            10,
+            7,
+            2,
+            1,
+            5
+          ],
+          [
+            77,
+            14,
+            7,
+            66,
+            11,
+            3,
+            30
+          ],
+          [
+            85,
+            28,
+            1,
+            3,
+            263,
+            1,
+            21
+          ],
+          [
+            25,
+            5,
+            1,
+            4,
+            2,
+            12,
+            19
+          ],
+          [
+            74,
+            42,
+            6,
+            11,
+            22,
+            5,
+            185
+          ]
+        ],
+        "bidirectional": [
+          [
+            1030,
+            33,
+            4,
+            32,
+            78,
+            2,
+            77
+          ],
+          [
+            43,
+            165,
+            1,
+            5,
+            27,
+            2,
+            38
+          ],
+          [
+            23,
+            3,
+            2,
+            8,
+            3,
+            1,
+            10
+          ],
+          [
+            68,
+            12,
+            4,
+            74,
+            10,
+            2,
+            38
+          ],
+          [
+            85,
+            22,
+            0,
+            3,
+            262,
+            1,
+            29
+          ],
+          [
+            21,
+            4,
+            0,
+            6,
+            0,
+            12,
+            25
+          ],
+          [
+            69,
+            29,
+            1,
+            8,
+            22,
+            6,
+            210
+          ]
+        ]
+      }
+    }
+  ]
+}

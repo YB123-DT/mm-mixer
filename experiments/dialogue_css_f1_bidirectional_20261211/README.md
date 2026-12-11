@@ -11,3 +11,7 @@ IEMOCAP LR5e-4/dropout0.5/modality_dropout0.1/100epochs；MELD LR6.25e-5/dropout
 ## 启动核验
 
 370项回归检查、当前F1-linear完整模型的未来敏感性/同种子初始化检查及2组真实特征两轮精确重载通过。试跑记录model/training.causal均为False。冻结代码5622c88，6组450epochs已在biggpu启动，PID/GPU见launch_state.json；正式结果尚在运行。
+
+## 完成记录
+
+6/6组450epochs完成，正式精确重载、仅causal差异、参数、Cosine及混淆矩阵重算指标均通过核验。IEMOCAP为两降一升，平均WF1 71.7058 vs因果71.6804；MELD三seed均降，65.9886 vs66.2767。[完整结果](../../results/dialogue_css_f1_bidirectional_20261211/README.md)和[分析](../../results/dialogue_css_f1_bidirectional_20261211/ANALYSIS.md)保留全部种子、逐类、位置分组和负结果。未改变默认因果设置或追加调参。
