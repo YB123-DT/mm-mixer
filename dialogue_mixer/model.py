@@ -145,7 +145,7 @@ class MixerConfig:
                 and self.temporal_mechanism == "none" and not self.speaker_transition
                 and not self.gated_static_m and self.input_dropout == 0.):
             raise ValueError("synergy requires the isolated causal F1-linear static/shared recipe")
-        if self.m_axis_variant not in ("full", "none", "identity", "diagonal", "off_diagonal", "softmax"):
+        if self.m_axis_variant not in ("full", "none", "identity", "diagonal", "off_diagonal", "softmax", "gelu_residual", "swiglu_residual"):
             raise ValueError("unknown m_axis_variant")
         if self.m_axis_variant != "full" and not (
                 self.modality_mixing_mode == "static" and self.static_groups == 1

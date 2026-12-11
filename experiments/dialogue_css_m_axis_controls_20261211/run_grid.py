@@ -20,7 +20,7 @@ def make_jobs(p):
 
 
 def parameter_delta(j):
- return {'none':-132114,'identity':-18,'diagonal':-12,'off_diagonal':-6,'full':0,'softmax':0}[j['m_axis_variant']]
+ return {'none':-132114,'identity':-18,'diagonal':-12,'off_diagonal':-6,'full':0,'softmax':0,'gelu_residual':192,'swiglu_residual':288}[j['m_axis_variant']]
 
 
 def build_command(p,j,out):return base.build_command(p,j,out)+['--m-axis-variant',j['m_axis_variant']]
@@ -35,8 +35,12 @@ def validate_result(p,j,v,c):
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--plan',required=True);a=parser.parse_args();pp=Path(a.plan).resolve();p=json.loads(pp.read_text())
- assert p['protocol'] in ('f1linear_m_axis_five_controls','f1linear_m_axis_softmax') and p['server']=='biggpu' and p['seeds']==[0,1,42]
- expected_variants={'M5':'softmax'} if p['protocol']=='f1linear_m_axis_softmax' else dict(M0='none',M1='identity',M2='diagonal',M3='off_diagonal',M4='full')
+ protocols={
+  'f1linear_m_axis_five_controls':dict(M0='none',M1='identity',M2='diagonal',M3='off_diagonal',M4='full'),
+  'f1linear_m_axis_softmax':dict(M5='softmax'),
+  'f1linear_m_axis_nonlinear':dict(M_GELU='gelu_residual',M_SwiGLU='swiglu_residual')}
+ assert p['protocol'] in protocols and p['server']=='biggpu' and p['seeds']==[0,1,42]
+ expected_variants=protocols[p['protocol']]
  assert p['variants']==expected_variants and {g['index']:g['uuid'] for g in p['gpus']}==HEALTHY and 4 not in HEALTHY
  r=Path(p['root']);code=Path(p['code_root']);verifier=r/'pipeline/verify_result.py';commit=(r/'source_commit.txt').read_text().strip();assert commit==p['source_commit']
  assert hashlib.sha256(Path(p['reference_snapshot']).read_bytes()).hexdigest()==p['reference_sha256']

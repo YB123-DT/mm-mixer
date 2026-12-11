@@ -62,6 +62,44 @@ class ConstrainedModalityUpdate(nn.Module):
         return (value + self.dropout(update)) * available.unsqueeze(-1), route
 
 
+class NonlinearModalityUpdate(nn.Module):
+    """Keep signed mixing and add a zero-output modality-axis branch."""
+
+    def __init__(self, original, mode):
+        super().__init__()
+        self.norm = original.norm
+        self.mixer = original.mixer
+        self.value = original.value
+        self.dropout = original.dropout
+        self.mode = mode
+        # Preserve all later backbone initializers and default dropout RNG.
+        with torch.random.fork_rng(devices=[]):
+            self.down = nn.Linear(3, 16, bias=False)
+            if mode == "swiglu_residual":
+                self.gate = nn.Linear(3, 16, bias=False)
+            self.up = nn.Linear(16, 3, bias=False)
+        nn.init.zeros_(self.up.weight)
+
+    def nonlinear(self, transformed):
+        channels = transformed.transpose(-1, -2)
+        latent = self.down(channels)
+        if self.mode == "gelu_residual":
+            latent = torch.nn.functional.gelu(latent)
+        else:
+            latent = torch.nn.functional.silu(self.gate(channels)) * latent
+        return self.up(latent).transpose(-1, -2)
+
+    def forward(self, value, available, uncertainty):
+        x = self.norm(value) * available.unsqueeze(-1)
+        allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
+        route = self.mixer.weight.expand(*value.shape[:2], 3, 3) * allowed
+        transformed = self.value(x)
+        # Value has no bias; missing sources remain zero. Mask target rows
+        # after the nonlinear branch, before the original shared dropout.
+        update = route @ transformed + self.nonlinear(transformed) * available.unsqueeze(-1)
+        return (value + self.dropout(update)) * available.unsqueeze(-1), route
+
+
 def make_m_axis_control(original, mode):
     # original has already consumed exactly the full model's initialization
     # draws. Adopt only needed modules/coefficients; discard unused parameters.
@@ -69,4 +107,6 @@ def make_m_axis_control(original, mode):
         return NoModalityUpdate(original)
     if mode in ("identity", "diagonal", "off_diagonal", "softmax"):
         return ConstrainedModalityUpdate(original, mode)
+    if mode in ("gelu_residual", "swiglu_residual"):
+        return NonlinearModalityUpdate(original, mode)
     raise ValueError("expected a non-full M-axis control")
