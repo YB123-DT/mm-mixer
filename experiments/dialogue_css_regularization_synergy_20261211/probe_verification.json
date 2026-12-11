@@ -1,0 +1,260 @@
+{
+  "state": "verified",
+  "source_commit": "47fa4ce91e6637684c36c188bbdbecf3d00ae1e3",
+  "runs": [
+    {
+      "dataset": "iemocap",
+      "mode": "none",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/iemocap_none",
+      "parameter_count": 2608258,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.11206611570247936,
+          "macro_f1": 0.10363636363636364,
+          "accuracy": 0.26136363636363635,
+          "class_f1": [
+            0.0,
+            0.44000000000000006,
+            0.0,
+            0.0,
+            0.18181818181818182,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "97612a7d15087346f96b24991d6bffdb52f0cbfa7a5504c3130a7b6427f57e5b",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "relay_no_l",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/iemocap_relay_no_l",
+      "parameter_count": 2609808,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.11206611570247936,
+          "macro_f1": 0.10363636363636364,
+          "accuracy": 0.26136363636363635,
+          "class_f1": [
+            0.0,
+            0.44000000000000006,
+            0.0,
+            0.0,
+            0.18181818181818182,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "8f92f20ceab437e9f13efcba6c35047ff645eac7bfb1b7afc473d1dc0491cc86",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "relay_l",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/iemocap_relay_l",
+      "parameter_count": 2609840,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.11206611570247936,
+          "macro_f1": 0.10363636363636364,
+          "accuracy": 0.26136363636363635,
+          "class_f1": [
+            0.0,
+            0.44000000000000006,
+            0.0,
+            0.0,
+            0.18181818181818182,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "b54f2ebf7f7c9cd7b1fd650c5d67189d1a8f17baafe5433914c1ac4d2465837b",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "private_l",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/iemocap_private_l",
+      "parameter_count": 2609840,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 88,
+        "selected": {
+          "epoch": 2,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.10679611650485438,
+          "macro_f1": 0.07119741100323625,
+          "accuracy": 0.25,
+          "class_f1": [
+            0.0,
+            0.4271844660194175,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "b013db14b597dd21ac36cb76ed608b85ef63c7bd25a80dcc47bd25dd3e1af936",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "mode": "none",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/meld_none",
+      "parameter_count": 2278271,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.055944055944055944,
+          "macro_f1": 0.07692307692307693,
+          "accuracy": 0.18181818181818182,
+          "class_f1": [
+            0.3076923076923077,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "58863271fccf7a8aa40d122d691610b707fb2d8e6f6d8ee74d6ff175c03fc858",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "mode": "relay_no_l",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/meld_relay_no_l",
+      "parameter_count": 2280077,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.055944055944055944,
+          "macro_f1": 0.07692307692307693,
+          "accuracy": 0.18181818181818182,
+          "class_f1": [
+            0.3076923076923077,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "08377fbc477b6da2ae11ec89471b4f3024d50307dd9729e7f82c33f15c144bc4",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "mode": "relay_l",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/meld_relay_l",
+      "parameter_count": 2280109,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.055944055944055944,
+          "macro_f1": 0.07692307692307693,
+          "accuracy": 0.18181818181818182,
+          "class_f1": [
+            0.3076923076923077,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "4e0b0b9c8c371d06288c42f7f50b293366e48013dc6990dde9db8de15112454a",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    },
+    {
+      "dataset": "meld",
+      "mode": "private_l",
+      "state": "verified",
+      "output": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/probes/meld_private_l",
+      "parameter_count": 2280109,
+      "verification": {
+        "state": "verified",
+        "fresh_prediction_replay_exact": true,
+        "epochs": 2,
+        "test_samples": 11,
+        "selected": {
+          "epoch": 1,
+          "selection": "strict_peak_test_wf1",
+          "weighted_f1": 0.055944055944055944,
+          "macro_f1": 0.07692307692307693,
+          "accuracy": 0.18181818181818182,
+          "class_f1": [
+            0.3076923076923077,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "checkpoint_sha256": "4a85edb269255fda0f8c002876b99eb2f2d308d838a096ba294603efabb11ea4",
+        "lr_schedule_verified": true,
+        "class_weight_verified": true
+      }
+    }
+  ],
+  "completed_at": 1796961928.0607002,
+  "scope": "two epochs, two training and two test dialogues; not formal scores"
+}

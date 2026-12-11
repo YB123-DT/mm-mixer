@@ -1,0 +1,91 @@
+{
+  "state": "verified",
+  "source_commit": "47fa4ce91e6637684c36c188bbdbecf3d00ae1e3",
+  "records": [
+    {
+      "dataset": "iemocap",
+      "mode": "relay_no_l",
+      "training": false,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "relay_no_l",
+      "training": true,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "S_readout_gradient_norm": 2.592334032058716,
+      "S_write_gradient_after_step": 0.007637609727680683
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "relay_l",
+      "training": false,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "relay_l",
+      "training": true,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "S_readout_gradient_norm": 2.776439666748047,
+      "S_write_gradient_after_step": 0.004903581226244569
+    },
+    {
+      "dataset": "iemocap",
+      "mode": "private_l",
+      "private_text_hidden_delta_on_audio_perturbation": 0.0
+    },
+    {
+      "dataset": "meld",
+      "mode": "relay_no_l",
+      "training": false,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "meld",
+      "mode": "relay_no_l",
+      "training": true,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "S_readout_gradient_norm": 4.031946182250977,
+      "S_write_gradient_after_step": 0.014947936870157719
+    },
+    {
+      "dataset": "meld",
+      "mode": "relay_l",
+      "training": false,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true
+    },
+    {
+      "dataset": "meld",
+      "mode": "relay_l",
+      "training": true,
+      "max_initial_logit_difference": 0.0,
+      "CPU_RNG_exact": true,
+      "CUDA_RNG_exact": true,
+      "S_readout_gradient_norm": 4.396860122680664,
+      "S_write_gradient_after_step": 0.013429295271635056
+    },
+    {
+      "dataset": "meld",
+      "mode": "private_l",
+      "private_text_hidden_delta_on_audio_perturbation": 0.0
+    }
+  ],
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121"
+}

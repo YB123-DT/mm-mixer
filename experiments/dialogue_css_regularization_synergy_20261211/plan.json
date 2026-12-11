@@ -174,7 +174,7 @@
   "source_base_commit": "83dc974",
   "probe_verification": {
     "path": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211/diagnostics/probe_verification.json",
-    "sha256": null
+    "sha256": "4c9e13d5c95bccc88dc97dddb9f712c3877cc18e8c5ca77ea380b750182429a8"
   },
   "modes": [
     "relay_no_l",

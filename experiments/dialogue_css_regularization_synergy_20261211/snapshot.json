@@ -1,0 +1,7 @@
+{
+  "source_commit": "47fa4ce91e6637684c36c188bbdbecf3d00ae1e3",
+  "archive_sha256": "764fd64e60eb122d6ad3f4d1629c7fc9fc57086fdfe4ef281dd292d150d48e4c",
+  "test_count": 343,
+  "server": "biggpu",
+  "root": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_RegSynergy_20261211"
+}
