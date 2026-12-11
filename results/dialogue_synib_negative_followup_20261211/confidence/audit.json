@@ -1,0 +1,58 @@
+{
+  "state": "verified",
+  "training": false,
+  "server": "biggpu",
+  "gpu_uuid": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "script_sha256": "85a3add80aa4a70b8a8ee9d9fe27a11cfa4b285bc10701c324585ab51b6ce34d",
+  "runs": [
+    {
+      "job": "iemocap_T_seed0",
+      "n": 1623,
+      "checkpoint_sha256": "039902f31740c3f9f5f76cf77642257dabe343ef5904a38eaa27d2df913d2bb4",
+      "selected_epoch": 24,
+      "exact_ids_labels_predictions_availability_margins": true,
+      "output_sha256": "6a383a821d0027b62ed1fb46797839d8f1765389f5b69201c29935bf106128ea"
+    },
+    {
+      "job": "iemocap_A_seed0",
+      "n": 1623,
+      "checkpoint_sha256": "5b7a4ced16080d276fcdb891247f0bd73eedeb46fc27172b97b1f6c1ce5c3a1c",
+      "selected_epoch": 17,
+      "exact_ids_labels_predictions_availability_margins": true,
+      "output_sha256": "05710ae900cfcbd58c5f2ce9a6c77ab781d317289a84a05afbbd98fc2e54e3d8"
+    },
+    {
+      "job": "iemocap_V_seed0",
+      "n": 1623,
+      "checkpoint_sha256": "1067e79a1d1488003f983cbf5ba633c46589cb1fbfa5fd1067b2589457ccf2fa",
+      "selected_epoch": 55,
+      "exact_ids_labels_predictions_availability_margins": true,
+      "output_sha256": "91d6299b943c7c134c23bffae7b5595df9c2cc1d64090bb880812991bd597b59"
+    },
+    {
+      "job": "meld_T_seed0",
+      "n": 2610,
+      "checkpoint_sha256": "9f671ca053f3a3a3d1b2e2c1f14f8e143c14be085f891cfa028a3e811ff3f9d6",
+      "selected_epoch": 5,
+      "exact_ids_labels_predictions_availability_margins": true,
+      "output_sha256": "dfbaf13c9285e780b6974947b40c9134edf7cdaab176a53cee6be88a48912a76"
+    },
+    {
+      "job": "meld_A_seed0",
+      "n": 2610,
+      "checkpoint_sha256": "7d77674d45cf0e265fe8b360ba1c6a85b4d9a8ca012ca3000965f8a66d1a5e73",
+      "selected_epoch": 25,
+      "exact_ids_labels_predictions_availability_margins": true,
+      "output_sha256": "a1814ad372b8a3fac9bdbb8f837f994773cf56b296fb328ee6d717ec5ed4f535"
+    },
+    {
+      "job": "meld_V_seed0",
+      "n": 2610,
+      "checkpoint_sha256": "1dace1d1282c30d24369d534fb8a44f01c6aa0a866ee31457d73b2f54d510ac0",
+      "selected_epoch": 13,
+      "exact_ids_labels_predictions_availability_margins": true,
+      "output_sha256": "803957cd933d8cbd6c6d67985b125d09fc7674c7df64161f77b22e5ac9039956"
+    }
+  ]
+}

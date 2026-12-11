@@ -1,0 +1,1452 @@
+{
+  "state": "verified",
+  "training": false,
+  "reference_seed": 0,
+  "cohort_selection": "Fixed M4 seed0/1/42 stable buckets; MELD requires both-sided true-class margin >=.05 in every M4 seed",
+  "ranking": "Cross-model raw max probability / negative normalized entropy / top1-top2; no calibration or fitted threshold",
+  "denominator": "Both physically available, distinct T/A predicted labels, exactly one equals ground truth; both-wrong conflicts excluded only from ranking rate and separately counted",
+  "interval": "Wilson95 is descriptive utterance-level, not a dialogue-cluster or multi-seed significance test",
+  "input_sha256": {
+    "results/dialogue_synib_negative_followup_20261211/confidence/iemocap_T_seed0.json": "6a383a821d0027b62ed1fb46797839d8f1765389f5b69201c29935bf106128ea",
+    "results/dialogue_synib_negative_followup_20261211/confidence/iemocap_A_seed0.json": "05710ae900cfcbd58c5f2ce9a6c77ab781d317289a84a05afbbd98fc2e54e3d8",
+    "results/dialogue_synib_negative_followup_20261211/confidence/iemocap_V_seed0.json": "91d6299b943c7c134c23bffae7b5595df9c2cc1d64090bb880812991bd597b59",
+    "results/dialogue_synib_negative_followup_20261211/confidence/meld_T_seed0.json": "dfbaf13c9285e780b6974947b40c9134edf7cdaab176a53cee6be88a48912a76",
+    "results/dialogue_synib_negative_followup_20261211/confidence/meld_A_seed0.json": "a1814ad372b8a3fac9bdbb8f837f994773cf56b296fb328ee6d717ec5ed4f535",
+    "results/dialogue_synib_negative_followup_20261211/confidence/meld_V_seed0.json": "803957cd933d8cbd6c6d67985b125d09fc7674c7df64161f77b22e5ac9039956"
+  },
+  "groups": {
+    "iemocap/all_test": {
+      "TA": {
+        "total": 1623,
+        "both_available": 1623,
+        "disagree": 731,
+        "exactly_one_correct": 595,
+        "left_correct_right_wrong": 391,
+        "right_correct_left_wrong": 204,
+        "both_wrong_disagree": 136,
+        "left_correct_on_all_disagreements": 391,
+        "right_correct_on_all_disagreements": 204,
+        "label_counts": {
+          "neutral": 384,
+          "frustration": 381,
+          "anger": 170,
+          "sadness": 245,
+          "excited": 299,
+          "happiness": 144
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 378,
+            "ties": 0,
+            "denominator": 595,
+            "win_rate": 0.6352941176470588,
+            "win_rate_wilson95": [
+              0.5958633673472189,
+              0.672989030348599
+            ],
+            "correct_mean": 0.8312894626825797,
+            "wrong_mean": 0.7462528957038367,
+            "paired_correct_minus_wrong_mean": 0.0850365669787431,
+            "paired_correct_minus_wrong_median": 0.07258844375610352,
+            "selector_correct_on_all_disagreements": 378.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 381,
+            "ties": 0,
+            "denominator": 595,
+            "win_rate": 0.6403361344537815,
+            "win_rate_wilson95": [
+              0.6009880626013028,
+              0.6778836791080239
+            ],
+            "correct_mean": 0.23347993780596635,
+            "wrong_mean": 0.33519943715229694,
+            "paired_correct_minus_wrong_mean": -0.10171949934633058,
+            "paired_correct_minus_wrong_median": -0.08611615002155304,
+            "selector_correct_on_all_disagreements": 381.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 371,
+            "ties": 0,
+            "denominator": 595,
+            "win_rate": 0.6235294117647059,
+            "win_rate_wilson95": [
+              0.5839233018049161,
+              0.6615506265260482
+            ],
+            "correct_mean": 0.6877978321199208,
+            "wrong_mean": 0.546878187315225,
+            "paired_correct_minus_wrong_mean": 0.14091964480469588,
+            "paired_correct_minus_wrong_median": 0.11872326396405697,
+            "selector_correct_on_all_disagreements": 371.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "TV": {
+        "total": 1623,
+        "both_available": 1565,
+        "disagree": 940,
+        "exactly_one_correct": 759,
+        "left_correct_right_wrong": 629,
+        "right_correct_left_wrong": 130,
+        "both_wrong_disagree": 181,
+        "left_correct_on_all_disagreements": 629,
+        "right_correct_on_all_disagreements": 130,
+        "label_counts": {
+          "neutral": 384,
+          "frustration": 381,
+          "anger": 170,
+          "sadness": 245,
+          "excited": 299,
+          "happiness": 144
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 603,
+            "ties": 0,
+            "denominator": 759,
+            "win_rate": 0.7944664031620553,
+            "win_rate_wilson95": [
+              0.764269214075146,
+              0.8216977809078229
+            ],
+            "correct_mean": 0.8275914872077457,
+            "wrong_mean": 0.601727293178498,
+            "paired_correct_minus_wrong_mean": 0.22586419402924765,
+            "paired_correct_minus_wrong_median": 0.2788870334625244,
+            "selector_correct_on_all_disagreements": 603.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 613,
+            "ties": 0,
+            "denominator": 759,
+            "win_rate": 0.8076416337285902,
+            "win_rate_wilson95": [
+              0.778078777849659,
+              0.8341059797723689
+            ],
+            "correct_mean": 0.2415864318712769,
+            "wrong_mean": 0.5208154030276735,
+            "paired_correct_minus_wrong_mean": -0.27922897115639655,
+            "paired_correct_minus_wrong_median": -0.32357674837112427,
+            "selector_correct_on_all_disagreements": 613.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 594,
+            "ties": 0,
+            "denominator": 759,
+            "win_rate": 0.782608695652174,
+            "win_rate_wilson95": [
+              0.7518802797706531,
+              0.8104907288371627
+            ],
+            "correct_mean": 0.6928067675932733,
+            "wrong_mean": 0.3434893361439871,
+            "paired_correct_minus_wrong_mean": 0.34931743144928623,
+            "paired_correct_minus_wrong_median": 0.4383137789554894,
+            "selector_correct_on_all_disagreements": 594.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "AV": {
+        "total": 1623,
+        "both_available": 1565,
+        "disagree": 1111,
+        "exactly_one_correct": 797,
+        "left_correct_right_wrong": 561,
+        "right_correct_left_wrong": 236,
+        "both_wrong_disagree": 314,
+        "left_correct_on_all_disagreements": 561,
+        "right_correct_on_all_disagreements": 236,
+        "label_counts": {
+          "neutral": 384,
+          "frustration": 381,
+          "anger": 170,
+          "sadness": 245,
+          "excited": 299,
+          "happiness": 144
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 564,
+            "ties": 0,
+            "denominator": 797,
+            "win_rate": 0.7076537013801757,
+            "win_rate_wilson95": [
+              0.6751395743655335,
+              0.7381756180520433
+            ],
+            "correct_mean": 0.7938921451194673,
+            "wrong_mean": 0.636450840732833,
+            "paired_correct_minus_wrong_mean": 0.1574413043866343,
+            "paired_correct_minus_wrong_median": 0.20203864574432373,
+            "selector_correct_on_all_disagreements": 564.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 584,
+            "ties": 0,
+            "denominator": 797,
+            "win_rate": 0.7327478042659975,
+            "win_rate_wilson95": [
+              0.7009616879875187,
+              0.7623009597071067
+            ],
+            "correct_mean": 0.28591854469672456,
+            "wrong_mean": 0.4861928405573357,
+            "paired_correct_minus_wrong_mean": -0.2002742958606111,
+            "paired_correct_minus_wrong_median": -0.25382331013679504,
+            "selector_correct_on_all_disagreements": 584.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 557,
+            "ties": 0,
+            "denominator": 797,
+            "win_rate": 0.698870765370138,
+            "win_rate_wilson95": [
+              0.6661295148258551,
+              0.7297040682447545
+            ],
+            "correct_mean": 0.6333632352912373,
+            "wrong_mean": 0.4006336084468324,
+            "paired_correct_minus_wrong_mean": 0.23272962684440493,
+            "paired_correct_minus_wrong_median": 0.3025454431772232,
+            "selector_correct_on_all_disagreements": 557.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      }
+    },
+    "iemocap/stable_TV": {
+      "TA": {
+        "total": 35,
+        "both_available": 35,
+        "disagree": 24,
+        "exactly_one_correct": 19,
+        "left_correct_right_wrong": 19,
+        "right_correct_left_wrong": 0,
+        "both_wrong_disagree": 5,
+        "left_correct_on_all_disagreements": 19,
+        "right_correct_on_all_disagreements": 0,
+        "label_counts": {
+          "frustration": 13,
+          "sadness": 1,
+          "anger": 5,
+          "neutral": 1,
+          "excited": 15
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 5,
+            "ties": 0,
+            "denominator": 19,
+            "win_rate": 0.2631578947368421,
+            "win_rate_wilson95": [
+              0.11806238339540162,
+              0.48791968441070643
+            ],
+            "correct_mean": 0.7473366103674236,
+            "wrong_mean": 0.8332348309065166,
+            "paired_correct_minus_wrong_mean": -0.08589822053909302,
+            "paired_correct_minus_wrong_median": -0.13475418090820312,
+            "selector_correct_on_all_disagreements": 5.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 4,
+            "ties": 0,
+            "denominator": 19,
+            "win_rate": 0.21052631578947367,
+            "win_rate_wilson95": [
+              0.08507538491591576,
+              0.43334714240266087
+            ],
+            "correct_mean": 0.31571905510990245,
+            "wrong_mean": 0.2180069478620824,
+            "paired_correct_minus_wrong_mean": 0.09771210724782002,
+            "paired_correct_minus_wrong_median": 0.11242225766181946,
+            "selector_correct_on_all_disagreements": 4.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 5,
+            "ties": 0,
+            "denominator": 19,
+            "win_rate": 0.2631578947368421,
+            "win_rate_wilson95": [
+              0.11806238339540162,
+              0.48791968441070643
+            ],
+            "correct_mean": 0.5204312834692629,
+            "wrong_mean": 0.6886893261904142,
+            "paired_correct_minus_wrong_mean": -0.16825804272115133,
+            "paired_correct_minus_wrong_median": -0.2722068279981613,
+            "selector_correct_on_all_disagreements": 5.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "TV": {
+        "total": 35,
+        "both_available": 33,
+        "disagree": 18,
+        "exactly_one_correct": 16,
+        "left_correct_right_wrong": 13,
+        "right_correct_left_wrong": 3,
+        "both_wrong_disagree": 2,
+        "left_correct_on_all_disagreements": 13,
+        "right_correct_on_all_disagreements": 3,
+        "label_counts": {
+          "frustration": 13,
+          "sadness": 1,
+          "anger": 5,
+          "neutral": 1,
+          "excited": 15
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 12,
+            "ties": 0,
+            "denominator": 16,
+            "win_rate": 0.75,
+            "win_rate_wilson95": [
+              0.5050123107060135,
+              0.8981809801576265
+            ],
+            "correct_mean": 0.7664320766925812,
+            "wrong_mean": 0.6059368662536144,
+            "paired_correct_minus_wrong_mean": 0.16049521043896675,
+            "paired_correct_minus_wrong_median": 0.21410758793354034,
+            "selector_correct_on_all_disagreements": 12.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 12,
+            "ties": 0,
+            "denominator": 16,
+            "win_rate": 0.75,
+            "win_rate_wilson95": [
+              0.5050123107060135,
+              0.8981809801576265
+            ],
+            "correct_mean": 0.31817095587030053,
+            "wrong_mean": 0.5214131632819772,
+            "paired_correct_minus_wrong_mean": -0.20324220741167665,
+            "paired_correct_minus_wrong_median": -0.2793194353580475,
+            "selector_correct_on_all_disagreements": 12.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 13,
+            "ties": 0,
+            "denominator": 16,
+            "win_rate": 0.8125,
+            "win_rate_wilson95": [
+              0.5699064013154177,
+              0.9340852122641324
+            ],
+            "correct_mean": 0.56518688891083,
+            "wrong_mean": 0.3606346168089658,
+            "paired_correct_minus_wrong_mean": 0.20455227210186422,
+            "paired_correct_minus_wrong_median": 0.2927217110991478,
+            "selector_correct_on_all_disagreements": 13.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "AV": {
+        "total": 35,
+        "both_available": 33,
+        "disagree": 27,
+        "exactly_one_correct": 14,
+        "left_correct_right_wrong": 3,
+        "right_correct_left_wrong": 11,
+        "both_wrong_disagree": 13,
+        "left_correct_on_all_disagreements": 3,
+        "right_correct_on_all_disagreements": 11,
+        "label_counts": {
+          "frustration": 13,
+          "sadness": 1,
+          "anger": 5,
+          "neutral": 1,
+          "excited": 15
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.42857142857142855,
+            "win_rate_wilson95": [
+              0.21380509930400526,
+              0.6740973309713064
+            ],
+            "correct_mean": 0.6387322119304112,
+            "wrong_mean": 0.6992152056523732,
+            "paired_correct_minus_wrong_mean": -0.060482993721961975,
+            "paired_correct_minus_wrong_median": -0.08732691407203674,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.42857142857142855,
+            "win_rate_wilson95": [
+              0.21380509930400526,
+              0.6740973309713064
+            ],
+            "correct_mean": 0.46249822101422716,
+            "wrong_mean": 0.37527401838451624,
+            "paired_correct_minus_wrong_mean": 0.08722420262971095,
+            "paired_correct_minus_wrong_median": 0.16671942174434662,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 5,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.35714285714285715,
+            "win_rate_wilson95": [
+              0.16344490737202735,
+              0.6123599531785959
+            ],
+            "correct_mean": 0.38006022199988365,
+            "wrong_mean": 0.5005293147239301,
+            "paired_correct_minus_wrong_mean": -0.12046909272404653,
+            "paired_correct_minus_wrong_median": -0.12302134931087494,
+            "selector_correct_on_all_disagreements": 5.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      }
+    },
+    "iemocap/stable_AV": {
+      "TA": {
+        "total": 31,
+        "both_available": 31,
+        "disagree": 18,
+        "exactly_one_correct": 17,
+        "left_correct_right_wrong": 1,
+        "right_correct_left_wrong": 16,
+        "both_wrong_disagree": 1,
+        "left_correct_on_all_disagreements": 1,
+        "right_correct_on_all_disagreements": 16,
+        "label_counts": {
+          "neutral": 5,
+          "anger": 8,
+          "frustration": 8,
+          "happiness": 4,
+          "excited": 1,
+          "sadness": 5
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 17,
+            "win_rate": 0.35294117647058826,
+            "win_rate_wilson95": [
+              0.17309486143904904,
+              0.5870003327878818
+            ],
+            "correct_mean": 0.7741002913783578,
+            "wrong_mean": 0.8034840576788959,
+            "paired_correct_minus_wrong_mean": -0.029383766300538006,
+            "paired_correct_minus_wrong_median": -0.05682653188705444,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 17,
+            "win_rate": 0.35294117647058826,
+            "win_rate_wilson95": [
+              0.17309486143904904,
+              0.5870003327878818
+            ],
+            "correct_mean": 0.2778323469135691,
+            "wrong_mean": 0.2947849547216559,
+            "paired_correct_minus_wrong_mean": -0.0169526078080868,
+            "paired_correct_minus_wrong_median": 0.03922152519226074,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 17,
+            "win_rate": 0.35294117647058826,
+            "win_rate_wilson95": [
+              0.17309486143904904,
+              0.5870003327878818
+            ],
+            "correct_mean": 0.5652023412232452,
+            "wrong_mean": 0.6650547901209554,
+            "paired_correct_minus_wrong_mean": -0.09985244889771018,
+            "paired_correct_minus_wrong_median": -0.1275283806025982,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "TV": {
+        "total": 31,
+        "both_available": 27,
+        "disagree": 13,
+        "exactly_one_correct": 6,
+        "left_correct_right_wrong": 0,
+        "right_correct_left_wrong": 6,
+        "both_wrong_disagree": 7,
+        "left_correct_on_all_disagreements": 0,
+        "right_correct_on_all_disagreements": 6,
+        "label_counts": {
+          "neutral": 5,
+          "anger": 8,
+          "frustration": 8,
+          "happiness": 4,
+          "excited": 1,
+          "sadness": 5
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 1,
+            "ties": 0,
+            "denominator": 6,
+            "win_rate": 0.16666666666666666,
+            "win_rate_wilson95": [
+              0.03005258587173032,
+              0.563509436563646
+            ],
+            "correct_mean": 0.6713497589031855,
+            "wrong_mean": 0.7540832857290903,
+            "paired_correct_minus_wrong_mean": -0.08273352682590485,
+            "paired_correct_minus_wrong_median": -0.04411691427230835,
+            "selector_correct_on_all_disagreements": 1.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 2,
+            "ties": 0,
+            "denominator": 6,
+            "win_rate": 0.3333333333333333,
+            "win_rate_wilson95": [
+              0.09676933255921683,
+              0.7000116786584712
+            ],
+            "correct_mean": 0.44489389657974243,
+            "wrong_mean": 0.31988913177823025,
+            "paired_correct_minus_wrong_mean": 0.12500476480151215,
+            "paired_correct_minus_wrong_median": 0.16239479184150696,
+            "selector_correct_on_all_disagreements": 2.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 3,
+            "ties": 0,
+            "denominator": 6,
+            "win_rate": 0.5,
+            "win_rate_wilson95": [
+              0.18761280689940868,
+              0.8123871931005913
+            ],
+            "correct_mean": 0.4499884756902854,
+            "wrong_mean": 0.5672550731687807,
+            "paired_correct_minus_wrong_mean": -0.11726659747849529,
+            "paired_correct_minus_wrong_median": -0.04505573958158493,
+            "selector_correct_on_all_disagreements": 3.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "AV": {
+        "total": 31,
+        "both_available": 27,
+        "disagree": 17,
+        "exactly_one_correct": 14,
+        "left_correct_right_wrong": 11,
+        "right_correct_left_wrong": 3,
+        "both_wrong_disagree": 3,
+        "left_correct_on_all_disagreements": 11,
+        "right_correct_on_all_disagreements": 3,
+        "label_counts": {
+          "neutral": 5,
+          "anger": 8,
+          "frustration": 8,
+          "happiness": 4,
+          "excited": 1,
+          "sadness": 5
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 10,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.7142857142857143,
+            "win_rate_wilson95": [
+              0.4535045882751561,
+              0.882788120898909
+            ],
+            "correct_mean": 0.7494360974856785,
+            "wrong_mean": 0.587197904075895,
+            "paired_correct_minus_wrong_mean": 0.1622381934097835,
+            "paired_correct_minus_wrong_median": 0.22168658673763275,
+            "selector_correct_on_all_disagreements": 10.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 13,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.9285714285714286,
+            "win_rate_wilson95": [
+              0.6853073044604219,
+              0.9872781138877085
+            ],
+            "correct_mean": 0.31984460673161913,
+            "wrong_mean": 0.57066592627338,
+            "paired_correct_minus_wrong_mean": -0.25082131954176085,
+            "paired_correct_minus_wrong_median": -0.2809865176677704,
+            "selector_correct_on_all_disagreements": 13.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 9,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.6428571428571429,
+            "win_rate_wilson95": [
+              0.3876400468214042,
+              0.8365550926279727
+            ],
+            "correct_mean": 0.5356960941904357,
+            "wrong_mean": 0.3433993605098554,
+            "paired_correct_minus_wrong_mean": 0.19229673368058034,
+            "paired_correct_minus_wrong_median": 0.3574705347418785,
+            "selector_correct_on_all_disagreements": 9.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      }
+    },
+    "meld/all_test": {
+      "TA": {
+        "total": 2610,
+        "both_available": 2610,
+        "disagree": 1292,
+        "exactly_one_correct": 997,
+        "left_correct_right_wrong": 753,
+        "right_correct_left_wrong": 244,
+        "both_wrong_disagree": 295,
+        "left_correct_on_all_disagreements": 753,
+        "right_correct_on_all_disagreements": 244,
+        "label_counts": {
+          "surprise": 281,
+          "anger": 345,
+          "neutral": 1256,
+          "joy": 402,
+          "sadness": 208,
+          "fear": 50,
+          "disgust": 68
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 739,
+            "ties": 0,
+            "denominator": 997,
+            "win_rate": 0.7412236710130391,
+            "win_rate_wilson95": [
+              0.713148191602906,
+              0.7674473391983717
+            ],
+            "correct_mean": 0.7346277285512974,
+            "wrong_mean": 0.5220129963089016,
+            "paired_correct_minus_wrong_mean": 0.2126147322423958,
+            "paired_correct_minus_wrong_median": 0.25810515880584717,
+            "selector_correct_on_all_disagreements": 739.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 750,
+            "ties": 0,
+            "denominator": 997,
+            "win_rate": 0.7522567703109327,
+            "win_rate_wilson95": [
+              0.7245250869126829,
+              0.7780519442578839
+            ],
+            "correct_mean": 0.40691521263484254,
+            "wrong_mean": 0.6570831349300764,
+            "paired_correct_minus_wrong_mean": -0.25016792229523394,
+            "paired_correct_minus_wrong_median": -0.2981005907058716,
+            "selector_correct_on_all_disagreements": 750.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 735,
+            "ties": 0,
+            "denominator": 997,
+            "win_rate": 0.7372116349047142,
+            "win_rate_wilson95": [
+              0.7090167226781654,
+              0.7635855352615526
+            ],
+            "correct_mean": 0.6005504935323154,
+            "wrong_mean": 0.302162982752769,
+            "paired_correct_minus_wrong_mean": 0.29838751077954634,
+            "paired_correct_minus_wrong_median": 0.36933043971657753,
+            "selector_correct_on_all_disagreements": 735.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "TV": {
+        "total": 2610,
+        "both_available": 2352,
+        "disagree": 1111,
+        "exactly_one_correct": 819,
+        "left_correct_right_wrong": 618,
+        "right_correct_left_wrong": 201,
+        "both_wrong_disagree": 292,
+        "left_correct_on_all_disagreements": 618,
+        "right_correct_on_all_disagreements": 201,
+        "label_counts": {
+          "surprise": 281,
+          "anger": 345,
+          "neutral": 1256,
+          "joy": 402,
+          "sadness": 208,
+          "fear": 50,
+          "disgust": 68
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 609,
+            "ties": 0,
+            "denominator": 819,
+            "win_rate": 0.7435897435897436,
+            "win_rate_wilson95": [
+              0.7125953968991535,
+              0.7723095957507077
+            ],
+            "correct_mean": 0.6829832507540746,
+            "wrong_mean": 0.4531361987593701,
+            "paired_correct_minus_wrong_mean": 0.2298470519947045,
+            "paired_correct_minus_wrong_median": 0.32346946001052856,
+            "selector_correct_on_all_disagreements": 609.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 608,
+            "ties": 0,
+            "denominator": 819,
+            "win_rate": 0.7423687423687424,
+            "win_rate_wilson95": [
+              0.7113339574192584,
+              0.7711404337636861
+            ],
+            "correct_mean": 0.4667295713400666,
+            "wrong_mean": 0.7365386501791568,
+            "paired_correct_minus_wrong_mean": -0.2698090788390901,
+            "paired_correct_minus_wrong_median": -0.3617139160633087,
+            "selector_correct_on_all_disagreements": 608.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 606,
+            "ties": 0,
+            "denominator": 819,
+            "win_rate": 0.73992673992674,
+            "win_rate_wilson95": [
+              0.7088119842676028,
+              0.7688012039815086
+            ],
+            "correct_mean": 0.5312984821708447,
+            "wrong_mean": 0.22006817191488978,
+            "paired_correct_minus_wrong_mean": 0.311230310255955,
+            "paired_correct_minus_wrong_median": 0.4028598517179489,
+            "selector_correct_on_all_disagreements": 606.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "AV": {
+        "total": 2610,
+        "both_available": 2352,
+        "disagree": 816,
+        "exactly_one_correct": 497,
+        "left_correct_right_wrong": 230,
+        "right_correct_left_wrong": 267,
+        "both_wrong_disagree": 319,
+        "left_correct_on_all_disagreements": 230,
+        "right_correct_on_all_disagreements": 267,
+        "label_counts": {
+          "surprise": 281,
+          "anger": 345,
+          "neutral": 1256,
+          "joy": 402,
+          "sadness": 208,
+          "fear": 50,
+          "disgust": 68
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 288,
+            "ties": 0,
+            "denominator": 497,
+            "win_rate": 0.579476861167002,
+            "win_rate_wilson95": [
+              0.5356296045896289,
+              0.622104896697804
+            ],
+            "correct_mean": 0.4358364209922507,
+            "wrong_mean": 0.4109405282757412,
+            "paired_correct_minus_wrong_mean": 0.024895892716509476,
+            "paired_correct_minus_wrong_median": 0.02065214514732361,
+            "selector_correct_on_all_disagreements": 288.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 275,
+            "ties": 0,
+            "denominator": 497,
+            "win_rate": 0.5533199195171026,
+            "win_rate_wilson95": [
+              0.5093686290715986,
+              0.5964532515389576
+            ],
+            "correct_mean": 0.765934737575366,
+            "wrong_mean": 0.7786850092756437,
+            "paired_correct_minus_wrong_mean": -0.012750271700277654,
+            "paired_correct_minus_wrong_median": -0.010826826095581055,
+            "selector_correct_on_all_disagreements": 275.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 288,
+            "ties": 0,
+            "denominator": 497,
+            "win_rate": 0.579476861167002,
+            "win_rate_wilson95": [
+              0.5356296045896289,
+              0.622104896697804
+            ],
+            "correct_mean": 0.20546952321735665,
+            "wrong_mean": 0.1648077280888375,
+            "paired_correct_minus_wrong_mean": 0.04066179512851915,
+            "paired_correct_minus_wrong_median": 0.036062270402908325,
+            "selector_correct_on_all_disagreements": 288.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      }
+    },
+    "meld/high_margin_AV": {
+      "TA": {
+        "total": 54,
+        "both_available": 54,
+        "disagree": 44,
+        "exactly_one_correct": 35,
+        "left_correct_right_wrong": 1,
+        "right_correct_left_wrong": 34,
+        "both_wrong_disagree": 9,
+        "left_correct_on_all_disagreements": 1,
+        "right_correct_on_all_disagreements": 34,
+        "label_counts": {
+          "neutral": 23,
+          "anger": 13,
+          "joy": 12,
+          "sadness": 6
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 14,
+            "ties": 0,
+            "denominator": 35,
+            "win_rate": 0.4,
+            "win_rate_wilson95": [
+              0.25550504933307244,
+              0.5642758041848053
+            ],
+            "correct_mean": 0.5969422255243574,
+            "wrong_mean": 0.7137365392276219,
+            "paired_correct_minus_wrong_mean": -0.11679431370326451,
+            "paired_correct_minus_wrong_median": -0.08246642351150513,
+            "selector_correct_on_all_disagreements": 14.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 13,
+            "ties": 0,
+            "denominator": 35,
+            "win_rate": 0.37142857142857144,
+            "win_rate_wilson95": [
+              0.23165607368891059,
+              0.5366335951197893
+            ],
+            "correct_mean": 0.5991618258612497,
+            "wrong_mean": 0.43972888801779064,
+            "paired_correct_minus_wrong_mean": 0.159432937843459,
+            "paired_correct_minus_wrong_median": 0.1694488674402237,
+            "selector_correct_on_all_disagreements": 13.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 13,
+            "ties": 0,
+            "denominator": 35,
+            "win_rate": 0.37142857142857144,
+            "win_rate_wilson95": [
+              0.23165607368891059,
+              0.5366335951197893
+            ],
+            "correct_mean": 0.4111698357122285,
+            "wrong_mean": 0.5533032761620623,
+            "paired_correct_minus_wrong_mean": -0.14213344044983386,
+            "paired_correct_minus_wrong_median": -0.10115830600261688,
+            "selector_correct_on_all_disagreements": 13.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "TV": {
+        "total": 54,
+        "both_available": 48,
+        "disagree": 33,
+        "exactly_one_correct": 24,
+        "left_correct_right_wrong": 1,
+        "right_correct_left_wrong": 23,
+        "both_wrong_disagree": 9,
+        "left_correct_on_all_disagreements": 1,
+        "right_correct_on_all_disagreements": 23,
+        "label_counts": {
+          "neutral": 23,
+          "anger": 13,
+          "joy": 12,
+          "sadness": 6
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 1,
+            "ties": 0,
+            "denominator": 24,
+            "win_rate": 0.041666666666666664,
+            "win_rate_wilson95": [
+              0.007393265354805126,
+              0.20242226248842232
+            ],
+            "correct_mean": 0.3783000074326992,
+            "wrong_mean": 0.6584356253345808,
+            "paired_correct_minus_wrong_mean": -0.2801356179018815,
+            "paired_correct_minus_wrong_median": -0.26022137701511383,
+            "selector_correct_on_all_disagreements": 1.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 1,
+            "ties": 0,
+            "denominator": 24,
+            "win_rate": 0.041666666666666664,
+            "win_rate_wilson95": [
+              0.007393265354805126,
+              0.20242226248842232
+            ],
+            "correct_mean": 0.8018244206905365,
+            "wrong_mean": 0.5184816233813763,
+            "paired_correct_minus_wrong_mean": 0.28334279730916023,
+            "paired_correct_minus_wrong_median": 0.27028921246528625,
+            "selector_correct_on_all_disagreements": 1.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 1,
+            "ties": 0,
+            "denominator": 24,
+            "win_rate": 0.041666666666666664,
+            "win_rate_wilson95": [
+              0.007393265354805126,
+              0.20242226248842232
+            ],
+            "correct_mean": 0.10171021086474259,
+            "wrong_mean": 0.4816601380395393,
+            "paired_correct_minus_wrong_mean": -0.37994992717479664,
+            "paired_correct_minus_wrong_median": -0.3856685236096382,
+            "selector_correct_on_all_disagreements": 1.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "AV": {
+        "total": 54,
+        "both_available": 48,
+        "disagree": 20,
+        "exactly_one_correct": 13,
+        "left_correct_right_wrong": 9,
+        "right_correct_left_wrong": 4,
+        "both_wrong_disagree": 7,
+        "left_correct_on_all_disagreements": 9,
+        "right_correct_on_all_disagreements": 4,
+        "label_counts": {
+          "neutral": 23,
+          "anger": 13,
+          "joy": 12,
+          "sadness": 6
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 9,
+            "ties": 0,
+            "denominator": 13,
+            "win_rate": 0.6923076923076923,
+            "win_rate_wilson95": [
+              0.4236888781333764,
+              0.8731950283838191
+            ],
+            "correct_mean": 0.5334240060586196,
+            "wrong_mean": 0.3848281984145825,
+            "paired_correct_minus_wrong_mean": 0.1485958076440371,
+            "paired_correct_minus_wrong_median": 0.09833577275276184,
+            "selector_correct_on_all_disagreements": 9.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 9,
+            "ties": 0,
+            "denominator": 13,
+            "win_rate": 0.6923076923076923,
+            "win_rate_wilson95": [
+              0.4236888781333764,
+              0.8731950283838191
+            ],
+            "correct_mean": 0.6800400202090924,
+            "wrong_mean": 0.7819114694228539,
+            "paired_correct_minus_wrong_mean": -0.10187144921376155,
+            "paired_correct_minus_wrong_median": -0.06979376077651978,
+            "selector_correct_on_all_disagreements": 9.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 10,
+            "ties": 0,
+            "denominator": 13,
+            "win_rate": 0.7692307692307693,
+            "win_rate_wilson95": [
+              0.49743126004873084,
+              0.918206209075343
+            ],
+            "correct_mean": 0.33801004175956434,
+            "wrong_mean": 0.10402760138878456,
+            "paired_correct_minus_wrong_mean": 0.23398244037077978,
+            "paired_correct_minus_wrong_median": 0.19851598143577576,
+            "selector_correct_on_all_disagreements": 10.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      }
+    },
+    "meld/high_margin_AV_neutral": {
+      "TA": {
+        "total": 23,
+        "both_available": 23,
+        "disagree": 22,
+        "exactly_one_correct": 21,
+        "left_correct_right_wrong": 0,
+        "right_correct_left_wrong": 21,
+        "both_wrong_disagree": 1,
+        "left_correct_on_all_disagreements": 0,
+        "right_correct_on_all_disagreements": 21,
+        "label_counts": {
+          "neutral": 23
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 10,
+            "ties": 0,
+            "denominator": 21,
+            "win_rate": 0.47619047619047616,
+            "win_rate_wilson95": [
+              0.28343712296762946,
+              0.6763078209973324
+            ],
+            "correct_mean": 0.6626620065598261,
+            "wrong_mean": 0.6905221782979512,
+            "paired_correct_minus_wrong_mean": -0.02786017173812503,
+            "paired_correct_minus_wrong_median": -0.005653202533721924,
+            "selector_correct_on_all_disagreements": 10.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 10,
+            "ties": 0,
+            "denominator": 21,
+            "win_rate": 0.47619047619047616,
+            "win_rate_wilson95": [
+              0.28343712296762946,
+              0.6763078209973324
+            ],
+            "correct_mean": 0.5225403933298021,
+            "wrong_mean": 0.46684479855355765,
+            "paired_correct_minus_wrong_mean": 0.05569559477624439,
+            "paired_correct_minus_wrong_median": 0.003505915403366089,
+            "selector_correct_on_all_disagreements": 10.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 10,
+            "ties": 0,
+            "denominator": 21,
+            "win_rate": 0.47619047619047616,
+            "win_rate_wilson95": [
+              0.28343712296762946,
+              0.6763078209973324
+            ],
+            "correct_mean": 0.49218544434933437,
+            "wrong_mean": 0.5049655064940453,
+            "paired_correct_minus_wrong_mean": -0.012780062144710905,
+            "paired_correct_minus_wrong_median": -0.013086825609207153,
+            "selector_correct_on_all_disagreements": 10.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "TV": {
+        "total": 23,
+        "both_available": 18,
+        "disagree": 18,
+        "exactly_one_correct": 16,
+        "left_correct_right_wrong": 0,
+        "right_correct_left_wrong": 16,
+        "both_wrong_disagree": 2,
+        "left_correct_on_all_disagreements": 0,
+        "right_correct_on_all_disagreements": 16,
+        "label_counts": {
+          "neutral": 23
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 1,
+            "ties": 0,
+            "denominator": 16,
+            "win_rate": 0.0625,
+            "win_rate_wilson95": [
+              0.01111905730833121,
+              0.2832926836802987
+            ],
+            "correct_mean": 0.39128533750772476,
+            "wrong_mean": 0.6413504630327225,
+            "paired_correct_minus_wrong_mean": -0.2500651255249977,
+            "paired_correct_minus_wrong_median": -0.22892820835113525,
+            "selector_correct_on_all_disagreements": 1.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 0,
+            "ties": 0,
+            "denominator": 16,
+            "win_rate": 0.0,
+            "win_rate_wilson95": [
+              0,
+              0.19361341827271994
+            ],
+            "correct_mean": 0.8056413121521473,
+            "wrong_mean": 0.5360670601949096,
+            "paired_correct_minus_wrong_mean": 0.2695742519572377,
+            "paired_correct_minus_wrong_median": 0.2586234509944916,
+            "selector_correct_on_all_disagreements": 0.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 1,
+            "ties": 0,
+            "denominator": 16,
+            "win_rate": 0.0625,
+            "win_rate_wilson95": [
+              0.01111905730833121,
+              0.2832926836802987
+            ],
+            "correct_mean": 0.13327859062701464,
+            "wrong_mean": 0.44633587216958404,
+            "paired_correct_minus_wrong_mean": -0.3130572815425694,
+            "paired_correct_minus_wrong_median": -0.31016483157873154,
+            "selector_correct_on_all_disagreements": 1.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "AV": {
+        "total": 23,
+        "both_available": 18,
+        "disagree": 4,
+        "exactly_one_correct": 4,
+        "left_correct_right_wrong": 2,
+        "right_correct_left_wrong": 2,
+        "both_wrong_disagree": 0,
+        "left_correct_on_all_disagreements": 2,
+        "right_correct_on_all_disagreements": 2,
+        "label_counts": {
+          "neutral": 23
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 3,
+            "ties": 0,
+            "denominator": 4,
+            "win_rate": 0.75,
+            "win_rate_wilson95": [
+              0.3006360524426366,
+              0.9544139373553637
+            ],
+            "correct_mean": 0.607476495206356,
+            "wrong_mean": 0.4006043002009392,
+            "paired_correct_minus_wrong_mean": 0.20687219500541687,
+            "paired_correct_minus_wrong_median": 0.20817752182483673,
+            "selector_correct_on_all_disagreements": 3.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 3,
+            "ties": 0,
+            "denominator": 4,
+            "win_rate": 0.75,
+            "win_rate_wilson95": [
+              0.3006360524426366,
+              0.9544139373553637
+            ],
+            "correct_mean": 0.6026537716388702,
+            "wrong_mean": 0.7394484281539917,
+            "paired_correct_minus_wrong_mean": -0.13679465651512146,
+            "paired_correct_minus_wrong_median": -0.1709536910057068,
+            "selector_correct_on_all_disagreements": 3.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 4,
+            "ties": 0,
+            "denominator": 4,
+            "win_rate": 1.0,
+            "win_rate_wilson95": [
+              0.5100999795960008,
+              1
+            ],
+            "correct_mean": 0.4491895604878664,
+            "wrong_mean": 0.07892449200153351,
+            "paired_correct_minus_wrong_mean": 0.3702650684863329,
+            "paired_correct_minus_wrong_median": 0.3352218195796013,
+            "selector_correct_on_all_disagreements": 4.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      }
+    },
+    "meld/high_margin_AV_nonneutral": {
+      "TA": {
+        "total": 31,
+        "both_available": 31,
+        "disagree": 22,
+        "exactly_one_correct": 14,
+        "left_correct_right_wrong": 1,
+        "right_correct_left_wrong": 13,
+        "both_wrong_disagree": 8,
+        "left_correct_on_all_disagreements": 1,
+        "right_correct_on_all_disagreements": 13,
+        "label_counts": {
+          "anger": 13,
+          "joy": 12,
+          "sadness": 6
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 4,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.2857142857142857,
+            "win_rate_wilson95": [
+              0.11721187910109099,
+              0.5464954117248438
+            ],
+            "correct_mean": 0.49836255397115437,
+            "wrong_mean": 0.748558080622128,
+            "paired_correct_minus_wrong_mean": -0.2501955266509737,
+            "paired_correct_minus_wrong_median": -0.23040135204792023,
+            "selector_correct_on_all_disagreements": 4.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 3,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.21428571428571427,
+            "win_rate_wilson95": [
+              0.0757124833691637,
+              0.4758972377320828
+            ],
+            "correct_mean": 0.7140939746584211,
+            "wrong_mean": 0.3990550222141402,
+            "paired_correct_minus_wrong_mean": 0.3150389524442809,
+            "paired_correct_minus_wrong_median": 0.3195752054452896,
+            "selector_correct_on_all_disagreements": 3.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 3,
+            "ties": 0,
+            "denominator": 14,
+            "win_rate": 0.21428571428571427,
+            "win_rate_wilson95": [
+              0.0757124833691637,
+              0.4758972377320828
+            ],
+            "correct_mean": 0.2896464227565697,
+            "wrong_mean": 0.6258099306640881,
+            "paired_correct_minus_wrong_mean": -0.3361635079075183,
+            "paired_correct_minus_wrong_median": -0.23740072175860405,
+            "selector_correct_on_all_disagreements": 3.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "TV": {
+        "total": 31,
+        "both_available": 30,
+        "disagree": 15,
+        "exactly_one_correct": 8,
+        "left_correct_right_wrong": 1,
+        "right_correct_left_wrong": 7,
+        "both_wrong_disagree": 7,
+        "left_correct_on_all_disagreements": 1,
+        "right_correct_on_all_disagreements": 7,
+        "label_counts": {
+          "anger": 13,
+          "joy": 12,
+          "sadness": 6
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 0,
+            "ties": 0,
+            "denominator": 8,
+            "win_rate": 0.0,
+            "win_rate_wilson95": [
+              0,
+              0.3244156195108769
+            ],
+            "correct_mean": 0.3523293472826481,
+            "wrong_mean": 0.6926059499382973,
+            "paired_correct_minus_wrong_mean": -0.3402766026556492,
+            "paired_correct_minus_wrong_median": -0.32377687096595764,
+            "selector_correct_on_all_disagreements": 0.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 1,
+            "ties": 0,
+            "denominator": 8,
+            "win_rate": 0.125,
+            "win_rate_wilson95": [
+              0.02241690886329617,
+              0.4708948057698615
+            ],
+            "correct_mean": 0.7941906377673149,
+            "wrong_mean": 0.48331074975430965,
+            "paired_correct_minus_wrong_mean": 0.31087988801300526,
+            "paired_correct_minus_wrong_median": 0.3024326413869858,
+            "selector_correct_on_all_disagreements": 1.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 0,
+            "ties": 0,
+            "denominator": 8,
+            "win_rate": 0.0,
+            "win_rate_wilson95": [
+              0,
+              0.3244156195108769
+            ],
+            "correct_mean": 0.03857345134019852,
+            "wrong_mean": 0.5523086697794497,
+            "paired_correct_minus_wrong_mean": -0.5137352184392512,
+            "paired_correct_minus_wrong_median": -0.5032054036855698,
+            "selector_correct_on_all_disagreements": 0.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      },
+      "AV": {
+        "total": 31,
+        "both_available": 30,
+        "disagree": 16,
+        "exactly_one_correct": 9,
+        "left_correct_right_wrong": 7,
+        "right_correct_left_wrong": 2,
+        "both_wrong_disagree": 7,
+        "left_correct_on_all_disagreements": 7,
+        "right_correct_on_all_disagreements": 2,
+        "label_counts": {
+          "anger": 13,
+          "joy": 12,
+          "sadness": 6
+        },
+        "metrics": {
+          "confidence": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 9,
+            "win_rate": 0.6666666666666666,
+            "win_rate_wilson95": [
+              0.35419734749908977,
+              0.879418401317257
+            ],
+            "correct_mean": 0.5005117886596255,
+            "wrong_mean": 0.3778165976206462,
+            "paired_correct_minus_wrong_mean": 0.12269519103897943,
+            "paired_correct_minus_wrong_median": 0.09833577275276184,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "normalized_entropy": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 9,
+            "win_rate": 0.6666666666666666,
+            "win_rate_wilson95": [
+              0.35419734749908977,
+              0.879418401317257
+            ],
+            "correct_mean": 0.7144339084625244,
+            "wrong_mean": 0.8007839322090149,
+            "paired_correct_minus_wrong_mean": -0.08635002374649048,
+            "paired_correct_minus_wrong_median": -0.06979376077651978,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          },
+          "top1_top2": {
+            "correct_side_higher_reliability_n": 6,
+            "ties": 0,
+            "denominator": 9,
+            "win_rate": 0.6666666666666666,
+            "win_rate_wilson95": [
+              0.35419734749908977,
+              0.879418401317257
+            ],
+            "correct_mean": 0.2885969223247634,
+            "wrong_mean": 0.11518453889422947,
+            "paired_correct_minus_wrong_mean": 0.17341238343053395,
+            "paired_correct_minus_wrong_median": 0.11605052649974823,
+            "selector_correct_on_all_disagreements": 6.0,
+            "selector_ties_on_all_disagreements": 0
+          }
+        }
+      }
+    }
+  }
+}
