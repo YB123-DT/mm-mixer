@@ -177,6 +177,7 @@ def run_training(args, config):
                "effective_static_groups": config.static_groups,
                "effective_temporal_sharing": config.temporal_sharing,
                "effective_ffn_sharing": config.ffn_sharing,
+               "effective_gated_static_m": config.gated_static_m,
                "effective_mechanism_policy": {
                    "temporal_mechanism": config.temporal_mechanism,
                    "speaker_transition": config.speaker_transition,
@@ -300,6 +301,7 @@ def main():
     parser.add_argument("--ffn-sharing", choices=("shared", "modality", "exit", "adapter32", "early"), default="shared")
     parser.add_argument("--temporal-mechanism", choices=("none", "speaker_delta", "joint_inter", "joint_query_inter"), default="none")
     parser.add_argument("--speaker-transition", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--gated-static-m", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--av-classifier-weight-decay", type=float, default=None)
     parser.add_argument("--rdrop-alpha", type=float, default=0.)
     parser.add_argument("--normalization-stats", help="precomputed train-only Z-score JSON statistics")
@@ -328,7 +330,8 @@ def main():
                          fusion_mode=args.fusion_mode, classifier_head=args.classifier_head,
                          static_groups=args.static_groups, temporal_sharing=args.temporal_sharing,
                          ffn_sharing=args.ffn_sharing, temporal_mechanism=args.temporal_mechanism,
-                         speaker_transition=args.speaker_transition)
+                         speaker_transition=args.speaker_transition,
+                         gated_static_m=args.gated_static_m)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

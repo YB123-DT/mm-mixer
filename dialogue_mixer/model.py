@@ -58,6 +58,7 @@ class MixerConfig:
     ffn_sharing: str = "shared"
     temporal_mechanism: str = "none"
     speaker_transition: bool = False
+    gated_static_m: bool = False
 
     def __post_init__(self):
         if self.dataset not in {"iemocap", "meld"}:
@@ -121,6 +122,10 @@ class MixerConfig:
             raise ValueError("speaker_transition must be boolean")
         if self.speaker_transition and not self.causal:
             raise ValueError("speaker transition requires causal context")
+        if not isinstance(self.gated_static_m, bool):
+            raise ValueError("gated_static_m must be boolean")
+        if self.gated_static_m and (self.modality_mixing_mode != "static" or self.static_groups != 1):
+            raise ValueError("gated static M requires single-group static signed mixing")
 
     @property
     def modality_mixing_mode(self):
@@ -373,6 +378,9 @@ class DialogueMixerBlock(nn.Module):
             self.temporal = ModalitySpecificTemporalMixing(config)
         modality_class = {"dynamic": DynamicModalityMixing, "static": StaticModalityMixing,
                           "tiny": TinySignedModalityMixing, "none": MaskedModalityIdentity}[config.modality_mixing_mode]
+        if config.gated_static_m:
+            from .gated_modality import GatedSignedModalityMixing
+            modality_class = GatedSignedModalityMixing
         self.modality = MaskedModalityIdentity() if config.modality_mixing_mode == "none" else modality_class(config)
         self.norm = nn.LayerNorm(config.dim)
         self.ffn = nn.Sequential(
