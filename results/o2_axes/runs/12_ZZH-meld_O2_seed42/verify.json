@@ -1,0 +1,9 @@
+{
+  "mode": "12_ZZH",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+axes-a1cbe2fd2ec1fce1e0234fa127aaf82e073d4cb20f26f66aea12d85051fdb7c2",
+  "checkpoint": "9b2ac017450116d1967f54d19be13e2350a86d15d1f84121121a811b020dc8e0",
+  "reloaded": true,
+  "parameters": 2278271
+}

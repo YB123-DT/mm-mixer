@@ -1,0 +1,8 @@
+{
+ "scope":"Frozen O2, matched seeds 0/1/42. Training-set signals only. Run each qualifying family on both datasets. Screening thresholds are exploratory.",
+ "qkv":"Test all seven nonempty substitutions per layer and both. If any single Q/K/V removal changes train WF1 by 0.1 pp or more on average in absolute value, retrain the best mean train WF1 substitution across datasets. This checks whether one source can be replaced more readily than another.",
+ "joint":"If any modality pair within either layer/relation averages <0.90 cosine over heads and seeds on either dataset, test per-head relation-specific signed value mixing initialized at identity.",
+ "rank":"If any pooled stage has mean train r95 <=128 and fixed rank 128 training WF1 drops <=0.5 pp on either dataset, test a rank-128 channel factorization in D. Activation compression does not imply weight compressibility.",
+ "share":"If mean linear CKA >=0.80 and replacing layer 2 by layer 1 drops <=1 pp train WF1 on either dataset, retrain tied blocks.",
+ "comparison":"Primary fixed final epoch and last 10 epochs, paired with archived O2. Also preserve historical test peak for exploratory comparison. No tuning."
+}

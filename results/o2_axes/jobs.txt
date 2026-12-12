@@ -1,0 +1,48 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 1157816 12_ZZH-meld_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1157819 12_ZZH-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 1158082 12_ZZH-meld_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1158085 12_ZZH-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17217 0 1158257 12_ZZH-meld_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17587 0 1158324 12_ZZH-iemocap_O2_seed42
+done (3, '12_ZZH-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13265 67 1160481 joint-meld_O2_seed0
+done (3, '12_ZZH-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15401 11 1160513 joint-iemocap_O2_seed0
+done (3, '12_ZZH-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1160922 joint-meld_O2_seed1
+done (2, '12_ZZH-meld_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15867 65 1162600 joint-iemocap_O2_seed1
+done (2, '12_ZZH-meld_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16547 0 1162625 joint-meld_O2_seed42
+done (2, '12_ZZH-meld_O2_seed42') 0
+done (3, 'joint-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17217 0 1162809 joint-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16541 69 1162814 rank-meld_O2_seed0
+done (2, 'joint-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13961 61 1164924 rank-iemocap_O2_seed0
+done (2, 'joint-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16195 13 1165300 rank-meld_O2_seed1
+done (3, 'joint-meld_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16545 69 1165430 rank-iemocap_O2_seed1
+done (3, 'joint-meld_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16909 21 1165861 rank-meld_O2_seed42
+done (2, 'rank-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15853 68 1167187 rank-iemocap_O2_seed42
+done (3, 'rank-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16565 37 1167650 share-meld_O2_seed0
+done (3, 'rank-meld_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17243 20 1167916 share-iemocap_O2_seed0
+done (2, 'joint-meld_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14017 61 1168419 share-meld_O2_seed1
+done (2, 'rank-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15881 63 1169760 share-iemocap_O2_seed1
+done (3, 'share-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16571 71 1170212 share-meld_O2_seed42
+done (2, 'rank-meld_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14467 73 1170884 share-iemocap_O2_seed42
+done (3, 'rank-meld_O2_seed42') 0
+done (2, 'share-iemocap_O2_seed1') 0
+done (3, 'share-meld_O2_seed0') 0
+done (2, 'share-iemocap_O2_seed42') 0
+done (2, 'share-meld_O2_seed1') 0
+done (3, 'share-meld_O2_seed42') 0

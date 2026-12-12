@@ -1,0 +1,9 @@
+{
+  "mode": "joint",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+axes-a1cbe2fd2ec1fce1e0234fa127aaf82e073d4cb20f26f66aea12d85051fdb7c2",
+  "checkpoint": "8597164dc3cd9069e9e6c866b18e19b7c8af120dd125f812f8171a32cf261ea5",
+  "reloaded": true,
+  "parameters": 2608546
+}

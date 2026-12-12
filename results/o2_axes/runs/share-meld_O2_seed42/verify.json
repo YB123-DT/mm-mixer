@@ -1,0 +1,9 @@
+{
+  "mode": "share",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+axes-a1cbe2fd2ec1fce1e0234fa127aaf82e073d4cb20f26f66aea12d85051fdb7c2",
+  "checkpoint": "5b2741fc03bf7dcdf4fe9706d7fa64347180e267979fa0c2c55ce422644571f8",
+  "reloaded": true,
+  "parameters": 1357125
+}
