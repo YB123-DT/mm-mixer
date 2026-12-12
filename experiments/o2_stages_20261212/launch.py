@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import shlex
 import os
 import sys
 import time
@@ -17,7 +18,7 @@ def launch(stage,seed,gpu):
     assert not out.exists()
     cfg=json.loads((ref/f'iemocap_O2_seed{seed}'/'config.json').read_text())['training']
     cfg.update(output=str(out),m_stage=stage)
-    cmd=[sys.executable,'-m','dialogue_mixer.train','train']
+    cmd=[sys.executable,'-m','dialogue_mixer','train']
     for k,v in cfg.items():
         if k=='action' or v is None:
             continue
@@ -31,7 +32,7 @@ def launch(stage,seed,gpu):
     env=dict(os.environ,CUDA_VISIBLE_DEVICES=cards[gpu],CUDA_DEVICE_ORDER='PCI_BUS_ID',
              OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
     with (root/(name+'.log')).open('x') as log:
-        p=subprocess.Popen(['bash','-c','"$@" && '+__import__('shlex').join(verify),'bash',*cmd],
+        p=subprocess.Popen(['bash','-c','"$@" && '+shlex.join(verify),'bash',*cmd],
                            env=env,stdout=log,stderr=subprocess.STDOUT)
     active.append((name,p))
     print(json.dumps(dict(name=name,pid=p.pid,gpu=gpu,uuid=cards[gpu],cmd=cmd,verify=verify)),flush=True)
