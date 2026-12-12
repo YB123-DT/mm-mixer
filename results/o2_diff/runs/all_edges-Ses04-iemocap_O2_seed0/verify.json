@@ -1,0 +1,17 @@
+{
+  "mode": "all_edges",
+  "gpu": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049",
+  "reloaded": true,
+  "n": 1512,
+  "sha": "a88434d9e620a1e9dae0dafaf4224bb29bc621159d290131f78ee470c2d7c478",
+  "probe": {
+    "on": [
+      0.6966854152564375,
+      0
+    ],
+    "all": [
+      0.6952430956090437,
+      28
+    ]
+  }
+}
