@@ -1,0 +1,13 @@
+dataset,mode,seed,base_epoch,epoch,total,changed,fixed,broken,wrong_to_wrong
+iemocap,project,0,30,30,1623,7,3,3,1
+iemocap,project,1,15,15,1623,8,2,4,2
+iemocap,project,42,14,33,1623,225,100,102,23
+iemocap,step,0,30,30,1623,0,0,0,0
+iemocap,step,1,15,15,1623,2,0,1,1
+iemocap,step,42,14,14,1623,2,1,0,1
+meld,project,0,11,11,2610,0,0,0,0
+meld,project,1,21,21,2610,3,2,1,0
+meld,project,42,9,15,2610,122,42,50,30
+meld,step,0,11,11,2610,0,0,0,0
+meld,step,1,21,21,2610,0,0,0,0
+meld,step,42,9,9,2610,1,0,0,1

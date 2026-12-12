@@ -1,0 +1,9 @@
+{
+  "mode": "project",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+mgrad-cf8de3dee3ed4801a54998a4533298af9d90db1344965e88583b812410325754-2251fd33c314b89bec1400259ea13fc132be7205e74956bcff382f4537c2c389",
+  "checkpoint": "41d55085099d1e060d1b7d66d705cf7a1a9e7e53717e598eefdbdcfff81b5f23",
+  "reloaded": true,
+  "parameters": 2278271
+}

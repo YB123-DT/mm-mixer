@@ -1,0 +1,9 @@
+{
+  "mode": "audit",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+mgrad-cf8de3dee3ed4801a54998a4533298af9d90db1344965e88583b812410325754-2251fd33c314b89bec1400259ea13fc132be7205e74956bcff382f4537c2c389",
+  "checkpoint": "2ff8957951961c17bb67e91e447be29d642b4ef2ae459e0363004b818b96c846",
+  "reloaded": true,
+  "parameters": 2608258
+}

@@ -1,0 +1,24 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17923 0 1895432 audit-meld_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1895435 audit-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17923 0 1895503 audit-meld_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1895506 audit-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17923 0 1895676 audit-meld_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17587 0 1895743 audit-iemocap_O2_seed42
+done (3, 'audit-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 12917 67 1898011 project-meld_O2_seed0
+done (3, 'audit-iemocap_O2_seed1') 0
+done (3, 'audit-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 42 1898063 project-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1898188 project-meld_O2_seed1
+done (3, 'project-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16549 75 1899615 project-iemocap_O2_seed1
+done (2, 'audit-meld_O2_seed0') 0
+done (2, 'audit-meld_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17233 0 1900133 project-meld_O2_seed42
+done (2, 'audit-meld_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17923 0 1900249 project-iemocap_O2_seed42
+done (3, 'project-iemocap_O2_seed1') 0
+done (2, 'project-iemocap_O2_seed42') 0
+done (3, 'project-meld_O2_seed0') 0
+done (3, 'project-meld_O2_seed1') 0
+done (2, 'project-meld_O2_seed42') 0
