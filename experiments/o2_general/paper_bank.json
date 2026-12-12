@@ -1,0 +1,7 @@
+[
+ {"title":"What Makes Training Multi-Modal Classification Networks Hard?","authors":["Weiyao Wang","Du Tran","Matt Feiszli"],"url":"https://arxiv.org/abs/1905.12681","note":"Compare training loss and held-session generalization. No Gradient Blending or encoder training."},
+ {"title":"Deep Networks with Stochastic Depth","authors":["Gao Huang","Yu Sun","Zhuang Liu","Daniel Sedra","Kilian Q. Weinberger"],"url":"https://arxiv.org/abs/1603.09382","note":"Adapted as a dialogue-locked mask only on the extra residual path."},
+ {"title":"TokenLearner: What Can 8 Learned Tokens Do for Images and Videos?","authors":["Michael S. Ryoo","AJ Piergiovanni","Anurag Arnab","Mostafa Dehghani","Anelia Angelova"],"url":"https://arxiv.org/abs/2106.11297","note":"Adaptive aggregation motivates a four-view read/write map. No visual tokenizer or token compression."},
+ {"title":"MER-DG: Modality-Entropy Regularization for Multimodal Domain Generalization","authors":["Yavuz Yarici","Ghassan AlRegib"],"url":"https://arxiv.org/abs/2605.01967","note":"Recent preprint motivating source-specific co-occurrence checks. Domain adaptation to dialogue is unverified, no entropy objective added."},
+ {"title":"Le MuMo JEPA: Multi-Modal Self-Supervised Representation Learning with Learnable Fusion Tokens","authors":["Ciem Cornelissen","Sam Leroux","Pieter Simoens"],"url":"https://arxiv.org/abs/2603.24327","note":"Recent preprint on a fusion bottleneck. Pretraining and discarding modality tokens would change the controlled comparison, deferred."}
+]

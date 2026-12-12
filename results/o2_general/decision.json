@@ -1,0 +1,20 @@
+{
+  "shuffle": {
+    "fixed_delta": -0.30999371172895407,
+    "peak_delta": -0.1643945345109922,
+    "wins": 0,
+    "advance": false
+  },
+  "drop": {
+    "fixed_delta": -0.36772322182535255,
+    "peak_delta": -0.16891953282793773,
+    "wins": 1,
+    "advance": false
+  },
+  "tokens": {
+    "fixed_delta": -0.22894175666580685,
+    "peak_delta": -0.1428472889725138,
+    "wins": 0,
+    "advance": false
+  }
+}

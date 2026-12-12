@@ -1,0 +1,21 @@
+{
+  "mode": "tokens",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "reloaded": true,
+  "n": 1373,
+  "sha": "d36c0c1c0d10269d540b0c0daa4f0a71d3357ad14e6b8f74d792bcd0e8711efd",
+  "probe": {
+    "on": [
+      0.667854106557352,
+      0
+    ],
+    "all": [
+      0.670338440217307,
+      21
+    ],
+    "selection": [
+      0.6660607614062097,
+      13
+    ]
+  }
+}

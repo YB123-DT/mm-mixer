@@ -1,0 +1,17 @@
+{
+  "mode": "drop",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "reloaded": true,
+  "n": 1512,
+  "sha": "3ea4a61ddd218d9211f9f7e5a76f7a5a039df942abbd7ae6cf4b292a517ab5a6",
+  "probe": {
+    "on": [
+      0.6927154329126188,
+      0
+    ],
+    "all": [
+      0.6968744870516415,
+      62
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3733714 baseline-Ses04-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3733717 shuffle-Ses04-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3733759 drop-Ses04-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3733763 tokens-Ses04-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16891 0 3733947 baseline-Ses04-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17585 0 3733955 shuffle-Ses04-iemocap_O2_seed1
+done (2, 'baseline-Ses04-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12947 66 3735051 drop-Ses04-iemocap_O2_seed1
+done (3, 'shuffle-Ses04-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13523 63 3735100 tokens-Ses04-iemocap_O2_seed1
+done (2, 'drop-Ses04-iemocap_O2_seed0') 0
+done (2, 'baseline-Ses04-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17217 0 3735254 baseline-Ses04-iemocap_O2_seed42
+done (3, 'tokens-Ses04-iemocap_O2_seed0') 0
+done (3, 'shuffle-Ses04-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15711 9 3735299 shuffle-Ses04-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17583 0 3735302 drop-Ses04-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15719 37 3735400 tokens-Ses04-iemocap_O2_seed42
+done (2, 'drop-Ses04-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13653 71 3736293 baseline-Ses03-iemocap_O2_seed0
+done (2, 'baseline-Ses04-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15417 30 3736333 shuffle-Ses03-iemocap_O2_seed0
+done (3, 'tokens-Ses04-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 14269 76 3736442 drop-Ses03-iemocap_O2_seed0
+done (2, 'shuffle-Ses04-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14289 44 3736555 tokens-Ses03-iemocap_O2_seed0
+done (3, 'drop-Ses04-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15741 0 3736709 baseline-Ses03-iemocap_O2_seed1
+done (3, 'tokens-Ses04-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15267 47 3736818 shuffle-Ses03-iemocap_O2_seed1
+done (2, 'baseline-Ses03-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 11879 85 3737516 drop-Ses03-iemocap_O2_seed1
+done (2, 'shuffle-Ses03-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14195 34 3737735 tokens-Ses03-iemocap_O2_seed1
+done (3, 'drop-Ses03-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 12085 79 3737768 baseline-Ses03-iemocap_O2_seed42
+done (2, 'tokens-Ses03-iemocap_O2_seed0') 0
+done (3, 'baseline-Ses03-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13937 46 3737876 shuffle-Ses03-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 14969 37 3737883 drop-Ses03-iemocap_O2_seed42
+done (3, 'shuffle-Ses03-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17585 46 3738027 tokens-Ses03-iemocap_O2_seed42
+done (2, 'drop-Ses03-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12065 73 3738775 baseline-Ses02-iemocap_O2_seed0
+done (2, 'tokens-Ses03-iemocap_O2_seed1') 0
+done (3, 'baseline-Ses03-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14707 44 3738972 shuffle-Ses02-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13517 72 3738975 drop-Ses02-iemocap_O2_seed0
+done (2, 'shuffle-Ses03-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14347 45 3739188 tokens-Ses02-iemocap_O2_seed0
+done (3, 'drop-Ses03-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13091 0 3739237 baseline-Ses02-iemocap_O2_seed1
+done (3, 'tokens-Ses03-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15311 15 3739329 shuffle-Ses02-iemocap_O2_seed1
+done (2, 'baseline-Ses02-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 11981 85 3740022 drop-Ses02-iemocap_O2_seed1
+done (2, 'shuffle-Ses02-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 11409 59 3740503 tokens-Ses02-iemocap_O2_seed1
+done (3, 'drop-Ses02-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 11571 59 3740613 baseline-Ses02-iemocap_O2_seed42
+done (2, 'tokens-Ses02-iemocap_O2_seed0') 0
+done (3, 'baseline-Ses02-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 10841 57 3740905 shuffle-Ses02-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 12613 27 3740911 drop-Ses02-iemocap_O2_seed42
+done (3, 'shuffle-Ses02-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15477 31 3741121 tokens-Ses02-iemocap_O2_seed42
+done (2, 'drop-Ses02-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 11839 70 3741653 baseline-Ses01-iemocap_O2_seed0
+done (3, 'baseline-Ses02-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13517 71 3741857 shuffle-Ses01-iemocap_O2_seed0
+done (2, 'tokens-Ses02-iemocap_O2_seed1') 0
+done (2, 'shuffle-Ses02-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15121 46 3742001 drop-Ses01-iemocap_O2_seed0
+done (3, 'drop-Ses02-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15121 40 3742088 tokens-Ses01-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13517 63 3742091 baseline-Ses01-iemocap_O2_seed1
+done (3, 'tokens-Ses02-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15737 46 3742201 shuffle-Ses01-iemocap_O2_seed1
+done (2, 'baseline-Ses01-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12823 74 3742840 drop-Ses01-iemocap_O2_seed1
+done (3, 'shuffle-Ses01-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13619 72 3743203 tokens-Ses01-iemocap_O2_seed1
+done (2, 'drop-Ses01-iemocap_O2_seed0') 0
+done (3, 'baseline-Ses01-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12817 38 3743385 baseline-Ses01-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13505 50 3743388 shuffle-Ses01-iemocap_O2_seed42
+done (2, 'tokens-Ses01-iemocap_O2_seed0') 0
+done (3, 'shuffle-Ses01-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15037 33 3743437 drop-Ses01-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15695 52 3743444 tokens-Ses01-iemocap_O2_seed42
+done (2, 'drop-Ses01-iemocap_O2_seed1') 0
+done (3, 'tokens-Ses01-iemocap_O2_seed1') 0
+done (2, 'baseline-Ses01-iemocap_O2_seed42') 0
+done (2, 'drop-Ses01-iemocap_O2_seed42') 0
+done (3, 'shuffle-Ses01-iemocap_O2_seed42') 0
+done (3, 'tokens-Ses01-iemocap_O2_seed42') 0

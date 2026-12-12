@@ -1,0 +1,17 @@
+{
+  "mode": "shuffle",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "reloaded": true,
+  "n": 1512,
+  "sha": "a2d27ed7eac70f29a24c5d1363531cc46b6cb7d4de6e9c697bfb81de344b13f7",
+  "probe": {
+    "on": [
+      0.6977041851399984,
+      0
+    ],
+    "all": [
+      0.6988777279253517,
+      16
+    ]
+  }
+}
