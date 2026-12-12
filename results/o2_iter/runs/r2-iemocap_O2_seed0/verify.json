@@ -1,0 +1,9 @@
+{
+  "mode": "r2",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+iter-a435097a09cd0f2e9a6a358877e55aace731314529ab4afc7e9367bde928b26a",
+  "checkpoint": "b272c89469741c959161e996c9a94f9e03459913f4728be8592d2e2891664d7c",
+  "reloaded": true,
+  "parameters": 1687112
+}

@@ -1,0 +1,9 @@
+{
+  "mode": "s3",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+iter-a435097a09cd0f2e9a6a358877e55aace731314529ab4afc7e9367bde928b26a",
+  "checkpoint": "b58466b13eceae6dfad525e6dda894475198bd834f793f5b1bf0d0f5ba2adf1f",
+  "reloaded": true,
+  "parameters": 1357125
+}

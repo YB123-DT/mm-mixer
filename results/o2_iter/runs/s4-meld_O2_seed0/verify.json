@@ -1,0 +1,9 @@
+{
+  "mode": "s4",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+iter-a435097a09cd0f2e9a6a358877e55aace731314529ab4afc7e9367bde928b26a",
+  "checkpoint": "966c7a98e965cfc11769f8c4e1393b9efb219e82b2814d7568f8fe2d892aaee6",
+  "reloaded": true,
+  "parameters": 1357125
+}

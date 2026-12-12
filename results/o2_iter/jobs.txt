@@ -1,0 +1,72 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 1186095 s1-meld_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1186098 s1-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 1186137 s1-meld_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1186140 s1-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16921 2 1186303 s1-meld_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17591 0 1186306 s1-iemocap_O2_seed42
+done (3, 's1-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 14755 34 1187617 s3-meld_O2_seed0
+done (3, 's1-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16205 0 1188006 s3-iemocap_O2_seed0
+done (3, 's1-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1188161 s3-meld_O2_seed1
+done (2, 's1-meld_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16031 68 1189328 s3-iemocap_O2_seed1
+done (2, 's1-meld_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16629 15 1189666 s3-meld_O2_seed42
+done (2, 's1-meld_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14499 66 1189924 s3-iemocap_O2_seed42
+done (3, 's3-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16401 60 1190897 s4-meld_O2_seed0
+done (2, 's3-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13137 75 1192304 s4-iemocap_O2_seed0
+done (2, 's3-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12305 42 1192822 s4-meld_O2_seed1
+done (3, 's3-meld_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16311 77 1194059 s4-iemocap_O2_seed1
+done (3, 's3-meld_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16739 22 1194495 s4-meld_O2_seed42
+done (2, 's4-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15619 70 1195272 s4-iemocap_O2_seed42
+done (2, 's3-meld_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12215 83 1196756 r2-meld_O2_seed0
+done (3, 's4-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16221 64 1197582 r2-iemocap_O2_seed0
+done (3, 's4-meld_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 14549 23 1198041 r2-meld_O2_seed1
+done (2, 's4-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15707 78 1198462 r2-iemocap_O2_seed1
+done (3, 'r2-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16403 68 1199607 r2-meld_O2_seed42
+done (2, 's4-meld_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14465 77 1199809 r2-iemocap_O2_seed42
+done (2, 'r2-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14029 48 1200297 r3-meld_O2_seed0
+done (3, 's4-meld_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16581 82 1201015 r3-iemocap_O2_seed0
+done (2, 'r2-meld_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13941 71 1201709 r3-meld_O2_seed1
+done (2, 'r2-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15827 25 1202242 r3-iemocap_O2_seed1
+done (3, 'r2-meld_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13921 57 1202397 r3-meld_O2_seed42
+done (3, 'r3-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16491 80 1203268 r3-iemocap_O2_seed42
+done (3, 'r2-meld_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13833 79 1203796 r4-meld_O2_seed0
+done (2, 'r3-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15707 67 1204365 r4-iemocap_O2_seed0
+done (3, 'r3-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16311 77 1205633 r4-meld_O2_seed1
+done (2, 'r3-meld_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12303 88 1206073 r4-iemocap_O2_seed1
+done (2, 'r4-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13099 70 1207118 r4-meld_O2_seed42
+done (2, 'r3-meld_O2_seed1') 0
+done (3, 'r3-meld_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13011 79 1207567 r4-iemocap_O2_seed42
+done (2, 'r4-iemocap_O2_seed1') 0
+done (3, 'r4-meld_O2_seed0') 0
+done (2, 'r4-iemocap_O2_seed42') 0
+done (3, 'r4-meld_O2_seed1') 0
+done (2, 'r4-meld_O2_seed42') 0

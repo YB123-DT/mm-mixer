@@ -1,0 +1,9 @@
+[
+  {
+    "title": "Less is More: Recursive Reasoning with Tiny Networks",
+    "authors": ["Alexia Jolicoeur-Martineau"],
+    "venue": "arXiv 2025",
+    "url": "https://arxiv.org/abs/2510.04871",
+    "note": "Figure 3 separates the input, latent reasoning state and answer embedding. It uses deep supervision and a halt prediction. Our tied O2 sweeps use one recurrent state and final-only supervision."
+  }
+]
