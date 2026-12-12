@@ -1,0 +1,42 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 1858089 rot32-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1858092 rot32-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 1858142 rot32-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1858149 fast32-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16889 0 1858401 fast32-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17617 1 1858530 fast32-iemocap_O2_seed42
+done (3, 'rot32-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 12389 94 1861000 init32-iemocap_O2_seed0
+done (2, 'rot32-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12965 0 1861072 init32-iemocap_O2_seed1
+done (2, 'rot32-iemocap_O2_seed42') 0
+done (3, 'fast32-iemocap_O2_seed0') 0
+done (2, 'fast32-iemocap_O2_seed1') 0
+done (3, 'fast32-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17923 0 1861198 init32-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17587 0 1861206 base16-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17587 0 1861327 base16-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15279 49 1861330 base16-iemocap_O2_seed42
+done (3, 'init32-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15117 57 1862758 rot16-iemocap_O2_seed0
+done (2, 'init32-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13839 24 1862972 rot16-iemocap_O2_seed1
+done (2, 'init32-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16605 27 1863019 rot16-iemocap_O2_seed42
+done (3, 'base16-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15033 72 1863267 base8-iemocap_O2_seed0
+done (3, 'base16-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16435 22 1863316 base8-iemocap_O2_seed1
+done (2, 'base16-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15117 72 1863419 base8-iemocap_O2_seed42
+done (2, 'rot16-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15661 63 1864528 rot8-iemocap_O2_seed0
+done (3, 'rot16-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16099 69 1864579 rot8-iemocap_O2_seed1
+done (2, 'rot16-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16133 44 1864814 rot8-iemocap_O2_seed42
+done (3, 'base8-iemocap_O2_seed1') 0
+done (3, 'base8-iemocap_O2_seed0') 0
+done (2, 'base8-iemocap_O2_seed42') 0
+done (3, 'rot8-iemocap_O2_seed1') 0
+done (2, 'rot8-iemocap_O2_seed42') 0
+done (2, 'rot8-iemocap_O2_seed0') 0

@@ -1,0 +1,9 @@
+{
+  "mode": "base16",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+operators-44ad14beb6cc9f0844452ff921ee47810267a8c7ccf8867ebe1cb4ce49545de2+training-6c9b0d3448f0758910a40da7612bd191199e0a4c221c998b373305d7e17ef699-a14dbe06fa239a19248482600647b865807a765b0d46f45df9e236a0a8669f18",
+  "checkpoint": "267cf60494d24574ebd6bfcb18f32b0deb837e6d2c4e558f60dda48e8c15669f",
+  "reloaded": true,
+  "parameters": 2608258
+}
