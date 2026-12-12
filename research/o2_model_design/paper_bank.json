@@ -1,0 +1,263 @@
+[
+  {
+    "title": "Fusion or Confusion? Multimodal Complexity Is Not All You Need",
+    "authors": [
+      "Tillmann Rheude",
+      "Roland Eils",
+      "Benjamin Wild"
+    ],
+    "venue": "arXiv 2025",
+    "url": "https://arxiv.org/abs/2512.22991",
+    "note": "19 种方法、9 个数据集，统一调参和统计比较。表 1 没有 IEMOCAP 或 MELD。",
+    "note_en": "A controlled comparison of 19 methods on nine datasets. Table 1 includes neither IEMOCAP nor MELD."
+  },
+  {
+    "title": "Does my multimodal model learn cross-modal interactions? It’s harder to tell than you might think!",
+    "authors": [
+      "Jack Hessel",
+      "Lillian Lee"
+    ],
+    "venue": "EMNLP 2020",
+    "url": "https://aclanthology.org/2020.emnlp-main.62/",
+    "note": "EMAP 从已有预测函数中去掉非加性交互，检验七个图文任务是否依赖交互。",
+    "note_en": "EMAP removes nonadditive interactions from a trained predictor across seven image–text tasks."
+  },
+  {
+    "title": "TSMixer: An All-MLP Architecture for Time Series Forecasting",
+    "authors": [
+      "Si-An Chen",
+      "Chun-Liang Li",
+      "Nate Yoder",
+      "Sercan O. Arik",
+      "Tomas Pfister"
+    ],
+    "venue": "TMLR 2023",
+    "url": "https://arxiv.org/abs/2303.06053",
+    "note": "跨变量混合的收益依任务变化。零售 M5 还包含辅助变量，不能把全部增益归给混合。",
+    "note_en": "Cross-variate benefits vary by task. The M5 experiment also uses auxiliary features, limiting attribution."
+  },
+  {
+    "title": "MetaFormer Is Actually What You Need for Vision",
+    "authors": [
+      "Weihao Yu",
+      "Mi Luo",
+      "Pan Zhou",
+      "Chenyang Si",
+      "Yichen Zhou",
+      "Xinchao Wang",
+      "Jiashi Feng",
+      "Shuicheng Yan"
+    ],
+    "venue": "CVPR 2022",
+    "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Yu_MetaFormer_Is_Actually_What_You_Need_for_Vision_CVPR_2022_paper.pdf",
+    "note": "保留骨架，用恒等、固定随机矩阵、池化和深度卷积替换混合器，区分允许通信与学习通信。",
+    "note_en": "Identity, frozen random, pooling and depthwise mixing isolate the role of the operator within one backbone."
+  },
+  {
+    "title": "Are Language Models Actually Useful for Time Series Forecasting?",
+    "authors": [
+      "Mingtian Tan",
+      "Mike A. Merrill",
+      "Vinayak Gupta",
+      "Tim Althoff",
+      "Thomas Hartvigsen"
+    ],
+    "venue": "NeurIPS 2024",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/6ed5bf446f59e2c6646d23058c86424b-Abstract-Conference.html",
+    "note": "对三种方法分别删除或替换语言模型，检验结论能否跨骨架复现。",
+    "note_en": "Removes or replaces the language model in three forecasting architectures to test generality."
+  },
+  {
+    "title": "Simplifying Graph Convolutional Networks",
+    "authors": [
+      "Felix Wu",
+      "Amauri Souza",
+      "Tianyi Zhang",
+      "Christopher Fifty",
+      "Tao Yu",
+      "Kilian Weinberger"
+    ],
+    "venue": "ICML 2019",
+    "url": "https://proceedings.mlr.press/v97/wu19e.html",
+    "note": "去掉非线性后合并连续权重，得到固定低通滤波与线性分类。O2 含非线性，不能直接套用等价性。",
+    "note_en": "Collapsing linear layers yields fixed low-pass filtering and classification. Nonlinear O2 does not inherit this equivalence."
+  },
+  {
+    "title": "How Much Does Attention Actually Attend? Questioning the Importance of Attention in Pretrained Transformers",
+    "authors": [
+      "Michael Hassid",
+      "Hao Peng",
+      "Daniel Rotem",
+      "Jungo Kasai",
+      "Ivan Montero",
+      "Noah A. Smith",
+      "Roy Schwartz"
+    ],
+    "venue": "Findings of EMNLP 2022",
+    "url": "https://aclanthology.org/2022.findings-emnlp.101/",
+    "note": "PAPA 用跨输入平均注意力替换动态注意力。可借鉴到 L 轴，需按说话人关系、因果和长度掩码重新归一化。",
+    "note_en": "PAPA replaces dynamic attention with averages. A dialogue adaptation must respect speaker, length and causal masks."
+  },
+  {
+    "title": "Are Transformers Effective for Time Series Forecasting?",
+    "authors": [
+      "Ailing Zeng",
+      "Muxi Chen",
+      "Lei Zhang",
+      "Qiang Xu"
+    ],
+    "venue": "AAAI 2023",
+    "url": "https://arxiv.org/abs/2205.13504",
+    "note": "表 5 用序列打乱检验时间依赖。迁移时要保持目标句、预测时间边界和有效长度。",
+    "note_en": "Table 5 shuffles sequences to test temporal sensitivity. Preserve targets, history boundaries and valid lengths in dialogue."
+  },
+  {
+    "title": "Exploring the Role of Context in Utterance-level Emotion, Act and Intent Classification in Conversations: An Empirical Study",
+    "authors": [
+      "Deepanway Ghosal",
+      "Navonil Majumder",
+      "Rada Mihalcea",
+      "Soujanya Poria"
+    ],
+    "venue": "Findings of ACL-IJCNLP 2021",
+    "url": "https://aclanthology.org/2021.findings-acl.124/",
+    "note": "已有对话研究分析乱序和说话人依赖，单做历史打乱的创新性有限。",
+    "note_en": "Prior dialogue work examines order and speaker dependencies. Shuffling alone adds little novelty."
+  },
+  {
+    "title": "CubeMLP: An MLP-based Model for Multimodal Sentiment Analysis and Depression Estimation",
+    "authors": [
+      "Hao Sun",
+      "Hongyi Wang",
+      "Jiaqing Liu",
+      "Yen-Wei Chen",
+      "Lanfen Lin"
+    ],
+    "venue": "ACM MM 2022",
+    "url": "https://arxiv.org/abs/2207.14087",
+    "note": "已有序列、模态、通道三轴混合。需明确对话级因果历史和说话人条件下的研究增量。",
+    "note_en": "Sequence, modality and channel mixing have precedent. Establish what changes under causal speaker-conditioned history."
+  },
+  {
+    "title": "TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling",
+    "authors": [
+      "Yury Gorishniy",
+      "Akim Kotelnikov",
+      "Artem Babenko"
+    ],
+    "venue": "ICLR 2025",
+    "url": "https://arxiv.org/abs/2410.24210",
+    "note": "共享多数参数的多预测集成，联合评价分数和成本。它与多步串行共享的计算成本不同。",
+    "note_en": "Multiple predictions share parameters. Compare quality and cost jointly, accounting for sequential execution in O2."
+  },
+  {
+    "title": "Multimodal Transformer for Unaligned Multimodal Language Sequences",
+    "authors": [
+      "Yao-Hung Hubert Tsai",
+      "Shaojie Bai",
+      "Paul Pu Liang",
+      "J. Zico Kolter",
+      "Louis-Philippe Morency",
+      "Ruslan Salakhutdinov"
+    ],
+    "venue": "ACL 2019",
+    "url": "https://aclanthology.org/P19-1656/",
+    "note": "定向跨模态跨时间注意力已有先例。",
+    "note_en": "Directional crossmodal attention across time already exists."
+  },
+  {
+    "title": "MMDAG: Multimodal Directed Acyclic Graph Network for Emotion Recognition in Conversation",
+    "authors": [
+      "Shuo Xu",
+      "Yuxiang Jia",
+      "Changyong Niu",
+      "Hongying Zan"
+    ],
+    "venue": "LREC 2022",
+    "url": "https://aclanthology.org/2022.lrec-1.733/",
+    "note": "跨句只连接同模态，同句允许音频和视觉流向文本。",
+    "note_en": "Cross-turn edges are unimodal. Within each turn audio and vision can feed text."
+  },
+  {
+    "title": "TiVaT: A Transformer with a Single Unified Mechanism for Capturing Asynchronous Dependencies in Multivariate Time Series Forecasting",
+    "authors": [
+      "Junwoo Ha",
+      "Hyukjae Kwon",
+      "Sungsoo Kim",
+      "Kisu Lee",
+      "Seungjae Park",
+      "Ha Young Kim"
+    ],
+    "venue": "arXiv 2024",
+    "url": "https://arxiv.org/abs/2410.01531",
+    "note": "联合时间和变量注意力已有设计。",
+    "note_en": "Joint time and variate attention has precedent."
+  },
+  {
+    "title": "Relational graph-driven differential denoising and diffusion attention fusion for multimodal conversation emotion recognition",
+    "authors": [
+      "Ying Liu",
+      "Yuntao Shou",
+      "Wei Ai",
+      "Tao Meng",
+      "Keqin Li"
+    ],
+    "venue": "arXiv 2026",
+    "url": "https://arxiv.org/abs/2603.25752",
+    "note": "说话人条件下模态内及跨模态关系图已有预印本。",
+    "note_en": "Preprint modeling speaker-dependent intra- and cross-modal relations."
+  },
+  {
+    "title": "Linear Transformers Are Secretly Fast Weight Programmers",
+    "authors": [
+      "Imanol Schlag",
+      "Kazuki Irie",
+      "Jürgen Schmidhuber"
+    ],
+    "venue": "ICML 2021",
+    "url": "https://proceedings.mlr.press/v139/schlag21a.html",
+    "note": "可修正的键值关联提供在线记忆思路，先检查能否预测新证据。",
+    "note_en": "Online key-value correction motivates testing whether the memory can predict new observations."
+  },
+  {
+    "title": "ICON: Interactive Conversational Memory Network for Multimodal Emotion Detection",
+    "authors": [
+      "Devamanyu Hazarika",
+      "Soujanya Poria",
+      "Rada Mihalcea",
+      "Erik Cambria",
+      "Roger Zimmermann"
+    ],
+    "venue": "EMNLP 2018",
+    "url": "https://aclanthology.org/D18-1280/",
+    "note": "说话人记忆及其交互已有先例。",
+    "note_en": "Speaker memory and interaction have precedent."
+  },
+  {
+    "title": "Multimodal Contrastive Learning via Uni-Modal Coding and Cross-Modal Prediction for Multimodal Sentiment Analysis",
+    "authors": [
+      "Ronghao Lin",
+      "Haifeng Hu"
+    ],
+    "venue": "arXiv 2022",
+    "url": "https://arxiv.org/abs/2210.14556",
+    "note": "跨模态预测本身已用于情感学习。",
+    "note_en": "Cross-modal prediction has already been used in sentiment learning."
+  },
+  {
+    "title": "Differential Transformer",
+    "authors": [
+      "Tianzhu Ye",
+      "Li Dong",
+      "Yuqing Xia",
+      "Yutao Sun",
+      "Yi Zhu",
+      "Gao Huang",
+      "Furu Wei"
+    ],
+    "venue": "arXiv 2024",
+    "url": "https://arxiv.org/abs/2410.05258",
+    "note": "两张注意力图相减已有先例。",
+    "note_en": "Subtracting attention maps has precedent."
+  }
+]
