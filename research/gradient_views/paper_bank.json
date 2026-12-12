@@ -1,0 +1,73 @@
+[
+  {
+    "title": "Fair Resource Allocation in Multi-Task Learning",
+    "authors": [
+      "Hao Ban",
+      "Kaiyi Ji"
+    ],
+    "url": "https://proceedings.mlr.press/v235/ban24a.html",
+    "venue": "ICML 2024",
+    "note": "FairGrad 在多任务间分配更新。O2 只优化单项 CE，可检查各出口梯度与合梯度的内积。"
+  },
+  {
+    "title": "Bayesian Uncertainty for Gradient Aggregation in Multi-Task Learning",
+    "authors": [
+      "Idan Achituve",
+      "Idit Diamant",
+      "Arnon Netzer",
+      "Gal Chechik",
+      "Ethan Fetaya"
+    ],
+    "url": "https://proceedings.mlr.press/v235/achituve24a.html",
+    "venue": "ICML 2024",
+    "note": "聚合梯度时考虑不同维度的不确定性。O2 可先检查各层贡献是否稳定。"
+  },
+  {
+    "title": "Efficient Quantification of Multimodal Interaction at Sample Level",
+    "authors": [
+      "Zequn Yang",
+      "Hongfa Wang",
+      "Di Hu"
+    ],
+    "url": "https://proceedings.mlr.press/v267/yang25aj.html",
+    "venue": "ICML 2025",
+    "note": "LSMI 估计逐样本交互信息。此处岭回归仅测线性替代性，不是 LSMI 估计。"
+  },
+  {
+    "title": "Understanding the Emergence of Multimodal Representation Alignment",
+    "authors": [
+      "Megan Tjandrasuwita",
+      "Chanakya Ekbote",
+      "Liu Ziyin",
+      "Paul Pu Liang"
+    ],
+    "url": "https://proceedings.mlr.press/v267/tjandrasuwita25a.html",
+    "venue": "ICML 2025",
+    "note": "跨模态表征对齐与任务性能的关系取决于数据。分开报告重构拟合度与分类损失。"
+  },
+  {
+    "title": "Plug-and-play Feature Causality Decomposition for Multimodal Representation Learning",
+    "authors": [
+      "Ye Liu",
+      "Zihan Ji",
+      "Hongmin Cai"
+    ],
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/55123f38c9f4acf417335cff41be6e27-Abstract-Conference.html",
+    "venue": "NeurIPS 2025",
+    "note": "区分模态不变和特有成分。混合后的出口槽不等于原模态，不能由重构误差判断因果贡献。"
+  },
+  {
+    "title": "Gradient Surgery for Multi-Task Learning",
+    "authors": [
+      "Tianhe Yu",
+      "Saurabh Kumar",
+      "Abhishek Gupta",
+      "Sergey Levine",
+      "Karol Hausman",
+      "Chelsea Finn"
+    ],
+    "url": "https://proceedings.neurips.cc/paper/2020/hash/3fe78a8acf5fda99de95303940a2420c-Abstract.html",
+    "venue": "NeurIPS 2020",
+    "note": "PCGrad 用梯度投影缓解任务冲突。O2 先做同一损失的路径分解，不直接套用优化器。"
+  }
+]
