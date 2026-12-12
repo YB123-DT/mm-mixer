@@ -1,0 +1,110 @@
+[
+  {
+    "method": "TimeFilter",
+    "title": "TimeFilter: Patch-Specific Spatial-Temporal Graph Filtration for Time Series Forecasting",
+    "authors": [
+      "Yifan Hu",
+      "Guibin Zhang",
+      "Peiyuan Liu",
+      "Disen Lan",
+      "Naiqi Li",
+      "Dawei Cheng",
+      "Tao Dai",
+      "Shu-Tao Xia",
+      "Shirui Pan"
+    ],
+    "venue": "ICML 2025",
+    "url": "https://proceedings.mlr.press/v267/hu25ac.html",
+    "code": "https://github.com/Posture627K/TimeFilter/blob/ed22a3346bf497b24076d2b5ac282bf8785faefb/layers/TimeFilter_layers.py#L151-L180",
+    "o2_transfer_notes": "区分同时间跨变量、同变量跨时间、跨变量跨时间三类边。O2 可先检查第三类关系是否值得直接建模。"
+  },
+  {
+    "method": "TimePro",
+    "title": "TimePro: Efficient Multivariate Long-term Time Series Forecasting with Variable- and Time-Aware Hyper-state",
+    "authors": [
+      "Xiaowen Ma",
+      "Zhen-Liang Ni",
+      "Shuai Xiao",
+      "Xinghao Chen"
+    ],
+    "venue": "ICML 2025",
+    "url": "https://proceedings.mlr.press/v267/ma25p.html",
+    "code": "https://github.com/xwmaxwma/TimePro/blob/70a20e5a257b30eb026ee4316293cf4feeb92a1f/model/TimePro.py#L265-L285",
+    "o2_transfer_notes": "用变量与时间相关的状态处理多种延迟。对话长度不一，先避免引入整套扫描结构。"
+  },
+  {
+    "method": "ChannelTokenFormer",
+    "title": "Towards Robust Real-World Multivariate Time Series Forecasting: A Unified Framework for Dependency, Asynchrony, and Missingness",
+    "authors": [
+      "Jinkwan Jang",
+      "Hyungjin Park",
+      "Jinmyeong Choi",
+      "Taesup Kim"
+    ],
+    "venue": "ICLR 2026",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f924dab7a06d0463fe238904678acaee-Abstract-Conference.html",
+    "code": "https://github.com/jinkwan1115/ChannelTokenFormer/blob/b1c100effb9c27cd25de07e91de7f9005d18d5e7/models/ChannelTokenFormer.py#L71-L97",
+    "o2_transfer_notes": "各变量使用自身通信令牌。可用前缀摘要隔离模态私有信息，须防范未来泄漏。缺失掩码不能识别重复特征。"
+  },
+  {
+    "method": "CPiRi",
+    "title": "CPiRi: Channel Permutation-Invariant Relational Interaction for Multivariate Time Series Forecasting",
+    "authors": [
+      "Jiyuan Xu",
+      "Wenyu Zhang",
+      "Xin Jing",
+      "Jiahao Nie",
+      "Shuai Chen",
+      "Shuai Zhang"
+    ],
+    "venue": "ICLR 2026",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ebba182cb97864368fdb6ae00773a5e4-Abstract-Conference.html",
+    "code": "https://github.com/JasonStraka/CPiRi/blob/3f1e00f62b42782062c3484792f47fe905e5b743/baselines/CPiRi/runner.py#L171-L183",
+    "o2_transfer_notes": "通道置换与关系建模。T/A/V 的身份固定，不能直接随机交换输入槽位并沿用原分类头。"
+  },
+  {
+    "method": "TimeXer",
+    "title": "TimeXer: Empowering Transformers for Time Series Forecasting with Exogenous Variables",
+    "authors": [
+      "Yuxuan Wang",
+      "Haixu Wu",
+      "Jiaxiang Dong",
+      "Guo Qin",
+      "Haoran Zhang",
+      "Yong Liu",
+      "Yunzhong Qiu",
+      "Jianmin Wang",
+      "Mingsheng Long"
+    ],
+    "venue": "NeurIPS 2024",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/0113ef4642264adc2e6924a3cbbdf532-Abstract-Conference.html",
+    "code": "https://github.com/thuml/TimeXer/blob/76011909357972bd55a27adba2e1be994d81b327/models/TimeXer.py#L92-L105",
+    "o2_transfer_notes": "内生变量的全局令牌读取外生变量。情绪任务没有天然指定的内生模态。"
+  },
+  {
+    "method": "SOFTS",
+    "title": "SOFTS: Efficient Multivariate Time Series Forecasting with Series-Core Fusion",
+    "authors": [
+      "Lu Han",
+      "Xu-Yang Chen",
+      "Han-Jia Ye",
+      "De-Chuan Zhan"
+    ],
+    "venue": "NeurIPS 2024",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/754612bde73a8b65ad8743f1f6d8ddf6-Abstract-Conference.html",
+    "code": "https://github.com/Secilia-Cxy/SOFTS/blob/f5d35fd7c3e716b6383ce6d3cc42c131e32c3c44/models/SOFTS.py#L30-L45",
+    "o2_transfer_notes": "汇聚中心表示后再分发。与已测第四槽有功能重叠，具体运算不同。"
+  },
+  {
+    "method": "LIFT",
+    "title": "Rethinking Channel Dependence for Multivariate Time Series Forecasting: Learning from Leading Indicators",
+    "authors": [
+      "Lifan Zhao",
+      "Yanyan Shen"
+    ],
+    "venue": "ICLR 2024",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b52b07a239a7afa155ca25cf17a55074-Abstract-Conference.html",
+    "code": "https://github.com/SJTU-DMTai/LIFT/blob/79cf8f157bb9a616c9733daf1e9c2cfefdc98c94/models/LIFT.py#L63-L79",
+    "o2_transfer_notes": "估计领先变量和时滞后对齐。可按有向模态对分析话语间隔，短对话不宜照搬频域处理。"
+  }
+]
