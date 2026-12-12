@@ -16,3 +16,16 @@ for labels in (y,torch.zeros_like(y),torch.ones_like(y)):
     grads=torch.autograd.grad(objective(z,labels,w,p,a,4),(z,w))
     assert all(g.isfinite().all() and g.abs().sum()>0 for g in grads)
 print('LA and DARTS verified')
+# For a wrong anchor, its closest hyperplane need not involve the true class.
+zz=torch.tensor([[3.,2.,0.]])
+torch.testing.assert_close(nearest(zz,w),torch.tensor([.3]))
+torch.testing.assert_close(nearest(zz*3,w*3),nearest(zz,w))
+for mode in (dict(method='LA',tau=.5), a):
+    layer=torch.nn.Linear(8,3)
+    initial=layer.weight.detach().clone()
+    opt=torch.optim.AdamW(layer.parameters(),lr=.001)
+    loss=objective(layer(torch.randn(5,8)),torch.tensor([0,1,2,1,0]),layer.weight,p,mode,4)
+    loss.backward()
+    assert layer.weight.grad.isfinite().all()
+    opt.step()
+    assert not torch.equal(initial,layer.weight)
