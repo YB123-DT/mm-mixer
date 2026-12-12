@@ -317,6 +317,7 @@ def main():
     parser.add_argument("--input-dropout", type=float, default=0.)
     parser.add_argument("--synergy-mode", choices=("none", "relay_no_l", "relay_l", "private_l"), default="none")
     parser.add_argument("--block-order", choices=("O0", "O1", "O2", "O3"), default="O0")
+    parser.add_argument("--m-stage", choices=("S0", "S1", "S2", "S3"), default="S0")
     parser.add_argument("--m-axis-variant", choices=("full", "none", "identity", "diagonal", "off_diagonal", "softmax", "gelu_residual", "swiglu_residual"), default="full")
     parser.add_argument("--nonlinear-up-lr-multiplier", type=float, default=1.)
     parser.add_argument("--av-classifier-weight-decay", type=float, default=None)
@@ -350,7 +351,7 @@ def main():
                          speaker_transition=args.speaker_transition,
                          gated_static_m=args.gated_static_m, input_dropout=args.input_dropout,
                          synergy_mode=args.synergy_mode, m_axis_variant=args.m_axis_variant,
-                         block_order=args.block_order)
+                         block_order=args.block_order, m_stage=args.m_stage)
     if args.action == "inspect":
         data = CSSDialogueDataset(args.pickle, args.dataset, "train", dialogue_ids=args.train_ids)
         print(json.dumps({"config": asdict(config), "train_dialogues": len(data), "example_shapes": {

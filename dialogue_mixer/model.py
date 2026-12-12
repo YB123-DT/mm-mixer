@@ -63,8 +63,16 @@ class MixerConfig:
     synergy_mode: str = "none"
     m_axis_variant: str = "full"
     block_order: str = "O0"
+    m_stage: str = "S0"
 
     def __post_init__(self):
+        if self.m_stage not in ("S0", "S1", "S2", "S3"):
+            raise ValueError("Unknown M stage control")
+        if self.m_stage != "S0" and not (
+                self.block_order == "O2" and self.layers == 2 and self.modality_mixing_mode == "static"
+                and self.static_groups == 1 and self.m_axis_variant == "full"
+                and not self.gated_static_m and self.synergy_mode == "none"):
+            raise ValueError("M stage controls require two O2 blocks with full static mixing")
         if self.block_order not in {"O0", "O1", "O2", "O3"}:
             raise ValueError("block_order must be O0, O1, O2 or O3")
         if self.block_order != "O0" and self.layers not in (2, 3, 4):
@@ -318,6 +326,7 @@ class StaticModalityMixing(nn.Module):
     def __init__(self, config):
         super().__init__()
         self.groups = config.static_groups
+        self.disable_tv = False
         self.norm = nn.LayerNorm(config.dim)
         mixer = nn.Linear(3, 3, bias=False)
         if self.groups == 1:
@@ -332,6 +341,9 @@ class StaticModalityMixing(nn.Module):
     def forward(self, value, available, uncertainty):
         x = self.norm(value) * available.unsqueeze(-1)
         allowed = available.unsqueeze(-1) & available.unsqueeze(-2)
+        if self.disable_tv:
+            allowed[..., 0, 2] = False
+            allowed[..., 2, 0] = False
         if self.groups == 1:
             route = self.mixer.weight.expand(*value.shape[:2], 3, 3) * allowed
             update = route @ self.value(x)
@@ -497,6 +509,11 @@ class DialogueMMMixer(nn.Module):
         self.blocks = nn.ModuleList(DialogueMixerBlock(config, reverse=reverse_pattern[i % 2],
                                                        is_last=i == config.layers - 1, is_first=i == 0)
                                     for i in range(config.layers))
+        # Replace after construction to preserve initialization of the remaining parameters.
+        if config.m_stage in ("S1", "S3"):
+            self.blocks[1 if config.m_stage == "S1" else 0].modality = MaskedModalityIdentity()
+        elif config.m_stage == "S2":
+            self.blocks[1].modality.disable_tv = True
         if self.weighted_fusion:
             self.aggregate_norm = nn.LayerNorm(config.dim)
             self.aggregate_score = nn.Sequential(nn.Linear(config.dim + (2 if config.fusion_entropy_mode == "concat" else 1), config.dim // 2 or 1), nn.GELU(), nn.Linear(config.dim // 2 or 1, 1, bias=False))
