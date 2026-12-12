@@ -1,0 +1,9 @@
+{
+  "mode": "graph",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+msg-bea9f61d2abd6931f902bf8163843324da51aa269997b0f97107bbe62d77c2e6",
+  "checkpoint": "0535665688e3edaaf0e0bae72df8baf2175e491f16fea08f588bf87d661156df",
+  "reloaded": true,
+  "parameters": 2608258
+}

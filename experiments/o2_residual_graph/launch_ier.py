@@ -1,0 +1,36 @@
+"""Queue only on verified devices 2 and 3, with independent logs."""
+import json
+import subprocess
+import sys
+import os
+import time
+from pathlib import Path
+
+devices={2:'GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4',3:'GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a'}
+plans=json.loads(Path('plan.json').read_text())
+assert Path('checks.json').exists()
+Path('runs').mkdir()
+Path('logs').mkdir()
+jobs=[(mode,ds+'_O2_seed'+str(s)) for mode in plans for s in [0,1,42] for ds in ('iemocap',)]
+active={}
+while jobs or active:
+    for p in list(active):
+        if p.poll() is not None:
+            print('done',active.pop(p),p.returncode,flush=True)
+    for idx,uid in devices.items():
+        if not jobs or sum(j[0]==idx for j in active.values())>=3:
+            continue
+        info=subprocess.check_output(['nvidia-smi','-i',str(idx),'--query-gpu=uuid,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True)
+        current,free,util=info.strip().split(', ')
+        assert current==uid
+        if int(free)<8000 or (int(util)>95 and not any(j[0]==idx for j in active.values())):
+            continue
+        mode,key=jobs.pop(0)
+        tag=mode+'-'+key
+        with open('logs/'+tag+'.log','w') as log:
+            p=subprocess.Popen([sys.executable,'-u','run.py',mode,key],env=dict(os.environ,CUDA_VISIBLE_DEVICES=uid,
+                OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'),stdout=log,stderr=subprocess.STDOUT)
+        active[p]=(idx,tag)
+        print('start',idx,uid,free,util,p.pid,tag,flush=True)
+    time.sleep(3)
+assert len(list(Path('runs').glob('*/verify.json')))==3*len(plans)

@@ -1,0 +1,12 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 1800061 loo-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1800064 loo-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 1800413 loo-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1800417 graph-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16889 0 1800593 graph-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17587 0 1800600 graph-iemocap_O2_seed42
+done (3, 'loo-iemocap_O2_seed1') 0
+done (2, 'loo-iemocap_O2_seed0') 0
+done (2, 'loo-iemocap_O2_seed42') 0
+done (3, 'graph-iemocap_O2_seed0') 0
+done (3, 'graph-iemocap_O2_seed42') 0
+done (2, 'graph-iemocap_O2_seed1') 0

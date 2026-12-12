@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Angle-Optimized Partial Disentanglement for Multimodal Emotion Recognition in Conversation",
+    "authors": ["Xinyi Che", "Wenbo Wang", "Yuanbo Hou", "Mingjie Xie", "Qijun Zhao", "Jian Guan"],
+    "url": "https://arxiv.org/abs/2511.22447",
+    "note": "AO-FL Eq. 12 uses the angle between specific and shared features. Our leave-one-out ridge residual uses the other available slots as a local basis."
+  },
+  {
+    "title": "SDR-GNN: Spectral Domain Reconstruction Graph Neural Network for incomplete multimodal learning in conversational emotion recognition",
+    "authors": ["Fangze Fu", "Wei Ai", "Fan Yang", "Yuntao Shou", "Tao Meng", "Keqin Li"],
+    "url": "https://doi.org/10.1016/j.knosys.2024.112825",
+    "note": "Multi-frequency aggregation for incomplete conversational modalities. Our transform is local to a turn and never imputes missing features."
+  },
+  {
+    "title": "Graph Neural Networks With Lifting-based Adaptive Graph Wavelets",
+    "authors": ["Mingxing Xu", "Wenrui Dai", "Chenglin Li", "Junni Zou", "Hongkai Xiong", "Pascal Frossard"],
+    "url": "https://arxiv.org/abs/2108.01660",
+    "note": "Graph-wavelet soft thresholding predates this experiment. We use the constant and centered components on a complete graph with no learned wavelets."
+  }
+]
