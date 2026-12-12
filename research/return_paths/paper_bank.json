@@ -64,5 +64,34 @@
     "venue": "TMLR 2024",
     "note": "回传抑制有先例。对话上下文允许同一模态不同话语间传播，不能直接视为同一节点。",
     "url": "https://arxiv.org/abs/2310.07430"
+  },
+  {
+    "title": "MMT: Multi-way Multi-modal Transformer for Multimodal Learning",
+    "authors": [
+      "Jiajia Tang",
+      "Kang Li",
+      "Ming Hou",
+      "Xuanyu Jin",
+      "Wanzeng Kong",
+      "Yu Ding",
+      "Qibin Zhao"
+    ],
+    "venue": "IJCAI 2022",
+    "url": "https://ijcai.org/proceedings/2022/480",
+    "note": "多向模态交互已有研究，重点核对路径的时间来源与目标。"
+  },
+  {
+    "title": "D2R: Dual-Branch Dynamic Routing Network for Multimodal Sentiment Detection",
+    "authors": [
+      "Yifan Chen",
+      "Kuntao Li",
+      "Weixing Mai",
+      "Qiaofeng Wu",
+      "Yun Xue",
+      "Fenghuan Li"
+    ],
+    "venue": "EMNLP 2024",
+    "url": "https://aclanthology.org/2024.emnlp-main.207/",
+    "note": "多模态情感分析中已有动态路由。"
   }
 ]

@@ -1,0 +1,812 @@
+{
+ "runs": [
+  {
+   "ds": "iemocap",
+   "seed": 0,
+   "checkpoint": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+   "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+   "config": "902f9961ba15aa0bc31554f05be234b650d03a36e0362f0260b25c00cf6722fe",
+   "results": {
+    "ref": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_TAT": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_TAV": {
+     "wf1": 71.9945140023254,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_TAT": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_TAV": {
+     "wf1": 71.9945140023254,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "current_TVT": {
+     "wf1": 72.1814451622104,
+     "harmed": 0,
+     "fixed": 2
+    },
+    "current_TVA": {
+     "wf1": 72.22167147668492,
+     "harmed": 3,
+     "fixed": 6
+    },
+    "history_TVT": {
+     "wf1": 72.04394263663548,
+     "harmed": 3,
+     "fixed": 3
+    },
+    "history_TVA": {
+     "wf1": 71.7910913276181,
+     "harmed": 6,
+     "fixed": 2
+    },
+    "current_ATA": {
+     "wf1": 71.97360791772597,
+     "harmed": 3,
+     "fixed": 2
+    },
+    "current_ATV": {
+     "wf1": 71.98903918296341,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_ATA": {
+     "wf1": 71.9334723790557,
+     "harmed": 2,
+     "fixed": 0
+    },
+    "history_ATV": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_AVA": {
+     "wf1": 71.94077526551283,
+     "harmed": 6,
+     "fixed": 4
+    },
+    "current_AVT": {
+     "wf1": 71.8693715728574,
+     "harmed": 9,
+     "fixed": 6
+    },
+    "history_AVA": {
+     "wf1": 72.09349167541625,
+     "harmed": 6,
+     "fixed": 7
+    },
+    "history_AVT": {
+     "wf1": 71.99155463334293,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "current_VTV": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_VTA": {
+     "wf1": 72.10468452928576,
+     "harmed": 2,
+     "fixed": 3
+    },
+    "history_VTV": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VTA": {
+     "wf1": 71.92462529064964,
+     "harmed": 3,
+     "fixed": 1
+    },
+    "current_VAV": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_VAT": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VAV": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VAT": {
+     "wf1": 72.05687471806354,
+     "harmed": 0,
+     "fixed": 0
+    }
+   }
+  },
+  {
+   "ds": "iemocap",
+   "seed": 1,
+   "checkpoint": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+   "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+   "config": "34704be320d22e44d51f01907c813aa239bd6acaf956907900b5dc4b72c4cf0a",
+   "results": {
+    "ref": {
+     "wf1": 71.76484432587688,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_TAT": {
+     "wf1": 71.6542735582198,
+     "harmed": 3,
+     "fixed": 1
+    },
+    "current_TAV": {
+     "wf1": 71.6985317649639,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_TAT": {
+     "wf1": 71.55473363829084,
+     "harmed": 5,
+     "fixed": 1
+    },
+    "history_TAV": {
+     "wf1": 71.70936812546273,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "current_TVT": {
+     "wf1": 71.72477134544557,
+     "harmed": 4,
+     "fixed": 3
+    },
+    "current_TVA": {
+     "wf1": 71.71002976282604,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_TVT": {
+     "wf1": 71.90045122994829,
+     "harmed": 2,
+     "fixed": 4
+    },
+    "history_TVA": {
+     "wf1": 71.7684117106773,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_ATA": {
+     "wf1": 71.5335182394718,
+     "harmed": 4,
+     "fixed": 0
+    },
+    "current_ATV": {
+     "wf1": 71.76484432587688,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_ATA": {
+     "wf1": 71.70936812546273,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "history_ATV": {
+     "wf1": 71.76855131620083,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_AVA": {
+     "wf1": 71.7612870259008,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_AVT": {
+     "wf1": 71.73175753674172,
+     "harmed": 3,
+     "fixed": 2
+    },
+    "history_AVA": {
+     "wf1": 71.7612870259008,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_AVT": {
+     "wf1": 71.65942849592558,
+     "harmed": 3,
+     "fixed": 1
+    },
+    "current_VTV": {
+     "wf1": 71.76484432587688,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_VTA": {
+     "wf1": 71.7612870259008,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VTV": {
+     "wf1": 71.76484432587688,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VTA": {
+     "wf1": 71.76855131620083,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_VAV": {
+     "wf1": 71.70629716223804,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "current_VAT": {
+     "wf1": 71.76484432587688,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VAV": {
+     "wf1": 71.7612870259008,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VAT": {
+     "wf1": 71.76484432587688,
+     "harmed": 0,
+     "fixed": 0
+    }
+   }
+  },
+  {
+   "ds": "iemocap",
+   "seed": 42,
+   "checkpoint": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c",
+   "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+   "config": "107e58c8ef6e41dbdce41f5ddaeb0364c6f7d81e3787a2a8d865b4b3bf0dac62",
+   "results": {
+    "ref": {
+     "wf1": 71.68841677168497,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_TAT": {
+     "wf1": 71.56400888751352,
+     "harmed": 2,
+     "fixed": 0
+    },
+    "current_TAV": {
+     "wf1": 71.61672250186783,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "history_TAT": {
+     "wf1": 71.68585086688147,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "history_TAV": {
+     "wf1": 71.69046687780526,
+     "harmed": 2,
+     "fixed": 2
+    },
+    "current_TVT": {
+     "wf1": 71.66858798638135,
+     "harmed": 6,
+     "fixed": 5
+    },
+    "current_TVA": {
+     "wf1": 71.3931791390106,
+     "harmed": 9,
+     "fixed": 4
+    },
+    "history_TVT": {
+     "wf1": 71.71502412330958,
+     "harmed": 3,
+     "fixed": 3
+    },
+    "history_TVA": {
+     "wf1": 71.62795667608995,
+     "harmed": 6,
+     "fixed": 5
+    },
+    "current_ATA": {
+     "wf1": 71.69073380170781,
+     "harmed": 3,
+     "fixed": 3
+    },
+    "current_ATV": {
+     "wf1": 71.77721302658102,
+     "harmed": 2,
+     "fixed": 3
+    },
+    "history_ATA": {
+     "wf1": 71.68877317271736,
+     "harmed": 2,
+     "fixed": 2
+    },
+    "history_ATV": {
+     "wf1": 71.63017667881961,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "current_AVA": {
+     "wf1": 71.5188661640002,
+     "harmed": 4,
+     "fixed": 1
+    },
+    "current_AVT": {
+     "wf1": 71.6926695883657,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "history_AVA": {
+     "wf1": 71.68915541100024,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_AVT": {
+     "wf1": 71.80673477711485,
+     "harmed": 1,
+     "fixed": 3
+    },
+    "current_VTV": {
+     "wf1": 71.7480197589291,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "current_VTA": {
+     "wf1": 71.68915541100024,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VTV": {
+     "wf1": 71.7470340248547,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "history_VTA": {
+     "wf1": 71.68915541100024,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_VAV": {
+     "wf1": 71.87417439386468,
+     "harmed": 3,
+     "fixed": 6
+    },
+    "current_VAT": {
+     "wf1": 71.99621177326154,
+     "harmed": 0,
+     "fixed": 5
+    },
+    "history_VAV": {
+     "wf1": 71.69395717842626,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "history_VAT": {
+     "wf1": 71.69669489285491,
+     "harmed": 1,
+     "fixed": 1
+    }
+   }
+  },
+  {
+   "ds": "meld",
+   "seed": 0,
+   "checkpoint": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+   "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+   "config": "62279f795484987783c9bd74a3c0e5e99cf0dd900ca86d44750bff5ee4d826bc",
+   "results": {
+    "ref": {
+     "wf1": 66.33514891035045,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_TAT": {
+     "wf1": 66.3516985675187,
+     "harmed": 3,
+     "fixed": 3
+    },
+    "current_TAV": {
+     "wf1": 66.25323052745871,
+     "harmed": 5,
+     "fixed": 2
+    },
+    "history_TAT": {
+     "wf1": 66.29043359129501,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_TAV": {
+     "wf1": 66.33304451654993,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "current_TVT": {
+     "wf1": 66.3438938986242,
+     "harmed": 4,
+     "fixed": 4
+    },
+    "current_TVA": {
+     "wf1": 66.5824952148247,
+     "harmed": 7,
+     "fixed": 11
+    },
+    "history_TVT": {
+     "wf1": 66.3064200336423,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_TVA": {
+     "wf1": 66.31305222028953,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "current_ATA": {
+     "wf1": 66.33514891035045,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_ATV": {
+     "wf1": 66.33514891035045,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_ATA": {
+     "wf1": 66.37140455996658,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "history_ATV": {
+     "wf1": 66.33514891035045,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_AVA": {
+     "wf1": 66.29436037279092,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "current_AVT": {
+     "wf1": 66.34020202364059,
+     "harmed": 2,
+     "fixed": 2
+    },
+    "history_AVA": {
+     "wf1": 66.28187575520818,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_AVT": {
+     "wf1": 66.33304451654993,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "current_VTV": {
+     "wf1": 66.37140455996658,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "current_VTA": {
+     "wf1": 66.43194943350795,
+     "harmed": 6,
+     "fixed": 9
+    },
+    "history_VTV": {
+     "wf1": 66.33514891035045,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VTA": {
+     "wf1": 66.33678272955879,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_VAV": {
+     "wf1": 66.3774310214992,
+     "harmed": 2,
+     "fixed": 2
+    },
+    "current_VAT": {
+     "wf1": 66.31179275403467,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "history_VAV": {
+     "wf1": 66.33589293875654,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VAT": {
+     "wf1": 66.38275495460978,
+     "harmed": 0,
+     "fixed": 1
+    }
+   }
+  },
+  {
+   "ds": "meld",
+   "seed": 1,
+   "checkpoint": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+   "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+   "config": "c0e4ba07702593b8124275f45fc4c4607b9c58dee0eb59a072a8d85e43ff0a2d",
+   "results": {
+    "ref": {
+     "wf1": 66.46741882242303,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_TAT": {
+     "wf1": 66.09544231710225,
+     "harmed": 24,
+     "fixed": 18
+    },
+    "current_TAV": {
+     "wf1": 66.43105012309304,
+     "harmed": 5,
+     "fixed": 4
+    },
+    "history_TAT": {
+     "wf1": 66.37000294891968,
+     "harmed": 3,
+     "fixed": 1
+    },
+    "history_TAV": {
+     "wf1": 66.37975302858369,
+     "harmed": 2,
+     "fixed": 0
+    },
+    "current_TVT": {
+     "wf1": 66.45760849668166,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "current_TVA": {
+     "wf1": 66.46741882242303,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_TVT": {
+     "wf1": 66.46741882242303,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_TVA": {
+     "wf1": 66.46741882242303,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_ATA": {
+     "wf1": 66.32414904338809,
+     "harmed": 4,
+     "fixed": 0
+    },
+    "current_ATV": {
+     "wf1": 66.42309699159082,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "history_ATA": {
+     "wf1": 66.46955518472453,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_ATV": {
+     "wf1": 66.46741882242303,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_AVA": {
+     "wf1": 66.5024281267352,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "current_AVT": {
+     "wf1": 66.37193560536139,
+     "harmed": 5,
+     "fixed": 2
+    },
+    "history_AVA": {
+     "wf1": 66.46741882242303,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_AVT": {
+     "wf1": 66.54429880645701,
+     "harmed": 0,
+     "fixed": 2
+    },
+    "current_VTV": {
+     "wf1": 66.47591367839225,
+     "harmed": 2,
+     "fixed": 3
+    },
+    "current_VTA": {
+     "wf1": 66.38387654805287,
+     "harmed": 5,
+     "fixed": 3
+    },
+    "history_VTV": {
+     "wf1": 66.38810508960442,
+     "harmed": 2,
+     "fixed": 0
+    },
+    "history_VTA": {
+     "wf1": 66.31816131445166,
+     "harmed": 4,
+     "fixed": 0
+    },
+    "current_VAV": {
+     "wf1": 66.45008680609016,
+     "harmed": 3,
+     "fixed": 4
+    },
+    "current_VAT": {
+     "wf1": 66.51777328258525,
+     "harmed": 4,
+     "fixed": 5
+    },
+    "history_VAV": {
+     "wf1": 66.42466606610478,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_VAT": {
+     "wf1": 66.46389973422669,
+     "harmed": 3,
+     "fixed": 4
+    }
+   }
+  },
+  {
+   "ds": "meld",
+   "seed": 42,
+   "checkpoint": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f",
+   "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+   "config": "0df8df6f5b994bf6058302d7e811abb6c2f79b6f2ba49dd86c899fede3bbb433",
+   "results": {
+    "ref": {
+     "wf1": 66.26113562050122,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_TAT": {
+     "wf1": 66.07832274479122,
+     "harmed": 13,
+     "fixed": 8
+    },
+    "current_TAV": {
+     "wf1": 66.24701213088805,
+     "harmed": 4,
+     "fixed": 4
+    },
+    "history_TAT": {
+     "wf1": 66.23960441458274,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "history_TAV": {
+     "wf1": 66.34677182607098,
+     "harmed": 1,
+     "fixed": 3
+    },
+    "current_TVT": {
+     "wf1": 66.30543462096344,
+     "harmed": 1,
+     "fixed": 2
+    },
+    "current_TVA": {
+     "wf1": 66.23595703128643,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "history_TVT": {
+     "wf1": 66.26279942439375,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_TVA": {
+     "wf1": 66.30830988297227,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "current_ATA": {
+     "wf1": 66.30830988297227,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "current_ATV": {
+     "wf1": 66.20797176810308,
+     "harmed": 2,
+     "fixed": 1
+    },
+    "history_ATA": {
+     "wf1": 66.26279942439375,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_ATV": {
+     "wf1": 66.26113562050122,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_AVA": {
+     "wf1": 66.24672103371239,
+     "harmed": 4,
+     "fixed": 3
+    },
+    "current_AVT": {
+     "wf1": 66.32098155246507,
+     "harmed": 2,
+     "fixed": 3
+    },
+    "history_AVA": {
+     "wf1": 66.26644595721346,
+     "harmed": 1,
+     "fixed": 1
+    },
+    "history_AVT": {
+     "wf1": 66.30830988297227,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "current_VTV": {
+     "wf1": 66.34061265978964,
+     "harmed": 0,
+     "fixed": 2
+    },
+    "current_VTA": {
+     "wf1": 66.22539610230402,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "history_VTV": {
+     "wf1": 66.26279942439375,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "history_VTA": {
+     "wf1": 66.26113562050122,
+     "harmed": 0,
+     "fixed": 0
+    },
+    "current_VAV": {
+     "wf1": 66.22539610230402,
+     "harmed": 1,
+     "fixed": 0
+    },
+    "current_VAT": {
+     "wf1": 66.16967698753135,
+     "harmed": 2,
+     "fixed": 0
+    },
+    "history_VAV": {
+     "wf1": 66.30830988297227,
+     "harmed": 0,
+     "fixed": 1
+    },
+    "history_VAT": {
+     "wf1": 66.26113562050122,
+     "harmed": 0,
+     "fixed": 0
+    }
+   }
+  }
+ ],
+ "server": "biggpu",
+ "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+ "torch": "2.2.2+cu121",
+ "script": "6055636e701cd176006b712950596e3ad0b8216e1ed5f8f1bc05a62b9f14af30"
+}
