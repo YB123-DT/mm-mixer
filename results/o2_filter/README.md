@@ -27,3 +27,22 @@
 ## 复核
 
 biggpu 工作目录 `/data2/yb/multimodalERC/MM_Mixer_O2Filter_20261212`。在独立目录用 s0 Python 运行 prepare.py、check.py，再用 bash launch.sh。训练全部结束后以健康卡 UUID 限制可见设备，分别执行 diagnose.py iemocap 和 diagnose.py meld。每个 diagnosis.json 的 slot_hist 依次按层、T/A/V、M/L/ML/X/MX/LX/MLX 排列。jobs.txt 记录任务和设备。代码在 experiments/o2_filter，原有模型未修改。
+
+## 训练轨迹与主干复核
+
+[同轮对照](trajectory.csv) 覆盖 24 条训练曲线。early 为第 1–10 轮，middle 为第 11–20 轮，late 为最后 10 轮。ce 为训练交叉熵，wf 为测试集 WF1 百分数。下表为每个窗口内按轮和种子等权平均。
+
+|数据集|版本|前 10 轮 WF1|第 11–20 轮 WF1|最后 10 轮 WF1|最后 10 轮训练 CE|
+|---|---|---:|---:|---:|---:|
+|IEMOCAP|O2|65.09|69.72|68.56|0.0484|
+|IEMOCAP|Lag36|65.15|69.80|68.63|0.0478|
+|IEMOCAP|静态|65.50|68.94|65.66|0.0514|
+|IEMOCAP|动态|65.46|69.29|66.43|0.0519|
+|MELD|O2|65.31|65.88|65.32|0.6826|
+|MELD|Lag36|65.30|65.85|65.32|0.6820|
+|MELD|静态|65.32|65.61|65.21|0.6678|
+|MELD|动态|65.31|65.72|65.24|0.6690|
+
+IEMOCAP 动态组末段比 O2 低 2.87、1.20、2.31 个百分点，静态组也全部下降。MELD 动态组训练损失更低，末段 WF1 差异方向不一致。单独 Lag36 未出现类似的持续下降。
+
+[推理干预](bare.json) 使用 biggpu 的 MM_Mixer_O2Filter_20261212_Audit 目录，GPU 2，PID 470135。用 s0 环境执行 experiments/o2_filter/backbone.py，code 指向原筛选训练归档的 code 目录。先重放全开结果，再将时滞清零。仓库根目录执行 python experiments/o2_filter/trajectory.py 汇总。bare 表示训练后的参数按原 O2 路径推理。path_gain 为完整峰值减 bare，vs_same_epoch 为 bare 减去对应 O2 同种子同轮 WF1，单位均为百分点。动态组两项在 IEMOCAP 为 +0.752、−1.032，在 MELD 为 +0.262、−0.090。干预改变了推理分布，无法区分路径共同适应与优化受损。既有权重按 Test 峰值选择，同轮对照仍有选择偏差。未重训或修改模型。

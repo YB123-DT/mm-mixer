@@ -1,0 +1,68 @@
+{
+  "server": "biggpu",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121",
+  "script": "1f045a83f9ef51f20ad5758c989dc0bc5e3c1ea9ea526e9b58852e34bb2c2214",
+  "runs": {
+    "dynamic-iemocap_O2_seed0": {
+      "checkpoint": "1ae2e884bf60f707c95434d776d175faa358b7a9a85b418ff74b70ba1f078e2d",
+      "all_on": 0.7065104325416632,
+      "bare": 0.7060214405167614
+    },
+    "dynamic-iemocap_O2_seed1": {
+      "checkpoint": "9f48688dd9efc1547682d95433fb8b9124923c7338dd2348c36e690275f1791d",
+      "all_on": 0.7092773690829909,
+      "bare": 0.7087165055478176
+    },
+    "dynamic-iemocap_O2_seed42": {
+      "checkpoint": "dad5b629c7f655a0ae36747e449e29450db14bf43d6b0527569fe7b97b05b7d0",
+      "all_on": 0.6954868887111686,
+      "bare": 0.6899592961960325
+    },
+    "dynamic-meld_O2_seed0": {
+      "checkpoint": "347bd286ccfa8456fc0171613a6cb5acddebee4f3af1458df68c665d8a3aff95",
+      "all_on": 0.6600006500499925,
+      "bare": 0.6602592726772496
+    },
+    "dynamic-meld_O2_seed1": {
+      "checkpoint": "19e0a618d4a74d7cbd0a56dc373810b1cdaaac1c716ae2202d5ec1e9167a67bd",
+      "all_on": 0.6615132170357295,
+      "bare": 0.6620088678334367
+    },
+    "dynamic-meld_O2_seed42": {
+      "checkpoint": "3ccecd9dee72adaf736d34dc1f0727b9db2be7a1abbf63a7417ebd5f62d52068",
+      "all_on": 0.6551609577300794,
+      "bare": 0.6568289479429471
+    },
+    "static-iemocap_O2_seed0": {
+      "checkpoint": "2709f1c1ea1b731923faa306abfb2bd2412dc041dcd40da4c4e02f7849f0c1ea",
+      "all_on": 0.7022469486100604,
+      "bare": 0.7065387166328476
+    },
+    "static-iemocap_O2_seed1": {
+      "checkpoint": "974eb4ba05c99ec2d1f60240b7682ae7faebf92b43db1e7a80dc3e5565c68f77",
+      "all_on": 0.718831769906726,
+      "bare": 0.7156324908331992
+    },
+    "static-iemocap_O2_seed42": {
+      "checkpoint": "083c4b32f6b8066d4d1b2508f4cee1aa2b3f46572e7d49731798fde616749dae",
+      "all_on": 0.6782294561748443,
+      "bare": 0.6763071893412914
+    },
+    "static-meld_O2_seed0": {
+      "checkpoint": "ddac422f3460ce23b5a7c5e6e13ec4c6ee58671fc26b4649335be05a40f4a1d2",
+      "all_on": 0.6606273195203659,
+      "bare": 0.6606284910224439
+    },
+    "static-meld_O2_seed1": {
+      "checkpoint": "3b6238b986c166093daa6731c7e14fe77921d8aa70c71118142d2ff859324744",
+      "all_on": 0.6624929495545913,
+      "bare": 0.662550083755115
+    },
+    "static-meld_O2_seed42": {
+      "checkpoint": "acdd2459313491f8eda0d19517d16176bf7596532cae9068a6f6bd5e29d087b9",
+      "all_on": 0.6557205843170336,
+      "bare": 0.656630895169655
+    }
+  }
+}
