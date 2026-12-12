@@ -1,0 +1,12 @@
+static-meld_O2_seed0 462409 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 32495
+static-iemocap_O2_seed0 462424 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 32495
+dynamic-meld_O2_seed0 462453 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 32495
+dynamic-iemocap_O2_seed0 462460 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 32495
+static-meld_O2_seed1 462535 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 32495
+static-iemocap_O2_seed1 462605 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 32495
+dynamic-meld_O2_seed1 462686 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 32495
+dynamic-iemocap_O2_seed1 462844 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 32495
+static-meld_O2_seed42 462925 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 32175
+static-iemocap_O2_seed42 463004 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 30579
+dynamic-meld_O2_seed42 463076 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 32175
+dynamic-iemocap_O2_seed42 463159 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 30573
