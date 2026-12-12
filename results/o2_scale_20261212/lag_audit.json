@@ -1,0 +1,76 @@
+{
+  "server": "biggpu",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "script": "fecdf457f872e502c8ede33875f8508c614473b386d88076750589daf0518a35",
+  "replay": "4fbdc04b507eaa478144565177d474388354f2047e6241e6e9e9c8bc8d911ab2",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+  "runs": [
+    {
+      "dataset": "iemocap",
+      "seed": 0,
+      "checkpoint": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+      "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "config": "902f9961ba15aa0bc31554f05be234b650d03a36e0362f0260b25c00cf6722fe",
+      "wf1": 0.7205687471806353,
+      "n": 1623,
+      "pairs": 281622,
+      "output": "628dd1d5630da3eeb6e6775adfb2a2ca8ee127595feb290b562ae5e62409145a"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 1,
+      "checkpoint": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+      "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "config": "34704be320d22e44d51f01907c813aa239bd6acaf956907900b5dc4b72c4cf0a",
+      "wf1": 0.7176484432587689,
+      "n": 1623,
+      "pairs": 281622,
+      "output": "a4061ca03b03667265c23a022e4e28df0f83e4349f1d76563fa50a0711bed104"
+    },
+    {
+      "dataset": "iemocap",
+      "seed": 42,
+      "checkpoint": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c",
+      "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "config": "107e58c8ef6e41dbdce41f5ddaeb0364c6f7d81e3787a2a8d865b4b3bf0dac62",
+      "wf1": 0.7168841677168497,
+      "n": 1623,
+      "pairs": 281622,
+      "output": "530b902290cf7c2dac5a9f2e38673ba0ef80e61b891727b2b31b9e5e152b0317"
+    },
+    {
+      "dataset": "meld",
+      "seed": 0,
+      "checkpoint": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+      "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "config": "62279f795484987783c9bd74a3c0e5e99cf0dd900ca86d44750bff5ee4d826bc",
+      "wf1": 0.6633514891035046,
+      "n": 2610,
+      "pairs": 100308,
+      "output": "2a9c3ebbb911e32c7d0bd1ecdf544ace7e3237ede5ba90a4cde7b5940a1e2b76"
+    },
+    {
+      "dataset": "meld",
+      "seed": 1,
+      "checkpoint": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+      "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "config": "c0e4ba07702593b8124275f45fc4c4607b9c58dee0eb59a072a8d85e43ff0a2d",
+      "wf1": 0.6646741882242303,
+      "n": 2610,
+      "pairs": 100308,
+      "output": "5904f853b2a425ba85d42c7eb9dfe47978a635f2f5bdbbc84da2184457d9e959"
+    },
+    {
+      "dataset": "meld",
+      "seed": 42,
+      "checkpoint": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f",
+      "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "config": "0df8df6f5b994bf6058302d7e811abb6c2f79b6f2ba49dd86c899fede3bbb433",
+      "wf1": 0.6626113562050122,
+      "n": 2610,
+      "pairs": 100308,
+      "output": "277e48803a6a55b09e91558b3da1c97f717e67798562f85f5bff46833b658811"
+    }
+  ]
+}
