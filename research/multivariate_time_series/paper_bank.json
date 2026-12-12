@@ -16,7 +16,10 @@
     "venue": "ICML 2025",
     "url": "https://proceedings.mlr.press/v267/hu25ac.html",
     "code": "https://github.com/Posture627K/TimeFilter/blob/ed22a3346bf497b24076d2b5ac282bf8785faefb/layers/TimeFilter_layers.py#L151-L180",
-    "o2_transfer_notes": "区分同时间跨变量、同变量跨时间、跨变量跨时间三类边。O2 可先检查第三类关系是否值得直接建模。"
+    "o2_transfer_notes": "区分同时间跨变量、同变量跨时间、跨变量跨时间三类边。O2 可先检查第三类关系是否值得直接建模。",
+    "full_text": "https://arxiv.org/pdf/2501.13041",
+    "evidence": "Table 4, Electricity MSE. TimeFilter 0.158, static routing 0.164, no filter 0.167. This comparison does not isolate the contribution of cross-time cross-variable edges.",
+    "mechanism": "KNN graph followed by per-patch top-p selection of relation types. In causal dialogue, exclude future nodes before graph selection and routing."
   },
   {
     "method": "TimePro",
@@ -105,6 +108,10 @@
     "venue": "ICLR 2024",
     "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b52b07a239a7afa155ca25cf17a55074-Abstract-Conference.html",
     "code": "https://github.com/SJTU-DMTai/LIFT/blob/79cf8f157bb9a616c9733daf1e9c2cfefdc98c94/models/LIFT.py#L63-L79",
-    "o2_transfer_notes": "估计领先变量和时滞后对齐。可按有向模态对分析话语间隔，短对话不宜照搬频域处理。"
+    "o2_transfer_notes": "估计领先变量和时滞后对齐。可按有向模态对分析话语间隔，短对话不宜照搬频域处理。",
+    "full_text": "https://proceedings.iclr.cc/paper_files/paper/2024/file/b52b07a239a7afa155ca25cf17a55074-Paper-Conference.pdf",
+    "evidence": "Fig. 5b compares removing influence, difference and filtering in LightMTS at horizon 96. No direct test of dialogue lags.",
+    "mechanism": "Estimate locally stationary lead-lag relations, align signed leaders, filter their values and differences from the target forecast. Short dialogue prefixes may not support stable correlations.",
+    "lag_code": "https://github.com/SJTU-DMTai/LIFT/blob/79cf8f157bb9a616c9733daf1e9c2cfefdc98c94/util/lead_estimate.py#L64-L104"
   }
 ]
