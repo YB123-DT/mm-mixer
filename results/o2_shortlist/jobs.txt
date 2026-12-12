@@ -1,0 +1,6 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17923 0 1941159 k1-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1941162 k1-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17923 0 1941197 k1-iemocap_O2_seed42
+done (3, 'k1-iemocap_O2_seed1') 0
+done (2, 'k1-iemocap_O2_seed0') 0
+done (2, 'k1-iemocap_O2_seed42') 0
