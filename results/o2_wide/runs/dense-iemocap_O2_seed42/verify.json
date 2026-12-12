@@ -1,0 +1,9 @@
+{
+  "mode": "dense",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+wide-f1e969fa90349a0fa53263948c6eff89f47d206db0dc163a1c9a660b3dbca314",
+  "checkpoint": "c46fb773fb3ed779605cc62afbc4b3de583d15ee0331058b67e150443e72b21c",
+  "reloaded": true,
+  "parameters": 3394690
+}

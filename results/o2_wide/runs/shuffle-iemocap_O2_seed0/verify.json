@@ -1,0 +1,9 @@
+{
+  "mode": "shuffle",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+wide-f1e969fa90349a0fa53263948c6eff89f47d206db0dc163a1c9a660b3dbca314",
+  "checkpoint": "acae11629f85bb9844fdba836f3e553374beec8482b1547f8b2341362fe68156",
+  "reloaded": true,
+  "parameters": 3394690
+}
