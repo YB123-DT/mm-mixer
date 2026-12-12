@@ -1,0 +1,9 @@
+{
+  "mode": "rotation",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+operators-44ad14beb6cc9f0844452ff921ee47810267a8c7ccf8867ebe1cb4ce49545de2",
+  "checkpoint": "6a57825bf96b9ad96d61560ddb30db6fce41f4dddd875c2f6b64e3722ab7cdf0",
+  "reloaded": true,
+  "parameters": 2609794
+}
