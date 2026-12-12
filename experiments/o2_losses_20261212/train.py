@@ -85,6 +85,11 @@ save('config',dict(training=dict(args,selection="fixed_early_and_last",output=st
                    ref_sha=sha(ref/'config.json'),source=(root/'source_commit.txt').read_text().strip(),
                    gpu=gpu,torch=torch.__version__,numpy=np.__version__,python=sys.version))
 history=[]
+trajectory = []
+record_curve = os.environ.get("O2_TRAJECTORY") == "1"
+if record_curve:
+    previous = root.parent/"MM_Mixer_O2Losses_20261212"/"runs"/out.name
+    saved_y = json.loads((ref/"best_test_predictions.json").read_text())["labels"]
 for epoch in range(1,epochs+1):
     model.train()
     total=n=0
@@ -107,7 +112,20 @@ for epoch in range(1,epochs+1):
     if epoch in (epochs//5,epochs):
         tag='early' if epoch<epochs else 'final'
         torch.save(model.state_dict(),out/(tag+'.pt'))
-    if epoch<epochs:
+    if record_curve:
+        labels, logits = predict(model)
+        assert labels.tolist() == saved_y and torch.isfinite(logits).all()
+        if epoch in (epochs//5, epochs):
+            assert logits.tolist() == json.loads((previous/(tag+".json")).read_text())
+        prob = logits.double().softmax(1)
+        conf, pred = prob.max(1)
+        bins = (conf*15).long().clamp_max(14)
+        ece = torch.bincount(bins, weights=(pred==labels).double()-conf).abs().sum()/len(labels)
+        trajectory.append(dict(epoch=epoch, wf1=f1_score(labels,pred,average="weighted"),
+                               macro=f1_score(labels,pred,average="macro"),
+                               acc=(pred==labels).double().mean().item(), ece=ece.item()))
+        save("trajectory",trajectory)
+    elif epoch<epochs:
         iter(test_loader)
 save('history',history)
 proof={}
@@ -124,4 +142,8 @@ for tag in ('early','final'):
     save(tag,z.tolist())
     proof[tag]=dict(exact=True,n=len(y),epochs=epochs//5 if tag=='early' else epochs,sha=sha(file),
                     wf1=f1_score(y,z.argmax(1),average='weighted'))
+if record_curve:
+    assert history == json.loads((previous/"history.json").read_text())
+    proof["trajectory"] = dict(training_history_exact=True, early_final_logits_exact=True,
+                               curve_sha256=sha(out/"trajectory.json"))
 save('verified',proof)

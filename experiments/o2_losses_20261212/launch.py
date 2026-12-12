@@ -44,7 +44,8 @@ def execute(ds,variant,seed):
     time.sleep(2)
 
 
-for variants in [('CE','LA25','LA50','LA75'),('DARTS',)]:
+groups = [("DARTS","LA25","LA50","LA75")] if os.environ.get("O2_TRAJECTORY") == "1" else [("CE","LA25","LA50","LA75"),("DARTS",)]
+for variants in groups:
     for seed in (0,1,42):
         for variant in variants:
             for ds in ('iemocap','meld'):
