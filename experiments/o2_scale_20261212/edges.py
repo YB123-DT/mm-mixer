@@ -15,7 +15,7 @@ from dialogue_mixer.model import MODALITIES
 
 
 @torch.inference_mode()
-def evaluate(seed, split_ta=False):
+def evaluate(seed, split_ta=False, split_other=False):
     run = base/'runs'/f'iemocap_O2_seed{seed}'
     cfg = json.loads((run/'config.json').read_text())
     checkpoint = run/'best_test.pt'
@@ -46,9 +46,11 @@ def evaluate(seed, split_ta=False):
     cuts = {}
     cases = [(0,1,(0,)), (0,1,(1,))] if split_ta else [
         (src,dst,(0,1)) for src,dst in permutations(range(3),2)]
+    if split_other:
+        cases = [(s,d,(l,)) for s,d,_ in cases if (s,d)!=(0,1) for l in (0,1)]
     for src,dst,layers in cases:
         edge = 'TAV'[src]+'->'+'TAV'[dst]
-        if split_ta:
+        if len(layers)==1:
             edge += f"_B{layers[0]+1}"
         for layer in layers:
             weights[layer][dst,src]=0
@@ -72,7 +74,9 @@ def evaluate(seed, split_ta=False):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument("--split-ta",action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--split-ta",action="store_true")
+    group.add_argument("--split-other",action="store_true")
     args = parser.parse_args()
     gpu=os.environ['CUDA_VISIBLE_DEVICES']
     validate_biggpu_devices(gpu,subprocess.check_output(
@@ -80,5 +84,6 @@ if __name__=='__main__':
     torch.set_num_threads(1)
     result=dict(server='biggpu',gpu=gpu,torch=torch.__version__,script=sha(__file__),
                 source=(base/'source_commit.txt').read_text().strip(),
-                runs=[evaluate(s,args.split_ta) for s in (0,1,42)])
-    Path("ta_layers.json" if args.split_ta else "edges.json").write_text(json.dumps(result,indent=1)+'\n')
+                runs=[evaluate(s,args.split_ta,args.split_other) for s in (0,1,42)])
+    target = "other_layers.json" if args.split_other else ("ta_layers.json" if args.split_ta else "edges.json")
+    Path(target).write_text(json.dumps(result,indent=1)+'\n')
