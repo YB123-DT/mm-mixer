@@ -1,0 +1,22 @@
+diff --git a/experiments/o2_scale_20261212/replay.py b/experiments/o2_scale_20261212/replay.py
+index 302bdb7..bab2433 100644
+--- a/experiments/o2_scale_20261212/replay.py
++++ b/experiments/o2_scale_20261212/replay.py
+@@ -60,10 +60,17 @@ def replay(ds, seed, data):
+         a = out['physical_available'][valid]
+         norms = torch.stack([x[valid].double().norm(dim=-1) for x in captured]+[h.norm(dim=-1)], 1)
+         assert (norms.transpose(1,2)[~a] == 0).all()
++        if os.getenv("O2_COSINE") == "1":
++            endpoints = torch.stack((captured[0][valid].double(), h), 1)
++            assert (norms[:, (0,2)].transpose(1,2)[a] > 0).all()
++            unit = torch.nn.functional.normalize(endpoints, dim=-1)
++            cos = (unit @ unit.transpose(-1,-2))[:,:, [0,0,1], [1,2,2]]
+         part = torch.einsum('nmd,cmd->ncm',h,w)
+         ids = np.repeat(np.array(raw['dialogue_ids'], dtype=str), valid.sum(1).cpu().numpy())
+         chunks.append(dict(ids=ids, y=batch['labels'][valid].cpu(), a=a.cpu(), norms=norms.cpu(),
+                            part=part.cpu(), z=out['logits'][valid].double().cpu()))
++        if os.getenv("O2_COSINE") == "1":
++            chunks[-1]["cos"] = cos.cpu()
+     arr = {k: np.concatenate([x[k] for x in chunks]) for k in chunks[0]}
+     saved = json.loads((run/'best_test_predictions.json').read_text())
+     assert arr['y'].tolist() == saved['labels'] and arr['z'].argmax(1).tolist() == saved['predictions']

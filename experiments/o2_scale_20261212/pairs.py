@@ -41,7 +41,7 @@ for ds,pairs in [('meld',[(2,0),(3,0),(5,0)]),
     for c,k in pairs:
         name = ds+' '+runs[0]['classes'][c]+' → '+runs[0]['classes'][k]
         results = []
-        for x in runs:
+        for seed,x in zip((0,1,42),runs):
             a,z = x['a'],x['z']
             p,q = (-z).argsort(axis=1)[:,:2].T
             v = x['part'][:,k]-x['part'][:,c]
@@ -66,7 +66,7 @@ for ds,pairs in [('meld',[(2,0),(3,0),(5,0)]),
             assert len(e)>0 and len(set(r))==len(e) and (gap[e]>0).all() and (gap[r]<0).all()
             def multi(idx):
                 return 100*((v[idx]>1e-9).sum(1)>=2).mean()
-            details_count = dict(ds=ds,n=len(e),single=((v[e]>1e-9).sum(1)==1).sum(),zero=((v[e]>1e-9).sum(1)==0).sum(),
+            details_count = dict(ds=ds,seed=seed,n=len(e),single=((v[e]>1e-9).sum(1)==1).sum(),zero=((v[e]>1e-9).sum(1)==0).sum(),
                 ta=(v[e,:2]>1e-9).all(1).sum(),right_multi=((v[r]<-1e-9).sum(1)>=2).sum(),
                 same_n=same[ii[keep],jj[keep]].sum(),same_multi=(((v[e]>1e-9).sum(1)>=2)& (ids[e]==ids[r])).sum())
             results.append(dict(**details_count,v=v,gap=gap,bias=bias,e=e,r=r,err=err,cor=cor,

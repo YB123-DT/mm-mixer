@@ -1,0 +1,93 @@
+{
+  "server": "biggpu",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+  "script": "339185da625a8e004296514521e445e737a536561c83643d50a205d6b1ec0be6",
+  "runs": [
+    {
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BlockOrder_20261211/runs/iemocap_O2_seed0",
+      "seed": 0,
+      "dataset": "iemocap",
+      "config": "902f9961ba15aa0bc31554f05be234b650d03a36e0362f0260b25c00cf6722fe",
+      "checkpoint": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+      "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "epoch": 30,
+      "wf1": 0.7205687471806353,
+      "exact_labels_predictions": true,
+      "n": 1623,
+      "max_logit_error": 3.1854033828437878e-06,
+      "export": "5219eebd0d7bc14741dd83501ac86fc5d8dca26699a15feabf6b9fc8d6090eb3"
+    },
+    {
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BlockOrder_20261211/runs/iemocap_O2_seed1",
+      "seed": 1,
+      "dataset": "iemocap",
+      "config": "34704be320d22e44d51f01907c813aa239bd6acaf956907900b5dc4b72c4cf0a",
+      "checkpoint": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+      "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "epoch": 15,
+      "wf1": 0.7176484432587689,
+      "exact_labels_predictions": true,
+      "n": 1623,
+      "max_logit_error": 2.884700039729182e-06,
+      "export": "66438947bb58aa3ab10e524336eb5402839bb01459448b8dadf28c9067e047de"
+    },
+    {
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BlockOrder_20261211/runs/iemocap_O2_seed42",
+      "seed": 42,
+      "dataset": "iemocap",
+      "config": "107e58c8ef6e41dbdce41f5ddaeb0364c6f7d81e3787a2a8d865b4b3bf0dac62",
+      "checkpoint": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c",
+      "data": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+      "epoch": 14,
+      "wf1": 0.7168841677168497,
+      "exact_labels_predictions": true,
+      "n": 1623,
+      "max_logit_error": 2.429285926197622e-06,
+      "export": "10f38d47d52814efcbe6102fafb0582cb0b1000ef715900591e82703828585bf"
+    },
+    {
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BlockOrder_20261211/runs/meld_O2_seed0",
+      "seed": 0,
+      "dataset": "meld",
+      "config": "62279f795484987783c9bd74a3c0e5e99cf0dd900ca86d44750bff5ee4d826bc",
+      "checkpoint": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+      "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "epoch": 11,
+      "wf1": 0.6633514891035046,
+      "exact_labels_predictions": true,
+      "n": 2610,
+      "max_logit_error": 1.4953958809016399e-06,
+      "export": "2021a1f50c39f996dd92318c6f67a1d9ad8144ffc3d54ad5185496d1850d084b"
+    },
+    {
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BlockOrder_20261211/runs/meld_O2_seed1",
+      "seed": 1,
+      "dataset": "meld",
+      "config": "c0e4ba07702593b8124275f45fc4c4607b9c58dee0eb59a072a8d85e43ff0a2d",
+      "checkpoint": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+      "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "epoch": 21,
+      "wf1": 0.6646741882242303,
+      "exact_labels_predictions": true,
+      "n": 2610,
+      "max_logit_error": 1.4720308953997119e-06,
+      "export": "678fa2d731a8d5e4dae3a93b491d84037305e237a1bc4cd15445938817dad586"
+    },
+    {
+      "run": "/data2/yb/multimodalERC/MM_Mixer_DialogueCSS_BlockOrder_20261211/runs/meld_O2_seed42",
+      "seed": 42,
+      "dataset": "meld",
+      "config": "0df8df6f5b994bf6058302d7e811abb6c2f79b6f2ba49dd86c899fede3bbb433",
+      "checkpoint": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f",
+      "data": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+      "epoch": 9,
+      "wf1": 0.6626113562050122,
+      "exact_labels_predictions": true,
+      "n": 2610,
+      "max_logit_error": 1.497116265625209e-06,
+      "export": "d598ffd21168844b53204a8a865d459ed73912c72d1e634390b0e4c548b7a4aa"
+    }
+  ]
+}
