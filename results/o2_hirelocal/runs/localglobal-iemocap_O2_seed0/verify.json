@@ -1,0 +1,9 @@
+{
+  "mode": "localglobal",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "torch": "2.2.2+cu121",
+  "source": "d4c2d7314da329a0ea53e988c7dada116fca7195+hirelocal-f6d2125361e596535a298601c705871b00c0391dee627c3d96d81365a378cd5e",
+  "checkpoint": "b8cdfc3e9fabccda7626805db3c686fa6a54e667639cfb55aea4adf27ce518f0",
+  "reloaded": true,
+  "parameters": 2608340
+}
