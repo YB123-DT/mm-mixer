@@ -1,0 +1,24 @@
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3756575 audio1-Ses04-iemocap_O2_seed0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3756578 audio1-Ses04-iemocap_O2_seed1
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3756822 audio1-Ses04-iemocap_O2_seed42
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3756827 audio1-Ses03-iemocap_O2_seed0
+done (0, 'audio1-Ses04-iemocap_O2_seed0') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 8335 36 3757941 audio1-Ses03-iemocap_O2_seed1
+done (1, 'audio1-Ses04-iemocap_O2_seed1') 0
+done (0, 'audio1-Ses04-iemocap_O2_seed42') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3758073 audio1-Ses03-iemocap_O2_seed42
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 7499 9 3758101 audio1-Ses02-iemocap_O2_seed0
+done (1, 'audio1-Ses03-iemocap_O2_seed0') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3758203 audio1-Ses02-iemocap_O2_seed1
+done (0, 'audio1-Ses03-iemocap_O2_seed1') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7991 39 3759142 audio1-Ses02-iemocap_O2_seed42
+done (0, 'audio1-Ses03-iemocap_O2_seed42') 0
+done (1, 'audio1-Ses02-iemocap_O2_seed0') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3759180 audio1-Ses01-iemocap_O2_seed0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 6951 7 3759183 audio1-Ses01-iemocap_O2_seed1
+done (1, 'audio1-Ses02-iemocap_O2_seed1') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3759299 audio1-Ses01-iemocap_O2_seed42
+done (0, 'audio1-Ses02-iemocap_O2_seed42') 0
+done (0, 'audio1-Ses01-iemocap_O2_seed0') 0
+done (1, 'audio1-Ses01-iemocap_O2_seed1') 0
+done (1, 'audio1-Ses01-iemocap_O2_seed42') 0

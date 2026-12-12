@@ -1,0 +1,13 @@
+{
+  "mode": "audio1",
+  "gpu": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049",
+  "reloaded": true,
+  "n": 1373,
+  "sha": "747cfd12d996fbc5f0e178f00f05a3fe0b8e3bde9352833c62535d0cdd10738c",
+  "probe": {
+    "on": [
+      0.6743607962654619,
+      0
+    ]
+  }
+}

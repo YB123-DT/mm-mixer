@@ -1,0 +1,24 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3754117 agree-Ses04-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3754120 agree-Ses04-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3754215 agree-Ses04-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3754282 agree-Ses03-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16891 0 3754444 agree-Ses03-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17587 0 3754447 agree-Ses03-iemocap_O2_seed42
+done (2, 'agree-Ses04-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12259 97 3756187 agree-Ses02-iemocap_O2_seed0
+done (3, 'agree-Ses04-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 12871 95 3756332 agree-Ses02-iemocap_O2_seed1
+done (2, 'agree-Ses04-iemocap_O2_seed42') 0
+done (2, 'agree-Ses03-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14467 77 3756379 agree-Ses02-iemocap_O2_seed42
+done (3, 'agree-Ses03-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14467 43 3756596 agree-Ses01-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17585 10 3756599 agree-Ses01-iemocap_O2_seed1
+done (3, 'agree-Ses03-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 14555 20 3756839 agree-Ses01-iemocap_O2_seed42
+done (2, 'agree-Ses02-iemocap_O2_seed0') 0
+done (3, 'agree-Ses02-iemocap_O2_seed1') 0
+done (2, 'agree-Ses02-iemocap_O2_seed42') 0
+done (2, 'agree-Ses01-iemocap_O2_seed0') 0
+done (3, 'agree-Ses01-iemocap_O2_seed1') 0
+done (3, 'agree-Ses01-iemocap_O2_seed42') 0
