@@ -1,0 +1,36 @@
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 1229339 R1-meld_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1229346 R1-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 1229407 R1-meld_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1229474 R1-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16915 1 1229577 R1-meld_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17591 0 1229580 R1-iemocap_O2_seed42
+done (3, 'R1-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 10339 96 1233737 R2-meld_O2_seed0
+done (3, 'R1-iemocap_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 1234114 R2-iemocap_O2_seed0
+done (3, 'R1-iemocap_O2_seed42') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17611 0 1234129 R2-meld_O2_seed1
+done (2, 'R1-meld_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15523 81 1236036 R2-iemocap_O2_seed1
+done (2, 'R1-meld_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16041 14 1236204 R2-meld_O2_seed42
+done (2, 'R1-meld_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13811 26 1236231 R2-iemocap_O2_seed42
+done (3, 'R2-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16219 73 1237117 R3-meld_O2_seed0
+done (2, 'R2-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12175 58 1238951 R3-iemocap_O2_seed0
+done (2, 'R2-iemocap_O2_seed42') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12177 81 1239363 R3-meld_O2_seed1
+done (3, 'R2-meld_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16219 83 1240128 R3-iemocap_O2_seed1
+done (3, 'R2-meld_O2_seed1') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 16739 35 1240336 R3-meld_O2_seed42
+done (2, 'R3-iemocap_O2_seed0') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 15521 61 1242079 R3-iemocap_O2_seed42
+done (3, 'R3-iemocap_O2_seed1') 0
+done (3, 'R3-meld_O2_seed0') 0
+done (2, 'R2-meld_O2_seed42') 0
+done (2, 'R3-iemocap_O2_seed42') 0
+done (2, 'R3-meld_O2_seed1') 0
+done (3, 'R3-meld_O2_seed42') 0
