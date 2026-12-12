@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Divide and Refine: Enhancing Multimodal Representation and Explainability for Emotion Recognition in Conversation",
+    "authors": [
+      "Anh-Tuan Mai",
+      "Cam-Van Thi Nguyen",
+      "Duc-Trong Le"
+    ],
+    "venue": "WACV 2026",
+    "note": "同任务已有独有、冗余和协同分解。",
+    "url": "https://openaccess.thecvf.com/content/WACV2026/papers/Mai_Divide_and_Refine_Enhancing_Multimodal_Representation_and_Explainability_for_Emotion_WACV_2026_paper.pdf"
+  },
+  {
+    "title": "Factorize, Reconstruct, Enhance: A Unified Framework for Multimodal Sentiment Analysis",
+    "authors": [
+      "Zhilu Yang",
+      "Mingcheng Li"
+    ],
+    "venue": "CVPR 2026",
+    "note": "分解与重构已用于多模态情感分析。",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Factorize_Reconstruct_Enhance_A_Unified_Framework_for_Multimodal_Sentiment_Analysis_CVPR_2026_paper.pdf"
+  },
+  {
+    "title": "Layer-Wise Modality Decomposition for Interpretable Multimodal Sensor Fusion",
+    "authors": [
+      "Jaehyun Park",
+      "Konyul Park",
+      "Daehun Kim",
+      "Junseo Park",
+      "Jun Won Choi"
+    ],
+    "venue": "NeurIPS 2025",
+    "note": "逐层模态归因已有研究。",
+    "url": "https://proceedings.nips.cc/paper_files/paper/2025/hash/d3e0aaa57c0d639f32a520cda39aec6d-Abstract-Conference.html"
+  },
+  {
+    "title": "InfoBridge: Balanced Multimodal Integration through Conditional Dependency Modeling",
+    "authors": [
+      "Chenxin Li",
+      "Yifan Liu",
+      "Panwang Pan",
+      "Hengyu Liu",
+      "Xinyu Liu",
+      "Wuyang Li",
+      "Cheng Wang",
+      "Weihao Yu",
+      "Yiyang Lin",
+      "Yixuan Yuan"
+    ],
+    "venue": "ICCV 2025",
+    "note": "保护模态特征已有条件依赖建模方法。",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Li_InfoBridge_Balanced_Multimodal_Integration_through_Conditional_Dependency_Modeling_ICCV_2025_paper.pdf"
+  },
+  {
+    "title": "Non-backtracking Graph Neural Networks",
+    "authors": [
+      "Seonghyun Park",
+      "Narae Ryu",
+      "Gahee Kim",
+      "Dongyeop Woo",
+      "Se-Young Yun",
+      "Sungsoo Ahn"
+    ],
+    "venue": "TMLR 2024",
+    "note": "回传抑制有先例。对话上下文允许同一模态不同话语间传播，不能直接视为同一节点。",
+    "url": "https://arxiv.org/abs/2310.07430"
+  }
+]
