@@ -1,0 +1,75 @@
+"""Evaluate six directed edge deletions on the frozen IEMOCAP O2 test dialogues."""
+from itertools import permutations
+import json
+import os
+from pathlib import Path
+import subprocess
+
+import numpy as np
+import torch
+from sklearn.metrics import f1_score
+from replay import (base, sha, CSSDialogueDataset, DataLoader, collate_dialogues,
+                    MixerConfig, build_model, validate_biggpu_devices)
+from dialogue_mixer.model import MODALITIES
+
+
+@torch.inference_mode()
+def evaluate(seed):
+    run = base/'runs'/f'iemocap_O2_seed{seed}'
+    cfg = json.loads((run/'config.json').read_text())
+    checkpoint = run/'best_test.pt'
+    digest = sha(checkpoint)
+    assert digest == json.loads((run/'verification.json').read_text())['checkpoint_sha256']
+    for fn, expected in cfg['source_sha256'].items():
+        assert sha(base/'code'/'dialogue_mixer'/fn) == expected
+    data = cfg['training']['pickle']
+    assert sha(data) == cfg['pickle_sha256']
+    test = CSSDialogueDataset(data,'iemocap','test',dialogue_ids=cfg['test_dialogue_ids'])
+    assert len(test)==31 and ''.join(MODALITIES)=='tav'
+    raw = next(iter(DataLoader(test,batch_size=32,collate_fn=collate_dialogues)))
+    batch = {k:raw[k].cuda() for k in ('t','a','v','qmask','umask','labels')}
+    valid = batch['umask']
+    y = batch['labels'][valid].cpu().numpy()
+    c = MixerConfig(**cfg['model'])
+    assert c.block_order=='O2' and c.layers==2 and c.modality_mixing_mode=='static'
+    model = build_model(c).cuda().eval()
+    model.load_state_dict(torch.load(checkpoint,map_location='cpu')['model'],strict=True)
+    weights = [block.modality.mixer.weight for block in model.blocks]
+    originals = [w.clone() for w in weights]
+    ref = model(batch)
+    z = ref['logits'][valid]
+    p = z.argmax(1).cpu().numpy()
+    saved = json.loads((run/'best_test_predictions.json').read_text())
+    assert y.tolist()==saved['labels'] and p.tolist()==saved['predictions']
+    assert abs(f1_score(y,p,average='weighted')-saved['weighted_f1'])<1e-10
+    cuts = {}
+    for src,dst in permutations(range(3),2):
+        edge = 'TAV'[src]+'->'+'TAV'[dst]
+        for w in weights:
+            w[dst,src]=0
+        out = model(batch)
+        expected = ref['routes'].clone()
+        expected[...,dst,src]=0
+        assert torch.equal(out['routes'],expected) and not torch.equal(expected,ref['routes'])
+        assert torch.equal(out['available'],ref['available']) and torch.isfinite(out['logits']).all()
+        pred = out['logits'][valid].argmax(1).cpu().numpy()
+        cuts[edge] = dict(weights=[w[dst,src].item() for w in originals],
+                          changes=[[int(i),int(pred[i])] for i in np.flatnonzero(p!=pred)],
+                          wf1=f1_score(y,pred,average='weighted'))
+        for w,orig in zip(weights,originals):
+            w.copy_(orig)
+    assert torch.equal(model(batch)['logits'][valid],z)
+    print(seed, saved['weighted_f1'], [(k,round(v['wf1'],5)) for k,v in cuts.items()],flush=True)
+    return dict(seed=seed,checkpoint=digest,config=sha(run/'config.json'),data=cfg['pickle_sha256'],
+                wf1=saved['weighted_f1'],lengths=valid.sum(1).tolist(),cuts=cuts)
+
+
+if __name__=='__main__':
+    gpu=os.environ['CUDA_VISIBLE_DEVICES']
+    validate_biggpu_devices(gpu,subprocess.check_output(
+        ['nvidia-smi','--query-gpu=index,uuid','--format=csv,noheader'],text=True))
+    torch.set_num_threads(1)
+    result=dict(server='biggpu',gpu=gpu,torch=torch.__version__,script=sha(__file__),
+                source=(base/'source_commit.txt').read_text().strip(),
+                runs=[evaluate(s) for s in (0,1,42)])
+    Path('edges.json').write_text(json.dumps(result,indent=1)+'\n')
