@@ -11,10 +11,12 @@ sys.path.insert(0, str(HERE.parents[1]/'results/o2_shift'))
 from history_score import ROOT, cases, metrics, read
 
 
-def summarize(root, ds, seed):
+def summarize(root, ds, seed, variant=None):
     key = f'{ds}_O2_seed{seed}'
     orig = ROOT/'dialogue_css_block_order_20261211/runs'/key
     run = root/'runs'/key
+    if variant:
+        run = root/'runs'/variant/key
     cfg = read(run/'config.json')
     baseline = read(orig/'config.json')
     for field in ('model','train_dialogue_ids','test_dialogue_ids','source_sha256','pickle_sha256'):
@@ -30,7 +32,8 @@ def summarize(root, ds, seed):
     assert checks['between'] == [0<=j<i-1 for i,j in enumerate(prev)]
     assert all(checks['repeat'][i]==checks['full'][j] for i,j in enumerate(prev) if j>=0)
     result, forecast = [], []
-    for mode in ('O2','full','no_events','no_correction'):
+    ablation = 'no_state' if variant else 'no_correction'
+    for mode in ('O2','full','no_events',ablation):
         path = orig if mode=='O2' else run
         saved = read(path/'best_test_predictions.json')
         assert saved['labels']==y
@@ -42,7 +45,13 @@ def summarize(root, ds, seed):
         assert abs(best['weighted_f1']-saved['weighted_f1'])<1e-8
         if mode in ('full','O2'):
             assert abs(row['wf1']-100*best['weighted_f1'])<1e-8
-        result.append(dict(dataset=ds,seed=seed,mode=mode,epoch=best['epoch'],
+        extra = {}
+        if variant:
+            assert checks['full'] == read(run/'best_test_predictions.json')['predictions']
+            first = [i for i,j in enumerate(prev) if j < 0]
+            extra = dict(variant=variant, first_acc=100*mean(p[i]==y[i] for i in first),
+                         params=read(path/'config.json')['parameter_count'])
+        result.append(dict(**extra,dataset=ds,seed=seed,mode=mode,epoch=best['epoch'],
                            **{k:row[k] for k in ('wf1','acc','shift_acc','stay_acc','her')},
                            last10=100*mean(r['weighted_f1'] for r in history[-10:]) if mode in ('full','O2') else '',
                            changes=sum(a!=b for a,b in zip(p,checks['full']))))
@@ -50,7 +59,7 @@ def summarize(root, ds, seed):
         ids = [i for i,flag in enumerate(checks[subset]) if flag]
         for mode in ('prior','prior_no_events','repeat'):
             p = checks[mode]
-            forecast.append(dict(dataset=ds,seed=seed,subset=subset,mode=mode,n=len(ids),
+            forecast.append(dict(**(dict(variant=variant) if variant else {}),dataset=ds,seed=seed,subset=subset,mode=mode,n=len(ids),
                                  accuracy=100*mean(p[i]==y[i] for i in ids),
                                  shift_acc=100*mean(p[i]==y[i] for i in ids if y[prev[i]]!=y[i]),
                                  stay_acc=100*mean(p[i]==y[i] for i in ids if y[prev[i]]==y[i])))
