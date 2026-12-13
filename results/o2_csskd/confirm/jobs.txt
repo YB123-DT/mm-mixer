@@ -1,0 +1,18 @@
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3866771 aux-Ses05-iemocap_O2_seed0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3866774 kd-Ses05-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3866777 pgm-Ses05-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3866780 aux-Ses05-iemocap_O2_seed1
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3866812 kd-Ses05-iemocap_O2_seed1
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3866815 pgm-Ses05-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3866945 aux-Ses05-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3867013 kd-Ses05-iemocap_O2_seed42
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17217 0 3867173 pgm-Ses05-iemocap_O2_seed42
+done (0, 'aux-Ses05-iemocap_O2_seed0') 0
+done (1, 'kd-Ses05-iemocap_O2_seed0') 0
+done (3, 'aux-Ses05-iemocap_O2_seed1') 0
+done (0, 'kd-Ses05-iemocap_O2_seed1') 0
+done (3, 'kd-Ses05-iemocap_O2_seed42') 0
+done (1, 'pgm-Ses05-iemocap_O2_seed1') 0
+done (2, 'aux-Ses05-iemocap_O2_seed42') 0
+done (2, 'pgm-Ses05-iemocap_O2_seed0') 0
+done (2, 'pgm-Ses05-iemocap_O2_seed42') 0

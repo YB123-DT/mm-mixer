@@ -1,0 +1,13 @@
+{
+  "css_model_sha256": "451b7e7d719656d4de426e6fc28456ceabf1a7840e739bb14af2258db70224ea",
+  "pgm": {
+    "loss_diff": 0.0,
+    "weight_diff": 2.9802322387695312e-08,
+    "grad_diff": 3.259629011154175e-09
+  },
+  "weighted": {
+    "loss_diff": 7.152557373046875e-07,
+    "weight_diff": 2.9802322387695312e-08,
+    "grad_diff": 3.725290298461914e-09
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "pgm",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "reloaded": true,
+  "n": 1569,
+  "sha": "77b2b63e48de48aa39fc6f9966a52e54701b8f1c43e890f68cbba019246565b1",
+  "probe": {
+    "on": [
+      0.7080472737906428,
+      0
+    ]
+  }
+}

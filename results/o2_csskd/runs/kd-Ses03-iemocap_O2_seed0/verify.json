@@ -1,0 +1,13 @@
+{
+  "mode": "kd",
+  "gpu": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049",
+  "reloaded": true,
+  "n": 1569,
+  "sha": "0c55c8396a3de2e76026a6edadf7e6556e5fb52bca32dcad275ca1f569f7794d",
+  "probe": {
+    "on": [
+      0.708738648931975,
+      0
+    ]
+  }
+}

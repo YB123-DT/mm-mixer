@@ -1,0 +1,13 @@
+{
+  "mode": "weighted",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "reloaded": true,
+  "n": 1356,
+  "sha": "d016183784413573b4ba11e3ba69536f0e1483ccbcdb3c2e85dbb38272eb0a2c",
+  "probe": {
+    "on": [
+      0.7018832013759274,
+      0
+    ]
+  }
+}
