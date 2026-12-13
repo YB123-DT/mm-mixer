@@ -44,11 +44,11 @@ def reload_model(cfg, path):
 
 
 @torch.no_grad()
-def cache(ds):
+def cache(ds, seeds=SEEDS):
     cfg = setup(ds, 0)
     assert not set(cfg['train_dialogue_ids']).intersection(cfg['test_dialogue_ids'])
     teachers, hashes = [], {}
-    for seed in SEEDS:
+    for seed in seeds:
         other = setup(ds, seed)
         for key in ('model', 'classes', 'train_dialogue_ids', 'test_dialogue_ids', 'pickle_sha256'):
             assert other[key] == cfg[key]
@@ -135,7 +135,10 @@ def run(mode, ds, seed):
 if __name__ == '__main__':
     torch.set_num_threads(1)
     mode, ds, seed = sys.argv[1:]
-    if mode == 'cache':
+    if mode == 'single':
+        cache(ds, (int(seed),))
+        run('check', ds, int(seed))
+    elif mode == 'cache':
         cache(ds)
         run('check', ds, 0)
     else:

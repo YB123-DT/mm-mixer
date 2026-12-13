@@ -15,3 +15,21 @@ tmux new-session -d -s seedkd13 'bash launch.sh >controller.log 2>&1'
 cache 同时检查训练数据隔离、教师概率、损失梯度、padding 及评测时关闭软标签。launch 在各次训练完成后用原生 O2 严格加载并核对全部预测。在本地运行 python experiments/o2_seedkd/report.py <运行记录目录>，需同步 jobs.txt、manifest.txt、controller.log、两份数据集缓存摘要 JSON、logs/check_* 和 runs 下的配置、逐轮记录及峰值指标。
 
 [逐种子结果](../../results/o2_seedkd/scores.csv)
+
+## 单教师对照
+
+[结果](../../results/o2_singlekd/README.md)。对每个学生仅使用与其种子相同的原始 O2 教师。其余超参数、训练集及评测方式相同。教师已冻结，学生按相同种子从头初始化。三教师包含该同种子教师。本设计只检验加入另外两位教师的边际效果，不区分教师数量与教师身份。
+
+在 biggpu 使用独立目录 /data2/yb/multimodalERC/O2_SingleKD_20261213，复制 kd.py、single.sh、single_report.py。将前述三教师运行目录链接为 multi，复制其中 code 和 source_commit.txt，链接原 O2 的 runs 为 base。确认宿主机 GPU 2、3 资源后启动。
+
+```bash
+for s in s0 s1 s42; do
+  mkdir -p "$s"/{logs,runs}
+  (cd "$s" && ln -s ../{base,code,source_commit.txt,kd.py} .)
+done
+tmux new-session -d -s singlekd13 'bash single.sh >controller.log 2>&1'
+# 等待 controller.log 写入 complete 后执行
+CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 /data2/yb/reproduction_envs/s0/bin/python single_report.py
+```
+
+每个种子独立生成训练缓存。原三教师运行的 kd.py 见提交 170cb22，本版默认 cache 路径保留三个教师。报告按对话顺序和标签对齐后统计预测翻转。所有样本明细和模型权重仅保留在实验机。
