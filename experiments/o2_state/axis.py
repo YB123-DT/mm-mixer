@@ -12,8 +12,8 @@ from speaker_state import SpeakerFilter, WIDTH
 class StateAxis(nn.Module):
     def __init__(self, old, d, variant):
         super().__init__()
-        assert variant in ('W2','W3') and old.temporal_upgrade and old.causal
-        self.keep_intra = variant == 'W2'
+        assert variant in ('W2','W3','W4') and old.temporal_upgrade and old.causal
+        self.keep_intra = variant != 'W3'
         if self.keep_intra:
             self.heads = old.heads
             self.qkv = old.qkv
@@ -26,6 +26,13 @@ class StateAxis(nn.Module):
         self.transition = nn.Linear(WIDTH, 2*WIDTH, bias=False)
         self.gain = nn.Linear(2*WIDTH, WIDTH)
         self.write = nn.Linear(WIDTH, 3*d, bias=False)
+        self.mix_gate = None
+        self.fixed_share = None
+        if variant == 'W4':
+            with torch.random.fork_rng(devices=[]):
+                self.mix_gate = nn.Linear(3*d, 1)
+                nn.init.zeros_(self.mix_gate.weight)
+                nn.init.zeros_(self.mix_gate.bias)
         self.ignore_events = False
         self.skip_state = False
 
@@ -55,7 +62,17 @@ class StateAxis(nn.Module):
         if self.skip_state:
             update = torch.zeros_like(update)
         if self.keep_intra:
-            update = update + self.intra(x,available,speakers)
+            intra = self.intra(x,available,speakers)
+            if self.mix_gate is None or self.skip_state:
+                update = update + intra
+            else:
+                share = self.fixed_share
+                if share is None:
+                    share = torch.sigmoid(self.mix_gate(torch.cat((x, intra, update), -1)))
+                share = torch.where(has[:,:,None,None] & active, share, 0.5)
+                if not self.training:
+                    self.share = share.detach().squeeze(-1)
+                update = (2*share)*update + (2*(1-share))*intra
         return (value + self.dropout(update))*active
 
 

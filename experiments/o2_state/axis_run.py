@@ -18,16 +18,22 @@ def read(path):
 
 def check(cfg,batch):
     batch['v'][0,0].zero_()
-    for variant in ('W2','W3'):
+    for variant in ('W2','W3','W4'):
         torch.manual_seed(0)
         model = AxisModel(cfg,variant).eval()
         assert not any('output_inter' in k for k in model.state_dict())
         opt = torch.optim.AdamW(model.parameters(),lr=0.001)
         before = model.blocks[0].temporal.transition.weight.detach().clone()
         out = model(batch)
+        if variant == 'W4':
+            torch.manual_seed(0)
+            original = AxisModel(cfg,'W2').eval()
+            assert torch.equal(original(batch)['logits'],out['logits'])
         state_loss(out,batch['labels'],.3)['loss'].backward()
         assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters())
         opt.step()
+        if variant == 'W4':
+            assert all(b.temporal.mix_gate.weight.abs().sum()>0 for b in model.blocks)
         assert not torch.equal(before,model.blocks[0].temporal.transition.weight)
         out = model(batch)
         t = out['has_prior'][0].nonzero()[0].item()
