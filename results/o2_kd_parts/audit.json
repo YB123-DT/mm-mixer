@@ -1,0 +1,3161 @@
+{
+  "jobs": [
+    "Sun Dec 13 09:42:26 UTC 2026 K6T_meld_0 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45, 10097 pid=726690",
+    "Sun Dec 13 09:42:28 UTC 2026 K6T_iemocap_0 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45, 10097 pid=726710",
+    "Sun Dec 13 09:42:30 UTC 2026 K6N_meld_0 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049, 10097 pid=726794",
+    "Sun Dec 13 09:42:32 UTC 2026 K6N_iemocap_0 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049, 10097 pid=726912",
+    "Sun Dec 13 09:42:34 UTC 2026 K6T_meld_1 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 17225 pid=727087",
+    "Sun Dec 13 09:42:36 UTC 2026 K6T_iemocap_1 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 17225 pid=727407",
+    "Sun Dec 13 09:42:38 UTC 2026 K6N_meld_1 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727490",
+    "Sun Dec 13 09:42:40 UTC 2026 K6N_iemocap_1 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727636",
+    "Sun Dec 13 09:42:42 UTC 2026 K6T_meld_42 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727757",
+    "Sun Dec 13 09:42:44 UTC 2026 K6T_iemocap_42 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727898",
+    "Sun Dec 13 09:42:46 UTC 2026 K6N_meld_42 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 14439 pid=728073",
+    "Sun Dec 13 09:42:48 UTC 2026 K6N_iemocap_42 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 14439 pid=728168",
+    "Sun Dec 13 09:43:34 UTC 2026 K4_iemocap_0 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45, 9415 pid=726710",
+    "Sun Dec 13 09:43:36 UTC 2026 K5_iemocap_0 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049, 9415 pid=726912",
+    "Sun Dec 13 09:43:44 UTC 2026 K5_iemocap_1 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 16561 pid=727636",
+    "Sun Dec 13 09:43:45 UTC 2026 K4_iemocap_1 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 13323 pid=727407",
+    "Sun Dec 13 09:43:50 UTC 2026 K4_iemocap_42 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 16225 pid=727898",
+    "Sun Dec 13 09:43:53 UTC 2026 K5_iemocap_42 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 14681 pid=728168",
+    "Sun Dec 13 09:44:38 UTC 2026 K5_meld_0 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049, 7555 pid=726794",
+    "Sun Dec 13 09:44:40 UTC 2026 K4_meld_0 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45, 10097 pid=726690",
+    "Sun Dec 13 09:44:45 UTC 2026 K3_iemocap_0 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45, 10097 pid=726710",
+    "Sun Dec 13 09:45:06 UTC 2026 K3_iemocap_1 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 16545 pid=727407",
+    "Sun Dec 13 09:45:07 UTC 2026 K3_iemocap_42 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727898",
+    "Sun Dec 13 09:45:08 UTC 2026 K5_meld_1 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727490",
+    "Sun Dec 13 09:45:11 UTC 2026 K4_meld_1 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 17213 pid=727087",
+    "Sun Dec 13 09:45:12 UTC 2026 K4_meld_42 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727757",
+    "Sun Dec 13 09:45:13 UTC 2026 K5_meld_42 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 16775 pid=728073",
+    "Sun Dec 13 09:46:32 UTC 2026 K3_meld_0 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45, 10097 pid=726690",
+    "Sun Dec 13 09:47:02 UTC 2026 K3_meld_42 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a, 17921 pid=727757",
+    "Sun Dec 13 09:47:11 UTC 2026 K3_meld_1 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4, 17225 pid=727087"
+  ],
+  "manifest": [
+    "3c6d8532e940c182b78f77c318c4432d0f302c48ea1d00c423addcd5a1f5a75f  kd.py",
+    "4ac943fc8a3e9eb27eb12db6de24ed710118dfbde13ea64cd71267c6f5330007  parts.py",
+    "4d5fb95a67e4fbe7cb6b79c58101e349e6b400111b3ddd579607962a43294b40  parts_launch.sh"
+  ],
+  "runs": {
+    "K3_iemocap_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K3/runs/iemocap_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.1,
+        "kd_meta": {
+          "mode": "K3",
+          "cache": "9cb6621996e04953b833b70b18af2316748c3f6db1df1ed89a1653a944f1aba3",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K4_iemocap_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K4/runs/iemocap_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K4",
+          "cache": "766b2e48e56a1571daf2fe117f23f24b86103bf9227f1aa265fd4ef727f76442",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K5_iemocap_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K5/runs/iemocap_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K5",
+          "cache": "502ed7491f9f9c14812e9fe06b5701851527327699186f3942f15aba664b9b69",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K6T_iemocap_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6T/runs/iemocap_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6T",
+          "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K6N_iemocap_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6N/runs/iemocap_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6N",
+          "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K3_iemocap_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K3/runs/iemocap_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.1,
+        "kd_meta": {
+          "mode": "K3",
+          "cache": "9cb6621996e04953b833b70b18af2316748c3f6db1df1ed89a1653a944f1aba3",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K4_iemocap_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K4/runs/iemocap_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K4",
+          "cache": "766b2e48e56a1571daf2fe117f23f24b86103bf9227f1aa265fd4ef727f76442",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K5_iemocap_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K5/runs/iemocap_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K5",
+          "cache": "502ed7491f9f9c14812e9fe06b5701851527327699186f3942f15aba664b9b69",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K6T_iemocap_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6T/runs/iemocap_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6T",
+          "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K6N_iemocap_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6N/runs/iemocap_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6N",
+          "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K3_iemocap_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K3/runs/iemocap_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.1,
+        "kd_meta": {
+          "mode": "K3",
+          "cache": "9cb6621996e04953b833b70b18af2316748c3f6db1df1ed89a1653a944f1aba3",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K4_iemocap_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K4/runs/iemocap_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K4",
+          "cache": "766b2e48e56a1571daf2fe117f23f24b86103bf9227f1aa265fd4ef727f76442",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K5_iemocap_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K5/runs/iemocap_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K5",
+          "cache": "502ed7491f9f9c14812e9fe06b5701851527327699186f3942f15aba664b9b69",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K6T_iemocap_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6T/runs/iemocap_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6T",
+          "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K6N_iemocap_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "iemocap",
+        "pickle": "/data2/yb/multimodalERC/IEMOCAP/external/CSS/data/iemocap_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6N/runs/iemocap_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.5,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.1,
+        "causal": true,
+        "selection": "test",
+        "epochs": 100,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 0.0005,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6N",
+          "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa"
+              },
+              "cache": "c63d31e3351b656d24f9219f3e950a9b59500044c372bc103f52cf917d5c132e"
+            },
+            "s1": {
+              "teachers": {
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8"
+              },
+              "cache": "89b4b7c5de52d9e0f9f6118152946e969959420ec511eb8584ab0ce1fc5d49b9"
+            },
+            "s42": {
+              "teachers": {
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "23db3c803c9c12991f6c762df37f5ce7c3671db185258cc1c80fa0a663b5f175"
+            },
+            "multi": {
+              "teachers": {
+                "0": "2c6fc8ff8f0c082ae57e333f698aaad2034ff31d8c502c61118d4f68d917c7aa",
+                "1": "8f0d19d88d4f869197be279080173d35f4152bb05a34f8794cc68bd20fa6d5c8",
+                "42": "1f06f56d831db250827d335ac4ad5fbd3703d69d9943e53cac90beb0acb6f39c"
+              },
+              "cache": "00e1b8db8fef0c8014b8418be19a263ef0126b304ab92769e9c4fac61a57b2b9"
+            }
+          },
+          "all_wrong": 133
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2608258,
+      "pickle_sha256": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2"
+    },
+    "K3_meld_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K3/runs/meld_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.1,
+        "kd_meta": {
+          "mode": "K3",
+          "cache": "36029d23304c0b6f4513112b325219d15946d3cb73edf4a717f528c71c28d2f9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K4_meld_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K4/runs/meld_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K4",
+          "cache": "59e9e3804a23f1e7f03ab39adec61b82d6be97403e6cfd2b20c37b4137f9a32d",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K5_meld_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K5/runs/meld_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K5",
+          "cache": "4f97b6296b3be8b598f0fa4ecfcea83255ae7897e978b9c4c97833a6b81b0fb2",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K6T_meld_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6T/runs/meld_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6T",
+          "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K6N_meld_O2_seed0": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6N/runs/meld_O2_seed0",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 0,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6N",
+          "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K3_meld_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K3/runs/meld_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.1,
+        "kd_meta": {
+          "mode": "K3",
+          "cache": "36029d23304c0b6f4513112b325219d15946d3cb73edf4a717f528c71c28d2f9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K4_meld_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K4/runs/meld_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K4",
+          "cache": "59e9e3804a23f1e7f03ab39adec61b82d6be97403e6cfd2b20c37b4137f9a32d",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K5_meld_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K5/runs/meld_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K5",
+          "cache": "4f97b6296b3be8b598f0fa4ecfcea83255ae7897e978b9c4c97833a6b81b0fb2",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K6T_meld_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6T/runs/meld_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6T",
+          "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K6N_meld_O2_seed1": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6N/runs/meld_O2_seed1",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 1,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6N",
+          "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K3_meld_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K3/runs/meld_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.1,
+        "kd_meta": {
+          "mode": "K3",
+          "cache": "36029d23304c0b6f4513112b325219d15946d3cb73edf4a717f528c71c28d2f9",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K4_meld_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K4/runs/meld_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K4",
+          "cache": "59e9e3804a23f1e7f03ab39adec61b82d6be97403e6cfd2b20c37b4137f9a32d",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K5_meld_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K5/runs/meld_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K5",
+          "cache": "4f97b6296b3be8b598f0fa4ecfcea83255ae7897e978b9c4c97833a6b81b0fb2",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K6T_meld_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6T/runs/meld_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6T",
+          "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    },
+    "K6N_meld_O2_seed42": {
+      "environment": {
+        "torch": "2.2.2+cu121",
+        "numpy": "1.24.3",
+        "device": "cuda:0"
+      },
+      "training": {
+        "action": "train",
+        "dataset": "meld",
+        "pickle": "/data2/yb/paper/CSS_official/data/meld_multimodal_features.pkl",
+        "train_ids": null,
+        "test_ids": null,
+        "output": "/data2/yb/multimodalERC/O2_KDParts_20261213/K6N/runs/meld_O2_seed42",
+        "device": "cuda:0",
+        "server": "biggpu",
+        "dim": 256,
+        "layers": 2,
+        "heads": 8,
+        "ffn_ratio": 4,
+        "dropout": 0.4,
+        "attention_dropout": 0.1,
+        "modality_dropout": 0.0,
+        "causal": true,
+        "selection": "test",
+        "epochs": 50,
+        "seed": 42,
+        "batch_size": 32,
+        "lr": 6.25e-05,
+        "lr_scheduler": "cosine",
+        "weight_decay": 0.0001,
+        "auxiliary_weight": 0.3,
+        "class_weight": false,
+        "class_weight_power": null,
+        "separate_auxiliary_mask": true,
+        "auxiliary_context": "projection",
+        "temporal_axis": true,
+        "temporal_modalities": "tav",
+        "speaker_decoupling": true,
+        "dynamic_modality": false,
+        "auxiliary_entropy": false,
+        "auxiliary_supervision": false,
+        "router_entropy": "none",
+        "fusion_entropy": "none",
+        "temporal_upgrade": true,
+        "route_groups": 1,
+        "modality_embedding": "none",
+        "modality_mixing": "static",
+        "fusion_mode": "concat",
+        "classifier_head": "linear",
+        "static_groups": 1,
+        "temporal_sharing": "shared",
+        "ffn_sharing": "shared",
+        "temporal_mechanism": "none",
+        "speaker_transition": false,
+        "gated_static_m": false,
+        "input_dropout": 0.0,
+        "synergy_mode": "none",
+        "block_order": "O2",
+        "m_axis_variant": "full",
+        "nonlinear_up_lr_multiplier": 1.0,
+        "av_classifier_weight_decay": null,
+        "rdrop_alpha": 0.0,
+        "normalization_stats": null,
+        "normalization_modalities": "",
+        "threads": 1,
+        "kd_alpha": 0.3,
+        "kd_meta": {
+          "mode": "K6N",
+          "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c",
+          "sources": {
+            "s0": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541"
+              },
+              "cache": "5e4c0af0c0f95a381b9818fc0face97239ab215596ce60e8c23efa0505cba486"
+            },
+            "s1": {
+              "teachers": {
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c"
+              },
+              "cache": "463a3bd57cf26ceede138d6722d787a284160bfbe98a3ba9a9ac0b513ef1a6b3"
+            },
+            "s42": {
+              "teachers": {
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "11df5427f9e2b2a335733db79cd73730ab45ef3cdc1a9075532c9a4b025dc71c"
+            },
+            "multi": {
+              "teachers": {
+                "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+                "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+                "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+              },
+              "cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c"
+            }
+          },
+          "all_wrong": 2277
+        }
+      },
+      "source_commit": "d4c2d7314da329a0ea53e988c7dada116fca7195",
+      "parameter_count": 2278271,
+      "pickle_sha256": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2"
+    }
+  }
+}
