@@ -1,0 +1,92 @@
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3957892 0-P1-3-5
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3957895 1-P1-3-5
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3957898 42-P1-3-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3957901 0-P2-3-5
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3957910 1-P2-3-5
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3957915 42-P2-3-5
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3957918 0-P3-3-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3957921 1-P3-3-5
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3958076 42-P3-3-5
+done (3, '0-P2-3-5') 0
+done (3, '1-P3-3-5') 0
+done (0, '0-P1-3-5') 0
+done (1, '1-P1-3-5') 0
+done (2, '42-P1-3-5') 0
+done (0, '1-P2-3-5') 0
+done (1, '42-P2-3-5') 0
+done (2, '42-P3-3-5') 0
+done (2, '0-P3-3-5') 0
+screen P1
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3961218 0-P0-3-4
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3961221 1-P0-3-4
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3961224 42-P0-3-4
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3961227 0-P1-3-4
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3961231 1-P1-3-4
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3961234 42-P1-3-4
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3961237 0-P1-4-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3961241 1-P1-4-5
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3961257 42-P1-4-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3961260 0-P0-4-4
+done (1, '1-P0-3-4') 0
+done (2, '42-P0-3-4') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 7557 71 3964338 1-P0-4-4
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12141 91 3964341 42-P0-4-4
+done (0, '0-P0-3-4') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7993 0 3964365 0-P1-4-4
+done (0, '1-P1-3-4') 0
+done (1, '42-P1-3-4') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3964605 1-P1-4-4
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3964690 42-P1-4-4
+done (2, '0-P1-4-5') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14683 36 3964837 0-P1-5-5
+done (3, '1-P1-4-5') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15379 0 3964941 1-P1-5-5
+done (3, '0-P1-3-4') 0
+done (2, '42-P1-4-5') 0
+done (3, '0-P0-4-4') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16889 0 3965081 42-P1-5-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3965084 0-P0-5-4
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3965214 1-P0-5-4
+done (1, '1-P0-4-4') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 7557 57 3967124 42-P0-5-4
+done (2, '42-P0-4-4') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12141 93 3967368 0-P1-5-4
+done (0, '0-P1-4-4') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7993 100 3967458 1-P1-5-4
+done (1, '42-P1-4-4') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 7557 3 3967632 42-P1-5-4
+done (0, '1-P1-4-4') 0
+done (2, '0-P1-5-5') 0
+done (2, '42-P1-5-5') 0
+done (3, '1-P1-5-5') 0
+done (3, '1-P0-5-4') 0
+done (3, '0-P0-5-4') 0
+done (2, '0-P1-5-4') 0
+done (1, '42-P0-5-4') 0
+done (0, '1-P1-5-4') 0
+done (1, '42-P1-5-4') 0
+selected {'P0': (3, 5), 'P1': (5, 5)}
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3969538 43-P0-5-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3969541 44-P0-5-5
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3969557 45-P0-5-5
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3969560 43-P0-3-5
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3969563 44-P0-3-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3969566 45-P0-3-5
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3969570 43-P1-5-5
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3969573 44-P1-5-5
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 3969576 45-P1-5-5
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3969580 43-P1-3-5
+done (0, '45-P0-5-5') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7465 100 3972391 44-P1-3-5
+done (2, '43-P0-5-5') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 11817 87 3972505 45-P1-3-5
+done (1, '44-P1-5-5') 0
+done (3, '44-P0-5-5') 0
+done (2, '45-P1-5-5') 0
+done (1, '43-P0-3-5') 0
+done (0, '43-P1-5-5') 0
+done (2, '44-P0-3-5') 0
+done (3, '45-P0-3-5') 0
+done (3, '43-P1-3-5') 0
+done (2, '45-P1-3-5') 0
+done (0, '44-P1-3-5') 0
