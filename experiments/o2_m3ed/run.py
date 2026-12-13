@@ -24,29 +24,32 @@ def labels(root):
     parts = {}
     for split in SPLITS:
         movies = (root/f'movie_list_{split}.txt').read_text().split()
-        parts[split] = {k: list(v['Dialog'].values()) for movie in movies for k,v in data[movie].items()}
+        parts[split] = {k: v['Dialog'] for movie in movies for k,v in data[movie].items()}
     assert len(set().union(*parts.values())) == sum(map(len,parts.values())) == 990
     assert [sum(map(len,p.values())) for p in parts.values()] == [17427,2821,4201]
     return parts
 
 
 def load(root, path):
-    if hashlib.md5(path.read_bytes()).hexdigest() != 'c55b9cb70ga5035d326fe6ef319680c9':
-        raise ValueError('Expected official mean-pooled RoBERTa/wav2vec/AffectDenseFace pickle')
+    hashes = json.loads(Path(__file__).with_name('features.json').read_text())
+    if hashlib.sha256(path.read_bytes()).hexdigest() != hashes.get(path.name):
+        raise ValueError('Unknown M3ED feature file')
     with path.open('rb') as f:
-        _, speakers, y, t, a, v, _, *ids = pickle.load(f, encoding='latin1')
+        utterances, speakers, y, t, a, v, _, *ids = pickle.load(f, encoding='latin1')
     parts = labels(root)
     assert len(ids) == 3
     result = {}
     for split,keys in zip(SPLITS,ids):
-        assert len(keys)==len(set(keys)) and set(keys)==set(parts[split])
+        assert len(keys)==len(set(keys)) and set(keys)==set(parts[split]), split
         result[split] = {}
         for k in sorted(keys):
-            rows = parts[split][k]
+            dialog = parts[split][k]
+            rows = list(dialog.values())
+            assert list(utterances[k]) == [r['Speaker']+'_'+uid for uid,r in dialog.items()]
             assert list(speakers[k]) == [r['Speaker'] for r in rows]
             assert list(y[k]) == [LABELS.index(r['EmoAnnotation']['final_main_emo']) for r in rows]
             h = [torch.tensor(np.asarray(x[k]),dtype=torch.float32) for x in (t,a,v)]
-            for x,width in zip(h,(768,1024,342)):
+            for x,width in zip(h,(768,1582 if path.name.startswith('AIS10') else 1024,342)):
                 assert x.shape == (len(rows),width) and torch.isfinite(x).all()
             sp = torch.tensor([[s=='A',s=='B'] for s in speakers[k]],dtype=torch.float32)
             result[split][k] = (*h,sp,torch.tensor(y[k],dtype=torch.long))
@@ -91,7 +94,8 @@ def cache(teachers, rows, device):
 def fit(data, target, seed, device, epochs, folder):
     random.seed(seed)
     torch.manual_seed(seed)
-    net = O2('m3ed').to(device)
+    audio_width = next(iter(data['train'].values()))[1].shape[1]
+    net = O2('m3ed_is10' if audio_width == 1582 else 'm3ed').to(device)
     opt = torch.optim.AdamW(net.parameters(),lr=6.25e-5,weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs)
     best = -1
@@ -133,6 +137,12 @@ if __name__=='__main__':
     data = load(args.pickle.parent,args.pickle)
     args.output.mkdir(parents=True,exist_ok=False)
     device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
+    config = dict(pickle=args.pickle.name,sha256=hashlib.sha256(args.pickle.read_bytes()).hexdigest(),
+                  torch=torch.__version__,cuda=torch.version.cuda,seeds=SEEDS,epochs=50,lr=6.25e-5,
+                  batch_size=32,wd=1e-4,optimizer='AdamW',scheduler='cosine',dropout=.4,
+                  selection='val_wf1',temperature=1.,kd_weight=1.,labels=LABELS)
+    (args.output/'config.json').write_text(json.dumps(config,indent=2))
+    print(config,flush=True)
     teachers = []
     for stage in ['ce','kd']:
         target = None if stage=='ce' else cache(teachers,data['train'],device)

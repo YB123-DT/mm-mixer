@@ -1,0 +1,6 @@
+{
+  "AIS10_norm-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+  "Asent_avg_wav2vec_zh-Vsent_avg_affectdenseface-Lsent_avg_robert_base_wwm_chinese.pkl": "0de03e4a83d700694ee301d10894ea1746b59a624d215162f31b34ca1bb8a7ee",
+  "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_avg_robert_base_wwm_chinese.pkl": "e58024df576bb27223b275bce993ef6111eb6a0a5f847307e3bde6bd9dd9a4a8",
+  "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e"
+}
