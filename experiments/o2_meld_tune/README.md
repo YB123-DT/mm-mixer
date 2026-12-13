@@ -1,0 +1,7 @@
+# MELD P1 learning rate and dropout search
+
+Keep the original MELD O2 causal downstream architecture, combined 1,152 training dialogues, 280 test dialogues, unweighted CE, 32 dialogues per batch, no modality dropout and 50 cosine epochs. Screen P1 on seeds 0, 1, 42 at learning rates 0.00005, 0.0000625, 0.000075, 0.0001 and 0.00015 crossed with dropout 0.3, 0.4 and 0.5. Reuse the previous P1 runs at 0.0000625 and 0.4. Rank configurations by mean peak test WF1. Test labels influence both epoch and hyperparameter selection, so scores are exploratory.
+
+Repeat the selected P1 setting with seeds 43–45 and run P0 at that same setting on all six seeds. The original six-seed P1 is also included for reference. Only P1 gets the full search. The additional seeds measure training variability on the same split. Window10_20 averages epochs 10 through 20. Accuracy, macro F1 and class F1 refer to each run's peak WF1 checkpoint.
+
+On biggpu use a fresh sibling of MM_Mixer_O2SpectralMELD_20261213. Copy run.py, start.py, ../o2_spectral_meld/check.py, ../o2_spectral/{setup_spectral,spectral}.py, ../o2_axes/prepare.py and ../o2_seed_split/launch.py. Use the s0 Python environment. Run python setup_spectral.py, CUDA_VISIBLE_DEVICES="" python check.py >checks.txt, then python -u start.py. Tag fields are seed, policy, learning rate times 10⁷ and dropout times 10. Run python experiments/o2_meld_tune/report.py from the repository root to rebuild scores and summaries.
