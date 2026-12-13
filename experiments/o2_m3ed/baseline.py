@@ -54,8 +54,10 @@ class Native(nn.Module):
         nll = [self.nll(t.reshape(-1,7),y,mask) for t in o[:4]]
         if self.name=='cdcp':
             return sum(w*nll[j] for j,w in zip((3,0,1,2),(.6,.7,.8,1.))) + .4*o[9]
-        return nll[3]+sum(nll[:3])+sum(self.kl(z.reshape(-1,7),o[8].reshape(-1,7),mask)
-                                      for z in o[5:8])
+        # Exclude padded targets before KL. A masked zero target has undefined log gradient.
+        valid = mask.bool()
+        return nll[3]+sum(nll[:3])+sum(torch.nn.functional.kl_div(
+            z[valid],o[8][valid],reduction='batchmean') for z in o[5:8])
 
 
 def batches(rows,bs):
@@ -100,6 +102,8 @@ def main():
             loss = net(b)
             assert torch.isfinite(loss)
             loss.backward()
+            if epoch==1 and a.name=='sdt':
+                assert torch.isfinite(net.net.all_output_layer.weight.grad).all()
             opt.step()
         val = score(net,data['val'],'cuda')
         history.append(val)
