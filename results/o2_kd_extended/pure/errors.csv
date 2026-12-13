@@ -1,0 +1,9 @@
+dataset,group,n,all_wrong,unanimous_wrong,unanimous_neutral,recovered
+iemocap,all,1623,308,267,51,37
+iemocap,neutral,384,78,67,0,14
+iemocap,other,1239,230,200,51,23
+iemocap,fear_sad_disgust,245,37,32,6,3
+meld,all,2610,772,714,273,12
+meld,neutral,1256,188,174,0,1
+meld,other,1354,584,540,273,11
+meld,fear_sad_disgust,326,209,193,96,5
