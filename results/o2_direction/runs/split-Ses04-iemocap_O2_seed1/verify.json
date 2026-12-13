@@ -1,0 +1,13 @@
+{
+  "mode": "split",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "reloaded": true,
+  "n": 1512,
+  "sha": "7170a2f9214ac7d7d4cf24a1293440fcffa4cef7239ace0cb2f5577b3dae8f12",
+  "probe": {
+    "on": [
+      0.7192069398503619,
+      0
+    ]
+  }
+}

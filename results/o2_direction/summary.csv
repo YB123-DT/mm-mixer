@@ -1,0 +1,13 @@
+point,ref,mode,group,n,ref_err,err,fixed,broken
+best_dev,baseline,bi,first,360,31.389,32.778,44,49
+best_dev,baseline,bi,shift,7716,37.338,35.627,588,456
+best_dev,baseline,bi,same,9354,24.471,23.338,561,455
+best_dev,baseline,split,first,360,31.389,31.111,31,30
+best_dev,baseline,split,shift,7716,37.338,36.236,566,481
+best_dev,baseline,split,same,9354,24.471,22.91,600,454
+best_dev,bi,split,first,360,32.778,31.111,27,21
+best_dev,bi,split,shift,7716,35.627,36.236,369,416
+best_dev,bi,split,same,9354,23.338,22.91,374,334
+fixed,bi,split,first,360,32.778,33.333,22,24
+fixed,bi,split,shift,7716,37.195,37.468,213,234
+fixed,bi,split,same,9354,25.369,24.888,263,218

@@ -1,0 +1,13 @@
+{
+  "mode": "bi",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "reloaded": true,
+  "n": 1512,
+  "sha": "1c6092f93cb2a29bcb1402f74c8388a560b46ef6e28836e6a3d13e0dc9f4626c",
+  "probe": {
+    "on": [
+      0.718576074652527,
+      0
+    ]
+  }
+}
