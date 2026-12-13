@@ -1,0 +1,128 @@
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3893828 baseline-0-2-5-1-100
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3893832 baseline-0-3-5-1-100
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3893835 baseline-0-7-5-1-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3893840 kd-0-2-5-1-100
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3893846 kd-0-3-5-1-100
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3893849 kd-0-7-5-1-100
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3893852 baseline-1-2-5-1-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3893855 baseline-1-3-5-1-100
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3893860 baseline-1-7-5-1-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3893863 kd-1-2-5-1-100
+done (1, 'baseline-0-3-5-1-100') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 7557 11 3895029 kd-1-3-5-1-100
+done (0, 'baseline-0-2-5-1-100') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7557 0 3895047 kd-1-7-5-1-100
+done (1, 'kd-0-7-5-1-100') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3895057 baseline-42-2-5-1-100
+done (0, 'kd-0-3-5-1-100') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3895125 baseline-42-3-5-1-100
+done (2, 'baseline-0-7-5-1-100') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13015 8 3895337 baseline-42-7-5-1-100
+done (2, 'baseline-1-2-5-1-100') 0
+done (3, 'baseline-1-3-5-1-100') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 27 3895403 kd-42-2-5-1-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13271 75 3895407 kd-42-3-5-1-100
+done (2, 'baseline-1-7-5-1-100') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3895478 kd-42-7-5-1-100
+done (3, 'kd-0-2-5-1-100') 0
+done (3, 'kd-1-2-5-1-100') 0
+done (0, 'kd-1-7-5-1-100') 0
+done (0, 'baseline-42-3-5-1-100') 0
+done (1, 'kd-1-3-5-1-100') 0
+done (1, 'baseline-42-2-5-1-100') 0
+done (3, 'kd-42-3-5-1-100') 0
+done (2, 'baseline-42-7-5-1-100') 0
+done (2, 'kd-42-7-5-1-100') 0
+done (2, 'kd-42-2-5-1-100') 0
+{'axis': 0, 'mode': 'baseline', 'configs': [[2, 5, 1, 100], [3, 5, 1, 100], [5, 5, 1, 100], [7, 5, 1, 100]], 'scores': [0.7186386846356437, 0.7195266297246703, 0.718367119385418, 0.7140210320228473], 'chosen': [3, 5, 1, 100]}
+{'axis': 0, 'mode': 'kd', 'configs': [[2, 5, 1, 100], [3, 5, 1, 100], [5, 5, 1, 100], [7, 5, 1, 100]], 'scores': [0.7183002203727228, 0.7189558140574586, 0.7149782771949204, 0.7140997277932072], 'chosen': [3, 5, 1, 100]}
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3896166 baseline-0-3-3-1-100
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3896169 baseline-0-3-4-1-100
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3896172 kd-0-3-3-1-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3896179 kd-0-3-4-1-100
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3896225 baseline-1-3-3-1-100
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3896228 baseline-1-3-4-1-100
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3896231 kd-1-3-3-1-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3896235 kd-1-3-4-1-100
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3896238 baseline-42-3-3-1-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3896241 baseline-42-3-4-1-100
+done (0, 'baseline-0-3-3-1-100') 0
+done (1, 'baseline-0-3-4-1-100') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7993 42 3897315 kd-42-3-3-1-100
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 7993 0 3897318 kd-42-3-4-1-100
+done (1, 'baseline-1-3-4-1-100') 0
+done (0, 'baseline-1-3-3-1-100') 0
+done (3, 'baseline-42-3-4-1-100') 0
+done (2, 'baseline-42-3-3-1-100') 0
+done (2, 'kd-0-3-3-1-100') 0
+done (2, 'kd-1-3-3-1-100') 0
+done (3, 'kd-0-3-4-1-100') 0
+done (3, 'kd-1-3-4-1-100') 0
+done (0, 'kd-42-3-3-1-100') 0
+done (1, 'kd-42-3-4-1-100') 0
+{'axis': 1, 'mode': 'baseline', 'configs': [[3, 3, 1, 100], [3, 4, 1, 100], [3, 5, 1, 100]], 'scores': [0.7076892355440271, 0.7148921802803199, 0.7195266297246703], 'chosen': [3, 5, 1, 100]}
+{'axis': 1, 'mode': 'kd', 'configs': [[3, 3, 1, 100], [3, 4, 1, 100], [3, 5, 1, 100]], 'scores': [0.7143975868854804, 0.7173871664850413, 0.7189558140574586], 'chosen': [3, 5, 1, 100]}
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3897921 baseline-0-3-5-0-100
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3897924 kd-0-3-5-0-100
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3897927 baseline-1-3-5-0-100
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3897930 kd-1-3-5-0-100
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3897934 baseline-42-3-5-0-100
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3897937 kd-42-3-5-0-100
+done (2, 'baseline-1-3-5-0-100') 0
+done (0, 'baseline-0-3-5-0-100') 0
+done (0, 'baseline-42-3-5-0-100') 0
+done (3, 'kd-1-3-5-0-100') 0
+done (1, 'kd-42-3-5-0-100') 0
+done (1, 'kd-0-3-5-0-100') 0
+{'axis': 2, 'mode': 'baseline', 'configs': [[3, 5, 0, 100], [3, 5, 1, 100]], 'scores': [0.712182511871477, 0.7195266297246703], 'chosen': [3, 5, 1, 100]}
+{'axis': 2, 'mode': 'kd', 'configs': [[3, 5, 0, 100], [3, 5, 1, 100]], 'scores': [0.7145535611962176, 0.7189558140574586], 'chosen': [3, 5, 1, 100]}
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3898809 baseline-0-3-5-1-30
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3898812 baseline-0-3-5-1-50
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3898815 kd-0-3-5-1-30
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3898818 kd-0-3-5-1-50
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3898822 baseline-1-3-5-1-30
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3898825 baseline-1-3-5-1-50
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3898828 kd-1-3-5-1-30
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3898831 kd-1-3-5-1-50
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3898834 baseline-42-3-5-1-30
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3898837 baseline-42-3-5-1-50
+done (0, 'baseline-1-3-5-1-30') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7557 63 3899941 kd-42-3-5-1-30
+done (0, 'baseline-0-3-5-1-30') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3900018 kd-42-3-5-1-50
+done (2, 'baseline-42-3-5-1-30') 0
+done (1, 'baseline-0-3-5-1-50') 0
+done (2, 'kd-0-3-5-1-30') 0
+done (2, 'kd-1-3-5-1-30') 0
+done (1, 'baseline-1-3-5-1-50') 0
+done (3, 'baseline-42-3-5-1-50') 0
+done (3, 'kd-1-3-5-1-50') 0
+done (3, 'kd-0-3-5-1-50') 0
+done (0, 'kd-42-3-5-1-30') 0
+done (0, 'kd-42-3-5-1-50') 0
+{'axis': 3, 'mode': 'baseline', 'configs': [[3, 5, 1, 30], [3, 5, 1, 50], [3, 5, 1, 100]], 'scores': [0.7110552345678278, 0.7187708962991348, 0.7195266297246703], 'chosen': [3, 5, 1, 100]}
+{'axis': 3, 'mode': 'kd', 'configs': [[3, 5, 1, 30], [3, 5, 1, 50], [3, 5, 1, 100]], 'scores': [0.7056101557289837, 0.719458607840508, 0.7189558140574586], 'chosen': [3, 5, 1, 50]}
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3900459 early-0-3-5-1-50
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3900463 decay-0-3-5-1-50
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3900466 detach-0-3-5-1-50
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3900471 available-0-3-5-1-50
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3900474 early-1-3-5-1-50
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3900477 decay-1-3-5-1-50
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3900481 detach-1-3-5-1-50
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3900484 available-1-3-5-1-50
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3900487 early-42-3-5-1-50
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3900490 decay-42-3-5-1-50
+done (2, 'detach-0-3-5-1-50') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12579 42 3901859 detach-42-3-5-1-50
+done (2, 'detach-1-3-5-1-50') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 14685 38 3901882 available-42-3-5-1-50
+done (0, 'early-1-3-5-1-50') 0
+done (1, 'decay-1-3-5-1-50') 0
+done (0, 'early-0-3-5-1-50') 0
+done (1, 'decay-0-3-5-1-50') 0
+done (2, 'early-42-3-5-1-50') 0
+done (3, 'available-0-3-5-1-50') 0
+done (3, 'available-1-3-5-1-50') 0
+done (3, 'decay-42-3-5-1-50') 0
+done (2, 'detach-42-3-5-1-50') 0
+done (2, 'available-42-3-5-1-50') 0
