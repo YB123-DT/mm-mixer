@@ -1,0 +1,5 @@
+# MELD paired P0 vs P1
+
+Use the original MELD O2 settings. The CSS pickle supplies 1,152 combined training dialogues and 280 test dialogues (2,610 test utterances). Use causal downstream attention, unweighted CE, LR 0.0000625, cosine over 50 epochs, dropout 0.4, modality dropout 0, 32 dialogues per batch. P1 uses the same two independent scaled orthogonal rotations as the IEMOCAP spectral experiment. P0 is the free signed matrix. Each seed uses the earliest maximum test WF1. This exploratory protocol uses test labels for epoch selection.
+
+In a new sibling of MM_Mixer_O2KDTune_20261213 on biggpu, copy run.py, check.py and start.py plus ../o2_spectral/{setup_spectral,spectral}.py, ../o2_axes/prepare.py and ../o2_seed_split/launch.py. In the s0 environment run python setup_spectral.py, CUDA_VISIBLE_DEVICES="" python check.py >checks.txt, then python -u start.py. From repository root run python experiments/o2_spectral_meld/report.py. P0 seeds 0/1/42 reuse the original verified BlockOrder runs. The remaining three pairs also have matched epoch-by-epoch dialogue order hashes.
