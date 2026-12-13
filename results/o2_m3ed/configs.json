@@ -1,0 +1,269 @@
+{
+  "cdcp_0": {
+    "name": "cdcp",
+    "seed": 0,
+    "epochs": 30,
+    "batch": 16,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 139665933,
+    "hashes": {
+      "MOE.py": "fdf388b2b00384c28f90009a849777316b0d932a730c1504b6e8e110e4c8d822",
+      "model.py": "1d23e4db4bc2ab200cd25668b0d5873a8d0a60904df097196cc716d1e45dbdfe"
+    }
+  },
+  "cdcp_1": {
+    "name": "cdcp",
+    "seed": 1,
+    "epochs": 30,
+    "batch": 16,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 139665933,
+    "hashes": {
+      "MOE.py": "fdf388b2b00384c28f90009a849777316b0d932a730c1504b6e8e110e4c8d822",
+      "model.py": "1d23e4db4bc2ab200cd25668b0d5873a8d0a60904df097196cc716d1e45dbdfe"
+    }
+  },
+  "cdcp_42": {
+    "name": "cdcp",
+    "seed": 42,
+    "epochs": 30,
+    "batch": 16,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 139665933,
+    "hashes": {
+      "MOE.py": "fdf388b2b00384c28f90009a849777316b0d932a730c1504b6e8e110e4c8d822",
+      "model.py": "1d23e4db4bc2ab200cd25668b0d5873a8d0a60904df097196cc716d1e45dbdfe"
+    }
+  },
+  "css_0": {
+    "name": "css",
+    "seed": 0,
+    "epochs": 100,
+    "batch": 32,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 53870698,
+    "hashes": {
+      "model.py": "7b0c84a06223f42f7719661525f91015cbba73c2daedadd048701c89989d31e5"
+    }
+  },
+  "css_1": {
+    "name": "css",
+    "seed": 1,
+    "epochs": 100,
+    "batch": 32,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 53870698,
+    "hashes": {
+      "model.py": "7b0c84a06223f42f7719661525f91015cbba73c2daedadd048701c89989d31e5"
+    }
+  },
+  "css_42": {
+    "name": "css",
+    "seed": 42,
+    "epochs": 100,
+    "batch": 32,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 53870698,
+    "hashes": {
+      "model.py": "7b0c84a06223f42f7719661525f91015cbba73c2daedadd048701c89989d31e5"
+    }
+  },
+  "f1": {
+    "pickle": "AIS10_norm-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "sha256": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+    "torch": "2.2.2+cu121",
+    "cuda": "12.1",
+    "seeds": [
+      0,
+      1,
+      42
+    ],
+    "epochs": 50,
+    "lr": 6.25e-05,
+    "batch_size": 32,
+    "wd": 0.0001,
+    "optimizer": "AdamW",
+    "scheduler": "cosine",
+    "dropout": 0.4,
+    "selection": "val_wf1",
+    "temperature": 1.0,
+    "kd_weight": 1.0,
+    "labels": [
+      "Happy",
+      "Neutral",
+      "Sad",
+      "Disgust",
+      "Anger",
+      "Fear",
+      "Surprise"
+    ]
+  },
+  "f2": {
+    "pickle": "Asent_avg_wav2vec_zh-Vsent_avg_affectdenseface-Lsent_avg_robert_base_wwm_chinese.pkl",
+    "sha256": "0de03e4a83d700694ee301d10894ea1746b59a624d215162f31b34ca1bb8a7ee",
+    "torch": "2.2.2+cu121",
+    "cuda": "12.1",
+    "seeds": [
+      0,
+      1,
+      42
+    ],
+    "epochs": 50,
+    "lr": 6.25e-05,
+    "batch_size": 32,
+    "wd": 0.0001,
+    "optimizer": "AdamW",
+    "scheduler": "cosine",
+    "dropout": 0.4,
+    "selection": "val_wf1",
+    "temperature": 1.0,
+    "kd_weight": 1.0,
+    "labels": [
+      "Happy",
+      "Neutral",
+      "Sad",
+      "Disgust",
+      "Anger",
+      "Fear",
+      "Surprise"
+    ]
+  },
+  "f3": {
+    "pickle": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_avg_robert_base_wwm_chinese.pkl",
+    "sha256": "e58024df576bb27223b275bce993ef6111eb6a0a5f847307e3bde6bd9dd9a4a8",
+    "torch": "2.2.2+cu121",
+    "cuda": "12.1",
+    "seeds": [
+      0,
+      1,
+      42
+    ],
+    "epochs": 50,
+    "lr": 6.25e-05,
+    "batch_size": 32,
+    "wd": 0.0001,
+    "optimizer": "AdamW",
+    "scheduler": "cosine",
+    "dropout": 0.4,
+    "selection": "val_wf1",
+    "temperature": 1.0,
+    "kd_weight": 1.0,
+    "labels": [
+      "Happy",
+      "Neutral",
+      "Sad",
+      "Disgust",
+      "Anger",
+      "Fear",
+      "Surprise"
+    ]
+  },
+  "f4": {
+    "pickle": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "sha256": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+    "torch": "2.2.2+cu121",
+    "cuda": "12.1",
+    "seeds": [
+      0,
+      1,
+      42
+    ],
+    "epochs": 50,
+    "lr": 6.25e-05,
+    "batch_size": 32,
+    "wd": 0.0001,
+    "optimizer": "AdamW",
+    "scheduler": "cosine",
+    "dropout": 0.4,
+    "selection": "val_wf1",
+    "temperature": 1.0,
+    "kd_weight": 1.0,
+    "labels": [
+      "Happy",
+      "Neutral",
+      "Sad",
+      "Disgust",
+      "Anger",
+      "Fear",
+      "Surprise"
+    ]
+  },
+  "sdt_0": {
+    "name": "sdt",
+    "seed": 0,
+    "epochs": 50,
+    "batch": 8,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 69421084,
+    "hashes": {
+      "model.py": "ba9585e90842196a0a334bbc19e6f07f4ce5f967c73d299d9e3153971f26766a"
+    }
+  },
+  "sdt_1": {
+    "name": "sdt",
+    "seed": 1,
+    "epochs": 50,
+    "batch": 8,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 69421084,
+    "hashes": {
+      "model.py": "ba9585e90842196a0a334bbc19e6f07f4ce5f967c73d299d9e3153971f26766a"
+    }
+  },
+  "sdt_42": {
+    "name": "sdt",
+    "seed": 42,
+    "epochs": 50,
+    "batch": 8,
+    "lr": 5e-06,
+    "wd": 1e-05,
+    "dataset": "M3ED",
+    "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+    "template": "MELD",
+    "causal": true,
+    "parameters": 69421084,
+    "hashes": {
+      "model.py": "ba9585e90842196a0a334bbc19e6f07f4ce5f967c73d299d9e3153971f26766a"
+    }
+  }
+}
