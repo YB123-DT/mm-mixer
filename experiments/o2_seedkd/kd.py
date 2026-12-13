@@ -45,7 +45,7 @@ def reload_model(cfg, path):
 
 @torch.no_grad()
 def cache(ds, seeds=SEEDS):
-    cfg = setup(ds, 0)
+    cfg = setup(ds, seeds[0])
     assert not set(cfg['train_dialogue_ids']).intersection(cfg['test_dialogue_ids'])
     teachers, hashes = [], {}
     for seed in seeds:
