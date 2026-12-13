@@ -44,11 +44,18 @@ def score(dataset, seed, rows):
     y = pred['labels']
     p = pred['predictions']
     assert [int(rows[k]['label']) for k in keys] == y and len(p) == len(y)
+    result = metrics(dataset, seed, rows, keys, y, p, cfg['classes'])
+    assert abs(result['acc']/100 - pred['accuracy']) < 1e-8
+    assert abs(result['wf1']/100 - pred['weighted_f1']) < 1e-8
+    return result
+
+
+def metrics(dataset, seed, rows, keys, y, p, classes):
+    assert len(keys) == len(y) == len(p)
+    assert all(0 <= c < len(classes) for c in p)
     correct = [a == b for a, b in zip(y, p)]
-    assert abs(mean(correct) - pred['accuracy']) < 1e-8
     wf1 = sum(y.count(c)*2*sum(a == b == c for a,b in zip(y,p))/(y.count(c)+p.count(c))
               for c in set(y))/len(y)
-    assert abs(wf1 - pred['weighted_f1']) < 1e-8
     shift, stay, first, old, neutral = [], [], [], [], []
     pairs = defaultdict(list)
     for k, gold, guess, hit in zip(keys, y, p, correct):
@@ -65,7 +72,7 @@ def score(dataset, seed, rows):
             pairs[gold].append((prior, guess))
             shift.append(hit)
             old.append(guess == prior)
-            neutral.append(guess == prior and cfg['classes'][prior] == 'neutral')
+            neutral.append(guess == prior and classes[prior] == 'neutral')
     # Exact expectation after permuting prior labels within each shift target class.
     expected = sum(sum(a == b for a, _ in group for _, b in group) / len(group)
                    for group in pairs.values())
@@ -77,17 +84,18 @@ def score(dataset, seed, rows):
 
 with (ROOT / 'dialogue_synib_history_20261211/history_cases.csv').open() as file:
     cases = [r for r in csv.DictReader(file) if r['group'] == 'all_test']
-results = []
-for dataset in ('iemocap', 'meld'):
-    subset = [r for r in cases if r['dataset'] == dataset]
-    rows = {(r['dialogue_id'], int(r['utterance_index'])): r for r in subset}
-    assert len(rows) == len(subset)
-    scores = [score(dataset, s, rows) for s in (0, 1, 42)]
-    results.extend(scores)
-    results.append(dict(dataset=dataset, seed='mean', **{
-        k: mean(r[k] for r in scores) for k in scores[0] if k not in ('dataset','seed')}))
-with (OUT / 'scores.csv').open('w', newline='') as file:
-    writer = csv.DictWriter(file, fieldnames=results[0], lineterminator='\n')
-    writer.writeheader()
-    for row in results:
-        writer.writerow({k: round(v, 4) if isinstance(v, float) else v for k,v in row.items()})
+if __name__ == '__main__':
+    results = []
+    for dataset in ('iemocap', 'meld'):
+        subset = [r for r in cases if r['dataset'] == dataset]
+        rows = {(r['dialogue_id'], int(r['utterance_index'])): r for r in subset}
+        assert len(rows) == len(subset)
+        scores = [score(dataset, s, rows) for s in (0, 1, 42)]
+        results.extend(scores)
+        results.append(dict(dataset=dataset, seed='mean', **{
+            k: mean(r[k] for r in scores) for k in scores[0] if k not in ('dataset','seed')}))
+    with (OUT / 'scores.csv').open('w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=results[0], lineterminator='\n')
+        writer.writeheader()
+        for row in results:
+            writer.writerow({k: round(v, 4) if isinstance(v, float) else v for k,v in row.items()})
