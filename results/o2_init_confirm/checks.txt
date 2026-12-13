@@ -1,0 +1,4 @@
+7 {'blocks.0.modality.mixer.weight': 9, 'blocks.1.modality.mixer.weight': 9}
+8 {'blocks.0.modality.mixer.weight': 9, 'blocks.1.modality.mixer.weight': 9}
+9 {'blocks.0.modality.mixer.weight': 9, 'blocks.1.modality.mixer.weight': 9}
+10 {'blocks.0.modality.mixer.weight': 9, 'blocks.1.modality.mixer.weight': 9}
