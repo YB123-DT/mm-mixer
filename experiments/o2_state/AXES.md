@@ -25,3 +25,12 @@ check 一次覆盖两个变体。验证真实批次的缺失视觉和 padding、
 本次 GPU 3 在完成 W2 后可用显存不足。只终止了正在等待资源的三个任务，已完成的九次训练均保留。三个尚未启动的 MELD W3 作业复核进程与已存在产物后，由 finish_meld.sh 在同一服务器 GPU 1、tmux 会话 o2axes13m 上运行，未变更代码、数据或训练参数。
 
 额外用 python experiments/o2_state/paired.py <结果目录> 按完整对话配对重采样 2000 次。每次各方法及种子复用相同对话权重，逐种子重算 WF1 与分组 ACC 再取平均差。百分位区间仅刻画固定检查点下的测试对话抽样差异，未涵盖选轮和重新训练不确定性。
+
+## 两条 L 轴路径的依赖
+
+在原服务器创建 paired_replay，复制 axis_replay.py，使用同一 CPU 环境分别执行 python axis_replay.py iemocap 和 python axis_replay.py meld。tmux o2pair13 仅重放已保存的 12 个峰值模型。同步 paired_replay 后执行 python experiments/o2_state/axis_pairs.py <结果目录>。
+
+- W2_no_intra 在两层都禁用同人注意力，保留状态写入。W2_no_state 做相反干预。移除分支改变了推理分布，不能视为重训或独立贡献的精确分解。
+- mixture 对两个独立模型的输出概率取等权平均。这与 L 轴内部的分支融合不同。
+- oracle_shift 用真实转折分组选择 W3，其余选择 W2。oracle_correct 在 W3 正确时选它，其余选 W2。两项均使用真实标签，禁止作为可部署性能。后一项最大化逐句正确数，不保证 WF1 最优。
+- flips 以 W2 为参照，报告切换到各方法后的纠正、破坏、净变化和分歧句数。首次发言单独统计。
