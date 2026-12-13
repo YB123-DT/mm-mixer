@@ -1,0 +1,30 @@
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3871537 pgm-Ses05-iemocap_O2_seed0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3871540 weighted-Ses05-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3871543 baseline-Ses05-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3871546 aux-Ses05-iemocap_O2_seed0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3871637 kd-Ses05-iemocap_O2_seed0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3871768 pgm-Ses05-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3871841 weighted-Ses05-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3871844 baseline-Ses05-iemocap_O2_seed1
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17217 0 3872066 aux-Ses05-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17911 0 3872133 kd-Ses05-iemocap_O2_seed1
+done (0, 'kd-Ses05-iemocap_O2_seed0') 0
+done (3, 'baseline-Ses05-iemocap_O2_seed1') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7357 62 3873034 pgm-Ses05-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 13273 40 3873037 weighted-Ses05-iemocap_O2_seed42
+done (3, 'aux-Ses05-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 15815 0 3873068 baseline-Ses05-iemocap_O2_seed42
+done (2, 'baseline-Ses05-iemocap_O2_seed0') 0
+done (3, 'kd-Ses05-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 12821 89 3873222 aux-Ses05-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17913 0 3873290 kd-Ses05-iemocap_O2_seed42
+done (2, 'aux-Ses05-iemocap_O2_seed1') 0
+done (0, 'pgm-Ses05-iemocap_O2_seed0') 0
+done (1, 'weighted-Ses05-iemocap_O2_seed0') 0
+done (1, 'pgm-Ses05-iemocap_O2_seed1') 0
+done (2, 'weighted-Ses05-iemocap_O2_seed1') 0
+done (2, 'aux-Ses05-iemocap_O2_seed42') 0
+done (3, 'baseline-Ses05-iemocap_O2_seed42') 0
+done (3, 'kd-Ses05-iemocap_O2_seed42') 0
+done (0, 'pgm-Ses05-iemocap_O2_seed42') 0
+done (3, 'weighted-Ses05-iemocap_O2_seed42') 0
