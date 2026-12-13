@@ -1,0 +1,5 @@
+3.10.20 | packaged by conda-forge | (main, Jun 11 2026, 03:31:56) [GCC 14.3.0] 2.2.2+cu121 12.1
+General_20261212 48
+Diff_20261212 24
+EdgeCV_20261212 12
+EdgeCV_20261212_Audio 12
