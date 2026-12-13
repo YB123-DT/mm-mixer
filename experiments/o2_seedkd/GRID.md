@@ -21,3 +21,29 @@ tmux new-session -d -s kdgrid13 'CUDA_VISIBLE_DEVICES= PYTHONPATH=code OPENBLAS_
 # controller.log 末行 complete 后执行
 CUDA_VISIBLE_DEVICES="" PYTHONPATH=code OPENBLAS_NUM_THREADS=1 /data2/yb/reproduction_envs/s0/bin/python grid_report.py
 ```
+
+## 扩展网格与顺序执行
+
+在 biggpu 的 /data2/yb/multimodalERC/O2_KDHigh_20261213 使用 grid_sequence.sh。GRID_EXTEND=1 增加 λ=0.8、0.9、1.0。IEMOCAP 的 20 组已有记录从 previous 读取，复核 60 个配置、预测、分数和重载日志，新增 45 次。核对完成后再启动 MELD，复用 T=1、λ=0.3 的三次基线并重载，新增 102 次。MELD 合并 train/dev，11098 条训练话语，50 轮，32 段对话一批，学习率 6.25e-5，Cosine，Dropout 0.4，模态 Dropout 0。每个数据集单独拟合教师，同一数据集只用原始三个 O2 教师。λ=1 时真实标签的训练损失系数为零，监督仍来自使用标签训练的教师。选轮和评测仍使用真实标签。
+
+在原父目录中的新空目录中放入 grid_sequence.sh、kd.py、grid.py、grid_launch.py、grid_report.py。先核实 0–3 号宿主机卡的 UUID 和资源。原始 O2_KDGrid_20261213 已完成且不可覆盖。按下列方式设置独立输出目录。
+
+```bash
+for ds in iemocap meld; do
+  mkdir -p "$ds/logs"
+  cp kd.py grid.py grid_launch.py grid_report.py "$ds/"
+  (
+    cd "$ds"
+    ln -s ../../O2_SingleKD_20261213 source
+    ln -s source/base base
+    ln -s source/multi original
+    cp -r source/code source/source_commit.txt .
+  )
+done
+ln -s ../../O2_KDGrid_20261213 iemocap/previous
+ln -s previous/train_T3.pt iemocap/train_T3.pt
+ln -s source/evidence/meld_train.pt meld/train_T3.pt
+tmux new-session -d -s kdhigh13 'bash grid_sequence.sh >sequence.log 2>&1'
+```
+
+完成时 sequence.log 应包含两个数据集的 verified，完整结果在各自的 report 目录。检查点和话语预测仅保存在服务器。

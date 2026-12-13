@@ -10,7 +10,7 @@ import hashlib
 from collections import deque
 
 os.environ.update(PYTHONPATH=str(Path('code').resolve()),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
-from grid import GRID, BASE, kd
+from grid import GRID, EXTEND, DS, reused, kd
 
 def run(action,name,seed,gpu=''):
     log=Path('logs')/f'{action}_{name}_{seed}'
@@ -27,17 +27,21 @@ if __name__=='__main__':
     files=['kd.py','grid.py','grid_launch.py']
     Path('manifest.txt').write_text(''.join(f'{hashlib.sha256(Path(f).read_bytes()).hexdigest()}  {f}\n' for f in files))
     sp.run([sys.executable,'grid.py','prepare'],check=True,env=dict(os.environ,CUDA_VISIBLE_DEVICES=''))
+    probes = (('T0.5_A0.8','T0.75_A0.9','T1_A1','T1.5_A0.8','T2_A1')
+              if EXTEND else ('T0.5_A0.1','T0.75_A0.3','T1_A0.5','T1.5_A0.7','T2_A0.3'))
     with futures.ThreadPoolExecutor(5) as pool:
-        checks=[pool.submit(run,'check',name,0) for name in ('T0.5_A0.1','T0.75_A0.3','T1_A0.5','T1.5_A0.7','T2_A0.3')]
+        checks=[pool.submit(run,'check',name,0) for name in probes]
         for c in checks:
             c.result()
     print('gradient checks passed',flush=True)
-    waiting=deque((name,s) for name,s in itertools.product(GRID,kd.SEEDS) if name!=BASE)
+    waiting=deque((name,s) for name,s in itertools.product(GRID,kd.SEEDS) if not reused(name))
     active={}
     checks=[]
     with futures.ThreadPoolExecutor(16) as trainers, futures.ThreadPoolExecutor(5) as testers:
-        for seed in kd.SEEDS:
-            checks.append(testers.submit(run,'verify',BASE,seed))
+        for name in GRID:
+            if reused(name) and not (DS=='iemocap' and EXTEND):
+                for seed in kd.SEEDS:
+                    checks.append(testers.submit(run,'verify',name,seed))
         while waiting or active:
             for task in list(active):
                 if task.done():
