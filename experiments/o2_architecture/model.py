@@ -82,11 +82,12 @@ class O2(nn.Module):
     def __init__(self, dataset):
         super().__init__()
         audio, classes, p, self.mod_drop = {
-            'iemocap': (1582, 6, .5, .1), 'meld': (300, 7, .4, 0.)
+            'iemocap': (1582, 6, .5, .1), 'meld': (300, 7, .4, 0.),
+            'm3ed': (1024, 7, .4, 0.),
         }[dataset]
         self.projections = nn.ModuleDict({
             key: nn.Sequential(nn.LayerNorm(width), nn.Linear(width, 256), nn.GELU(), nn.Dropout(p))
-            for key, width in zip('tav', (1024, audio, 342))
+            for key, width in zip('tav', (768 if dataset == 'm3ed' else 1024, audio, 342))
         })
         self.blocks = nn.ModuleList([Block(p), Block(p)])
         self.classifier = nn.Linear(768, classes)
