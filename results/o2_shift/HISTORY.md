@@ -29,3 +29,11 @@ biggpu 的 /data2/yb/multimodalERC/O2_shift_20261213 使用 tmux 会话 o2histor
 |MELD|no_L|65.60|61.02|70.46|14.49|
 
 相对 no_L，O2 在两套数据全部种子上提高了延续准确率，也提高了误沿用率。转折准确率差距较小，IEMOCAP 的 seed 0 方向与另两次相反。IEMOCAP 内 self_only 的 HER 和转折准确率同时降低，单看 HER 可能把错误类型替换误判为纠错。比较时应同时看转折与延续准确率及逐句翻转。
+
+## 推理时识别历史干扰
+
+在 biggpu 原目录用 CPU 重放六份固定 O2 权重，核对完整与仅看当前句两种预测，未训练。仅在同对话、同说话人有前次发言且两路意见不同的句子上考虑切换。repeat 要求完整 O2 预测与它自身前次预测相同，confidence 要求仅当前句的最大 softmax 概率更大，both 同时要求两者。所有判断使用原 O2 历史预测，不递归改写。真标签仅用于评分。
+
+[翻转结果](confidence.csv) 的 fixed 和 broken 表示从完整 O2 切换后纠正与破坏的句数。两条件同时满足时，三种子均净损失。[条件 AUROC](confidence_auc.csv) 仅在恰有一方正确时以两路置信度差预测仅当前句一方正确，平局计 0.5，不包含双方都错。两路未经单独校准，屏蔽历史有分布偏移。诊断无法排除其他阈值或特征有效。
+
+在原实验目录新建 confidence，复制 confidence_replay.py 后用 CUDA_VISIBLE_DEVICES="" PYTHONPATH=code /data2/yb/reproduction_envs/s0/bin/python confidence_replay.py 分别传入 iemocap 和 meld。同步 confidence 到本地实验目录后执行 python confidence_score.py <实验目录>。标准输出按 confidence_auc.csv 的列顺序给出逐种子数据，confidence.csv 自动生成。

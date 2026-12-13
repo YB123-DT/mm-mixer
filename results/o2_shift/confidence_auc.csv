@@ -1,0 +1,13 @@
+dataset,seed,subset,only_self_correct,only_full_correct,auroc
+iemocap,0,disagree,74,278,0.61039
+iemocap,0,repeat,48,217,0.63345
+iemocap,1,disagree,83,304,0.60792
+iemocap,1,repeat,53,237,0.61269
+iemocap,42,disagree,85,294,0.61397
+iemocap,42,repeat,57,243,0.65858
+meld,0,disagree,34,71,0.53977
+meld,0,repeat,21,51,0.60411
+meld,1,disagree,48,83,0.65161
+meld,1,repeat,30,52,0.68846
+meld,42,disagree,43,73,0.5798
+meld,42,repeat,29,54,0.5811
