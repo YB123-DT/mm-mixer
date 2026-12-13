@@ -1,0 +1,17 @@
+dataset,group,signal,auc,diff,low,high
+iemocap,disagree,confidence,0.610759,0.0,0.0,0.0
+iemocap,disagree,toward_previous,0.394318,-0.216441,-0.293012,-0.129008
+iemocap,disagree,current_conflict,0.376473,-0.234286,-0.313446,-0.148791
+iemocap,disagree,pair_margin,0.628851,0.018092,-0.017119,0.052746
+iemocap,repeat,confidence,0.634906,0.0,0.0,0.0
+iemocap,repeat,toward_previous,0.422398,-0.212509,-0.310344,-0.103777
+iemocap,repeat,current_conflict,0.406716,-0.22819,-0.330114,-0.122632
+iemocap,repeat,pair_margin,0.662054,0.027148,-0.016742,0.064885
+meld,disagree,confidence,0.590392,0.0,0.0,0.0
+meld,disagree,toward_previous,0.45107,-0.139323,-0.242248,-0.042604
+meld,disagree,current_conflict,0.490076,-0.100316,-0.197178,0.009837
+meld,disagree,pair_margin,0.590563,0.00017,-0.036085,0.039146
+meld,repeat,confidence,0.624556,0.0,0.0,0.0
+meld,repeat,toward_previous,0.448,-0.176556,-0.299708,-0.049918
+meld,repeat,current_conflict,0.495176,-0.12938,-0.242718,-0.013009
+meld,repeat,pair_margin,0.605663,-0.018893,-0.059178,0.020774
