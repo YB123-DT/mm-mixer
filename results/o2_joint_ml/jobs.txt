@@ -1,0 +1,24 @@
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10097 0 110152 iemocap-0-J1
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10097 0 110155 iemocap-0-J2
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 110158 iemocap-1-J1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17921 0 110161 iemocap-1-J2
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 110176 iemocap-42-J1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17921 0 110179 iemocap-42-J2
+done (0, 'iemocap-0-J1') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10097 0 113140 meld-0-J1
+done (1, 'iemocap-0-J2') 0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10097 42 113147 meld-0-J2
+done (3, 'iemocap-1-J2') 0
+done (2, 'iemocap-42-J1') 0
+done (3, 'iemocap-42-J2') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13505 0 113752 meld-1-J1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17921 0 113755 meld-1-J2
+done (2, 'iemocap-1-J1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17227 0 113789 meld-42-J1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17921 0 113792 meld-42-J2
+done (0, 'meld-0-J1') 0
+done (1, 'meld-0-J2') 0
+done (3, 'meld-42-J2') 0
+done (3, 'meld-1-J2') 0
+done (2, 'meld-42-J1') 0
+done (2, 'meld-1-J1') 0
