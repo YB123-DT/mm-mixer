@@ -1,0 +1,48 @@
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3846383 context-Ses04-iemocap_O2_seed0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3846386 contrast-Ses04-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3846392 context-Ses04-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3846397 contrast-Ses04-iemocap_O2_seed1
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3846424 context-Ses04-iemocap_O2_seed42
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3846427 contrast-Ses04-iemocap_O2_seed42
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17229 0 3846509 context-Ses03-iemocap_O2_seed0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17923 0 3846689 contrast-Ses03-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 17217 0 3847038 context-Ses03-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17871 8 3847041 contrast-Ses03-iemocap_O2_seed1
+done (0, 'context-Ses04-iemocap_O2_seed0') 0
+done (1, 'contrast-Ses04-iemocap_O2_seed0') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 8131 35 3847732 context-Ses03-iemocap_O2_seed42
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 8167 36 3847735 contrast-Ses03-iemocap_O2_seed42
+done (0, 'context-Ses04-iemocap_O2_seed42') 0
+done (1, 'contrast-Ses04-iemocap_O2_seed42') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3847763 context-Ses02-iemocap_O2_seed0
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3847766 contrast-Ses02-iemocap_O2_seed0
+done (2, 'context-Ses04-iemocap_O2_seed1') 0
+done (3, 'contrast-Ses04-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 10745 87 3848145 context-Ses02-iemocap_O2_seed1
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 11413 68 3848148 contrast-Ses02-iemocap_O2_seed1
+done (3, 'contrast-Ses03-iemocap_O2_seed0') 0
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 14367 0 3848182 context-Ses02-iemocap_O2_seed42
+done (2, 'context-Ses03-iemocap_O2_seed0') 0
+done (2, 'context-Ses03-iemocap_O2_seed1') 0
+done (3, 'contrast-Ses03-iemocap_O2_seed1') 0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 16921 1 3848376 contrast-Ses02-iemocap_O2_seed42
+start 3 GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a 17587 2 3848379 context-Ses01-iemocap_O2_seed0
+start 2 GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4 13327 22 3848480 contrast-Ses01-iemocap_O2_seed0
+done (0, 'context-Ses03-iemocap_O2_seed42') 0
+done (1, 'contrast-Ses03-iemocap_O2_seed42') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 7089 2 3849008 context-Ses01-iemocap_O2_seed1
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 6961 39 3849011 contrast-Ses01-iemocap_O2_seed1
+done (0, 'context-Ses02-iemocap_O2_seed0') 0
+done (1, 'contrast-Ses02-iemocap_O2_seed0') 0
+start 0 GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45 10101 0 3849033 context-Ses01-iemocap_O2_seed42
+start 1 GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049 10101 0 3849036 contrast-Ses01-iemocap_O2_seed42
+done (2, 'context-Ses02-iemocap_O2_seed1') 0
+done (3, 'contrast-Ses02-iemocap_O2_seed1') 0
+done (3, 'context-Ses02-iemocap_O2_seed42') 0
+done (2, 'contrast-Ses02-iemocap_O2_seed42') 0
+done (3, 'context-Ses01-iemocap_O2_seed0') 0
+done (2, 'contrast-Ses01-iemocap_O2_seed0') 0
+done (0, 'context-Ses01-iemocap_O2_seed1') 0
+done (1, 'contrast-Ses01-iemocap_O2_seed1') 0
+done (0, 'context-Ses01-iemocap_O2_seed42') 0
+done (1, 'contrast-Ses01-iemocap_O2_seed42') 0

@@ -1,0 +1,13 @@
+mode,point,cut,delta,flips,shift,same
+context,fixed,intra,-0.0624,451,11,6
+context,fixed,inter,-0.0971,216,4,4
+context,fixed,both,-0.0875,454,0,13
+context,best_dev,intra,0.0139,401,-18,18
+context,best_dev,inter,0.0768,196,-7,-14
+context,best_dev,both,-0.0761,406,-4,16
+contrast,fixed,intra,-0.0853,250,-13,22
+contrast,fixed,inter,-0.0386,201,34,-30
+contrast,fixed,both,-0.0593,327,5,-3
+contrast,best_dev,intra,-0.0136,320,-12,10
+contrast,best_dev,inter,-0.0456,180,27,-19
+contrast,best_dev,both,-0.0396,358,10,-8

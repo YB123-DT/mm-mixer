@@ -1,0 +1,17 @@
+{
+  "mode": "inter",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "reloaded": true,
+  "n": 1356,
+  "sha": "17df15c1efe49bb372fafd025e0cc2fbdcbcc38dfff32142c23e8e852601600d",
+  "probe": {
+    "on": [
+      0.7285943004617175,
+      0
+    ],
+    "off": [
+      0.7259819038429665,
+      9
+    ]
+  }
+}

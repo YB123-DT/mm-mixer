@@ -1,0 +1,17 @@
+{
+  "mode": "contrast",
+  "gpu": "GPU-cab071a3-de66-5a82-35d8-9f8b5b731e7a",
+  "reloaded": true,
+  "n": 1569,
+  "sha": "4caf9f24493aa6f27555799ee25b7909920ee77014cb8c9c81cf2bd6dd50e829",
+  "probe": {
+    "on": [
+      0.6901053722491097,
+      0
+    ],
+    "off": [
+      0.6891468944383584,
+      31
+    ]
+  }
+}

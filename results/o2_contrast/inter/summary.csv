@@ -1,0 +1,16 @@
+point,ref,group,n,ref_err,err,fixed,broken
+fixed,context,first,360,33.333,32.778,3,1
+fixed,context,shift,7716,38.53,38.569,69,72
+fixed,context,same,9354,25.743,26.053,44,73
+fixed,contrast,first,360,33.056,32.778,1,0
+fixed,contrast,shift,7716,38.478,38.569,29,36
+fixed,contrast,same,9354,26.128,26.053,34,27
+best_dev,baseline,first,360,31.389,31.667,3,4
+best_dev,baseline,shift,7716,37.338,37.17,93,80
+best_dev,baseline,same,9354,24.471,24.663,102,120
+best_dev,context,first,360,33.056,31.667,10,5
+best_dev,context,shift,7716,37.675,37.17,164,125
+best_dev,context,same,9354,24.257,24.663,145,183
+best_dev,contrast,first,360,32.222,31.667,4,2
+best_dev,contrast,shift,7716,37.377,37.17,111,95
+best_dev,contrast,same,9354,24.46,24.663,113,132
