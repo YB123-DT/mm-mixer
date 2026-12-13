@@ -1,0 +1,9 @@
+{
+  "mode": "baseline",
+  "gpu": "GPU-43d98f5a-edab-1498-e9db-eeeb2d909d45",
+  "reloaded": true,
+  "n": 1623,
+  "sha": "56ac28f62c6811aabfcdcc249b56fbb6c50b6fe9cfaadcd721a7d12af4e63c51",
+  "ema_reloaded": true,
+  "ema_sha": "5e06235e0848eefb2fd1ed75c381b13ab915c7a85786d5c477ccb1becfbaa956"
+}

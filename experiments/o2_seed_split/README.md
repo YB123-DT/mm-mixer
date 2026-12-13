@@ -1,0 +1,9 @@
+# O2 seed sensitivity on Ses05
+
+Fit the same 120 Ses01–04 dialogues and evaluate the 31 Ses05 dialogues each epoch. Test Peak is exploratory and subject to selection bias. The model and dataset match o2_kdtune. The primary grid uses LR 0.0003 and crosses three CPU initialization, post-initialization CPU data order and GPU stochastic seeds (0, 1, 42). The GPU stream includes dropout and random modality masking. Replaying a CPU initialization before the first loader iteration restores the original shuffle RNG state. Changing order also changes batch composition, padding and which dropout draws affect each utterance. The grid isolates RNG streams, not their downstream effects.
+
+Train for 100 epochs with 4 updates per epoch. Track an evaluation-only EMA from the initial weights with decay 0.9 per optimizer step. Fork RNG during its evaluation. Reload both peak checkpoints and compare predictions exactly. Also evaluate LR 0.0004 on the three diagonal seeds. Tags encode init-order-gpu-LR, with LR in units of 0.0001.
+
+In a new sibling of MM_Mixer_O2KDTune_20261213 on biggpu, copy setup_split.py, run.py, launch.py and ../o2_axes/prepare.py. Use the s0 environment. Run python setup_split.py followed by python -u launch.py. Rebuild summaries from the repository root with python experiments/o2_seed_split/report.py.
+
+scores.csv reports WF1 percentages. Window averages epochs 20 through 30 inclusive. Roughness measures mean absolute change across consecutive epochs 20 through 50. effects.csv partitions the observed population variance within the balanced 27-cell grid. Each main effect is the variance of marginal means over the three levels. Each interaction removes all lower-order effects from variance of the corresponding grouped means. No replicates within cells, no significance claims. The final three columns for main effects show marginal means. Values for GPU seeds refer to random streams, not device indices.
