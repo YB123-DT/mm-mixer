@@ -1,0 +1,17 @@
+{
+  "mode": "static",
+  "gpu": "GPU-a8bb25f8-e771-1975-ef10-fdc0679488a4",
+  "reloaded": true,
+  "n": 1356,
+  "sha": "1d3041a723abefdc76d6ec0e6ec0c08060a1604bc15592af1ac654de631cde46",
+  "probe": {
+    "on": [
+      0.7052648599986912,
+      0
+    ],
+    "off": [
+      0.7052648599986912,
+      0
+    ]
+  }
+}

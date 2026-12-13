@@ -1,0 +1,17 @@
+{
+  "mode": "dynamic",
+  "gpu": "GPU-56b14af1-00dc-4542-e2d8-5bba1dd39049",
+  "reloaded": true,
+  "n": 1569,
+  "sha": "cfd90c14ac3cb54297e9e45cd01ed48b2a0fd31b333cfca624ee4984fc0a977e",
+  "probe": {
+    "on": [
+      0.7002933866755765,
+      0
+    ],
+    "off": [
+      0.6996879740964586,
+      1
+    ]
+  }
+}

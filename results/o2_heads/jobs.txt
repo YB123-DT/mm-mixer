@@ -1,0 +1,15 @@
+ec2c4883d0c3492c6ab811f48499eb48f1a2972ff9ff8c490cb7310f2eb83a05  probe.py
+2e3d5e150272f3384adbd0270abcda141345f4b0254910fdeead61d962ae5dfe  run.sh
+3.10.20 | packaged by conda-forge | (main, Jun 11 2026, 03:31:56) [GCC 14.3.0] 2.2.2+cu121 12.1 1.3.2
+baseline-Ses01-iemocap_O2_seed0 1373
+baseline-Ses01-iemocap_O2_seed1 1373
+baseline-Ses01-iemocap_O2_seed42 1373
+baseline-Ses02-iemocap_O2_seed0 1356
+baseline-Ses02-iemocap_O2_seed1 1356
+baseline-Ses02-iemocap_O2_seed42 1356
+baseline-Ses03-iemocap_O2_seed0 1569
+baseline-Ses03-iemocap_O2_seed1 1569
+baseline-Ses03-iemocap_O2_seed42 1569
+baseline-Ses04-iemocap_O2_seed0 1512
+baseline-Ses04-iemocap_O2_seed1 1512
+baseline-Ses04-iemocap_O2_seed42 1512
