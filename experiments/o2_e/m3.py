@@ -43,18 +43,23 @@ def prepare(ds, base, data, ref):
     print(ds,digest,flush=True)
 
 
-def train(ds, mode, seed, cfg, data, dest):
+def train(ds, mode, seed, cfg, data, dest, fixed=None):
     p = torch.load(ds+'.pt',weights_only=True)
     assert list(p) == list(data['train'])
     all_p = torch.cat(list(p.values()),1)
     assert hashlib.sha256(all_p.numpy().tobytes()).hexdigest() == cfg['target_sha256']
-    y = torch.cat([r[-1] for r in data['train'].values()])
-    mean = all_p.mean(0)
-    targets = torch.stack([reduce_tail(mean,y,k) for k in (1,2,3)]+[mean])
-    bank = p if mode=='E1' else dict(zip(p,targets.split([a.shape[1] for a in p.values()],1)))
-    schedule = {'E2':[0,1,3],'E3':[0,1,3],'E4':[1]*3,'E5':[2]*3}
-    cfg.update(seed=seed, method=mode, gpu=os.environ['CUDA_VISIBLE_DEVICES'],
-               exposure='batch cap 2/3' if mode=='E1' else [schedule[mode][stage(i,50,mode)] for i in range(1,51)])
+    if fixed is None:
+        y = torch.cat([r[-1] for r in data['train'].values()])
+        mean = all_p.mean(0)
+        targets = torch.stack([reduce_tail(mean,y,k) for k in (1,2,3)]+[mean])
+        bank = p if mode=='E1' else dict(zip(p,targets.split([a.shape[1] for a in p.values()],1)))
+        schedule = {'E2':[0,1,3],'E3':[0,1,3],'E4':[1]*3,'E5':[2]*3}
+        cfg.update(seed=seed, method=mode, gpu=os.environ['CUDA_VISIBLE_DEVICES'],
+                   exposure='batch cap 2/3' if mode=='E1' else [schedule[mode][stage(i,50,mode)] for i in range(1,51)])
+    else:
+        bank = fixed
+        assert list(bank)==list(p)
+        cfg.update(seed=seed, method=mode, gpu=os.environ['CUDA_VISIBLE_DEVICES'],exposure=[0]*50)
     (dest/'config.json').write_text(json.dumps(cfg,indent=2))
     curve, weights = [], []
 

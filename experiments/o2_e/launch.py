@@ -9,6 +9,11 @@ fixed = sys.argv[1:] == ["fixed"]
 queue=[(f'{ds}_{m}_{s}','train') for ds in ('iemocap','meld') for s in (0,1,42) for m in ('E1','E2','E3')]
 if fixed:
     queue = [(f'iemocap_{m}_{s}','train') for s in (0,1,42) for m in ('E4','E5')]
+script = 'fixed.py' if fixed else 'study.py'
+if sys.argv[1:] == ['conditional']:
+    script = 'conditional.py'
+    queue = [(f'{ds}_{m}_{s}','train') for s in (0,1,42)
+             for m in ('all','gate','random') for ds in ('f4','iemocap')]
 expected = len(queue)
 active={}
 failed=[]
@@ -20,7 +25,7 @@ while queue or active:
         print(time.ctime(),d,stage,proc.returncode,flush=True)
         if proc.returncode:
             failed.append((d,stage))
-        elif stage=='train':
+        elif stage=='train' and not d.startswith('f4_'):
             queue.insert(0,(d,'verify'))
         else:
             Path(d,'verified').touch()
@@ -40,7 +45,7 @@ while queue or active:
         env=dict(os.environ,CUDA_VISIBLE_DEVICES=uid,PYTHONPATH=str(Path(d,'code').absolute()),
                  OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
         with Path(d,stage+'.log').open('x') as log:
-            p=subprocess.Popen([sys.executable,'../fixed.py' if fixed else '../study.py',*d.split('_'),stage],cwd=d,
+            p=subprocess.Popen([sys.executable,'../'+script,*d.split('_'),stage],cwd=d,
                                env=env,stdout=log,stderr=subprocess.STDOUT)
         active[p]=(gpu,d,stage)
         queue.remove(job)
