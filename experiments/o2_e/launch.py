@@ -10,10 +10,12 @@ queue=[(f'{ds}_{m}_{s}','train') for ds in ('iemocap','meld') for s in (0,1,42) 
 if fixed:
     queue = [(f'iemocap_{m}_{s}','train') for s in (0,1,42) for m in ('E4','E5')]
 script = 'fixed.py' if fixed else 'study.py'
-if sys.argv[1:] == ['conditional']:
+if sys.argv[1:] in (['conditional'], ['conditional-f4']):
     script = 'conditional.py'
     queue = [(f'{ds}_{m}_{s}','train') for s in (0,1,42)
              for m in ('all','gate','random') for ds in ('f4','iemocap')]
+if sys.argv[1:] == ['conditional-f4']:
+    queue = [job for job in queue if job[0].startswith('f4_')]
 expected = len(queue)
 active={}
 failed=[]
@@ -56,4 +58,4 @@ while queue or active:
                 failed.append(job)
                 queue.remove(job)
     time.sleep(5)
-assert not failed and len(list(Path('.').glob('*/verified')))==expected,failed
+assert not failed and sum(Path(d,'verified').exists() for d in submitted)==expected,failed

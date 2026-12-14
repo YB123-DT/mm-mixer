@@ -44,7 +44,8 @@ def prepare(ds, base, data, ref):
 
 
 def train(ds, mode, seed, cfg, data, dest, fixed=None):
-    p = torch.load(ds+'.pt',weights_only=True)
+    source = Path(ds+'.pt') if fixed is None else Path(__file__).resolve().parent/(ds+'.pt')
+    p = torch.load(source,weights_only=True)
     assert list(p) == list(data['train'])
     all_p = torch.cat(list(p.values()),1)
     assert hashlib.sha256(all_p.numpy().tobytes()).hexdigest() == cfg['target_sha256']
