@@ -6,8 +6,6 @@ import sys
 
 import numpy as np
 import torch
-import kd
-from candidate import construct
 
 
 def solve(p, student, cap=2/3):
@@ -143,6 +141,8 @@ def run(ds, mode, seed, action):
 
 
 if __name__ == '__main__':
+    import kd
+    from candidate import construct
     torch.set_num_threads(1)
     dataset, method, s, task = sys.argv[1:]
     if task == 'prepare':
