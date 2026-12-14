@@ -1,0 +1,7 @@
+# One-correct teacher weighting
+
+Three seeds (0,1,42), T=1, pure KD, unchanged archived O2 settings. Only training utterances with exactly one correct teacher receive new targets. Vote weights the correct teacher 0.6 and each other teacher 0.2. Mass matches the resulting true-label probability exactly while preserving the original ensemble's conditional distribution on the remaining classes. KD uses uniform teacher probabilities. Training tv is mean total variation between vote and mass among changed cases. Lowered counts cases where weighting the correct teacher nevertheless reduced true-class probability.
+
+IEMOCAP and MELD are exploratory test-peak comparisons inherited from the original runs. M3ED 1 and 4 use validation-selected checkpoints. All reported WF1 and accuracy values are percentages. Subset accuracy conditions on test labels and teacher predictions, never used to create targets.
+
+Run directory on biggpu /data2/yb/multimodalERC/O2_KDVote_20261214, tmux kdvote, host GPUs 0,1,3 via UUID. Archived source, target files, environment, per-run logs and launch.log remain there. Use a fresh sibling of O2_KDHigh_20261213 and O2_M3ED_20261213 with this source tree and the s0 Python environment. Set OMP_NUM_THREADS, MKL_NUM_THREADS and OPENBLAS_NUM_THREADS to 1. Run python -m experiments.o2_seedkd.vote DATASET prepare 0 on CPU for each of iemocap, meld, f1, f4, then bash experiments/o2_seedkd/vote.sh and python -m experiments.o2_seedkd.vote_report DATASET on CPU per dataset.
