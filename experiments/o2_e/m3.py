@@ -43,7 +43,7 @@ def prepare(ds, base, data, ref):
     print(ds,digest,flush=True)
 
 
-def train(ds, mode, seed, cfg, data, dest, fixed=None):
+def train(ds, mode, seed, cfg, data, dest, fixed=None, loss_fn=None):
     source = Path(ds+'.pt') if fixed is None else Path(__file__).resolve().parent/(ds+'.pt')
     p = torch.load(source,weights_only=True)
     assert list(p) == list(data['train'])
@@ -88,7 +88,7 @@ def train(ds, mode, seed, cfg, data, dest, fixed=None):
             torch.save(net.state_dict(),dest/'test_peak.pt')
         curve.append(val)
 
-    run.mixed_kd = criterion
+    run.mixed_kd = criterion if loss_fn is None else loss_fn
     model = run.fit(data,bank,seed,'cuda',50,dest,epoch_hook=observe)
     record = read(dest/'metrics.json')
     assert len(curve) == 50 and record['test'] == curve[record['epoch']-1]

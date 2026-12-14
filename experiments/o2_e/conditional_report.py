@@ -48,21 +48,22 @@ def collect(ds, mode, seed):
     return [r['epoch'],r['wf1'],r['acc'],r['val_epoch'],r['val_selected']]
 
 
-with open('conditional.csv','w') as f, open('edits.csv','w') as g:
-    writer, edits = [csv.writer(h,lineterminator='\n') for h in (f,g)]
-    writer.writerow(['dataset','mode','seed','peak_epoch','wf1','acc','val_epoch','val_selected','delta_peak'])
-    fields = 'method n selected flips restored lost tv subset_tv mass match_mae'.split()
-    edits.writerow(['dataset',*fields])
-    for ds in ('iemocap','f4'):
-        for mode in ('mean','all','gate','random'):
-            rows = [collect(ds,mode,s) for s in (0,1,42)]
-            if mode=='mean':
-                baseline = rows
-            else:
-                meta = read(Path(f'{ds}_{mode}/{ds}.json'))
-                edits.writerow([ds,*[meta[k] for k in fields]])
-            for s,row,ref in zip((0,1,42),rows,baseline):
-                writer.writerow([ds,mode,s,*row,row[1]-ref[1]])
-            for j in ([1,4] if ds=='f4' else [1]):
-                scores = [r[j] for r in rows]
-                print(ds,mode,j,[round(x,3) for x in scores],round(mean(scores),4),round(stdev(scores),4))
+if __name__ == "__main__":
+    with open('conditional.csv','w') as f, open('edits.csv','w') as g:
+        writer, edits = [csv.writer(h,lineterminator='\n') for h in (f,g)]
+        writer.writerow(['dataset','mode','seed','peak_epoch','wf1','acc','val_epoch','val_selected','delta_peak'])
+        fields = 'method n selected flips restored lost tv subset_tv mass match_mae'.split()
+        edits.writerow(['dataset',*fields])
+        for ds in ('iemocap','f4'):
+            for mode in ('mean','all','gate','random'):
+                rows = [collect(ds,mode,s) for s in (0,1,42)]
+                if mode=='mean':
+                    baseline = rows
+                else:
+                    meta = read(Path(f'{ds}_{mode}/{ds}.json'))
+                    edits.writerow([ds,*[meta[k] for k in fields]])
+                for s,row,ref in zip((0,1,42),rows,baseline):
+                    writer.writerow([ds,mode,s,*row,row[1]-ref[1]])
+                for j in ([1,4] if ds=='f4' else [1]):
+                    scores = [r[j] for r in rows]
+                    print(ds,mode,j,[round(x,3) for x in scores],round(mean(scores),4),round(stdev(scores),4))

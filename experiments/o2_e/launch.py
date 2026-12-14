@@ -16,6 +16,10 @@ if sys.argv[1:] in (['conditional'], ['conditional-f4']):
              for m in ('all','gate','random') for ds in ('f4','iemocap')]
 if sys.argv[1:] == ['conditional-f4']:
     queue = [job for job in queue if job[0].startswith('f4_')]
+if sys.argv[1:] == ['strength']:
+    script = 'strength.py'
+    queue = [(f'{ds}_{m}_{s}','train') for s in (0,1,42)
+             for m in ('half','double','quad','unit') for ds in ('f4','iemocap')]
 submitted = [d for d,_ in queue]
 queue = [job for job in queue if not Path(job[0],"verified").exists()]
 expected = len(submitted)
