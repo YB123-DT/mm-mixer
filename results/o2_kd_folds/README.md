@@ -1,0 +1,7 @@
+# IEMOCAP Session 5 cross-fitting
+
+Run on biggpu, /data2/yb/multimodalERC/O2_KDFold_20261214, tmux kdft and kdfs, GPUs 0/1/3 via UUID. The server holds source hashes, per-run configs, logs and final weights. Use the s0 environment and the frozen code and base directories of O2_KDHigh_20261213/iemocap. In a fresh working directory run bash experiments/o2_seedkd/folds.sh 1 2 3 4 and save its exit status in teacher_exit. Then run bash experiments/o2_seedkd/fold_students.sh.
+
+O2 CE teachers exclude one session each, with seeds 0,1,42 per fold. For training session j the OOF group uses teachers excluding j, and the seen group uses teachers excluding (j mod 4)+1. Same teacher pool, slightly different per-session training sizes. The exclusion applies to downstream training only. CSS upstream pretraining isolation is unknown. Students use the average probabilities at temperature 1 with KL only. Every model uses epoch 100, with Session 5 evaluated after student training. The first audit failed to serialize the undefined error overlap for perfect teachers. The corrected audit records null and reuses the same teachers.
+
+Results store individual scores as fractions and WF1 means, sample SD and ACC means in percent. Historical epoch 100 values are percentages for context only. Prior KD used test-selected teacher checkpoints. Neither historical comparison isolates the effect of changing folds.
