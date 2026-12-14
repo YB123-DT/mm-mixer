@@ -25,7 +25,7 @@ def read(p):
 
 def restore(w,s):
     d = folder(w,s)
-    net = O2('m3ed_is10').cuda()
+    net = O2('m3ed_is10' if read(BASE/'config.json')['pickle'].startswith('AIS10') else 'm3ed').cuda()
     net.load_state_dict(torch.load(d/'best.pt',map_location='cpu',weights_only=True),strict=True)
     net.eval()
     net.requires_grad_(False)

@@ -13,12 +13,14 @@ run() {
 }
 pids=()
 jobs=()
+weights=(0 0.1 0.3 0.5 0.7 1)
+if [[ ${ENDPOINTS_ONLY:-0} == 1 ]]; then weights=(0 1); fi
 for s in 0 1 42; do
-    for w in 0 0.1 0.3 0.5 0.7 1; do jobs+=("${w}_$s"); done
+    for w in "${weights[@]}"; do jobs+=("${w}_$s"); done
 done
-for i in {0..7}; do
+for ((i=0;i<8 && i<${#jobs[@]};i++)); do
     group=()
-    for ((j=i;j<18;j+=8)); do group+=("${jobs[j]}"); done
+    for ((j=i;j<${#jobs[@]};j+=8)); do group+=("${jobs[j]}"); done
     run "$(((i+2)%4))" "${group[@]}" &
     pids+=("$!")
     sleep 1
