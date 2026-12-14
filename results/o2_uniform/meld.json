@@ -1,0 +1,21 @@
+{
+  "temperature": 1.0,
+  "alpha": 1.0,
+  "teachers": {
+    "0": "9e9e82149b78ee2125d09942678f871e7ad7633664300caab51c3b960893a541",
+    "1": "bea63bf515cc1e91b3344246e1d2cdff2a85ab0b33c54fea9b4b0433335d650c",
+    "42": "61e87ddf219e40ca6bb474226ce6fdb328b1201bafd1ce89f6ca34f9b0aa181f"
+  },
+  "cache": "dc7336caa46f00635fe0354d55c935e8aa27e0ae6a395e485bc8404b93a80d41",
+  "true_mass": 0.698276698589325,
+  "replay": "07bd80d848f6d23d3bd7e3ecd5593e64dcfe04bddbad4f3295464ae071fa5052",
+  "source_cache": "8113005acff85fdb37e22512d57f1e1de44b1d8425a4252838b4346d19efb73c",
+  "method": "uniform_non_target",
+  "n": 11098,
+  "classes": 7,
+  "mean_py": 0.698276698589325,
+  "mean_tv": 0.18425191938877106,
+  "old_hits": 8452,
+  "new_hits": 9546,
+  "top_changed": 1987
+}
