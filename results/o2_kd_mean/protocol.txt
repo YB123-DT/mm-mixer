@@ -1,0 +1,40 @@
+O2 概率均值之外的预测信息 / Additional predictive information beyond mean probabilities
+
+biggpu O2_KDMean_20261214, s0 environment. From a fresh sibling of O2_KDTransfer_20261214,
+link its base and code, copy its experiments tree and add mean_replay.py and mean_probe.py
+under experiments/o2_seedkd. Run REPLAY=mean_replay bash experiments/o2_seedkd/axis_time.sh
+(tmux kdmean, physical GPUs 0,1,3, UUID restricted), then CUDA_VISIBLE_DEVICES=''
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python experiments/o2_seedkd/mean_probe.py.
+Replays verify 60 checkpoint hashes and the full and deletion scores against archived results.
+No refitting of O2. Seeds 0,1,42. pct = teacher training progress, not student epoch.
+
+For a fixed teacher bank, the arithmetic mean minimizes average forward KL over a single
+categorical student. This follows by subtracting the average KL to the mean, or from
+Banerjee et al., Theorem 7 https://www.jmlr.org/papers/volume8/banerjee07a/banerjee07a.pdf
+For predicting labels Y, the optimal expected log-loss reduction given features U plus V
+is H(Y|U)-H(Y|U,V) = I(Y;V|U). https://people.eecs.berkeley.edu/~courtade/pdfs/JiaoJustification_TIT2015.pdf
+Teacher disagreement JS is a different quantity. Diversity-aware distillation precedent
+https://arxiv.org/abs/1905.00076
+
+Exploratory diagnostic on previously examined test predictions. Fit probes using labels of
+four dialogue folds and predict the fifth, rotating all folds. Not held-out student performance.
+B = mean probabilities, log, square and entropy times probability. D adds per-class teacher
+SD and JS times probability. M adds classwise mean change from removing each modality
+dialogue-wide to B. DM combines D and M. DMV adds across-teacher SD of these changes.
+Class-shared slopes and class intercepts, L2=1 and 10, no tuning. gain = base NLL minus
+extended NLL (nats/utterance). Positive favors extended. wf1_delta = extended minus base
+in points. lo/hi = paired 95% dialogue bootstrap percentiles of fixed out-of-fold loss
+differences, 2000 resamples. No refitting, no multiplicity adjustment. No direct MI estimate.
+Stages reuse dialogues and teacher trajectories. f1/f4 share M3ED labels. Deletions may be
+out of distribution. O2 teacher details in ../o2_kd_transfer and ../o2_kd_cross_stage.
+
+结果摘要
+按对话分五折，使用部分测试标签拟合诊断器，不报告为学生成绩。每种正则下均有四套输入配置、五个阶段。
+B→D 仅加入教师分歧，两个正则强度下均为 0/20 组的差值区间完全大于零。
+B→M 引入三种删模态前后的平均概率差，分别为 7/20、8/20，均来自 M3ED。
+DM→DMV 再加入不同教师响应的标准差，均为 0/20。区间跨零不等于证明无效。
+均值响应只需各视图的平均预测，不要求识别教师身份。未证明跨教师冲突是蒸馏瓶颈。
+
+Summary: positive lower endpoints for B→D 0/20 at both penalties, B→M 7/20 and 8/20
+(all on M3ED), DM→DMV 0/20 at both penalties. Means across views suffice to construct
+M. The diagnostic does not establish transfer to students or rule out richer disagreement features.
