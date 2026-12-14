@@ -100,7 +100,7 @@ def mixed_kd(z, y, q, mask, weight):
     return (1-weight)*F.cross_entropy(z[mask],y[mask]) + weight*kd
 
 
-def fit(data, target, seed, device, epochs, folder, *, lr=6.25e-5, dropout=.4, batch_size=32, evaluate_test=True, kd_weight=1.):
+def fit(data, target, seed, device, epochs, folder, *, lr=6.25e-5, dropout=.4, batch_size=32, evaluate_test=True, kd_weight=1., epoch_hook=None):
     random.seed(seed)
     torch.manual_seed(seed)
     audio_width = next(iter(data['train'].values()))[1].shape[1]
@@ -130,6 +130,8 @@ def fit(data, target, seed, device, epochs, folder, *, lr=6.25e-5, dropout=.4, b
         sched.step()
         metrics = score(net,data['val'],device)
         history.append(metrics)
+        if epoch_hook is not None:
+            epoch_hook(net,epoch)
         print(folder,epoch,metrics['wf1'],flush=True)
         if metrics['wf1']>best:
             best,selected = metrics['wf1'],epoch
