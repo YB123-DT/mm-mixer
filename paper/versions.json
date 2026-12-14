@@ -303,17 +303,31 @@
     {
       "version": "v022",
       "description": "新增四组三种子消融对照表与分析",
-      "source": "Main.tex",
+      "source": "archive/v022/Main.tex",
       "source_sha256": "afabcf689e248c1b9dd34dfcc0d45fbce174baac59bd65d0bff48802736b4a17",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v022/Main.pdf",
       "pdf_sha256": "ec20514d13836601842e780046512bed745c291345b34efd07a6f1fc73438313",
       "pages": 15,
       "git_tag": "paper-v022",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v022"
+    },
+    {
+      "version": "v023",
+      "description": "ACL 初稿，三教师蒸馏与竞争情绪对照",
+      "source": "Main.tex",
+      "source_sha256": "ac3af3506fad5f70fdf1a727a714b235e37f6ac41c1829339f98a6d1f91b8dc5",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "9ea7db1462c424ac77288c18526e48ef7b6febdd6fb27cdeeb45b076ee8b0c75",
+      "pages": 9,
+      "body_pages": 8,
+      "git_tag": "paper-v023",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v022",
+  "latest": "v023",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

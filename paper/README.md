@@ -1,36 +1,13 @@
-# 当前论文文件
+# MM-Mixer · ACL 初稿 v023
 
-当前唯一 TeX 文件是 [Main.tex](Main.tex)，包含正文与全部补充材料，不再调用外部 TeX。完整 PDF 是 [Main.pdf](Main.pdf)。
+[完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-两位审稿人的逐句修改待办见 [REVISION_PLAN.md](REVISION_PLAN.md)：按 R1/R2 编号列出原句、位置、改法和证据需求；表格口径问题按作者安排留待后续处理。引言前四项文字修改已在 v009 写入 TeX；v020 按作者要求将近期基线 ECERC 替换为 MAGTKD（IJCAI 2025），写入三种子各类别 F1、ACC/WF1、参数量与 FLOPs。MAGTKD 使用作者固定第一阶段蒸馏特征重训第二阶段融合；新增结果按原发布设置单列，明确数据、上下文和 checkpoint 选择边界。其他模型结果行原样保留。正文与补充材料继续共用唯一 Main.tex。贡献列表及其他待办仍按清单逐项处理，进度见清单开头。
+正文 8 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v023 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
-`paper/` 顶层只保留当前版本及其依赖：单一主稿（含补充材料）、完整 PDF、当前图文件、AAAI 样式与参考文献、版本索引和操作日志。`MM-Mixer.pdf` 是当前稿引用的架构图，完整论文请打开 `Main.pdf`。
+## 核对入口
 
-旧版本按版号分开保存在 [archive/](archive/README.md)：每个目录都有对应的源码、PDF、图文件和编译依赖。当前 Figure 1 为单栏 AMM 三轴张量图 [01_amm_axis_mixing.pdf](01_amm_axis_mixing.pdf)，图稿在 `figures/amm_axis_mixing/`；正文原有 AMM 图稿在 `figures/motivation/`。旧场景图及其来源随 v009 存入归档；中间构建文件在不上传的 `build/`。
-
-```text
-paper/
-  Main.tex / Main.pdf    当前稿
-  当前图文件、样式、参考文献和索引
-  figures/amm_axis_mixing/               新 Figure 1 图稿
-  figures/motivation/                     正文原有 AMM 图稿
-  archive/v001/ ... archive/v021/         历史版本
-  build/                                 临时编译与验证
-```
-
-从本目录编译当前稿：
-
-```bash
-mkdir -p build/main
-latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
-  -outdir=build/main -jobname=Main Main.tex
-cp build/main/Main.pdf Main.pdf
-```
-
-以后修改前先将上一版的源码、PDF 和对应依赖存入 `archive/vNNN/`，再更新顶层当前文件。不要在顶层额外生成带版号的完整 PDF。完成后更新 [TeX 操作日志](TEX_CHANGELOG.md)、[版本索引](VERSIONS.md) 和 `versions.json`，编译验证后提交并推送。
-
-作者原稿在 [archive/v001/MM-mixer.tex](archive/v001/MM-mixer.tex) 中逐字节保留，SHA256 为 `7e9d5470c30331704a1baadfa9031906cbda5c0f322bb4fbefe3f6646f447064`。原独立 Supplement 在 [archive/v003/Supplement.tex](archive/v003/Supplement.tex)。归档目录保留历史内容；历史复跑的输出写入 `paper/build/`，避免覆盖归档 PDF。
-
-v021 将两个结果表中的 MAGTKD、ConFilMER 移至 SDT 后、CSS 前，模型名不带行内引用，取消单独分组；所有数字与原有强调格式不变。
-
-当前 v022 在 Ablation Study 新增 AMM/MLP/Attention、S=1/2/4/6/8、EPIRC 残差、结构×辅助监督四张三种子 WF1 表及分析，见 PDF 第9–10页。原组件/模态消融表与原分析暂保留，仍须后续更新；权重敏感性未填入未核验结果。
+- [下游 O2 架构](../experiments/o2_architecture/model.py) · [教师缓存与训练](../experiments/o2_seedkd/kd.py)。图取自作者 12 月 14 日提供的 PDF 第 4 页，图中音频为 IEMOCAP 示例。
+- 表 1 和表 5 见 [逐种子](../results/o2_candidate/peaks.csv)、[对话重抽样](../results/o2_candidate/paired.csv)、[混合损失](../results/o2_seedkd/README.md) 和 [集成回放](../results/o2_peak_gain/replay.txt)。
+- 表 2 见 [M3ED 验证选轮](../results/o2_m3ed/README.md) 及 [基线适配](../experiments/o2_m3ed/README.md)。表 3 见 [顺序消融](../results/dialogue_css_block_order_20261211/README.md)。
+- 表 4 见 [英语数据](../results/o2_kd_consensus/summary.csv) 与 [M3ED 和 IEMOCAP](../results/o2_e/agreement.csv)。表 6 见 [条件平均](../results/o2_e/conditional.csv) 和 [非目标损失权重](../results/o2_e/strength.csv)。
+- IEMOCAP 与 MELD 的测试选峰对齐 CSS 训练脚本。M3ED 的验证选轮列和测试峰值列不能混用。研究中观察的是教师对类别的选择，未观测到人的第二情绪标签。
