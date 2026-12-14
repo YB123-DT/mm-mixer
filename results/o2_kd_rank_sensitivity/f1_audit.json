@@ -1,0 +1,23 @@
+{
+  "dataset": "f1",
+  "n": 17427,
+  "teachers": [
+    "607c3235a419cba8983c5b95ada390d47b24bbef57bd46bae093e1ef7158287a",
+    "68be4e647f3df7890929e1668a81b49d449744bc81f39ec4865f04225b8248be",
+    "610159dec3a35ecfdf911fc738b02081aec1117ce351356e86274b2acfa98fad"
+  ],
+  "logits": "dac2eaabdef88cfa6bb06251b7e78b6e09acc1bcd2c1d0b2b06d5df5fe0be081",
+  "mean_sensitivity": 0.21970872581005096,
+  "R1": {
+    "mean": 0.8999999165534973,
+    "accuracy": 1.0
+  },
+  "R2": {
+    "mean": 0.7367591261863708,
+    "accuracy": 0.8680208921432495
+  },
+  "R3": {
+    "mean": 0.7901456952095032,
+    "accuracy": 0.9993687868118286
+  }
+}

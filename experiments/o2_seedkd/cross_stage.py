@@ -43,7 +43,7 @@ def forward(net,b):
 
 
 def fit(ds,stage,seed):
-    assert stage in (0,*STAGES) and seed in SEEDS
+    assert stage in (0,*STAGES,'R1','R2','R3') and seed in SEEDS
     rows,sha=dataset(ds,'train')
     d=Path(f'{ds}_{stage}_{seed}')
     d.mkdir()
@@ -59,7 +59,7 @@ def fit(ds,stage,seed):
     net=model(ds).cuda()
     opt=torch.optim.AdamW(net.parameters(),lr=6.25e-5,weight_decay=1e-4)
     sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,50)
-    cfg=dict(dataset=ds,sha256=sha,seed=seed,teacher_epoch=stage,epochs=50,selection='last',
+    cfg=dict(dataset=ds,sha256=sha,seed=seed,teacher_epoch=50 if isinstance(stage,str) else stage,calibration=stage if isinstance(stage,str) else None,epochs=50,selection='last',
              temperature=1,kd_weight=int(bool(stage)),batch_size=32,lr=6.25e-5,weight_decay=1e-4,
              scheduler='cosine',clip=1.,torch=str(torch.__version__),cuda=torch.version.cuda,
              gpu=os.environ['CUDA_VISIBLE_DEVICES'],target_hash=kd.digest(cache) if stage else None)
@@ -90,4 +90,4 @@ def fit(ds,stage,seed):
 
 
 if __name__=='__main__':
-    fit(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))
+    fit(sys.argv[1],sys.argv[2] if sys.argv[2].startswith('R') else int(sys.argv[2]),int(sys.argv[3]))

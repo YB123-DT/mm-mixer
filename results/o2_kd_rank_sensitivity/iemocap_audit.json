@@ -1,0 +1,23 @@
+{
+  "dataset": "iemocap",
+  "n": 5810,
+  "teachers": [
+    "da7bac8bcc983c9f19765b84e7ee40adb1346cad30b42140a875e949f125d7b6",
+    "a8f07ab5558caffa58e2d5c48b819b7af0894f894b899487b3149f700c4c197c",
+    "274ba943b8d0deee6d05fbd448a9b4082646c5744d5ba4a282c3a88ffcc8761e"
+  ],
+  "logits": "756b64f3362420580bbb3a9265e09b00202a0d66cd601b59795bb3d0f376dea5",
+  "mean_sensitivity": 0.10164551436901093,
+  "R1": {
+    "mean": 0.9000001549720764,
+    "accuracy": 1.0
+  },
+  "R2": {
+    "mean": 0.9487351775169373,
+    "accuracy": 1.0
+  },
+  "R3": {
+    "mean": 0.8491773009300232,
+    "accuracy": 0.9423407912254333
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "dataset": "meld",
+  "n": 11098,
+  "teachers": [
+    "0fa44222be13c570f893a71a0f10100d5ecbad11a4f4ad9bbee7e5dc658cb4d8",
+    "c9afd9e3bed0761af693a14799034672c080c760b15010c9a50958c29c6b3391",
+    "6203f64c3701e7d6812a600404b2777cd3859667621cb538e6c2a7abb0361926"
+  ],
+  "logits": "d25b98d55dc9ca557ca055352d77ecce2451babd3e3dbd5b8f8361c267e48866",
+  "mean_sensitivity": 0.2048199474811554,
+  "R1": {
+    "mean": 0.9000000357627869,
+    "accuracy": 1.0
+  },
+  "R2": {
+    "mean": 0.6344259977340698,
+    "accuracy": 0.7734727263450623
+  },
+  "R3": {
+    "mean": 0.7975901365280151,
+    "accuracy": 1.0
+  }
+}
