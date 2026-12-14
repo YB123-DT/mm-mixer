@@ -56,12 +56,12 @@ def load(root, path):
     return result
 
 
-def batches(rows, device, shuffle=False):
+def batches(rows, device, shuffle=False, batch_size=32):
     keys = list(rows)
     if shuffle:
         random.shuffle(keys)
-    for i in range(0,len(keys),32):
-        ids = keys[i:i+32]
+    for i in range(0,len(keys),batch_size):
+        ids = keys[i:i+batch_size]
         cols = zip(*(rows[k] for k in ids))
         batch = {k:pad_sequence(c,batch_first=True,padding_value=-1 if k=='y' else 0).to(device)
                  for k,c in zip(('t','a','v','qmask','y'),cols)}
@@ -91,18 +91,21 @@ def cache(teachers, rows, device):
     return out
 
 
-def fit(data, target, seed, device, epochs, folder):
+def fit(data, target, seed, device, epochs, folder, *, lr=6.25e-5, dropout=.4, batch_size=32, evaluate_test=True):
     random.seed(seed)
     torch.manual_seed(seed)
     audio_width = next(iter(data['train'].values()))[1].shape[1]
     net = O2('m3ed_is10' if audio_width == 1582 else 'm3ed').to(device)
-    opt = torch.optim.AdamW(net.parameters(),lr=6.25e-5,weight_decay=1e-4)
+    for name, module in net.named_modules():
+        if isinstance(module, torch.nn.Dropout) and not name.endswith('attention_dropout'):
+            module.p = dropout
+    opt = torch.optim.AdamW(net.parameters(),lr=lr,weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs)
     best = -1
     history = []
     for epoch in range(1,epochs+1):
         net.train()
-        for keys,b in batches(data['train'],device,True):
+        for keys,b in batches(data['train'],device,True,batch_size):
             opt.zero_grad(set_to_none=True)
             z = net(b)
             mask = b['umask']
@@ -124,7 +127,9 @@ def fit(data, target, seed, device, epochs, folder):
             torch.save(net.state_dict(),folder/'best.pt')
     net.load_state_dict(torch.load(folder/'best.pt',map_location=device,weights_only=True),strict=True)
     assert score(net,data['val'],device)['wf1']==best
-    report = dict(seed=seed,selection='val_wf1',epoch=selected,val=history,test=score(net,data['test'],device))
+    report = dict(seed=seed,selection='val_wf1',epoch=selected,val=history)
+    if evaluate_test:
+        report['test'] = score(net,data['test'],device)
     (folder/'metrics.json').write_text(json.dumps(report,indent=2))
     return net.eval()
 
