@@ -1,0 +1,10 @@
+# O2 input and slot trajectories
+
+Read summary.csv for seed means and dataset_split.json for seed-level results. Replay uses the CE teachers in O2_KDStage_20261214 and O2_KDStageCross_20261214 on biggpu. From a sibling directory with the same code/ and both datasets' archived base configs under base/, run bash experiments/o2_seedkd/axis_time.sh. Server directory O2_KDAsync_20261214 stores source hashes, launch.log and retry.log. CSS config links were fixed before replaying IEMOCAP and MELD. M3ED runs completed on their first launch. No updates to model weights.
+
+- pct is percent training progress, 100 epochs for IEMOCAP and 50 otherwise. Train logits were matched to the full cached trajectories and final test WF1 to previous records. All seven input subsets are evaluated on every valid utterance, including naturally missing inputs.
+- only and drop are single-input WF1 and full minus leave-one-out WF1 in points, respectively. Whole-dialogue deletion at inference may introduce distribution shift. It does not estimate independently trained unimodal performance.
+- abs_logit averages the absolute linear classifier contribution over utterances and classes. signed_margin compares the true class with the strongest alternative. Classifier bias is excluded. The three slot contributions plus bias were checked against full logits. Slots already contain cross-modal information.
+- cka_previous uses centered linear CKA on the same physically present utterances for each slot. Intervals have unequal lengths. Peaks in teacher metrics do not establish optimal stages for teaching a student. Test-set trends are exploratory and should not select checkpoints.
+
+Prior work includes [Gradient Blending](https://ai.meta.com/research/publications/what-makes-training-multi-modal-classification-networks-hard/) on modality differences in generalization and [CheckpointKD](https://proceedings.neurips.cc/paper_files/paper/2022/hash/03e0712bf85ebe7cec4f1a7fc53216c9-Abstract.html) on selecting intermediate teachers.
