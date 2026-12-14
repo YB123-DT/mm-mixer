@@ -72,9 +72,9 @@ def shuffle():
 
 
 @torch.inference_mode()
-def report():
+def report(groups=('kd100',*modes,'shuffleTV')):
     result={}
-    for mode in ('kd100',*modes,'shuffleTV'):
+    for mode in groups:
         rows=[]
         for s in seeds:
             folder=(base if mode=='kd100' else Path('.'))/f'{mode}_{s}'

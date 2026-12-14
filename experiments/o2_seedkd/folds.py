@@ -12,7 +12,7 @@ from . import kd
 tr = kd.train
 seeds = kd.SEEDS
 stages = (10,20,40,60,100)
-modes = ('seen','oof','mixTV','massTV','shuffleTV',*(f'kd{e}' for e in stages))
+modes = ('massTA','massAV','temp','difficulty','earlyTV','seen','oof','mixTV','massTV','shuffleTV',*(f'kd{e}' for e in stages))
 cfg = kd.setup('iemocap',0)
 ids = cfg['train_dialogue_ids']
 session = {k:int(k[3:5]) for k in ids}
