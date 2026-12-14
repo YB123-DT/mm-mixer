@@ -43,3 +43,13 @@ for mode in ('past384','both384'):
     grad = wide.blocks[0].temporal.qkv.weight.grad
     assert torch.isfinite(grad).all() and grad.abs().sum()>0
 print('width checks passed')
+for ds in ('iemocap','meld'):
+    for mode in ('past992','both992'):
+        large = ParallelO2(ds,mode).eval()
+        print(ds,mode,sum(p.numel() for p in large.parameters()))
+        assert large.classifier.in_features == 2976
+        if ds == 'meld':
+            pred = large(b)
+            assert torch.allclose(pred[0,2],large(dict(b,a=perturbed))[0,2]) == (mode=='past992')
+            pred.square().mean().backward()
+            assert all(p.grad is not None and p.grad.isfinite().all() for p in large.parameters())

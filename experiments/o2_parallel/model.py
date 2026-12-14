@@ -7,8 +7,12 @@ from experiments.o2_architecture.model import O2
 
 class ParallelO2(O2):
     def __init__(self, dataset, mode):
-        dim = 384 if mode in ('past384','both384') else 256
-        mode = mode.removesuffix('384')
+        dim = 256
+        for width in (384, 992):
+            if mode in (f'past{width}', f'both{width}'):
+                dim = width
+                mode = mode.removesuffix(str(width))
+                break
         super().__init__(dataset, dim)
         if mode not in ('past','both','ff','fr'):
             raise ValueError(mode)

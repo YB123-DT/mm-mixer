@@ -7,6 +7,9 @@ import time
 
 wide = "--wide" in sys.argv
 modes = ("both384","past384") if wide else ("fr","both","past","ff")
+large = '--30m' in sys.argv
+if large:
+    modes = ('both992', 'past992')
 jobs = [(ds,m,str(s)) for ds in ('iemocap','meld')
         for m in modes for s in (0,1,42)]
 jobs = [j for j in jobs if not Path('_'.join(j)+'.exit').exists()]
@@ -29,6 +32,10 @@ while active or jobs:
         uid,free,util = subprocess.check_output(['nvidia-smi','-i',str(gpu),
             '--query-gpu=uuid,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True).strip().split(', ')
         required = 4500 if jobs[0][0]=='iemocap' else 3000
+        if large:
+            required = 8400 if jobs[0][0]=='iemocap' else 5200
+            if count and (gpu != 3 or int(free)<12500):
+                continue
         if int(free)<required or (count and (int(util)>85 or int(free)<6500)):
             continue
         ds,r,s = jobs.pop(0)

@@ -9,6 +9,9 @@ import statistics as st
 
 wide = '--wide' in sys.argv
 modes = ('past384','both384') if wide else ('past','both','ff','fr')
+large = '--30m' in sys.argv
+if large:
+    modes = ('both992', 'past992')
 seeds = (0,1,42)
 results = []
 for ds in ('iemocap','meld'):
@@ -33,7 +36,7 @@ for ds in ('iemocap','meld'):
         for mode in modes:
             a = summary[epoch,mode]
             print(ds,epoch,mode,*(round(v,3) for v in a),round(st.mean(a),3),round(st.stdev(a),3))
-        for mode in (() if wide else ('both','ff')):
+        for mode in (() if wide or large else ('both','ff')):
             print('fr minus',mode,[round(a-b,3) for a,b in zip(summary[epoch,'fr'],summary[epoch,mode])])
 with open('scores.csv','w',newline='') as f:
     writer = csv.DictWriter(f,fieldnames=list(results[0]),lineterminator='\n')
