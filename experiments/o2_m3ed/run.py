@@ -91,7 +91,16 @@ def cache(teachers, rows, device):
     return out
 
 
-def fit(data, target, seed, device, epochs, folder, *, lr=6.25e-5, dropout=.4, batch_size=32, evaluate_test=True):
+def mixed_kd(z, y, q, mask, weight):
+    if not 0 <= weight <= 1:
+        raise ValueError('KD weight must be between zero and one')
+    kd = pure_kd(z,q,mask)
+    if weight == 1:
+        return kd
+    return (1-weight)*F.cross_entropy(z[mask],y[mask]) + weight*kd
+
+
+def fit(data, target, seed, device, epochs, folder, *, lr=6.25e-5, dropout=.4, batch_size=32, evaluate_test=True, kd_weight=1.):
     random.seed(seed)
     torch.manual_seed(seed)
     audio_width = next(iter(data['train'].values()))[1].shape[1]
@@ -113,7 +122,7 @@ def fit(data, target, seed, device, epochs, folder, *, lr=6.25e-5, dropout=.4, b
                 loss = F.cross_entropy(z[mask],b['y'][mask])
             else:
                 q = pad_sequence([target[k].transpose(0,1) for k in keys],batch_first=True)
-                loss = pure_kd(z,q.permute(2,0,1,3).to(device),mask)
+                loss = mixed_kd(z,b['y'],q.permute(2,0,1,3).to(device),mask,kd_weight)
             assert torch.isfinite(loss)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=True)
