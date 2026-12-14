@@ -93,5 +93,6 @@ def replay(split):
     Path(f'{DS}_{split}.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
 
 
-for split in ('test','train'):
-    replay(split)
+if __name__=='__main__':
+    for split in ('test','train'):
+        replay(split)

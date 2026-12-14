@@ -6,7 +6,7 @@ run(){
     read -r uuid free < <(nvidia-smi -i "$1" --query-gpu=uuid,memory.free --format=csv,noheader,nounits | tr -d ,)
     ((free>4000))
     echo "$2 $uuid $free"
-    CUDA_VISIBLE_DEVICES=$uuid /data2/yb/reproduction_envs/s0/bin/python -m experiments.o2_seedkd.axis_time "$2" >"$2.log" 2>&1
+    CUDA_VISIBLE_DEVICES=$uuid /data2/yb/reproduction_envs/s0/bin/python -m experiments.o2_seedkd."${REPLAY:-axis_time}" "$2" >"$2.log" 2>&1
 }
 run 0 iemocap & a=$!
 run 1 meld & b=$!
