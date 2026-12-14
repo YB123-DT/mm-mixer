@@ -20,7 +20,7 @@ lane(){
     done
 }
 pids=()
-for i in {0..5}; do lane "$i" & pids+=("$!"); sleep 1; done
+for ((i=0;i<6 && i<${#jobs[@]};i++)); do lane "$i" & pids+=("$!"); sleep 1; done
 failed=0
 for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
 exit "$failed"

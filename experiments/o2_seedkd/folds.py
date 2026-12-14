@@ -11,7 +11,8 @@ from . import kd
 
 tr = kd.train
 seeds = kd.SEEDS
-modes = ('seen','oof')
+stages = (10,20,40,60,100)
+modes = ('seen','oof',*(f'kd{e}' for e in stages))
 cfg = kd.setup('iemocap',0)
 ids = cfg['train_dialogue_ids']
 session = {k:int(k[3:5]) for k in ids}
@@ -31,7 +32,7 @@ def restore(d):
 
 
 def fit(mode,seed):
-    assert seed in seeds and mode in (*modes,'1','2','3','4')
+    assert seed in seeds and mode in (*modes,'teacher','1','2','3','4')
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -77,6 +78,8 @@ def fit(mode,seed):
             total+=loss.item()*len(y)
             count+=len(y)
         sched.step()
+        if mode=='teacher' and epoch in stages and epoch!=100:
+            torch.save(net.state_dict(),folder/f'epoch{epoch}.pt')
         print(epoch,total/count,count,flush=True)
     torch.save(net.state_dict(),folder/'final.pt')
     check=restore(folder)
