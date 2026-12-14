@@ -1,0 +1,201 @@
+{
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "total": {
+    "n": 225,
+    "student_correct": [
+      67,
+      90,
+      57
+    ],
+    "by_student_votes": [
+      93,
+      70,
+      42,
+      20
+    ]
+  },
+  "ensemble_right": {
+    "n": 38,
+    "student_correct": [
+      29,
+      28,
+      22
+    ],
+    "by_student_votes": [
+      2,
+      9,
+      11,
+      16
+    ]
+  },
+  "ensemble_wrong": {
+    "n": 187,
+    "student_correct": [
+      38,
+      62,
+      35
+    ],
+    "by_student_votes": [
+      91,
+      61,
+      31,
+      4
+    ]
+  },
+  "winner_counts": [
+    82,
+    76,
+    67
+  ],
+  "modalities": {
+    "T": {
+      "winner_flips": {
+        "n": 119,
+        "student_correct": [
+          24,
+          47,
+          19
+        ],
+        "by_student_votes": [
+          57,
+          39,
+          18,
+          5
+        ]
+      },
+      "winner_only_flip_axis": {
+        "n": 67,
+        "student_correct": [
+          20,
+          27,
+          13
+        ],
+        "by_student_votes": [
+          29,
+          21,
+          12,
+          5
+        ]
+      },
+      "winner_drop_mean": 0.5113692283630371,
+      "peer_drop_mean": 0.058053500950336456,
+      "paired_gap_median": 0.43754780292510986,
+      "winner_larger_drop": 167,
+      "per_seed_median": [
+        0.3984677195549011,
+        0.594057559967041,
+        0.3973842263221741
+      ]
+    },
+    "A": {
+      "winner_flips": {
+        "n": 106,
+        "student_correct": [
+          36,
+          43,
+          29
+        ],
+        "by_student_votes": [
+          43,
+          30,
+          21,
+          12
+        ]
+      },
+      "winner_only_flip_axis": {
+        "n": 49,
+        "student_correct": [
+          23,
+          22,
+          18
+        ],
+        "by_student_votes": [
+          16,
+          13,
+          10,
+          10
+        ]
+      },
+      "winner_drop_mean": 0.12702549993991852,
+      "peer_drop_mean": -1.1722990274429321,
+      "paired_gap_median": 1.2680299282073975,
+      "winner_larger_drop": 210,
+      "per_seed_median": [
+        1.3756136894226074,
+        1.4445998668670654,
+        1.2251955270767212
+      ]
+    },
+    "V": {
+      "winner_flips": {
+        "n": 67,
+        "student_correct": [
+          15,
+          21,
+          14
+        ],
+        "by_student_votes": [
+          36,
+          15,
+          13,
+          3
+        ]
+      },
+      "winner_only_flip_axis": {
+        "n": 8,
+        "student_correct": [
+          2,
+          3,
+          2
+        ],
+        "by_student_votes": [
+          4,
+          2,
+          1,
+          1
+        ]
+      },
+      "winner_drop_mean": 0.23055505752563477,
+      "peer_drop_mean": -0.2592551112174988,
+      "paired_gap_median": 0.4381500482559204,
+      "winner_larger_drop": 169,
+      "per_seed_median": [
+        0.17969214916229248,
+        0.7934838533401489,
+        0.599719762802124
+      ]
+    }
+  },
+  "multiple_flips": {
+    "n": 80,
+    "student_correct": [
+      14,
+      29,
+      14
+    ],
+    "by_student_votes": [
+      41,
+      23,
+      14,
+      2
+    ]
+  },
+  "no_flips": {
+    "n": 21,
+    "student_correct": [
+      8,
+      9,
+      10
+    ],
+    "by_student_votes": [
+      3,
+      11,
+      5,
+      2
+    ]
+  }
+}
