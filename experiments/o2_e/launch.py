@@ -5,7 +5,11 @@ import subprocess
 import sys
 import time
 
+fixed = sys.argv[1:] == ["fixed"]
 queue=[(f'{ds}_{m}_{s}','train') for ds in ('iemocap','meld') for s in (0,1,42) for m in ('E1','E2','E3')]
+if fixed:
+    queue = [(f'iemocap_{m}_{s}','train') for s in (0,1,42) for m in ('E4','E5')]
+expected = len(queue)
 active={}
 failed=[]
 while queue or active:
@@ -36,7 +40,7 @@ while queue or active:
         env=dict(os.environ,CUDA_VISIBLE_DEVICES=uid,PYTHONPATH=str(Path(d,'code').absolute()),
                  OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
         with Path(d,stage+'.log').open('x') as log:
-            p=subprocess.Popen([sys.executable,'../study.py',*d.split('_'),stage],cwd=d,
+            p=subprocess.Popen([sys.executable,'../fixed.py' if fixed else '../study.py',*d.split('_'),stage],cwd=d,
                                env=env,stdout=log,stderr=subprocess.STDOUT)
         active[p]=(gpu,d,stage)
         queue.remove(job)
@@ -47,4 +51,4 @@ while queue or active:
                 failed.append(job)
                 queue.remove(job)
     time.sleep(5)
-assert not failed and len(list(Path('.').glob('*/verified')))==18,failed
+assert not failed and len(list(Path('.').glob('*/verified')))==expected,failed
