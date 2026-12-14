@@ -16,7 +16,9 @@ if sys.argv[1:] in (['conditional'], ['conditional-f4']):
              for m in ('all','gate','random') for ds in ('f4','iemocap')]
 if sys.argv[1:] == ['conditional-f4']:
     queue = [job for job in queue if job[0].startswith('f4_')]
-expected = len(queue)
+submitted = [d for d,_ in queue]
+queue = [job for job in queue if not Path(job[0],"verified").exists()]
+expected = len(submitted)
 active={}
 failed=[]
 while queue or active:
