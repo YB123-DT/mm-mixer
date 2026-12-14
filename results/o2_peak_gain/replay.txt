@@ -1,0 +1,16 @@
+iemocap teacher [72.05687471806354, 71.76484432587688, 71.68841677168497] ensemble 72.81581819827704 student [73.38130417540596, 73.38411842387903, 73.29055910374082]
+votes,n,ensemble_correct,student_correct_across_seeds,net_vs_teacher,net_vs_ensemble
+0,308,0,37,37,37
+1,136,21,153,17,90
+2,177,158,416,62,-58
+3,1002,1002,2964,-42,-42
+student vs ensemble fixed/broken [(57, 48), (54, 43), (63, 56)]
+seed pair disagreement CE/KD 0.1474635448757445 0.07866091599917847
+meld teacher [66.33514891035045, 66.46741882242303, 66.26113562050122] ensemble 66.08620956891926 student [66.54042669499516, 66.76465355148848, 66.68786735704859]
+votes,n,ensemble_correct,student_correct_across_seeds,net_vs_teacher,net_vs_ensemble
+0,772,0,12,12,12
+1,92,14,78,-14,36
+2,83,66,189,23,-9
+3,1663,1663,4977,-12,-12
+student vs ensemble fixed/broken [(29, 23), (37, 26), (32, 22)]
+seed pair disagreement CE/KD 0.06079182630906769 0.02503192848020434
