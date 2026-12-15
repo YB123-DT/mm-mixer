@@ -60,6 +60,10 @@ if __name__ == '__main__':
         batch('count.py', [('cache', 0)], cards)
         batch('count.py', [(mode, s) for s in seeds for mode in ('six', 'tvonly')], cards)
         assert len(list(Path.cwd().glob('*/verified'))) == 9
+    elif group == 'reuse':
+        batch('reuse.py', [('cache', 0)], cards)
+        batch('reuse.py', [('student', s) for s in seeds], cards)
+        assert len(list(Path.cwd().glob('*/verified'))) == 3
     elif group == 'css':
         datasets = ('iemocap', 'meld')
         for teacher, modes in [('tv', ('mix','mask')), ('la', ('laonly',))]:
