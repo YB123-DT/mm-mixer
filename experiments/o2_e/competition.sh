@@ -4,5 +4,5 @@ py=/data2/yb/reproduction_envs/s0/bin/python
 $py -m pip freeze > environment.txt
 sha256sum *.py *.sh > hashes
 ln -s ../O2_M3E_20261214/{experiments,f4.pt} .
-"$py" competition.py prepare
-"$py" launch.py competition >queue.log 2>&1
+"$py" competition.py prepare "$@"
+"$py" launch.py "${1:-competition}" >queue.log 2>&1

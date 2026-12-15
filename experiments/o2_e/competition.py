@@ -5,6 +5,9 @@ from torch.nn import functional as F
 import strength
 
 MODES = {'release':1., 'change':.5, 'repeat':.3}
+VIEWS = {'twice':0., 'pairmean':1., 'mixture':1.}
+HARD = {'uniform':.5, 'errors':.5, 'boundary':.5}
+DOUBLE = {'repeat', *VIEWS}
 second = []
 
 
@@ -22,6 +25,17 @@ def cost(z,y,q,mask,mode,extra=None):
     prob = target/mass[:,None]
     p = pair(x,ids).log_softmax(1)
     full = F.kl_div(x.log_softmax(1),q,reduction='batchmean')
+    if mode in HARD:
+        wrong = (q.argmax(1)!=t).to(q)
+        alpha = MODES[mode] * (1. if mode=='uniform' else wrong)
+        if mode=='boundary':
+            # Move half the leading rival mass to y, leave the tail untouched.
+            transfer = alpha*target[:,1]
+            adjusted = q.scatter_add(1,ids,torch.stack([transfer,-transfer],1))
+            return F.kl_div(x.log_softmax(1),adjusted,reduction='batchmean')
+        ce = F.cross_entropy(x,t,reduction='none')
+        soft = F.kl_div(x.log_softmax(1),q,reduction='none').sum(1)
+        return ((1-alpha)*soft+alpha*ce).mean()
     if mode=='release':
         # Drop the conditional KL only on the side that favors the annotation.
         allow = (prob[:,0]<.5) & (p[:,0].exp()>prob[:,0])
@@ -38,16 +52,27 @@ def cost(z,y,q,mask,mode,extra=None):
         v = difference(q.clamp_min(1e-12).log())
         penalty = (mass*valid*(torch.sigmoid(u/2)-torch.sigmoid(v/2)).square()).mean()
     else:
-        assert mode=='repeat' and extra is not None
+        assert mode in DOUBLE and extra is not None
         b = extra[mask]
         full = .5*(full+F.kl_div(b.log_softmax(1),q,reduction='batchmean'))
+        if mode=='mixture':
+            logs = torch.stack([x.log_softmax(1),b.log_softmax(1)])
+            avg = logs.logsumexp(0)-logs.new_tensor(2.).log()
+            return F.kl_div(avg,q,reduction='batchmean')
         r = pair(b,ids).log_softmax(1)
+        if mode=='pairmean':
+            # Keep the usual KL for the pair mass and all other emotions.
+            # Match the conditional mean over views only inside the rival pair.
+            avg = torch.logaddexp(p,r)-p.new_tensor(2.).log()
+            return full+(mass*(prob*(.5*(p+r)-avg)).sum(1)).mean()
+        if mode=='twice':
+            return full
         penalty = .5*(mass*((p.exp()-r.exp())*(p-r)).sum(1)).mean()
     return full+MODES[mode]*penalty
 
 
 def objective(z,y,q,mask,mode):
-    other = second.pop() if mode=='repeat' else None
+    other = second.pop() if mode in DOUBLE else None
     loss = cost(z,y,q,mask,mode,other)
     if not getattr(objective,'checked',False):
         assert loss>=-1e-5 and not second
@@ -77,25 +102,51 @@ def check():
     x = torch.randn(2,3,3,dtype=torch.double)
     x[mask] = q.log()
     for mode in MODES:
-        assert abs(cost(x,y,q,mask,mode,x))<1e-10
+        if mode not in HARD:
+            assert abs(cost(x,y,q,mask,mode,x))<1e-10
         z = torch.randn_like(x,requires_grad=True)
         r = torch.randn_like(x,requires_grad=True)
         assert torch.autograd.gradcheck(lambda a,b: cost(a,y,q,mask,mode,b),(z,r))
     x[0,0] = torch.tensor([.8,.1,.1]).log()
-    assert abs(cost(x,y,q,mask,'release'))<1e-7
+    if 'release' in MODES:
+        assert abs(cost(x,y,q,mask,'release'))<1e-7
     print('Exact match, correction and finite differences passed',flush=True)
 
 
 if __name__=='__main__':
     torch.set_num_threads(1)
+    if 'views' in sys.argv or (len(sys.argv)>2 and sys.argv[2] in VIEWS):
+        MODES = VIEWS
+    if 'hard' in sys.argv or (len(sys.argv)>2 and sys.argv[2] in HARD):
+        MODES = HARD
+        if sys.argv[1]=='prepare':
+            from agreement import inputs
+            import json
+            budgets = {}
+            for ds,p,y,_ in inputs():
+                q = p.mean(1)
+                n = int((q.argmax(1)!=y).sum())
+                budgets[ds] = dict(n=n,total=len(y),alpha=.5*n/len(y))
+            print(budgets,flush=True)
+            strength.ROOT.joinpath('budget.json').write_text(json.dumps(budgets))
+        else:
+            import json
+            MODES['uniform'] = json.loads((strength.ROOT/'budget.json').read_text())[sys.argv[1]]['alpha']
+        if sys.argv[1]=='prepare':
+            MODES['uniform'] = budgets['iemocap']['alpha']
     strength.FACTORS = MODES
     strength.objective = objective
-    if sys.argv[1:]==['prepare']:
+    if sys.argv[1:2]==['prepare']:
         check()
-        strength.prepare(lambda mode,z: second.append(torch.randn_like(z,requires_grad=True)) if mode=="repeat" else None)
+        strength.prepare(lambda mode,z: second.append(torch.randn_like(z,requires_grad=True)) if mode in DOUBLE else None)
+        if 'hard' in sys.argv:
+            for path in strength.ROOT.glob('f4_uniform_*/f4.json'):
+                meta=json.loads(path.read_text())
+                meta['factor']=budgets['f4']['alpha']
+                path.write_text(json.dumps(meta,indent=2))
     else:
         ds,mode,s,task = sys.argv[1:]
-        if mode=='repeat' and task=='train':
+        if mode in DOUBLE and task=='train':
             if ds=='iemocap':
                 import kd
                 cfg=kd.setup(ds,int(s))
