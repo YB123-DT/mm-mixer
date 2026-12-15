@@ -24,3 +24,7 @@ python3 report.py
 ## CE gate controls
 
 In a fresh sibling folder O2_MSCR_Gates_20261215 use the same setup. Run check.py with M3 and M4 separately. Substitute M3 and M4 for M1 and M2 in the queues and run `python3 report.py gates`. Both use CE only as the main task. M3 fixes the gate at 1. M4 takes the detached range of JS among available modalities per utterance divided by ln 2. Both terms receive the same gate. No new parameters. The recorded runs used GPU 6 for IEMOCAP, 0 for M3 on f4, 1 for M4 on f4 seed 0 and 6 for the remaining jobs. M3 and M4 both retain the trained probes for the synergy reference.
+
+## Projection gradients on M3ED④
+
+Use the same setup.sh in O2_MSCR_Projection_20261215 on biggpu. Run check.py for M3 and M5 through M8 on GPU 6. Run each group in M5 M6 M7 M8 with `bash lane.sh f4 6 "$group"` in separate tmux sessions projM5 through projM8, then `python3 report.py projection`. All runs use hard CE and a unit gate. The connected setting allows both MSCR objectives to backpropagate into projections. Unimodal probes always use detached inputs. See [results](../../results/o2_mscr/projection/).

@@ -14,6 +14,15 @@ from zkd import ROOT, BASE, IE, TV, digest, read, write
 PARAMS = dict(dom=.05, syn=.03, margin=.04, sharpness=10., gate_scale=5., threshold=1.2)
 
 
+# Group -> (MSCR reaches projections, dominance coefficient)
+PROJECTION = {'M5': (True, .05), 'M6': (False, .50), 'M7': (True, .50), 'M8': (True, 1.)}
+
+
+def settings(group):
+    connected, dom = PROJECTION.get(group, (False, PARAMS['dom']))
+    return dict(PARAMS, dom=dom, connected=connected)
+
+
 def permute(h, active, m, generator):
     out = h.clone()
     indices = active[...,m].nonzero()
@@ -30,7 +39,7 @@ def js(logp,logq):
 
 
 def gate_weight(group, best, sensitivities, active):
-    if group == 'M3':
+    if group == 'M3' or group in PROJECTION:
         return torch.ones_like(best)
     if group == 'M4':
         # Natural-log JS lies in [0, log(2)]. Ignore absent streams.
@@ -44,6 +53,7 @@ def gate_weight(group, best, sensitivities, active):
 class Regularizer:
     def __init__(self,seed,steps,group="M1"):
         self.group = group
+        self.params = settings(group)
         self.steps = steps
         self.rng = torch.Generator(device='cuda').manual_seed(seed+671)
         self.batch = None
@@ -55,7 +65,9 @@ class Regularizer:
         self.net = net
         def capture(block,inputs):
             if block.training:
-                self.batch = tuple(t.detach() for t in inputs[:3])
+                h, active, speakers = inputs[:3]
+                self.batch = (h if self.params['connected'] else h.detach(),
+                              active.detach(), speakers.detach())
         net.blocks[0].register_forward_pre_hook(capture)
         return net
 
@@ -73,7 +85,7 @@ class Regularizer:
                                              for _ in range(3)]).cuda()
             self.opt = torch.optim.AdamW(self.probes.parameters(),lr=.001,weight_decay=.0001)
         # Separate online probes. No probe gradient enters the O2 input projections.
-        uni = torch.stack([head(h[:,:,m]) for m,head in enumerate(self.probes)],2)
+        uni = torch.stack([head(h[:,:,m].detach()) for m,head in enumerate(self.probes)],2)
         prob = uni.detach()[keep].softmax(-1).gather(-1,y[:,None,None].expand(-1,3,1)).squeeze(-1)
         self.opt.zero_grad(set_to_none=True)
         F.cross_entropy(uni[active],labels.unsqueeze(-1).expand_as(active)[active]).backward()
@@ -102,7 +114,7 @@ class Regularizer:
         dom = (t*sensitivities.masked_fill(~a,-torch.inf)).logsumexp(-1)/t
         syn = (PARAMS['margin']+F.nll_loss(p,y,reduction='none')-ref).relu()
         gate = gate_weight(self.group,best,sensitivities,a)
-        reg = gate*(PARAMS['dom']*dom+PARAMS['syn']*syn)
+        reg = gate*(self.params['dom']*dom+PARAMS['syn']*syn)
         self.stats.append(torch.cat([(sensitivities.detach()*a).sum(0),a.sum(0),
                           torch.stack([gate.sum(),dom.detach().sum(),syn.detach().sum(),
                                        reg.detach().sum(),keep.sum()])]))
@@ -124,7 +136,7 @@ def train(ds,group,seed):
     folder.mkdir()
     os.chdir(folder)
     kd_mode = group=='M2'
-    meta=dict(ds=ds,group=group,seed=seed,source=digest(Path(__file__)),params=PARAMS,
+    meta=dict(ds=ds,group=group,seed=seed,source=digest(Path(__file__)),params=settings(group),
               torch=str(torch.__version__),cuda=torch.version.cuda,uuid=os.environ['CUDA_VISIBLE_DEVICES'])
     if ds=='iemocap':
         sys.path[:0]=[str(IE/'code'),str(IE)]
@@ -197,5 +209,5 @@ def train(ds,group,seed):
 if __name__=='__main__':
     torch.set_num_threads(1)
     ds,group,seed=sys.argv[1:]
-    assert ds in ('iemocap','f1','f4') and group in ('M1','M2','M3','M4') and int(seed) in (0,1,42)
+    assert ds in ('iemocap','f1','f4') and group in ('M1','M2','M3','M4',*PROJECTION) and int(seed) in (0,1,42)
     train(ds,group,int(seed))

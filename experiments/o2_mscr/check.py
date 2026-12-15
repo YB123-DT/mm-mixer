@@ -28,8 +28,19 @@ for i in range(3):
     assert torch.equal(x[~a],h[~a])
     torch.testing.assert_close(x[:,:,i][a[:,:,i]].sort(0).values,h[:,:,i][a[:,:,i]].sort(0).values)
 loss=reg(torch.zeros_like(v,dtype=torch.long),v)
+assert all(p.grad is None for p in net.parameters())
+probe_grads = [p.grad.clone() for p in reg.probes.parameters()]
 loss.backward()
-assert all(p.grad is None for p in net.projections.parameters())
+for old, p in zip(probe_grads, reg.probes.parameters()):
+    torch.testing.assert_close(p.grad, old)
+for proj in net.projections.values():
+    grad = proj[1].weight.grad
+    if reg.group in ('M5','M7','M8'):
+        assert grad is not None and grad.isfinite().all() and grad.norm()>0
+    else:
+        assert grad is None
+if reg.group in PROJECTION:
+    assert reg.stats[0][6] == reg.stats[0][-1]
 assert net.classifier.weight.grad.isfinite().all() and net.classifier.weight.grad.norm()>0
 assert reg.batch is None and net.blocks.training
 print('ok',loss.item())

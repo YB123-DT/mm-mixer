@@ -23,9 +23,13 @@ def baseline(ds,kd,s):
 
 
 groups = ('M3','M4') if sys.argv[1:]==['gates'] else ('M1','M2')
+datasets = ('iemocap','f4','f1')
+if sys.argv[1:] == ['projection']:
+    groups = ('M5','M6','M7','M8')
+    datasets = ('f4',)
 rows=[]
 stats=[]
-for ds in ('iemocap','f4','f1'):
+for ds in datasets:
     for group in groups:
         scores=[]
         for s in (0,1,42):
@@ -54,7 +58,7 @@ for ds in ('iemocap','f4','f1'):
         if len(scores)==3:
             print(ds,group,scores,mean(scores),stdev(scores))
 print('Verified',len(rows))
-if len(rows)==18:
+if len(rows)==len(groups)*len(datasets)*3:
     for name,header,values in [('scores','base_epoch base_peak peak_epoch peak delta base_val_selected val_selected',rows),
                                ('sensitivity','epoch js_t js_a js_v gate dom syn penalty',stats)]:
         with open(name+'.csv','w') as f:
