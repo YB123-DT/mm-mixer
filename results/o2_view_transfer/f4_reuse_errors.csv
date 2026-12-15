@@ -1,0 +1,7 @@
+dataset,selection,mode,teacher_all_wrong,rescued_total,kd_all_wrong,fixed_total,lost_total
+f4,val,mean,1754,39,1818,0,0
+f4,val,mix,1754,914,1682,1221,836
+f4,val,reuse,1754,591,1678,892,596
+f4,peak,mean,1754,110,1740,0,0
+f4,peak,mix,1754,923,1685,1193,841
+f4,peak,reuse,1754,554,1697,808,554

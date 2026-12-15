@@ -1,0 +1,6 @@
+dataset,selection,mode,teacher_all_wrong,rescued_total,kd_all_wrong,fixed_total,lost_total
+iemocap,peak,mean,308,37,356,0,0
+iemocap,peak,constantvote,308,57,350,197,299
+iemocap,peak,entropyvote,308,40,351,133,168
+iemocap,peak,votemass,308,91,330,227,289
+iemocap,peak,human,308,98,318,253,305

@@ -1,0 +1,13 @@
+dataset,selection,mode,teacher_all_wrong,rescued_total,kd_all_wrong,fixed_total,lost_total
+f4,val,mean,1754,39,1818,0,0
+f4,val,mix,1754,914,1682,1221,836
+f4,val,mask,1754,100,1810,290,215
+f4,val,six,1754,46,1855,159,131
+f4,val,tvonly,1754,1357,1554,1667,1587
+f4,val,human,1754,480,1689,723,539
+f4,peak,mean,1754,110,1740,0,0
+f4,peak,mix,1754,923,1685,1193,841
+f4,peak,mask,1754,144,1740,262,199
+f4,peak,six,1754,132,1736,127,93
+f4,peak,tvonly,1754,1064,1528,1317,1069
+f4,peak,human,1754,509,1682,791,614

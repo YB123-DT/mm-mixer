@@ -1,0 +1,5 @@
+dataset,selection,mode,teacher_all_wrong,rescued_total,kd_all_wrong,fixed_total,lost_total
+iemocap,peak,mean,308,37,356,0,0
+iemocap,peak,mix,308,74,370,159,183
+iemocap,peak,mass,308,69,354,147,141
+iemocap,peak,rivals,308,44,353,64,70

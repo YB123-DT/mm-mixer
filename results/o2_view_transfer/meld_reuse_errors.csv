@@ -1,0 +1,4 @@
+dataset,selection,mode,teacher_all_wrong,rescued_total,kd_all_wrong,fixed_total,lost_total
+meld,peak,mean,772,12,822,0,0
+meld,peak,mix,772,39,804,83,115
+meld,peak,reuse,772,43,830,91,138

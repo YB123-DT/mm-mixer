@@ -1,0 +1,11 @@
+dataset,selection,mode,teacher_all_wrong,rescued_total,kd_all_wrong,fixed_total,lost_total
+f4,val,mean,1754,39,1818,0,0
+f4,val,constantvote,1754,153,1713,293,424
+f4,val,entropyvote,1754,99,1866,269,348
+f4,val,votemass,1754,212,1786,397,426
+f4,val,human,1754,480,1689,723,539
+f4,peak,mean,1754,110,1740,0,0
+f4,peak,constantvote,1754,141,1746,277,483
+f4,peak,entropyvote,1754,145,1709,224,316
+f4,peak,votemass,1754,224,1765,432,443
+f4,peak,human,1754,509,1682,791,614

@@ -1,0 +1,6 @@
+dataset,selection,mode,teacher_all_wrong,rescued_total,kd_all_wrong,fixed_total,lost_total
+meld,peak,mean,772,12,822,0,0
+meld,peak,mix,772,39,804,83,115
+meld,peak,mask,772,27,816,49,68
+meld,peak,masktext,772,37,793,91,85
+meld,peak,laonly,772,38,807,77,81

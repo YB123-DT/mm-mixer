@@ -1,0 +1,13 @@
+dataset,mode,seed,original_blind,got_blind,tv_rescues,got_tv,mixed_fixes,got_fixed,mixed_losses,retained
+iemocap,mean,0,308,15,50,6,60,22,61,45
+iemocap,mean,1,308,8,50,1,60,17,61,53
+iemocap,mean,42,308,14,50,5,60,25,61,40
+iemocap,mix,0,308,26,50,18,60,43,61,27
+iemocap,mix,1,308,25,50,15,60,41,61,29
+iemocap,mix,42,308,23,50,14,60,41,61,28
+iemocap,mask,0,308,21,50,12,60,28,61,42
+iemocap,mask,1,308,19,50,10,60,26,61,50
+iemocap,mask,42,308,16,50,7,60,27,61,36
+iemocap,laonly,0,308,9,50,5,60,18,61,44
+iemocap,laonly,1,308,14,50,6,60,25,61,49
+iemocap,laonly,42,308,18,50,6,60,25,61,47
