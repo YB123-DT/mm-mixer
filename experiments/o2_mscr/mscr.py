@@ -15,7 +15,8 @@ PARAMS = dict(dom=.05, syn=.03, margin=.04, sharpness=10., gate_scale=5., thresh
 
 
 # Group -> (MSCR reaches projections, dominance coefficient)
-PROJECTION = {'M5': (True, .05), 'M6': (False, .50), 'M7': (True, .50), 'M8': (True, 1.)}
+PROJECTION = {'M5': (True, .05), 'M6': (False, .50), 'M7': (True, .50), 'M8': (True, 1.),
+              'M7_light': (True, .25), 'M4_nodetach': (True, 1.)}
 
 
 def settings(group):
@@ -39,14 +40,14 @@ def js(logp,logq):
 
 
 def gate_weight(group, best, sensitivities, active):
-    if group == 'M3' or group in PROJECTION:
-        return torch.ones_like(best)
-    if group == 'M4':
+    if group in ('M4', 'M4_nodetach'):
         # Natural-log JS lies in [0, log(2)]. Ignore absent streams.
         js_values = sensitivities.detach()
         high = js_values.masked_fill(~active, -torch.inf).amax(-1)
         low = js_values.masked_fill(~active, torch.inf).amin(-1)
         return ((high - low) / math.log(2)).clamp(0, 1)
+    if group == 'M3' or group in PROJECTION:
+        return torch.ones_like(best)
     return torch.sigmoid(PARAMS['gate_scale']*(best-PARAMS['threshold']))
 
 
@@ -138,12 +139,15 @@ def train(ds,group,seed):
     kd_mode = group=='M2'
     meta=dict(ds=ds,group=group,seed=seed,source=digest(Path(__file__)),params=settings(group),
               torch=str(torch.__version__),cuda=torch.version.cuda,uuid=os.environ['CUDA_VISIBLE_DEVICES'])
-    if ds=='iemocap':
-        sys.path[:0]=[str(IE/'code'),str(IE)]
+    if ds in ('iemocap','meld'):
+        archive=BASE/'O2_KDHigh_20261213'/ds
+        sys.path[:0]=[str(archive/'code'),str(archive)]
         import kd
         for name in ('base','code','source_commit.txt'):
-            Path(name).symlink_to(IE/name)
-        reg=Regularizer(seed,4,group)
+            Path(name).symlink_to(archive/name)
+        cfg=kd.setup(ds,seed)
+        steps=math.ceil(len(cfg["train_dialogue_ids"])/cfg["training"]["batch_size"])
+        reg=Regularizer(seed,steps,group)
         build=kd.train.build_model
         kd.train.build_model=lambda config: reg.attach(build(config))
         def criterion(output,labels,auxiliary_weight,class_weights=None):
@@ -153,8 +157,8 @@ def train(ds,group,seed):
             base=(F.kl_div(z.log_softmax(-1),output['target'][1],reduction='batchmean')
                   if kd_mode else F.cross_entropy(z,labels[mask]))
             return {'loss':base+reg(labels,mask)}
-        cfg=kd.setup(ds,seed)
         if kd_mode:
+            assert ds=="iemocap"
             for ext in ('pt','json'):
                 name='iemocap.'+ext
                 Path(name).symlink_to(IE/'T1_A1'/name)
@@ -166,11 +170,11 @@ def train(ds,group,seed):
         else:
             write('job.json',meta)
             kd.train.dialogue_loss=criterion
-            args=dict(cfg['training'],output=str(folder/f'runs/iemocap_O2_seed{seed}'))
+            args=dict(cfg['training'],output=str(folder/f'runs/{ds}_O2_seed{seed}'))
             kd.train.run_training(argparse.Namespace(**args),kd.train.MixerConfig(**cfg['model']))
-        assert reg.epoch==100
+        assert reg.epoch==cfg["training"]["epochs"]
         kd.run('verify',ds,seed)
-        best=read(Path(f'runs/iemocap_O2_seed{seed}/best_test_metrics.json'))
+        best=read(Path(f'runs/{ds}_O2_seed{seed}/best_test_metrics.json'))
         result=dict(epoch=best['epoch'],peak=100*best['weighted_f1'])
     else:
         from experiments.o2_m3ed import run
@@ -209,5 +213,5 @@ def train(ds,group,seed):
 if __name__=='__main__':
     torch.set_num_threads(1)
     ds,group,seed=sys.argv[1:]
-    assert ds in ('iemocap','f1','f4') and group in ('M1','M2','M3','M4',*PROJECTION) and int(seed) in (0,1,42)
+    assert ds in ('iemocap','meld','f1','f4') and group in ('M1','M2','M3','M4',*PROJECTION) and int(seed) in (0,1,42)
     train(ds,group,int(seed))

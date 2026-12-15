@@ -14,6 +14,7 @@ torch.testing.assert_close(gate_weight('M3',best,x,a),torch.ones(3))
 g=gate_weight('M4',best,x,a)
 torch.testing.assert_close(g,torch.tensor([0.,1.,.2/math.log(2)]))
 assert not g.requires_grad
+torch.testing.assert_close(gate_weight("M4_nodetach",best,x,a),g)
 net=O2('m3ed').cuda()
 reg=Regularizer(42,2,sys.argv[1] if len(sys.argv)>1 else "M1")
 reg.attach(net)
@@ -35,11 +36,13 @@ for old, p in zip(probe_grads, reg.probes.parameters()):
     torch.testing.assert_close(p.grad, old)
 for proj in net.projections.values():
     grad = proj[1].weight.grad
-    if reg.group in ('M5','M7','M8'):
+    if reg.group in ('M5','M7','M8','M7_light','M4_nodetach'):
         assert grad is not None and grad.isfinite().all() and grad.norm()>0
     else:
         assert grad is None
-if reg.group in PROJECTION:
+if reg.group == 'M4_nodetach':
+    assert 0 < reg.stats[0][6] < reg.stats[0][-1]
+elif reg.group in PROJECTION:
     assert reg.stats[0][6] == reg.stats[0][-1]
 assert net.classifier.weight.grad.isfinite().all() and net.classifier.weight.grad.norm()>0
 assert reg.batch is None and net.blocks.training

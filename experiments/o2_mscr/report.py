@@ -11,9 +11,9 @@ def read(p):
 
 
 def baseline(ds,kd,s):
-    if ds=='iemocap':
-        root=Path('../O2_KDHigh_20261213/iemocap')
-        d=root/('T1_A1/runs' if kd else 'base')/f'iemocap_O2_seed{s}'
+    if ds in ('iemocap','meld'):
+        root=Path('../O2_KDHigh_20261213')/ds
+        d=root/('T1_A1/runs' if kd else 'base')/f'{ds}_O2_seed{s}'
         v=read(d/'best_test_metrics.json')
         return v['epoch'],100*v['weighted_f1'],''
     d=Path(f'../O2_M3ED_{ds.upper()}Peak_20261214/peak{int(kd)}.0_{s}')
@@ -27,6 +27,9 @@ datasets = ('iemocap','f4','f1')
 if sys.argv[1:] == ['projection']:
     groups = ('M5','M6','M7','M8')
     datasets = ('f4',)
+if sys.argv[1:] == ['cross']:
+    groups = ('M7_light','M7','M8','M4_nodetach')
+    datasets = ('iemocap','meld','f1','f4')
 rows=[]
 stats=[]
 for ds in datasets:
@@ -35,13 +38,15 @@ for ds in datasets:
         for s in (0,1,42):
             e0,b,v0=baseline(ds,group=='M2',s)
             d=Path(f'{ds}_{group}_{s}')
+            if sys.argv[1:] == ['cross'] and ds=='f4' and group in ('M7','M8'):
+                d=Path('../O2_MSCR_Projection_20261215')/d
             if not (d/'verified.json').exists():
                 continue
             meta=read(d/'job.json')
             assert (meta['ds'],meta['group'],meta['seed'])==(ds,group,s)
             v=read(d/'verified.json')
-            if ds=='iemocap':
-                r=d/f'runs/iemocap_O2_seed{s}'
+            if ds in ('iemocap','meld'):
+                r=d/f'runs/{ds}_O2_seed{s}'
                 curve=[100*x['weighted_f1'] for x in read(r/'history.json')]
                 assert read(r/'status.json')['state']=='complete'
             else:

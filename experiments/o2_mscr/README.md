@@ -28,3 +28,9 @@ In a fresh sibling folder O2_MSCR_Gates_20261215 use the same setup. Run check.p
 ## Projection gradients on M3ED④
 
 Use the same setup.sh in O2_MSCR_Projection_20261215 on biggpu. Run check.py for M3 and M5 through M8 on GPU 6. Run each group in M5 M6 M7 M8 with `bash lane.sh f4 6 "$group"` in separate tmux sessions projM5 through projM8, then `python3 report.py projection`. All runs use hard CE and a unit gate. The connected setting allows both MSCR objectives to backpropagate into projections. Unimodal probes always use detached inputs. See [results](../../results/o2_mscr/projection/).
+
+## Cross-dataset CE controls
+
+Use the setup above in O2_MSCR_Cross_20261215 and append the SHA256 of ../O2_KDHigh_20261213/meld/kd.py to snapshot.sha. Run check.py with each of M7_light, M7, M8 and M4_nodetach. Run lane.sh with dataset, healthy host GPU index and group for each combination of iemocap, meld, f1 and f4 except the already verified f4 M7/M8 runs. Use python3 report.py cross to include those two archived groups. M4_nodetach detaches the gate value but keeps MSCR gradients through the input projections. The same probe isolation and mask checks apply.
+
+Recorded host GPUs on biggpu were 6 for IEMOCAP, 0/1 for MELD, 6 for f1 M7/M8, 0/1 for f1 M7_light/M4_nodetach, 5/7 for f4 M7_light/M4_nodetach. See [results](../../results/o2_mscr/cross/).
