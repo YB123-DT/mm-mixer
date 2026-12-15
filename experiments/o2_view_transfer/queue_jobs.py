@@ -71,6 +71,12 @@ if __name__ == '__main__':
         batch('css.py', [('student', ds, 'reuse', s) for s in seeds
                          for ds in ('iemocap', 'meld')], cards)
         assert len(list(Path.cwd().glob('*/verified'))) == 9
+    elif group == 'factor':
+        batch('factor.py', [(ds, mode, s) for s in seeds for mode in ('mass','rivals')
+                            for ds in ('f4', 'f1')], cards)
+        batch('css.py', [('student', ds, mode, s) for s in seeds for mode in ('mass','rivals')
+                         for ds in ('iemocap','meld')], cards)
+        assert len(list(Path.cwd().glob('*/verified'))) == 24
     elif group == 'css':
         datasets = ('iemocap', 'meld')
         for teacher, modes in [('tv', ('mix','mask')), ('la', ('laonly',))]:

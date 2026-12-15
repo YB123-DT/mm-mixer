@@ -65,3 +65,17 @@ class TransferTest(unittest.TestCase):
         self.assertFalse(masked['a'].any() or masked['physical_available'][...,1].any())
         self.assertTrue(masked['physical_available'][...,[0,2]].all())
         self.assertTrue(torch.equal(masked['t'], b['t']))
+
+    def test_target_factors(self):
+        from factor import combine
+        mass = torch.tensor([[.3,.5,.2],[.85,.1,.05]],requires_grad=True)
+        rivals = torch.tensor([[.24,.7,.06],[.1,.45,.45]],requires_grad=True)
+        y = torch.tensor([1,0])
+        with patch('torch.load', side_effect=AssertionError('unexpected target or rater cache')):
+            out = combine(mass, rivals, y)
+            self.assertFalse(out.requires_grad)
+            torch.testing.assert_close(out, torch.tensor([[.4,.5,.1],[.85,.075,.075]]))
+            torch.testing.assert_close(combine(rivals, rivals, y), rivals)
+            self.assertTrue(torch.equal(out[torch.arange(2),y], mass[torch.arange(2),y]))
+            with self.assertRaises(AssertionError):
+                combine(mass, torch.nn.functional.one_hot(y,3).float(), y)
