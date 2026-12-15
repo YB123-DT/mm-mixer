@@ -93,3 +93,43 @@ Training used T=1 and a pure soft-target loss, with 32 dialogues per batch, weig
 The full IEMOCAP experiments preserve historical test-peak selection for comparison. The internal folds hold out one of sessions 1–4, with validation also used for checkpoint selection. M3ED reports both test peaks and validation-selected test scores. Comparing many recipes using the same splits is exploratory. No evaluation uses test votes to predict a class.
 
 To reproduce the extra comparisons, run `CUDA_VISIBLE_DEVICES="$HEALTHY_UUID" "$py" disagreement.py` from O2_Support_20261215 after direct_cache.py. In O2_Budget_20261215 use `PYTHONPATH=iemocap_onece0_0/code:../O2_M3E_20261214 CUDA_VISIBLE_DEVICES="$HEALTHY_UUID" "$py" correction.py replay mean "${modes[@]}"` with the mode list above. The archived session was trioreplay on GPU 6. The teacher-group development audit uses revision a5be928. Accuracy among disagreements includes cases where both groups get the answer wrong. No development statistic is fed back into the student training targets.
+
+## Co-selection and absence of a rival
+
+Use the original three CE teachers. Run `python coannotation.py /data2/yb/paper/IEMOCAP_extract/IEMOCAP_full_release iem_pairs.json` on the licensed host. Transfer the private training counts to O2_Support_20261215 alongside iem_train.json. A co-selection counts one mark for another emotion when the same rater also marked the main class. The scripts check that co-selections and other marks sum to the original counts for every valid turn. No test annotations are used as student targets. The diagnostic in rival_quality.py reads validation annotations only for evaluation.
+
+These commands show the archival directory names. Copy the full source set described above to each new full and paired directory before running. Run the paired commands only after all required student checkpoints have been verified. The first compares saved predictions or reloaded checkpoints using 3,000 common dialogue bootstrap replicates. The second recomputes student outputs and counts retained and corrected decisions relative to the original teacher ensemble.
+
+```bash
+cd O2_Support_20261215
+. ./env.sh
+"$py" coannotation.py
+SUPPORT_GPUS=0,1,2,3 "$py" joint.py counts 0,1,42
+cd ../O2_Coannotation_20261215
+SUPPORT_GPUS=5,6,7 bash full.sh joint reverse reassign unanimous
+cd ../O2_CoannotationPaired_20261215
+bash paired.sh cpu counts
+bash paired.sh 6 counts
+
+cd ../O2_Support_20261215
+CUDA_VISIBLE_DEVICES="$HEALTHY_UUID" "$py" rival_quality.py
+SUPPORT_GPUS=0,1,2,3 "$py" clear.py clear 0,1,42
+"$py" report_cv.py initial split graph panel directfit trio counts clear
+cd ../O2_Clear_20261215
+SUPPORT_GPUS=5,6,7 bash full.sh clearonly clearmean clearrandom skill skillshare skillshuffle
+cd ../O2_ClearPaired_20261215
+bash paired.sh cpu clear
+bash paired.sh 6 clear
+```
+
+| Revision | Source or session |
+|---|---|
+| 3e18478, cc4cc4a, 43917dd | Co-selection counts, countscv, countsfull, countspairs, countsreplay |
+| 7f43d8e | Rival distribution diagnostic on host GPU 5 |
+| ef2e447 | clearcv, clearfull, clearpairs, clearreplay |
+
+After training, run `"$py" check_targets.py` with the environment from env.sh inside O2_Support_20261215. This checks all 24 training target files and their links to the 72 student runs for the co-selection and no-rival comparisons, including identity and human. In the M3ED configs, `target_sha256` hashes the original three-teacher tensor. The actual student target file digest is `conditional.cache`. For IEMOCAP it is `training.kd_meta.cache`. The student loss is checked against the fixed target in the training scripts.
+
+On 2026-12-15 UTC the six new recipes used host GPUs 0–3 for 72 internal validation jobs and GPUs 5–7 for 36 full jobs. The first fold started at 03:00:06 and the last completed at 03:11:27. The first full run started at 03:00:26 and verification of the final full run completed at 03:10:27. The last replay completed at 03:12:54. Median elapsed seconds per training job were 74.5 for an internal fold, 98 for IEMOCAP and 97 for M3ED④. These concurrent wall times include launch and evaluation overhead. They do not measure inference latency.
+
+For the exported summaries, run `python experiments/o2_rival_support/check_results.py` from the checkout with Python 3.10 or later. This requires only the standard library. It checks complete seed and fold coverage, training target digest agreement across seeds, replay scores, paired differences, and fold summaries. Verifying the original target files, labels and predictions requires the private archives and the reproduction steps above.
