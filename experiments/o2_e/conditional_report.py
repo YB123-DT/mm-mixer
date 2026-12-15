@@ -28,7 +28,7 @@ def collect(ds, mode, seed):
             assert args['kd_meta']==read(job/f'{ds}.json')
             assert args['kd_meta']['source_cache']==ref['training']['kd_meta']['cache']
         hist = read(folder/'history.json')
-        assert len(hist)==100
+        assert len(hist) == args['epochs'] == (100 if ds == 'iemocap' else 50)
         best = max(hist,key=lambda x:x['weighted_f1'])
         assert best['epoch']==read(folder/'best_test_metrics.json')['epoch']
         return [best['epoch'],100*best['weighted_f1'],100*best['accuracy'],'','']
