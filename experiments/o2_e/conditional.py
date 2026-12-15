@@ -57,7 +57,7 @@ def targets(p, y, ds):
         yield mode,t,info
 
 
-def prepare():
+def prepare(target_fn=targets):
     from agreement import inputs
     for ds,p,y,_ in inputs():
         src = ROOT.parent/'O2_KDHigh_20261213/iemocap/T1_A1'
@@ -68,7 +68,7 @@ def prepare():
         else:
             orig = torch.load(ROOT.parent/'O2_M3E_20261214/f4.pt',weights_only=True)
             lengths = [v.shape[1] for v in orig.values()]
-        for mode,q,info in targets(p,y,ds):
+        for mode,q,info in target_fn(p,y,ds):
             d = ROOT/f'{ds}_{mode}'
             d.mkdir()
             if ds=='iemocap':

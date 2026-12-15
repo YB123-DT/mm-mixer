@@ -45,6 +45,12 @@ if sys.argv[1:] == ["joint"]:
     script = "competition.py"
     queue = [(f"{ds}_{m}_{s}", "train") for s in (0,1,42)
              for m in ("agree","stop") for ds in ("f4","iemocap")]
+if sys.argv[1:2] == ["support"]:
+    script = "conditional.py"
+    modes = sys.argv[2:]
+    assert modes and all(m.isalnum() and m != 'mean' for m in modes)
+    assert len(set(modes)) == len(modes) and Path("prep_done").is_file()
+    queue = [(f"{ds}_{m}_{s}", "train") for s in (0,1,42) for m in modes for ds in ("f4","iemocap")]
 submitted = [d for d,_ in queue]
 queue = [job for job in queue if not Path(job[0],"verified").exists()]
 expected = len(submitted)

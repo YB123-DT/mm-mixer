@@ -11,7 +11,7 @@ from paired import score, kd
 
 
 @torch.no_grad()
-def evaluate(ds, runs, intervals, peak=False, matched=False):
+def evaluate(ds, runs, intervals, peak=False, matched=False, support=()):
     if ds == 'iemocap':
         base = Path('../O2_KDHigh_20261213/iemocap')
         cfg = read(base/'base/iemocap_O2_seed0/config.json')
@@ -21,7 +21,7 @@ def evaluate(ds, runs, intervals, peak=False, matched=False):
         c = len(cfg['classes'])
     else:
         root = Path('/data2/yb/datasets/M3ED/official')
-        rows = m.load(root,root/read(Path('f4_K4_0/config.json'))['pickle'])['test']
+        rows = m.load(root,root/read(Path(f'f4_{support[0] if support else "K4"}_0/config.json'))['pickle'])['test']
         labels = [r[-1].numpy() for r in rows.values()]
         net = m.O2('m3ed').eval()
         c = 7
@@ -31,6 +31,8 @@ def evaluate(ds, runs, intervals, peak=False, matched=False):
     weights = np.random.default_rng(20261214).multinomial(n,np.full(n,1/n),size=3000)
     scores = {}
     modes = ('K4','K6','K7') if matched else ('mean','K4','K5','K6')
+    if support:
+        modes = ('mean', *support)
     for mode in modes:
         matrices = []
         vals = []
@@ -38,7 +40,7 @@ def evaluate(ds, runs, intervals, peak=False, matched=False):
             job = Path(f'{ds}_{mode}_{s}')
             stat = collect(ds,mode,s)
             match = ''
-            if mode!='mean':
+            if mode!='mean' and not support:
                 meta = read(job/f'{ds}.json')
                 match = meta['match_top_other']/meta['n']
             if ds=='iemocap':
@@ -65,6 +67,12 @@ def evaluate(ds, runs, intervals, peak=False, matched=False):
         scores[mode] = score((weights@cm).reshape(-1,3,c,c)),np.array(vals)
         print(ds,mode,np.round(vals,3),np.mean(vals),np.std(vals,ddof=1),flush=True)
     pairs = [('K4','K7'),('K7','K6')] if matched else [('K4','K6'),('K4','K5'),('K6','K5'),('K4','mean')]
+    if support:
+        pairs = [(a,'mean') for a in support]
+        pairs.extend((a,b) for a,b in [('identity','amount'),('identity','votes'),('identity','permute'),
+                                     ('return','directed'),('return','flat'),('return','centroid'),
+                                     ('return','cehalf'),('centroid','cehalf'),('peer','centroid')]
+                     if a in support and b in support)
     for a,b in pairs:
         lo,hi = np.percentile(scores[a][0]-scores[b][0],[2.5,97.5])
         delta = scores[a][1]-scores[b][1]
@@ -74,12 +82,13 @@ def evaluate(ds, runs, intervals, peak=False, matched=False):
 
 if __name__=='__main__':
     matched = sys.argv[1:]==['matched']
-    prefix = 'matched' if matched else 'shuffle'
+    support = sys.argv[2:] if sys.argv[1:2]==['support'] else ()
+    prefix = 'support' if support else 'matched' if matched else 'shuffle'
     with open(prefix+'.csv','w') as f, open(prefix+'_paired.csv','w') as g:
         runs,intervals = [csv.writer(h,lineterminator='\n') for h in (f,g)]
         runs.writerow('dataset mode seed peak_epoch peak_wf1 peak_acc val_epoch val_selected_wf1 match_fraction'.split() +
                       ('mean_gap max_gap mass_changed mass_tv'.split() if matched else []))
         intervals.writerow('dataset a b dialogues seed0 seed1 seed42 mean low high'.split())
         for ds in ('iemocap','f4'):
-            evaluate(ds,runs,intervals,matched=matched)
-        evaluate('f4',runs,intervals,peak=True,matched=matched)
+            evaluate(ds,runs,intervals,matched=matched,support=support)
+        evaluate('f4',runs,intervals,peak=True,matched=matched,support=support)
