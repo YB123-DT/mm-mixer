@@ -1,19 +1,24 @@
 #!/usr/bin/env bash
-# Run in an empty audit directory next to the two completed student sweeps.
+# Run in an empty audit directory next to the completed student sweeps.
 set -euo pipefail
 . ./env.sh
 modes=(identity amount votes human unaligned classonly randomize equal panel panelfull panelmix panelid panelcross)
+sweeps=(SupportFull Panel)
+if [[ "${2:-}" == counts ]]; then
+    modes=(identity human joint reverse reassign unanimous)
+    sweeps=(SupportFull Coannotation)
+fi
 for mode in "${modes[@]}"; do
     for ds in iemocap f4; do
         for seed in 0 1 42; do
             key=${ds}_${mode}_${seed}
-            sources=(../O2_{SupportFull,Panel}_20261215/"$key")
-            if test -d "${sources[0]}"; then
-                test ! -d "${sources[1]}"
-                source_dir=${sources[0]}
-            else
-                source_dir=${sources[1]}
-            fi
+            sources=()
+            for d in "${sweeps[@]}"; do
+                parent=../O2_${d}_20261215
+                if test -d "$parent/$key"; then sources+=("$parent/$key"); fi
+            done
+            test "${#sources[@]}" -eq 1
+            source_dir=${sources[0]}
             test -f "$source_dir/verified"
             if ! test -L "$key"; then ln -s "$source_dir" "$key"; fi
             test "$key" -ef "$source_dir"
