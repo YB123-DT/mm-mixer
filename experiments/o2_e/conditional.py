@@ -57,9 +57,11 @@ def targets(p, y, ds):
         yield mode,t,info
 
 
-def prepare(target_fn=targets):
+def prepare(target_fn=targets, datasets=None):
     from agreement import inputs
     for ds,p,y,_ in inputs():
+        if datasets is not None and ds not in datasets:
+            continue
         src = ROOT.parent/'O2_KDHigh_20261213/iemocap/T1_A1'
         if ds=='iemocap':
             orig = torch.load(src/'iemocap.pt',weights_only=False)

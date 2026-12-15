@@ -18,7 +18,11 @@ def targets(p, y, ds):
         if mode in PANEL_MODES:
             t, info = panel_recipe(b, mode, root=path.parent)
         else:
-            t, info = build(b, mode)
+            from budget import MODES as BUDGET, recipe as mix
+            if mode in BUDGET:
+                t, info = mix(b, mode, root=path.parent)
+            else:
+                t, info = build(b, mode)
         print(ds, mode, info, flush=True)
         yield mode, t, info
 
@@ -26,4 +30,7 @@ def targets(p, y, ds):
 if __name__ == '__main__':
     torch.set_num_threads(1)
     assert sys.argv[1:]
-    prepare(targets)
+    if sys.argv[1:] == ['direct']:
+        prepare(targets, datasets=['iemocap'])
+    else:
+        prepare(targets)

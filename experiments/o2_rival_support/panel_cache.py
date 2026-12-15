@@ -14,17 +14,19 @@ def digest(p):
 
 
 @torch.no_grad()
-def iemocap(b, fold):
+def iemocap(b, fold, *, direct=False):
+    mode, group = ('direct', 'directfit') if direct else ('human', 'split')
+    full = Path('../O2_DirectVote_20261215') if direct else FULL
     probs, metadata = [], {}
     for seed in SEEDS:
         if fold:
-            folder = Path('split') / f'cv{fold}_human_{seed}'
+            folder = Path(group) / f'cv{fold}_{mode}_{seed}'
             path = folder / 'best_dev.pt'
             stamp = read(folder/'verified.json')
             assert stamp['checkpoint'] == digest(path)
-            assert stamp['target'] == digest(Path('split')/f'cv{fold}_human.pt')
+            assert stamp['target'] == digest(Path(group)/f'cv{fold}_{mode}.pt')
         else:
-            job = FULL/f'iemocap_human_{seed}'
+            job = full/f'iemocap_{mode}_{seed}'
             assert (job/'verified').exists()
             folder = job/f'runs/iemocap_O2_seed{seed}'
             path = folder/'best_test.pt'

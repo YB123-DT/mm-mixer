@@ -30,7 +30,7 @@ def held_class(h, y, lengths, use):
     return out
 
 
-def panel_reference(b, root):
+def panel_bank(b, root, suffix='.panel'):
     keys = b['keys']
     if len(keys) == 685:
         stem = 'f4'
@@ -39,9 +39,14 @@ def panel_reference(b, root):
     else:
         f, = {1,2,3,4} - {int(k[4]) for k in keys}
         stem = 'cv'+str(f)
-    obj = torch.load(root/(stem+'.panel'), weights_only=True)
+    obj = torch.load(root/(stem+suffix), weights_only=True)
     assert obj['keys'] == keys and torch.equal(obj['y'], b['y'])
     assert obj['probs'].shape == b['p'].shape and torch.isfinite(obj['probs']).all()
+    return obj
+
+
+def panel_reference(b, root):
+    obj = panel_bank(b, root)
     return obj['probs'].mean(1), obj['hashes']
 
 
