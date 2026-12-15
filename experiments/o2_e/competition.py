@@ -25,6 +25,15 @@ def cost(z,y,q,mask,mode,extra=None):
     prob = target/mass[:,None]
     p = pair(x,ids).log_softmax(1)
     full = F.kl_div(x.log_softmax(1),q,reduction='batchmean')
+    if mode=='replace':
+        wrong = q.argmax(1)!=t
+        label = F.one_hot(t,q.size(1)).to(q)
+        adjusted = torch.where(wrong[:,None],label,q)
+        if not getattr(cost,'audited',False):
+            assert torch.equal(adjusted[wrong],label[wrong])
+            assert torch.equal(adjusted[~wrong],q[~wrong])
+            cost.audited = True
+        return F.kl_div(x.log_softmax(1),adjusted,reduction='batchmean')
     if mode in HARD:
         wrong = (q.argmax(1)!=t).to(q)
         alpha = MODES[mode] * (1. if mode=='uniform' else wrong)
@@ -102,7 +111,7 @@ def check():
     x = torch.randn(2,3,3,dtype=torch.double)
     x[mask] = q.log()
     for mode in MODES:
-        if mode not in HARD:
+        if mode not in HARD and mode!='replace':
             assert abs(cost(x,y,q,mask,mode,x))<1e-10
         z = torch.randn_like(x,requires_grad=True)
         r = torch.randn_like(x,requires_grad=True)
@@ -134,6 +143,22 @@ if __name__=='__main__':
             MODES['uniform'] = json.loads((strength.ROOT/'budget.json').read_text())[sys.argv[1]]['alpha']
         if sys.argv[1]=='prepare':
             MODES['uniform'] = budgets['iemocap']['alpha']
+    if 'replace' in sys.argv:
+        MODES = {'replace':1.}
+        if sys.argv[1]=='prepare':
+            from agreement import inputs
+            for ds,p,y,_ in inputs():
+                avg = p.mean(1)
+                wrong = avg.argmax(1)!=y
+                assert int(wrong.sum())=={'iemocap':473,'f4':1262}[ds]
+                assert (avg.topk(2,1).values.diff(dim=1)<0).all()
+                cost.audited = False
+                test = torch.randn(1,len(y),avg.size(1),requires_grad=True)
+                loss = cost(test,y[None],avg,torch.ones_like(y[None],dtype=torch.bool),'replace')
+                grad = torch.autograd.grad(loss,test)[0][0]*len(y)
+                torch.testing.assert_close(grad[wrong],test[0,wrong].softmax(-1)-F.one_hot(y[wrong],avg.size(1)))
+                torch.testing.assert_close(grad[~wrong],test[0,~wrong].softmax(-1)*avg[~wrong].sum(-1,keepdim=True)-avg[~wrong])
+                print(ds,'replaced',int(wrong.sum()),'kept',int((~wrong).sum()),flush=True)
     strength.FACTORS = MODES
     strength.objective = objective
     if sys.argv[1:2]==['prepare']:

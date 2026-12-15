@@ -11,6 +11,8 @@ root = Path('../O2_Competition_20261215')
 def folder(ds,mode,s):
     if mode=='mean':
         return original(ds,mode,s)
+    if mode in ('uniform','errors','boundary'):
+        return Path('../O2_HardRival_20261215')/f'{ds}_{mode}_{s}'
     if mode in ('change','release','repeat'):
         return root/f'{ds}_{mode}_{s}'
     return Path(f'{ds}_{mode}_{s}')

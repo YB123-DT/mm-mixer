@@ -38,6 +38,9 @@ if sys.argv[1:] == ["hard"]:
     script = "competition.py"
     queue = [(f"{ds}_{m}_{s}", "train") for s in (0,1,42)
              for m in ("uniform","errors","boundary") for ds in ("f4","iemocap")]
+if sys.argv[1:] == ["replace"]:
+    script = "competition.py"
+    queue = [(f"{ds}_replace_{s}", "train") for s in (0,1,42) for ds in ("f4","iemocap")]
 submitted = [d for d,_ in queue]
 queue = [job for job in queue if not Path(job[0],"verified").exists()]
 expected = len(submitted)
