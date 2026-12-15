@@ -79,3 +79,17 @@ class TransferTest(unittest.TestCase):
             self.assertTrue(torch.equal(out[torch.arange(2),y], mass[torch.arange(2),y]))
             with self.assertRaises(AssertionError):
                 combine(mass, torch.nn.functional.one_hot(y,3).float(), y)
+
+    def test_dialogue_resampling(self):
+        from audit import bootstrap
+        import numpy as np
+        from sklearn.metrics import f1_score
+        y = np.array([0, 0, 1, 2])
+        pred = np.array([[0, 1, 1, 1], [0, 0, 0, 2], [1, 1, 0, 2]])
+        weights = np.array([[1, 1], [2, 0], [0, 2]])
+        values = bootstrap(y, pred, [1, 3], 3, weights)
+        for index, w in enumerate(weights):
+            ids = np.repeat(np.arange(4), [w[0], w[1], w[1], w[1]])
+            expected = 100*np.mean([f1_score(y[ids], row[ids], average='weighted',
+                                             zero_division=0) for row in pred])
+            self.assertAlmostEqual(values[index], expected)
