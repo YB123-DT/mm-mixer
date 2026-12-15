@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run in an empty audit directory next to the two completed student sweeps.
+set -euo pipefail
+. ./env.sh
+modes=(identity amount votes human unaligned classonly randomize equal panel panelfull panelmix panelid panelcross)
+for mode in "${modes[@]}"; do
+    for ds in iemocap f4; do
+        for seed in 0 1 42; do
+            key=${ds}_${mode}_${seed}
+            sources=(../O2_{SupportFull,Panel}_20261215/"$key")
+            if test -d "${sources[0]}"; then
+                test ! -d "${sources[1]}"
+                source_dir=${sources[0]}
+            else
+                source_dir=${sources[1]}
+            fi
+            test -f "$source_dir/verified"
+            if ! test -L "$key"; then ln -s "$source_dir" "$key"; fi
+            test "$key" -ef "$source_dir"
+        done
+    done
+done
+export PYTHONPATH=iemocap_identity_0/code:../O2_M3E_20261214
+if [[ "$1" == cpu ]]; then
+    "$py" shuffle_report.py support "${modes[@]}"
+else
+    case "$1" in 0|1|2|3|5|6|7) ;; *) exit 1;; esac
+    read -r uuid free util < <(nvidia-smi -i "$1" --query-gpu=uuid,memory.free,utilization.gpu --format=csv,noheader,nounits | tr -d ',')
+    echo "GPU $1 $uuid $free $util"
+    test "$free" -ge 5500 && test "$util" -lt 90 || exit 2
+    export CUDA_VISIBLE_DEVICES="$uuid"
+    "$py" correction.py replay mean "${modes[@]}"
+fi

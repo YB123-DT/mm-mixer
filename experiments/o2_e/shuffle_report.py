@@ -71,7 +71,11 @@ def evaluate(ds, runs, intervals, peak=False, matched=False, support=()):
         pairs = [(a,'mean') for a in support]
         pairs.extend((a,b) for a,b in [('identity','amount'),('identity','votes'),('identity','permute'),
                                      ('return','directed'),('return','flat'),('return','centroid'),
-                                     ('return','cehalf'),('centroid','cehalf'),('peer','centroid')]
+                                     ('return','cehalf'),('centroid','cehalf'),('peer','centroid'),
+                                     ('identity','unaligned'),('identity','randomize'),
+                                     ('identity','classonly'),('identity','equal'),('identity','human'),
+                                     ('panel','human'),('panelfull','human'),('panelid','human'),
+                                     ('panelid','panel'),('panelcross','identity'),('panelmix','panel')]
                      if a in support and b in support)
     for a,b in pairs:
         lo,hi = np.percentile(scores[a][0]-scores[b][0],[2.5,97.5])
