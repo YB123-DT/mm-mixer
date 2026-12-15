@@ -1,0 +1,76 @@
+"""Audit scores and resample test dialogues jointly across all methods and seeds."""
+import csv
+from pathlib import Path
+
+import numpy as np
+import torch
+from conditional_report import collect, read
+from experiments.o2_m3ed import run as m
+from paired import score, kd
+
+
+@torch.no_grad()
+def evaluate(ds, runs, intervals, peak=False):
+    if ds == 'iemocap':
+        base = Path('../O2_KDHigh_20261213/iemocap')
+        cfg = read(base/'base/iemocap_O2_seed0/config.json')
+        labels = [y[u].numpy() for b in kd.loader(cfg,'test')
+                  for y,u in zip(b['labels'],b['umask'])]
+        assert len(labels)==len(cfg['test_dialogue_ids'])
+        c = len(cfg['classes'])
+    else:
+        root = Path('/data2/yb/datasets/M3ED/official')
+        rows = m.load(root,root/read(Path('f4_K4_0/config.json'))['pickle'])['test']
+        labels = [r[-1].numpy() for r in rows.values()]
+        net = m.O2('m3ed').eval()
+        c = 7
+    y = np.concatenate(labels)
+    starts = np.cumsum([0]+[len(r) for r in labels[:-1]])
+    n = len(labels)
+    weights = np.random.default_rng(20261214).multinomial(n,np.full(n,1/n),size=3000)
+    scores = {}
+    for mode in ('mean','K4','K5','K6'):
+        matrices = []
+        vals = []
+        for s in kd.SEEDS:
+            job = Path(f'{ds}_{mode}_{s}')
+            stat = collect(ds,mode,s)
+            match = ''
+            if mode!='mean':
+                meta = read(job/f'{ds}.json')
+                match = meta['match_top_other']/meta['n']
+            if ds=='iemocap':
+                folder = base/'T1_A1' if mode=='mean' else job
+                p = read(folder/f'runs/iemocap_O2_seed{s}/best_test_predictions.json')
+                assert np.array_equal(y,p['labels'])
+                pred = np.array(p['predictions'])
+                val = stat[1]
+            else:
+                folder = Path(f'../O2_M3ED_F4Peak_20261214/peak1.0_{s}') if mode=='mean' else job
+                net.load_state_dict(torch.load(folder/('test_peak.pt' if peak else 'best.pt'),weights_only=True,map_location='cpu'))
+                pred = np.concatenate([net(b)[b['umask']].argmax(-1).numpy() for _,b in m.batches(rows,'cpu')])
+                val = stat[1] if peak else stat[-1]
+            mat = np.add.reduceat(np.eye(c*c)[c*y+pred],starts,axis=0)
+            np.testing.assert_allclose(score(mat.sum(0).reshape(1,c,c)),val,atol=1e-6)
+            matrices.append(mat)
+            vals.append(val)
+            if not peak:
+                runs.writerow([ds,mode,s,*stat,match])
+        cm = np.stack(matrices,axis=1).reshape(n,-1)
+        scores[mode] = score((weights@cm).reshape(-1,3,c,c)),np.array(vals)
+        print(ds,mode,np.round(vals,3),np.mean(vals),np.std(vals,ddof=1),flush=True)
+    for a,b in [('K4','K6'),('K4','K5'),('K6','K5'),('K4','mean')]:
+        lo,hi = np.percentile(scores[a][0]-scores[b][0],[2.5,97.5])
+        delta = scores[a][1]-scores[b][1]
+        intervals.writerow([ds+'_peak' if peak else ds,a,b,n,*delta,delta.mean(),lo,hi])
+        print(ds,a,b,delta.mean(),lo,hi,flush=True)
+
+
+if __name__=='__main__':
+    with open('shuffle.csv','w') as f, open('shuffle_paired.csv','w') as g:
+        runs,intervals = [csv.writer(h,lineterminator='\n') for h in (f,g)]
+        runs.writerow('dataset mode seed peak_epoch peak_wf1 peak_acc val_epoch val_selected_wf1 match_fraction'.split())
+        intervals.writerow('dataset a b dialogues seed0 seed1 seed42 mean low high'.split())
+        for ds in ('iemocap','f4'):
+            evaluate(ds,runs,intervals)
+        evaluate('f4',runs,intervals,peak=True)
