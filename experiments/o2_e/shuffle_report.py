@@ -12,9 +12,9 @@ from paired import score, kd
 
 @torch.no_grad()
 def evaluate(ds, runs, intervals, peak=False, matched=False, support=()):
-    if ds == 'iemocap':
-        base = Path('../O2_KDHigh_20261213/iemocap')
-        cfg = read(base/'base/iemocap_O2_seed0/config.json')
+    if ds in ('iemocap','meld'):
+        base = Path('../O2_KDHigh_20261213')/ds
+        cfg = read(base/f'base/{ds}_O2_seed0/config.json')
         labels = [y[u].numpy() for b in kd.loader(cfg,'test')
                   for y,u in zip(b['labels'],b['umask'])]
         assert len(labels)==len(cfg['test_dialogue_ids'])
@@ -43,9 +43,9 @@ def evaluate(ds, runs, intervals, peak=False, matched=False, support=()):
             if mode!='mean' and not support:
                 meta = read(job/f'{ds}.json')
                 match = meta['match_top_other']/meta['n']
-            if ds=='iemocap':
+            if ds in ('iemocap','meld'):
                 folder = base/'T1_A1' if mode=='mean' else job
-                p = read(folder/f'runs/iemocap_O2_seed{s}/best_test_predictions.json')
+                p = read(folder/f'runs/{ds}_O2_seed{s}/best_test_predictions.json')
                 assert np.array_equal(y,p['labels'])
                 pred = np.array(p['predictions'])
                 val = stat[1]
@@ -104,3 +104,5 @@ if __name__=='__main__':
         for ds in ('iemocap','f4'):
             evaluate(ds,runs,intervals,matched=matched,support=support)
         evaluate('f4',runs,intervals,peak=True,matched=matched,support=support)
+        if support and all(Path(f'meld_{mode}_0').is_dir() for mode in support):
+            evaluate('meld',runs,intervals,support=support)

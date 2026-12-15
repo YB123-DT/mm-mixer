@@ -13,9 +13,9 @@ def collect(ds, mode, seed):
     job = Path(f'{ds}_{mode}_{seed}')
     if mode!='mean':
         assert (job/'verified').exists()
-    if ds=='iemocap':
-        baseline = Path('../O2_KDHigh_20261213/iemocap/T1_A1')
-        sub = Path('runs',f'iemocap_O2_seed{seed}')
+    if ds in ('iemocap','meld'):
+        baseline = Path('../O2_KDHigh_20261213')/ds/'T1_A1'
+        sub = Path('runs',f'{ds}_O2_seed{seed}')
         folder = (baseline if mode=='mean' else job)/sub
         cfg = read(folder/'config.json')
         ref = read(baseline/sub/'config.json')
@@ -25,7 +25,7 @@ def collect(ds, mode, seed):
         for k in ('lr','epochs','weight_decay','batch_size','lr_scheduler','seed','kd_alpha'):
             assert args[k]==ref['training'][k]
         if mode!='mean':
-            assert args['kd_meta']==read(job/'iemocap.json')
+            assert args['kd_meta']==read(job/f'{ds}.json')
             assert args['kd_meta']['source_cache']==ref['training']['kd_meta']['cache']
         hist = read(folder/'history.json')
         assert len(hist)==100

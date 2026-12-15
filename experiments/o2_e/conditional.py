@@ -57,14 +57,14 @@ def targets(p, y, ds):
         yield mode,t,info
 
 
-def prepare(target_fn=targets, datasets=None):
+def prepare(target_fn=targets, datasets=None, source=None):
     from agreement import inputs
-    for ds,p,y,_ in inputs():
+    for ds,p,y,_ in (inputs if source is None else source)():
         if datasets is not None and ds not in datasets:
             continue
-        src = ROOT.parent/'O2_KDHigh_20261213/iemocap/T1_A1'
-        if ds=='iemocap':
-            orig = torch.load(src/'iemocap.pt',weights_only=False)
+        src = ROOT.parent/'O2_KDHigh_20261213'/ds/'T1_A1'
+        if ds in ('iemocap','meld'):
+            orig = torch.load(src/f'{ds}.pt',weights_only=False)
             torch.testing.assert_close(p.mean(1),torch.cat([a for a,b in orig.values()]),atol=0,rtol=0)
             lengths = [len(b) for a,b in orig.values()]
         else:
@@ -73,8 +73,8 @@ def prepare(target_fn=targets, datasets=None):
         for mode,q,info in target_fn(p,y,ds):
             d = ROOT/f'{ds}_{mode}'
             d.mkdir()
-            if ds=='iemocap':
-                info.update(json.loads((src/'iemocap.json').read_text()))
+            if ds in ('iemocap','meld'):
+                info.update(json.loads((src/f'{ds}.json').read_text()))
                 info['source_cache'] = info['cache']
                 data = dict(zip(orig,zip(q.split(lengths),y.split(lengths))))
             else:
@@ -85,7 +85,7 @@ def prepare(target_fn=targets, datasets=None):
             for s in (0,1,42):
                 job = ROOT/f'{ds}_{mode}_{s}'
                 job.mkdir()
-                if ds=='iemocap':
+                if ds in ('iemocap','meld'):
                     for key in ('base','code','source_commit.txt'):
                         (job/key).symlink_to(src.parent/key)
                     (job/'runs').mkdir()
@@ -104,7 +104,7 @@ if __name__=='__main__':
         ds,mode,s,task = sys.argv[1:]
         info = json.loads(Path(ds+'.json').read_text())
         assert mode==info['method'] and digest(Path(ds+'.pt'))==info['cache']
-        if ds=='iemocap':
+        if ds in ('iemocap','meld'):
             import kd
             kd.ALPHA = 1.
             kd.run(task,ds,int(s))

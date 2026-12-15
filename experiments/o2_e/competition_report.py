@@ -9,7 +9,8 @@ modes = ['mean']+sorted(d.name.split('_')[1] for d in Path('.').glob('iemocap_*_
 with open('competition.csv','w') as f:
     out = csv.writer(f,lineterminator='\n')
     out.writerow('dataset mode seed peak_epoch peak_wf1 peak_acc val_epoch val_selected_wf1 delta_peak delta_val'.split())
-    for ds in ('iemocap','f4'):
+    datasets = ('iemocap', 'f4', 'meld') if all(Path(f'meld_{m}_0').is_dir() for m in modes[1:]) else ('iemocap','f4')
+    for ds in datasets:
         for mode in modes:
             rows = [collect(ds,mode,s) for s in (0,1,42)]
             if mode=='mean':

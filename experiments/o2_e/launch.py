@@ -46,8 +46,10 @@ if sys.argv[1:] == ["joint"]:
     queue = [(f"{ds}_{m}_{s}", "train") for s in (0,1,42)
              for m in ("agree","stop") for ds in ("f4","iemocap")]
 slots = (None,None,2,0,1,3,5,7)
-if sys.argv[1:2] in (["support"], ["support-iemocap"]):
+if sys.argv[1:2] in (["support"], ["support-iemocap"], ["support-three"]):
     datasets = ("iemocap",) if sys.argv[1] == "support-iemocap" else ("f4","iemocap")
+    if sys.argv[1] == "support-three":
+        datasets = ("f4","iemocap","meld")
     requested = tuple(map(int,os.environ.get('SUPPORT_GPUS','2,0,1,3,5,7').split(',')))
     assert requested and set(requested) <= {0,1,2,3,5,6,7} and len(set(requested)) == len(requested)
     slots = (None,None,*requested)
