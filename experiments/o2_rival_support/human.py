@@ -16,7 +16,7 @@ def tally(labels, choices):
     return [len(choices), *hits]
 
 
-def iem_train(root):
+def iem_train(root, summarize=tally):
     raw = {}
     for path in sorted(root.glob('Session[1-4]/dialog/EmoEvaluation/*.txt')):
         for line in path.read_text(errors='replace').splitlines():
@@ -27,10 +27,10 @@ def iem_train(root):
             elif line.startswith('C-'):
                 raw[uid][1].append(set(re.split(r';\s*',line.split('\t')[1].strip()))-{''})
     assert len(raw)>5810
-    return {k:[label,*tally(IEM_LABELS,v)] for k,(label,v) in raw.items() if label in CODES+['xxx']}
+    return {k:[label,*summarize(IEM_LABELS, v)] for k,(label,v) in raw.items() if label in CODES+['xxx']}
 
 
-def m3_train(root):
+def m3_train(root, summarize=tally):
     data=json.loads((root/'annotation.json').read_text())
     out={}
     for movie in (root/'movie_list_train.txt').read_text().split():
@@ -41,7 +41,7 @@ def m3_train(root):
                 ann=row['EmoAnnotation']
                 votes=[set(ann['EmoAnnotator'+str(j)].split(',')) for j in (1,2,3)]
                 assert set.union(*votes)<=set(M3_LABELS+['Other'])
-                out[key].append([M3_LABELS.index(ann['final_main_emo']),*tally(M3_LABELS,votes)])
+                out[key].append([M3_LABELS.index(ann['final_main_emo']),*summarize(M3_LABELS, votes)])
     assert sum(map(len,out.values()))==17427
     return out
 
