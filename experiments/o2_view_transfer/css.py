@@ -95,14 +95,18 @@ def prepare(kd, ds, mode):
     assert not set(orig).intersection(cfg['test_dialogue_ids'])
     nets, hashes = [], {}
     for seed in kd.SEEDS:
-        job = ROOT/f'{ds}_{mode}_{seed}'
-        assert (job/'verified').is_file()
-        d = job/'fit'
+        if mode == 'reuse':
+            d = ARCHIVE/ds/f'base/{ds}_O2_seed{seed}'
+            assert kd.digest(d/'best_test.pt') == meta['teachers'][str(seed)]
+        else:
+            job = ROOT/f'{ds}_{mode}_{seed}'
+            assert (job/'verified').is_file()
+            d = job/'fit'
         conf = kd.read(d/'config.json')
         assert all(cfg[k] == conf[k] for k in ('train_dialogue_ids','test_dialogue_ids','model','pickle_sha256'))
         assert conf['training']['seed'] == seed
         model = kd.reload_model(cfg, d/'best_test.pt')
-        if mode == 'tv':
+        if mode in ('tv', 'reuse'):
             model.register_forward_pre_hook(apply_tv)
         nets.append(model)
         hashes[seed] = kd.digest(d/'best_test.pt')
@@ -116,17 +120,20 @@ def prepare(kd, ds, mode):
     assert list(probs) == list(orig)
     torch.save(probs, ROOT/f'{ds}_{mode}.pt')
     controls = ('mix', 'mask', 'masktext') if ds == 'meld' else ('mix', 'mask')
-    for method in controls if mode == 'tv' else ('laonly',):
+    assert mode in ('tv', 'la', 'reuse')
+    recipes = {'tv': controls, 'la': ('laonly',), 'reuse': ('reuse',)}
+    for method in recipes[mode]:
+        dual = method in ('mix', 'reuse')
         bank = {}
         for k, (p, y) in orig.items():
             other = probs[k][0]
-            q = .5*(p+other) if method=='mix' else other if method=='laonly' else p
+            q = .5*(p+other) if dual else other if method=='laonly' else p
             torch.testing.assert_close(q.sum(1), torch.ones(len(q)))
             assert q.isfinite().all() and q.min() >= 0
             bank[k] = (q, y)
         teacher_meta = dict(source_cache=meta['cache'], temperature=1., alpha=1., method=method,
-                            teacher_view='tv+tav' if method=='mix' else 'tav',
-                            includes_tv=method=='mix', teacher_tau=.25 if method=='laonly' else 0.,
+                            teacher_view='tv+tav' if dual else 'tav',
+                            includes_tv=dual, teacher_tau=.25 if method=='laonly' else 0.,
                             teachers={} if method=='laonly' else meta['teachers'],
                             extra_teachers=hashes if method in ('mix','laonly') else {},
                             mask_key={'mask':'a','masktext':'t'}.get(method, ''),

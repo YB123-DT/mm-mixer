@@ -12,3 +12,5 @@ Test the separate suggestion of a prior-adjusted teacher in both CSS datasets, u
 Both CSS benchmarks continue the exploratory per-seed test-peak convention, including teacher selection. All student seeds are 0, 1, 42. Training targets use only the corresponding training examples. All teachers use only the single primary label. No individual ballots or extra feature sources are accessed.
 
 A final cost control reuses the same three full-view teachers twice. The second forward pass zeros all audio inputs. Combine both probability means with equal weights, use the original TAV student and the same three seeds. This isolates whether independent TV training adds value over inference-time masking, after the positive M3ED f4 result.
+
+After the f4 reuse result, repeat the exact same fixed masked second pass with f1, IEMOCAP and MELD. Reuse the three original teachers without additional training. Use the same probability half-sum on the training split, all three student seeds and the unmodified original evaluation policies. F1 and f4 remain separate. No feature transfer between runs. Do not change the mask or the weight according to these results.

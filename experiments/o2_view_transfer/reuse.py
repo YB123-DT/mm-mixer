@@ -1,4 +1,4 @@
-"""Test whether the independent TV training can be omitted on M3ED f4."""
+"""Test whether the independent TV training can be omitted on either M3ED input set."""
 import json
 from pathlib import Path
 import sys
@@ -9,10 +9,10 @@ from specialist import ROOT, run, soft, views, load_models, evaluate, save
 from transfer import baseline, build, sha, check_batch
 
 
-def prepare(cfg, data):
-    models, hashes, _ = load_models('f4', cfg, False)
+def prepare(ds, cfg, data):
+    models, hashes, _ = load_models(ds, cfg, False)
     prev = Path('../O2_ViewTransfer_20261215')
-    assert hashes == views.read(prev/'f4.json')['tav']['weights']
+    assert hashes == views.read(prev/f'{ds}.json')['tav']['weights']
     for m in models:
         m.cuda()
     p = soft(models, data['train'], False, 'cuda')
@@ -28,14 +28,14 @@ def prepare(cfg, data):
     for split in ('val','test'):
         rows = data[split]
         y = torch.cat([r[-1] for r in rows.values()])
-        full, _, gt = torch.load(prev/f'f4_{split}.private',weights_only=True)
+        full, _, gt = torch.load(prev/f'{ds}_{split}.private',weights_only=True)
         assert torch.equal(y, gt)
         tv = soft([m.cpu() for m in models], rows, True)
-        audit.extend(evaluate('f4',split,y,full,tv))
-    save('f4_reuse_ensemble.csv',audit)
+        audit.extend(evaluate(ds,split,y,full,tv))
+    save(f'{ds}_reuse_ensemble.csv',audit)
 
 
-def train(seed, cfg, data):
+def train(ds, seed, cfg, data):
     import m3
     assert seed in run.SEEDS
     meta = views.read(Path('reuse.json'))
@@ -44,21 +44,23 @@ def train(seed, cfg, data):
     bank = torch.load('reuse.pt',weights_only=True)
     assert sha(torch.cat(list(bank.values()),1)) == meta['target'] and list(bank) == list(data['train'])
     check_batch(data['train'],bank)
-    dest = Path(f'f4_reuse_{seed}')
+    dest = Path(f'{ds}_reuse_{seed}')
     dest.mkdir()
     cfg.update(transfer=meta,teacher_count=3,audio_mask=0.,tv_share=.5,independent_tv=False)
-    m3.train('f4','reuse',seed,cfg,data,dest,bank)
+    m3.train(ds,'reuse',seed,cfg,data,dest,bank)
     (dest/'verified').touch()
 
 
 if __name__ == '__main__':
     torch.set_num_threads(1)
     mode, seed = sys.argv[1], int(sys.argv[2])
-    cfg = views.read(baseline('f4',seed)/'config.json')
+    ds = sys.argv[3] if len(sys.argv) == 4 else 'f4'
+    assert ds in ('f1', 'f4')
+    cfg = views.read(baseline(ds,seed)/'config.json')
     assert (cfg['kd_weight'],cfg['temperature'],cfg['seed']) == (1.,1.,seed)
     data = run.load(ROOT,ROOT/cfg['pickle'])
     if mode == 'cache':
-        prepare(cfg, data)
+        prepare(ds, cfg, data)
     else:
         assert mode == 'student'
-        train(seed,cfg,data)
+        train(ds,seed,cfg,data)

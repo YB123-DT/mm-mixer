@@ -64,6 +64,13 @@ if __name__ == '__main__':
         batch('reuse.py', [('cache', 0)], cards)
         batch('reuse.py', [('student', s) for s in seeds], cards)
         assert len(list(Path.cwd().glob('*/verified'))) == 3
+    elif group == 'reuse_cross':
+        batch('reuse.py', [('cache', 0, 'f1')], cards)
+        batch('css.py', [('cache', ds, 'reuse', 0) for ds in ('iemocap', 'meld')], cards)
+        batch('reuse.py', [('student', s, 'f1') for s in seeds], cards)
+        batch('css.py', [('student', ds, 'reuse', s) for s in seeds
+                         for ds in ('iemocap', 'meld')], cards)
+        assert len(list(Path.cwd().glob('*/verified'))) == 9
     elif group == 'css':
         datasets = ('iemocap', 'meld')
         for teacher, modes in [('tv', ('mix','mask')), ('la', ('laonly',))]:
