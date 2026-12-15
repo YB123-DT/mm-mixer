@@ -95,6 +95,8 @@ def run(ds,writer):
             values.append(group)
             print(ds,selection,mode,np.round(np.mean(group,axis=0),4),flush=True)
         v = np.array(values)
+        if modes != ["mean","K4","K7","K6","K5"]:
+            continue
         for col in (0,1):
             print('rho across 5 methods, means then seeds',col,
                   [round(spearmanr(x[:,col],x[:,2]).statistic,3) for x in [v.mean(1),*v.transpose(1,0,2)]])
