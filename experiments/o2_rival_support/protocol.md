@@ -12,3 +12,7 @@ Each training utterance has a single official class y, a three-teacher probabili
 - shuffled repeats balance with annotation rows permuted within true label and 0.05 teacher confidence bins.
 
 Training annotations supply extra information. Improvements under access to individual raters must be compared to a direct multi-annotation baseline and disclosed separately. Store only aggregate results and scripts in version control.
+
+## Decomposition
+
+To test whether any gain from votes is driven by transfer of full annotation vectors, human is normalized votes alone, amount copies the mixture's true-class mass and uses the teacher's relative rivals, identity does the converse, and permute reassigns normalized votes within class and confidence bins. Pair only changes the teacher's leading rival against the annotated label, smooth transfers the class-average mixture ambiguity to teacher alternatives, bounded caps amount to keep the annotated label at least tied for first, and overlap interpolates the competing distributions using their Hellinger affinity. The student input is unchanged. Use the same folds, all controls at seed 0, with paired multi-seed confirmation of direct mechanisms and promising candidates. Do not label normalized votes or simple mixtures as novel.
