@@ -25,6 +25,14 @@ def cost(z,y,q,mask,mode,extra=None):
     prob = target/mass[:,None]
     p = pair(x,ids).log_softmax(1)
     full = F.kl_div(x.log_softmax(1),q,reduction='batchmean')
+    if mode in ('agree','stop'):
+        wrong = (q.argmax(1)!=t)
+        pred = x.detach().argmax(1)
+        active = wrong & (pred==rival if mode=='agree' else pred!=t)
+        # Shift only enough mass to put the annotation level with the strongest rival.
+        delta = .5*(target[:,1]-target[:,0]).clamp_min(0)*active
+        adjusted = q.scatter_add(1,ids,torch.stack([delta,-delta],1))
+        return F.kl_div(x.log_softmax(1),adjusted,reduction='batchmean')
     if mode=='replace':
         wrong = q.argmax(1)!=t
         label = F.one_hot(t,q.size(1)).to(q)
@@ -111,7 +119,7 @@ def check():
     x = torch.randn(2,3,3,dtype=torch.double)
     x[mask] = q.log()
     for mode in MODES:
-        if mode not in HARD and mode!='replace':
+        if mode not in HARD and mode not in ('replace','agree','stop'):
             assert abs(cost(x,y,q,mask,mode,x))<1e-10
         z = torch.randn_like(x,requires_grad=True)
         r = torch.randn_like(x,requires_grad=True)
@@ -119,6 +127,19 @@ def check():
     x[0,0] = torch.tensor([.8,.1,.1]).log()
     if 'release' in MODES:
         assert abs(cost(x,y,q,mask,'release'))<1e-7
+    if 'agree' in MODES:
+        # First row is the only teacher error. A corrected prediction is untouched.
+        ref = F.kl_div(x[mask].log_softmax(1),q,reduction='batchmean')
+        for mode in MODES:
+            torch.testing.assert_close(cost(x,y,q,mask,mode),ref)
+        x[0,0] = q[0].log()
+        fixed = q.clone()
+        fixed[0,:2] = .45
+        for mode in MODES:
+            torch.testing.assert_close(cost(x,y,q,mask,mode),F.kl_div(x[mask].log_softmax(1),fixed,reduction='batchmean'))
+        x[0,0] = torch.tensor([.1,.2,.7]).log()
+        torch.testing.assert_close(cost(x,y,q,mask,'agree'),F.kl_div(x[mask].log_softmax(1),q,reduction='batchmean'))
+        torch.testing.assert_close(cost(x,y,q,mask,'stop'),F.kl_div(x[mask].log_softmax(1),fixed,reduction='batchmean'))
     print('Exact match, correction and finite differences passed',flush=True)
 
 
@@ -159,6 +180,8 @@ if __name__=='__main__':
                 torch.testing.assert_close(grad[wrong],test[0,wrong].softmax(-1)-F.one_hot(y[wrong],avg.size(1)))
                 torch.testing.assert_close(grad[~wrong],test[0,~wrong].softmax(-1)*avg[~wrong].sum(-1,keepdim=True)-avg[~wrong])
                 print(ds,'replaced',int(wrong.sum()),'kept',int((~wrong).sum()),flush=True)
+    if set(sys.argv[1:]) & {'joint','agree','stop'}:
+        MODES = {'agree':.5,'stop':.5}
     strength.FACTORS = MODES
     strength.objective = objective
     if sys.argv[1:2]==['prepare']:
