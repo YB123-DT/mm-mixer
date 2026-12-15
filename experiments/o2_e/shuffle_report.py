@@ -1,5 +1,6 @@
 """Audit scores and resample test dialogues jointly across all methods and seeds."""
 import csv
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,7 @@ from paired import score, kd
 
 
 @torch.no_grad()
-def evaluate(ds, runs, intervals, peak=False):
+def evaluate(ds, runs, intervals, peak=False, matched=False):
     if ds == 'iemocap':
         base = Path('../O2_KDHigh_20261213/iemocap')
         cfg = read(base/'base/iemocap_O2_seed0/config.json')
@@ -29,7 +30,8 @@ def evaluate(ds, runs, intervals, peak=False):
     n = len(labels)
     weights = np.random.default_rng(20261214).multinomial(n,np.full(n,1/n),size=3000)
     scores = {}
-    for mode in ('mean','K4','K5','K6'):
+    modes = ('K4','K6','K7') if matched else ('mean','K4','K5','K6')
+    for mode in modes:
         matrices = []
         vals = []
         for s in kd.SEEDS:
@@ -55,11 +57,15 @@ def evaluate(ds, runs, intervals, peak=False):
             matrices.append(mat)
             vals.append(val)
             if not peak:
-                runs.writerow([ds,mode,s,*stat,match])
+                audit = []
+                if matched:
+                    audit = [meta.get(k,'') for k in ('mean_gap','max_gap','mass_changed','mass_tv')]
+                runs.writerow([ds,mode,s,*stat,match,*audit])
         cm = np.stack(matrices,axis=1).reshape(n,-1)
         scores[mode] = score((weights@cm).reshape(-1,3,c,c)),np.array(vals)
         print(ds,mode,np.round(vals,3),np.mean(vals),np.std(vals,ddof=1),flush=True)
-    for a,b in [('K4','K6'),('K4','K5'),('K6','K5'),('K4','mean')]:
+    pairs = [('K4','K7'),('K7','K6')] if matched else [('K4','K6'),('K4','K5'),('K6','K5'),('K4','mean')]
+    for a,b in pairs:
         lo,hi = np.percentile(scores[a][0]-scores[b][0],[2.5,97.5])
         delta = scores[a][1]-scores[b][1]
         intervals.writerow([ds+'_peak' if peak else ds,a,b,n,*delta,delta.mean(),lo,hi])
@@ -67,10 +73,13 @@ def evaluate(ds, runs, intervals, peak=False):
 
 
 if __name__=='__main__':
-    with open('shuffle.csv','w') as f, open('shuffle_paired.csv','w') as g:
+    matched = sys.argv[1:]==['matched']
+    prefix = 'matched' if matched else 'shuffle'
+    with open(prefix+'.csv','w') as f, open(prefix+'_paired.csv','w') as g:
         runs,intervals = [csv.writer(h,lineterminator='\n') for h in (f,g)]
-        runs.writerow('dataset mode seed peak_epoch peak_wf1 peak_acc val_epoch val_selected_wf1 match_fraction'.split())
+        runs.writerow('dataset mode seed peak_epoch peak_wf1 peak_acc val_epoch val_selected_wf1 match_fraction'.split() +
+                      ('mean_gap max_gap mass_changed mass_tv'.split() if matched else []))
         intervals.writerow('dataset a b dialogues seed0 seed1 seed42 mean low high'.split())
         for ds in ('iemocap','f4'):
-            evaluate(ds,runs,intervals)
-        evaluate('f4',runs,intervals,peak=True)
+            evaluate(ds,runs,intervals,matched=matched)
+        evaluate('f4',runs,intervals,peak=True,matched=matched)
