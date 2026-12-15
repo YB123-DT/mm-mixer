@@ -55,3 +55,13 @@ class TransferTest(unittest.TestCase):
         z.square().mean().backward()
         self.assertTrue(all(x.grad is not None and x.grad.isfinite().all() for x in model.parameters()))
         self.assertTrue(model.classifier.weight.grad.abs().sum() > 0)
+
+    def test_teacher_view(self):
+        from css import tv_only
+        b = dict(t=torch.ones(1,2,1), a=torch.randn(1,2,3),
+                 physical_available=torch.ones(1,2,3,dtype=torch.bool))
+        masked = tv_only(b)
+        self.assertTrue(b['a'].any() and b['physical_available'].all())
+        self.assertFalse(masked['a'].any() or masked['physical_available'][...,1].any())
+        self.assertTrue(masked['physical_available'][...,[0,2]].all())
+        self.assertTrue(torch.equal(masked['t'], b['t']))
