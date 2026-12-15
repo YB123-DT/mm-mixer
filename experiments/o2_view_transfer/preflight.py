@@ -9,7 +9,7 @@ import time
 
 def launch(script, args):
     uuid = os.environ.get('CUDA_VISIBLE_DEVICES', '')
-    assert script in ('factor.py', 'css.py') and Path(script).is_file()
+    assert script in ('factor.py', 'css.py', 'replicate.py') and Path(script).is_file()
     assert uuid.startswith('GPU-') and ',' not in uuid
     table = subprocess.check_output(['nvidia-smi', '--query-gpu=index,uuid',
                                      '--format=csv,noheader'], text=True)

@@ -71,6 +71,12 @@ if __name__ == '__main__':
         batch('css.py', [('student', ds, 'reuse', s) for s in seeds
                          for ds in ('iemocap', 'meld')], cards)
         assert len(list(Path.cwd().glob('*/verified'))) == 9
+    elif group == 'replicate':
+        batch('preflight.py', [('replicate.py','both','tv',s) for s in seeds], cards)
+        batch('preflight.py', [('replicate.py',ds,'cache',0) for ds in ('f3','f2')], cards)
+        batch('preflight.py', [('replicate.py',ds,m,s) for s in seeds
+                               for ds in ('f3','f2') for m in ('mean','mix')], cards)
+        assert len(list(Path.cwd().glob('*/verified'))) == 15
     elif group == 'factor':
         batch('factor.py', [(ds, mode, s) for s in seeds for mode in ('mass','rivals')
                             for ds in ('f4', 'f1')], cards)
