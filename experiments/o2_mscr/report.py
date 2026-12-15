@@ -1,0 +1,61 @@
+import csv
+import json
+from pathlib import Path
+from statistics import mean,stdev
+import math
+
+
+def read(p):
+    return json.loads(p.read_text())
+
+
+def baseline(ds,kd,s):
+    if ds=='iemocap':
+        root=Path('../O2_KDHigh_20261213/iemocap')
+        d=root/('T1_A1/runs' if kd else 'base')/f'iemocap_O2_seed{s}'
+        v=read(d/'best_test_metrics.json')
+        return v['epoch'],100*v['weighted_f1'],''
+    d=Path(f'../O2_M3ED_{ds.upper()}Peak_20261214/peak{int(kd)}.0_{s}')
+    v=read(d/'verified.json')
+    assert v['reproduced'] and v['wf1']==max(v['test_curve'])
+    return v['epoch'],v['wf1'],v['val_selected']
+
+
+rows=[]
+stats=[]
+for ds in ('iemocap','f4','f1'):
+    for group in ('M1','M2'):
+        scores=[]
+        for s in (0,1,42):
+            e0,b,v0=baseline(ds,group=='M2',s)
+            d=Path(f'{ds}_{group}_{s}')
+            if not (d/'verified.json').exists():
+                continue
+            meta=read(d/'job.json')
+            assert (meta['ds'],meta['group'],meta['seed'])==(ds,group,s)
+            v=read(d/'verified.json')
+            if ds=='iemocap':
+                r=d/f'runs/iemocap_O2_seed{s}'
+                curve=[100*x['weighted_f1'] for x in read(r/'history.json')]
+                assert read(r/'status.json')['state']=='complete'
+            else:
+                curve=read(d/'curve.json')
+                assert v['val_selected']==read(d/'metrics.json')['test']['wf1']
+            assert v['peak']==max(curve) and v['epoch']==curve.index(max(curve))+1
+            with open(d/'sensitivity.csv') as f:
+                trace=list(csv.reader(f))[1:]
+            assert len(trace)==len(curve)==(100 if ds=='iemocap' else 50)
+            assert all(int(t[0])==i and all(math.isfinite(float(x)) for x in t) for i,t in enumerate(trace,1))
+            stats.extend([[ds,group,s]+t for t in trace])
+            rows.append([ds,group,s,e0,b,v['epoch'],v['peak'],v['peak']-b,v0,v.get('val_selected','')])
+            scores.append(v['peak'])
+        if len(scores)==3:
+            print(ds,group,scores,mean(scores),stdev(scores))
+print('Verified',len(rows))
+if len(rows)==18:
+    for name,header,values in [('scores','base_epoch base_peak peak_epoch peak delta base_val_selected val_selected',rows),
+                               ('sensitivity','epoch js_t js_a js_v gate dom syn penalty',stats)]:
+        with open(name+'.csv','w') as f:
+            w=csv.writer(f,lineterminator='\n')
+            w.writerow(('dataset group seed '+header).split())
+            w.writerows(values)
