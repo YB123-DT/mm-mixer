@@ -31,9 +31,17 @@ def iem_train(root, summarize=tally):
 
 
 def m3_train(root, summarize=tally):
+    annotated = m3_annotations(root, 'train', summarize)
+    assert sum(map(len,annotated.values()))==17427
+    return annotated
+
+
+def m3_annotations(root, split, summarize=tally):
+    if split not in ('train', 'val'):
+        raise ValueError(split)
     data=json.loads((root/'annotation.json').read_text())
     out={}
-    for movie in (root/'movie_list_train.txt').read_text().split():
+    for movie in (root/f'movie_list_{split}.txt').read_text().split():
         for key,dialogue in data[movie].items():
             assert key not in out
             out[key] = []
@@ -42,7 +50,6 @@ def m3_train(root, summarize=tally):
                 votes=[set(ann['EmoAnnotator'+str(j)].split(',')) for j in (1,2,3)]
                 assert set.union(*votes)<=set(M3_LABELS+['Other'])
                 out[key].append([M3_LABELS.index(ann['final_main_emo']),*summarize(M3_LABELS, votes)])
-    assert sum(map(len,out.values()))==17427
     return out
 
 
