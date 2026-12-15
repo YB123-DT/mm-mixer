@@ -91,3 +91,5 @@ Training used T=1 and a pure soft-target loss, with 32 dialogues per batch, weig
 | 04bb926 | Direct teachers, rotation and controls, sessions directcv, directvote, triocv and triofull |
 
 The full IEMOCAP experiments preserve historical test-peak selection for comparison. The internal folds hold out one of sessions 1–4, with validation also used for checkpoint selection. M3ED reports both test peaks and validation-selected test scores. Comparing many recipes using the same splits is exploratory. No evaluation uses test votes to predict a class.
+
+To reproduce the extra comparisons, run `CUDA_VISIBLE_DEVICES="$HEALTHY_UUID" "$py" disagreement.py` from O2_Support_20261215 after direct_cache.py. In O2_Budget_20261215 use `PYTHONPATH=iemocap_onece0_0/code:../O2_M3E_20261214 CUDA_VISIBLE_DEVICES="$HEALTHY_UUID" "$py" correction.py replay mean "${modes[@]}"` with the mode list above. The archived session was trioreplay on GPU 6. The teacher-group development audit uses revision a5be928. Accuracy among disagreements includes cases where both groups get the answer wrong. No development statistic is fed back into the student training targets.
