@@ -6,8 +6,16 @@ torch.manual_seed(0)
 for ds in ('f1','f4'):
     q=torch.cat(list(torch.load(TV/f'{ds}.pt',weights_only=True).values()),1)
     print(ds,hashlib.sha256(q.numpy().tobytes()).hexdigest(),read(BASE/f'O2_M3ED_{ds.upper()}Peak_20261214/peak1.0_0/config.json')['target_sha256'])
+x=torch.tensor([[0.,0.,.6],[0.,math.log(2),.1],[.1,.3,.6]],requires_grad=True)
+a=torch.tensor([[1,1,0],[1,1,1],[1,1,0]],dtype=torch.bool)
+best=torch.tensor([0.,1.2,3.])
+torch.testing.assert_close(gate_weight('M1',best,x,a),torch.sigmoid(5*(best-1.2)))
+torch.testing.assert_close(gate_weight('M3',best,x,a),torch.ones(3))
+g=gate_weight('M4',best,x,a)
+torch.testing.assert_close(g,torch.tensor([0.,1.,.2/math.log(2)]))
+assert not g.requires_grad
 net=O2('m3ed').cuda()
-reg=Regularizer(42,2)
+reg=Regularizer(42,2,sys.argv[1] if len(sys.argv)>1 else "M1")
 reg.attach(net)
 v=torch.tensor([[1,1,0],[1,1,1]],device='cuda').bool()
 b={k:torch.randn(2,3,d,device='cuda') for k,d in zip('tav',[768,1024,342])}

@@ -1,5 +1,6 @@
 """Three-modality MSCR for the two existing causal O2 training paths."""
 import argparse
+import math
 import hashlib
 import os
 import sys
@@ -28,8 +29,21 @@ def js(logp,logq):
     return .5*((logp.exp()*(logp-mid)).sum(-1)+(logq.exp()*(logq-mid)).sum(-1))
 
 
+def gate_weight(group, best, sensitivities, active):
+    if group == 'M3':
+        return torch.ones_like(best)
+    if group == 'M4':
+        # Natural-log JS lies in [0, log(2)]. Ignore absent streams.
+        js_values = sensitivities.detach()
+        high = js_values.masked_fill(~active, -torch.inf).amax(-1)
+        low = js_values.masked_fill(~active, torch.inf).amin(-1)
+        return ((high - low) / math.log(2)).clamp(0, 1)
+    return torch.sigmoid(PARAMS['gate_scale']*(best-PARAMS['threshold']))
+
+
 class Regularizer:
-    def __init__(self,seed,steps):
+    def __init__(self,seed,steps,group="M1"):
+        self.group = group
         self.steps = steps
         self.rng = torch.Generator(device='cuda').manual_seed(seed+671)
         self.batch = None
@@ -67,7 +81,6 @@ class Regularizer:
         prob = prob.masked_fill(~a,0.)
         best = -prob.max(-1).values.clamp_min(1e-12).log()
         ref = -(prob.sum(-1)/a.sum(-1)).clamp_min(1e-12).log()
-        gate = torch.sigmoid(PARAMS['gate_scale']*(best-PARAMS['threshold']))
 
         def fuse(x):
             for block in self.net.blocks:
@@ -88,6 +101,7 @@ class Regularizer:
         t = PARAMS['sharpness']
         dom = (t*sensitivities.masked_fill(~a,-torch.inf)).logsumexp(-1)/t
         syn = (PARAMS['margin']+F.nll_loss(p,y,reduction='none')-ref).relu()
+        gate = gate_weight(self.group,best,sensitivities,a)
         reg = gate*(PARAMS['dom']*dom+PARAMS['syn']*syn)
         self.stats.append(torch.cat([(sensitivities.detach()*a).sum(0),a.sum(0),
                           torch.stack([gate.sum(),dom.detach().sum(),syn.detach().sum(),
@@ -117,7 +131,7 @@ def train(ds,group,seed):
         import kd
         for name in ('base','code','source_commit.txt'):
             Path(name).symlink_to(IE/name)
-        reg=Regularizer(seed,4)
+        reg=Regularizer(seed,4,group)
         build=kd.train.build_model
         kd.train.build_model=lambda config: reg.attach(build(config))
         def criterion(output,labels,auxiliary_weight,class_weights=None):
@@ -162,7 +176,7 @@ def train(ds,group,seed):
             assert meta['cache']==cfg['target_sha256']
         write('baseline_config.json',cfg)
         write('job.json',meta)
-        reg=Regularizer(seed,(len(data['train'])+31)//32)
+        reg=Regularizer(seed,(len(data['train'])+31)//32,group)
         curve=[]
         def record(net,epoch):
             assert reg.epoch==epoch
@@ -183,5 +197,5 @@ def train(ds,group,seed):
 if __name__=='__main__':
     torch.set_num_threads(1)
     ds,group,seed=sys.argv[1:]
-    assert ds in ('iemocap','f1','f4') and group in ('M1','M2') and int(seed) in (0,1,42)
+    assert ds in ('iemocap','f1','f4') and group in ('M1','M2','M3','M4') and int(seed) in (0,1,42)
     train(ds,group,int(seed))

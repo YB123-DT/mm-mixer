@@ -1,4 +1,5 @@
 import csv
+import sys
 import json
 from pathlib import Path
 from statistics import mean,stdev
@@ -21,10 +22,11 @@ def baseline(ds,kd,s):
     return v['epoch'],v['wf1'],v['val_selected']
 
 
+groups = ('M3','M4') if sys.argv[1:]==['gates'] else ('M1','M2')
 rows=[]
 stats=[]
 for ds in ('iemocap','f4','f1'):
-    for group in ('M1','M2'):
+    for group in groups:
         scores=[]
         for s in (0,1,42):
             e0,b,v0=baseline(ds,group=='M2',s)
