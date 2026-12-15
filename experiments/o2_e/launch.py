@@ -45,7 +45,11 @@ if sys.argv[1:] == ["joint"]:
     script = "competition.py"
     queue = [(f"{ds}_{m}_{s}", "train") for s in (0,1,42)
              for m in ("agree","stop") for ds in ("f4","iemocap")]
+slots = (None,None,2,0,1,3,5,7)
 if sys.argv[1:2] == ["support"]:
+    requested = tuple(map(int,os.environ.get('SUPPORT_GPUS','2,0,1,3,5,7').split(',')))
+    assert requested and set(requested) <= {0,1,2,3,5,6,7} and len(set(requested)) == len(requested)
+    slots = (None,None,*requested)
     script = "conditional.py"
     modes = sys.argv[2:]
     assert modes and all(m.isalnum() and m != 'mean' for m in modes)
@@ -68,7 +72,7 @@ while queue or active:
             queue.insert(0,(d,'verify'))
         else:
             Path(d,'verified').touch()
-    for gpu in (None,None,2,0,1,3,5,7):
+    for gpu in slots:
         if sum(v[0]==gpu for v in active.values())>=2:
             continue
         job=next((j for j in queue if (j[1]=='verify')==(gpu is None) and Path(j[0],'ready').exists()),None)

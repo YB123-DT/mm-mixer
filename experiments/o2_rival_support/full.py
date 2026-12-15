@@ -5,6 +5,7 @@ import torch
 from conditional import prepare
 from decompose import decompose
 from reciprocal import MODES, recipe
+from panel import MODES as PANEL_MODES, recipe as panel_recipe
 
 
 def targets(p, y, ds):
@@ -14,7 +15,10 @@ def targets(p, y, ds):
     for mode in sys.argv[1:]:
         assert mode.isalnum() and mode != 'mean'
         build = recipe if mode in MODES else decompose
-        t, info = build(b, mode)
+        if mode in PANEL_MODES:
+            t, info = panel_recipe(b, mode, root=path.parent)
+        else:
+            t, info = build(b, mode)
         print(ds, mode, info, flush=True)
         yield mode, t, info
 

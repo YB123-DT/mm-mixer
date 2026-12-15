@@ -26,3 +26,11 @@ Directed and flat preserve the total reference uncertainty of return but distrib
 ## Full confirmation of annotation treatments
 
 Freeze the main extra-annotation comparison as identity (change only rival shares). Include ordinary KD, amount, votes, human, permute and crowd to distinguish label supervision, utterance pairing and class-level regularization. In the plain-label family retain centroid and cehalf as direct controls, with return, directed and flat separating the roles of class-dependent uncertainty and specific rivals. These roles were chosen on internal development results, before obtaining full scores. Compare within settings, without retuning on test peaks. Keep the original three seeds.
+
+## Which training signal does the student need?
+
+The primary control for identity holds q[y] fixed and permutes annotation rows only within (y, floor(20 q[y])) bins (unaligned). Classonly supplies a leave-dialogue-out estimate of typical rival votes for y. Equal normalizes model and human candidate distributions separately before averaging. Randomize permutes non-target coordinates within each individual vote vector. All preserve q[y]. Test whether utterance-specific rival evidence is necessary and whether normalization matters.
+
+Panel uses three O2 models trained on normalized votes as teachers. Panelfull averages these teachers with votes. Panelmix averages them with the original teachers. Panelid preserves the vote-trained teacher mean on y and combines rival masses with votes. Panelcross preserves the original teachers on y and combines rival masses with vote-trained teachers. The latter two need the panel caches. Panelmix and panelcross require six networks at target creation. All get one fresh student at inference. Ineligible rows use the archived CE-teacher mean. These controls test the source of supervision and do not isolate a new architecture.
+
+Compare on the four internal IEMOCAP development sessions and M3ED④ validation split using all three seeds. Use development evidence for any later recipe. Keep the ordinary peak report separately from validation. The training-only panel cache for the full historical IEMOCAP comparison inherits its test-selected teacher checkpoints.

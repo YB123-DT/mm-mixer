@@ -11,7 +11,8 @@ import torch
 from targets import HUMAN,construct
 from hashlib import sha256
 
-SLOTS=(7,2,3,0,1)
+SLOTS=tuple(map(int, os.environ.get('SUPPORT_GPUS','7,2,3,0,1').split(',')))
+assert SLOTS and set(SLOTS) <= {0,1,2,3,5,6,7} and len(set(SLOTS)) == len(SLOTS)
 SEEDS=(0,1,42)
 
 
