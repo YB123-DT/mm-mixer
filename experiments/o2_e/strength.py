@@ -66,7 +66,7 @@ def fit(ds,mode,seed,task):
         m3.train(ds,mode,seed,cfg,data,Path.cwd(),bank,criterion)
 
 
-def prepare():
+def prepare(before_check=None):
     from agreement import inputs
     for ds,p,y,_ in inputs():
         src = ROOT.parent/'O2_KDHigh_20261213/iemocap/T1_A1'
@@ -84,6 +84,8 @@ def prepare():
         for mode,factor in FACTORS.items():
             objective.checked=False
             z = torch.randn(1,len(q),q.size(-1),requires_grad=True)
+            if before_check is not None:
+                before_check(mode,z)
             objective(z,y[None],q,torch.ones_like(y[None],dtype=torch.bool),mode).backward()
             assert torch.isfinite(z.grad).all()
             for seed in (0,1,42):

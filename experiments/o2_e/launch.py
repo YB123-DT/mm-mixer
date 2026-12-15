@@ -27,6 +27,9 @@ if sys.argv[1:] == ["shuffle"]:
 if sys.argv[1:] == ["matched"]:
     script = "conditional.py"
     queue = [(f"{ds}_K7_{s}", "train") for s in (0,1,42) for ds in ("f4","iemocap")]
+if sys.argv[1:] == ["competition"]:
+    script = "competition.py"
+    queue = [(f"{ds}_{m}_{s}", "train") for s in (0,1,42) for m in ("repeat","change","release") for ds in ("f4","iemocap")]
 submitted = [d for d,_ in queue]
 queue = [job for job in queue if not Path(job[0],"verified").exists()]
 expected = len(submitted)
