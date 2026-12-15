@@ -8,6 +8,7 @@ from reciprocal import MODES, recipe
 from panel import MODES as PANEL_MODES, recipe as panel_recipe
 from budget import MODES as BUDGET, recipe as mix
 from joint import MODES as JOINT, recipe as joint_recipe
+from clear import MODES as CLEAR, recipe as clear_recipe
 
 
 def targets(p, y, ds):
@@ -20,6 +21,8 @@ def targets(p, y, ds):
             t, info = panel_recipe(b, mode, root=path.parent)
         elif mode in BUDGET:
             t, info = mix(b, mode, root=path.parent)
+        elif mode in CLEAR:
+            t, info = clear_recipe(b, mode)
         elif mode in JOINT:
             t, info = joint_recipe(b, mode, root=path.parent)
         else:

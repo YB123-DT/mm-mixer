@@ -78,7 +78,12 @@ def evaluate(ds, runs, intervals, peak=False, matched=False, support=()):
                                      ('panelid','panel'),('panelcross','identity'),('panelmix','panel'),
                                      ('joint','reverse'),('joint','reassign'),('joint','unanimous'),
                                      ('joint','identity'),('joint','human'),('unanimous','human'),
-                                     ('unanimous','identity'),('six','allvotes'),('allvotes','human')]
+                                     ('unanimous','identity'),('six','allvotes'),('allvotes','human'),
+                                     ('clearonly','identity'),('clearonly','clearrandom'),
+                                     ('clearonly','clearmean'),('unanimous','clearonly'),
+                                     ('clearonly','human'),('clearmean','human'),
+                                     ('skill','human'),('skill','identity'),('skill','unanimous'),
+                                     ('skill','clearonly'),('skill','skillshuffle'),('skill','skillshare')]
                      if a in support and b in support)
     for a,b in pairs:
         lo,hi = np.percentile(scores[a][0]-scores[b][0],[2.5,97.5])

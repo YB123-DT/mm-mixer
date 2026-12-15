@@ -7,6 +7,9 @@ sweeps=(SupportFull Panel)
 if [[ "${2:-}" == counts ]]; then
     modes=(identity human joint reverse reassign unanimous)
     sweeps=(SupportFull Coannotation)
+elif [[ "${2:-}" == clear ]]; then
+    modes=(identity human unanimous clearonly clearmean clearrandom skill skillshare skillshuffle)
+    sweeps=(SupportFull Coannotation Clear)
 fi
 for mode in "${modes[@]}"; do
     for ds in iemocap f4; do
