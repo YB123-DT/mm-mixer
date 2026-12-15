@@ -51,6 +51,17 @@ def gate_weight(group, best, sensitivities, active):
     return torch.sigmoid(PARAMS['gate_scale']*(best-PARAMS['threshold']))
 
 
+def dominance(sensitivities, active, sharpness, selected=None):
+    if selected is None:
+        return (sharpness*sensitivities.masked_fill(~active,-torch.inf)).logsumexp(-1)/sharpness
+    eligible = active & selected
+    # Avoid an all-minus-infinity softmax backward when no modality qualifies.
+    any_selected = eligible.any(-1)
+    logits = (sharpness*sensitivities).masked_fill(~eligible,-torch.inf)
+    logits = torch.where(any_selected[:,None],logits,0.)
+    return torch.where(any_selected,logits.logsumexp(-1)/sharpness,0.)
+
+
 class Regularizer:
     def __init__(self,seed,steps,group="M1"):
         self.group = group
@@ -59,6 +70,7 @@ class Regularizer:
         self.rng = torch.Generator(device='cuda').manual_seed(seed+671)
         self.batch = None
         self.stats = []
+        self.dom_mask = None
         self.epoch = 0
         self.probes = None
 
@@ -112,7 +124,7 @@ class Regularizer:
         finally:
             self.net.blocks.train()
         t = PARAMS['sharpness']
-        dom = (t*sensitivities.masked_fill(~a,-torch.inf)).logsumexp(-1)/t
+        dom = dominance(sensitivities,a,t,self.dom_mask)
         syn = (PARAMS['margin']+F.nll_loss(p,y,reduction='none')-ref).relu()
         gate = gate_weight(self.group,best,sensitivities,a)
         reg = gate*(self.params['dom']*dom+PARAMS['syn']*syn)
