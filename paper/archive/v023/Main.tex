@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\soft}{\operatorname{softmax}}
+\newcommand{\mm}{MM-Mixer}
+\title{MM-Mixer: Which Competing Emotions Matter\\
+in Distillation for Conversational Emotion Recognition?}
+\author{Anonymous ACL submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+A teacher that assigns 80\% probability to happiness can put the remaining mass on excitement, frustration, or any other emotion. Does the identity of that alternative matter when training a conversational emotion classifier? We study this question with \mm{}, a dialogue model that mixes modalities at each turn before attending to speakers' histories. Three instances trained from different random seeds supervise a single student. We intervene on their mean prediction while holding the probability of the annotated class fixed. Assigning all remaining mass to the strongest alternative rather than a random one raises weighted F1 by 2.53 points on IEMOCAP and 0.51 on MELD at identical target entropy. Dialogue resampling supports a clearer separation on IEMOCAP. Teachers agree on a leading alternative substantially more often than expected from class confusion frequencies on both corpora and on Chinese M3ED. Yet enforcing greater influence for alternatives yields no consistent gain. The results distinguish learning which emotions compete from increasing their weight in the loss.
+\end{abstract}
+
+\section{Introduction}
+
+Consider two lines in a conversation. A speaker says ``I got the job,'' then adds ``I can't believe it.'' An annotator might label the second turn as happiness. A classifier that also gives excitement substantial probability suggests a different ambiguity from one that assigns the same probability to frustration. Both predictions can be equally confident about happiness. Even their entropies can be identical. For a student learning from these predictions, the distinction lies in which decision boundary the teacher asks it to preserve.
+
+Multimodal emotion recognition in conversation combines the current utterance with its delivery, facial cues and dialogue context. A model may learn to distinguish related emotions from the same words by attending to prosody or a previous speaker turn. The standard training label records only one outcome in the single-label setting. Distillation supplies a distribution over outcomes \citep{kd}. It also changes the confidence of the training target, so a gain over one-hot supervision alone cannot establish whether the competing emotions carry useful information.
+
+This distinction matters for ensemble supervision. Three teachers may learn a frequent confusion between anger and frustration and agree on the latter whenever the former is annotated. Such agreement would say little about individual turns. Conversely, teachers can disagree about the annotated emotion's probability while identifying the same specific alternative for a particular utterance. Counting votes for the predicted class misses this distinction. We therefore ask three questions.
+
+\paragraph{Do teachers agree beyond class frequencies?}
+We compare their strongest alternative on the same utterance with an independent pairing within each annotated class. This controls for the tendency of each model to favor a particular competitor for a given label. On IEMOCAP, all three teachers select the same rival on 80.3\% of training utterances, compared with a class-conditioned expectation of 36.3\%. The excess persists on MELD and M3ED, despite different speakers, languages and label inventories.
+
+\paragraph{Does the alternative teach the student anything?}
+We construct pairs of targets with the same annotated-class probability and exactly the same sorted probability vector. Only the class receiving the remaining probability differs. The student learns more from the teachers' strongest competitor than from a random one on IEMOCAP. The contrast is smaller on MELD. This comparison makes the information supplied by the identity of a class measurable without changing the amount of smoothing.
+
+\paragraph{Should the student put more weight on alternatives?}
+The answer depends on how much probability the teachers assign to them. We derive how averaging probabilities implicitly weights the teachers' conditional distributions over competitors. We then change either that weighting or the strength of the corresponding loss term. Neither intervention consistently improves the original student across IEMOCAP and M3ED.
+
+We conduct these tests with \mm{}, a compact architecture that retains three modality slots per turn. It exchanges information across the slots, propagates each resulting representation through speaker-specific histories, and concatenates the slots for prediction. This gives every teacher and student the same access to context. The model used at test time has the same architecture and parameter count as one teacher.
+
+\section{Related Work}
+
+\paragraph{Dialogue context and speakers.}
+DialogueRNN tracks participant states across turns \citep{dialoguernn}. DialogueGCN and DAG-ERC encode relations between utterances through graph propagation \citep{dialoguegcn,dagerc}. Multimodal graph models extend contextual reasoning to interactions between modalities \citep{mmgcn}. We use speaker identity to partition attention keys and make the history available to each query explicit. The same speaker's earlier turns and the interlocutors' turns have separate attention normalizers. This lets a query retrieve an earlier contribution from the same person even after several other people speak.
+
+\paragraph{Mixing along tensor axes.}
+MLP-Mixer alternates token and channel transformations \citep{mlpmixer}. CubeMLP applies mixing to the sequence, modality and feature dimensions of multimodal data \citep{cube}. Our model also factorizes computation along three axes. The sequence axis indexes real utterances of variable-length conversations. A masked attention operator \citep{vaswani2017attention} with speaker relations and learned distance penalties replaces a fixed-length sequence transform. Within a turn, the modality operator is a signed linear map. We compare the orders of these operations at fixed parameter count.
+
+\paragraph{Distillation for emotion recognition.}
+SDT uses self-distillation to supervise multimodal emotion recognition \citep{sdt}. TelME uses a text teacher to transfer relations to other modalities \citep{tel}. Cross-Space Synergy studies the interaction between representations in different spaces \citep{css}. Recent work also uses relations between emotion categories to guide the interaction of text and audio \citep{wheel}. We study a complementary setting in which each teacher receives all available modalities and the student shares the teacher architecture. The competing category is inferred separately for each training utterance. We do not assume an emotion taxonomy or privileged access to a particular modality.
+
+\paragraph{What a soft label conveys.}
+Knowledge distillation transfers relative probabilities among classes \citep{kd}. Decoupled knowledge distillation separates the binary decision about the target from the conditional distribution over the other classes \citep{dkd}. We use this decomposition to distinguish three operations that can otherwise look similar in an ablation study. One can change which emotion receives probability, how different teachers contribute to the distribution over emotions, or how strongly the student fits this distribution. We test these operations separately under a common training protocol.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{MM-Mixer.pdf}
+\caption{\mm{} with the IEMOCAP input configuration. (a) Each turn retains a text, audio and visual slot. Two blocks mix modalities (M), dialogue turns (L) and features (D) in that order. (b) A signed matrix exchanges values across slots. Attention separates the current speaker from other speakers and masks future turns. (c) Three frozen teachers supply training probabilities. Only the student in (a) runs at inference. The audio features vary by corpus.}
+\label{fig:model}
+\end{figure*}
+
+\section{A Dialogue Mixer for Distillation}
+\label{sec:method}
+
+\subsection{Inputs and prediction time}
+For a dialogue of length $L$, let $x_{im}$ be the feature vector for turn $i$ and modality $m\in\{T,A,V\}$. The model predicts an emotion after the turn has ended. It receives the speaker indicator $s_i$ and features up to and including $i$. All modality encoders are frozen. The direction constraint applies to the downstream dialogue network. Our experiments use released features, so they cannot certify the context seen during upstream feature extraction.
+
+We mark a slot available when the turn is valid and $\|x_{im}\|_2>10^{-6}$. A modality-specific layer normalizes the input, projects it to $D=256$, and applies GELU and dropout. Multiplication by the availability indicator $a_{im}$ after projection prevents learned biases from filling empty slots. Stacking the outputs gives $H^0\in\mathbb{R}^{L\times3\times D}$. We omit the batch index throughout. For training with modality dropout, the mask also reflects the dropped slot.
+
+\subsection{Within-turn modality exchange}
+Each of two blocks begins by forming a value for every available slot. For a fixed turn, write $H_i$ as a matrix of three rows, and let $A_i$ be the diagonal matrix of availability indicators. The update is
+\begin{align}
+ V_i &= A_i\,\mathrm{LN}(H_i) W_v,\\
+ U_i &= A_i\big[H_i+\mathrm{Drop}(W_m V_i)\big].
+\end{align}
+Here $W_v\in\mathbb{R}^{D\times D}$ acts on channels and $W_m\in\mathbb{R}^{3\times3}$ acts on slots. Both are specific to the block. Each entry of $W_m$ can be positive or negative, and its rows are unconstrained. The same coefficient therefore multiplies every channel of a source value. A negative coefficient alone has no fixed emotional meaning because the value projection is also learned.
+
+Mixing before temporal attention means that a past acoustic cue can affect the key and value later retrieved from a text slot. We use the word \emph{slot} throughout to avoid attributing its entire content to its original input after the first exchange.
+
+\subsection{Speaker-aware temporal mixing}
+For slot $m$, we normalize $U_{im}$ and compute queries, keys and values with projections shared across modalities. Each of eight heads has width $d=32$. Two sets of available keys determine which turns can influence a query at $i$:
+\begin{align}
+ S_i &= \{j\leq i : s_j=s_i,\ a_{jm}=1\},\\
+ O_i &= \{j<i : s_j\ne s_i,\ a_{jm}=1\}.
+\end{align}
+The first set includes the current turn. The second contains all earlier speakers other than the current one. We suppress the slot index on both sets.
+
+For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
+\begin{equation}
+ b_{ij}^{Rmh}=\frac{Q_{im h}^{\top}K_{jm h}}{\sqrt{d}}
+ -\mathrm{softplus}(\theta_{Rmh})(i-j).
+\end{equation}
+We normalize over $j\in R_i$ only, use attention dropout, and sum the corresponding values. The two relations have separate output projections following head concatenation, producing $c^S$ and $c^O$. Distance penalties are learned for each slot, relation and head. We initialize their positive values on a logarithmic grid from 0.005 to 0.5 across heads.
+
+A scalar gate $g$ is the sigmoid of an affine map of $[\mathrm{LN}(U_{im});c^S;c^O]$. With no other speaker available, we set $g=1$ and the other-speaker context to zero. The residual update is
+\begin{equation}
+ B_{im}=a_{im}[U_{im}+\mathrm{Drop}(gc^S+(1-g)c^O)].
+\end{equation}
+The gate can select a different balance for each slot and turn. It uses no emotion labels at inference.
+
+\subsection{Feature mixing and readout}
+A shared feed-forward network maps normalized slot vectors from 256 to 1,024 channels and back, with GELU and dropout. We add the result to $B$ and mask missing slots again. Both blocks use this sequence of operations with separate parameters. The final classifier concatenates the three slots and maps the resulting 768 channels to $C$ logits. Concatenation gives each class a separate readout for each slot without requiring their coordinates to contribute equally.
+
+\section{Probing the Teacher Distribution}
+
+\subsection{Training one student}
+We first train three copies of \mm{} with cross-entropy on annotated labels, varying the random seed. Each frozen teacher $k$ produces probabilities $p_i^{(k)}$ on the training dialogues in evaluation mode. We cache the arithmetic mean after softmax,
+\begin{equation}
+ q_i=\tfrac{1}{3}\sum_{k=1}^3 p_i^{(k)}.
+\end{equation}
+From a fresh initialization we minimize
+\begin{equation}
+ \mathcal L=\frac{1}{|\mathcal B|}\sum_{i\in\mathcal B}\KL(q_i\Vert p_i),
+\end{equation}
+where $\mathcal B$ contains only non-padding turns and $p_i$ is the student distribution. We use unit temperature and no additional hard-label loss. In the intervention experiments the training label identifies which coordinate to preserve. No teacher is queried on a test dialogue to produce a student input.
+
+Averaging three independent forward KL losses would give the same student gradients. Indeed, the mean of $\KL(p_i^{(k)}\Vert p_i)$ equals the student loss for turn $i$ plus the mean of $\KL(p_i^{(k)}\Vert q_i)$. The second term contains only frozen predictions. To change what the student learns we therefore intervene on the target or the relative weights of the loss terms.
+
+\subsection{Isolating competitor identity}
+For one training utterance, let $y$ denote the annotated class, $r=1-q_y$ and $j=\arg\max_{c\ne y} q_c$. The strongest alternative $j$ can be the teacher ensemble's overall prediction when it disagrees with the annotation. It is not necessarily ranked second. We keep $q_y$ fixed and construct the following targets.
+
+\paragraph{Uniform tail.}
+Assign $r/(C-1)$ to every alternative. The student retains the teacher's confidence in the label but loses the ordering of competing emotions.
+
+\paragraph{Retained competitors.}
+Keep each of the $k$ largest non-target probabilities at its original value. Divide the unassigned mass equally among the remaining $C-1-k$ classes. For $k=1$ this preserves the strongest rival and its probability. For $k=2,3$ it preserves progressively more of the tail.
+
+\paragraph{Matched entropy.}
+Concentrate all of $r$ on $j$, or on a uniformly sampled class $J\ne y$. We draw $J$ once per training turn and student seed, keeping it fixed across epochs. The random draw may coincide with $j$. Each pair has the same probability vector $(q_y,r,0,\ldots,0)$ up to permutation and hence the same entropy. The pair isolates the assignment of probability to a class. It does not compare two different degrees of teacher confidence.
+
+\subsection{Agreement after controlling for the label}
+For teacher $k$, let $j_i^{(k)}$ be its strongest alternative. We count utterances on which all three alternatives coincide. As a reference, let $f_{ky}(c)$ be the empirical fraction of examples labeled $y$ for which teacher $k$ selects $c$. Independent permutations of utterances within each class yield expected agreement
+\begin{equation}
+ A_0=\sum_y\frac{n_y}{N}\sum_{c\ne y}\prod_{k=1}^3 f_{ky}(c).
+\end{equation}
+Here $n_y$ counts training examples of class $y$ and $N$ is their sum. The expectation preserves the confusion preferences of each teacher. Any excess measures agreement associated with pairing predictions on the same examples. Shared training data, speakers or upstream features can all contribute to this excess.
+
+\subsection{Two ways to change teacher influence}
+\label{sec:decomp}
+Let $r_k=1-p_y^{(k)}$ and $u_k$ be the distribution of teacher $k$ conditioned on a class other than $y$. With $u$ defined analogously for $q$, probability averaging implies
+\begin{equation}
+ u=\frac{\sum_k r_k u_k}{\sum_k r_k}.
+\end{equation}
+A teacher that is less confident in the label contributes more to the conditional distribution. To test the importance of this coupling, we substitute $\bar u=\frac13\sum_k u_k$ while preserving $r$. For each non-target class the original mass minus its replacement is the empirical covariance of $r_k$ and $u_k(c)$ across teachers, using divisor three. This identifies exactly when the two constructions agree.
+
+A separate intervention leaves $q$ intact. For the student's conditional distribution $v$, the KL chain rule gives \citep{dkd}
+\begin{align}
+ \KL(q\Vert p)&=\KL_{\mathrm{bin}}+r\KL(u\Vert v),\\
+ \KL_{\mathrm{bin}}&=\KL((q_y,r)\Vert(p_y,1-p_y)).
+\end{align}
+We replace the coefficient $r$ by $0.5r$, $2r$, $4r$ or $1$. Scaling by a constant retains the ordering of examples by residual mass. Setting the coefficient to one also removes the attenuation on highly confident examples. The class identities in the teacher target are identical in all four comparisons.
+
+\section{Experimental Setup}
+
+\paragraph{Corpora.}
+We use six emotions on IEMOCAP \citep{iemocap}, keeping happiness and excitement separate. Sessions 1--4 supply 5,810 training utterances in 120 dialogues. Session 5 contains 1,623 test utterances in 31 dialogues. This is a single held-out session. MELD \citep{meld} has seven labels and multi-party conversations. We train on the combined training and development partitions (11,098 utterances) and evaluate on 2,610 utterances in 280 test dialogues. The seven-class Chinese M3ED task uses the main emotion annotation of each utterance \citep{m3ed}. Its official movie splits contain 17,427 training, 2,821 validation and 4,201 test utterances in 685, 126 and 179 dialogues, respectively.
+
+\paragraph{Inputs.}
+On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. We read the first 1,024-dimensional text field, following its loader. The audio widths are 1,582 and 300, respectively, and visual features have width 342. For M3ED we use the released configuration with fine-tuned Chinese RoBERTa, wav2vec and AffectDenseFace (768, 1,024 and 342 dimensions). A separate comparison substitutes 1,582-dimensional normalized IS10 audio while retaining the same text and visual feature types. These two configurations share all utterances.
+
+\paragraph{Optimization.}
+We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
+
+\paragraph{Evaluation protocol.}
+We report support-weighted F1 (WF1) in percentage points. Following the checkpoint criterion in the released CSS training scripts for IEMOCAP and MELD,\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}} we report the maximum test WF1 over the training budget for each run on these corpora. This convention applies to both teachers and students. The test scores inform selection, so these are matched peak comparisons. For M3ED we select checkpoints by validation WF1 and report the corresponding test scores. We keep these protocols distinct throughout.
+
+Each mean and sample standard deviation summarizes three runs with seeds 0, 1 and 42. The three students in each condition share one frozen teacher ensemble. Thus variation across student seeds does not measure variation across independent teacher pools. We compute contrasts before rounding and pair runs by student seed.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Supervision & IEMOCAP & MELD\\
+\midrule
+Hard labels & $71.84\pm0.19$ & $66.35\pm0.10$\\
+Mixed loss & $72.73\pm0.71$ & $66.40\pm0.28$\\
+Full distillation & $\mathbf{73.35}\pm0.05$ & $\mathbf{66.66}\pm0.11$\\
+\midrule
+Inference ensemble & 72.82 & 66.09\\
+\bottomrule
+\end{tabular}
+\caption{Peak test WF1. Each student uses a single model. The mixed loss combines 70\% hard-label cross-entropy with 30\% forward KL. The final row averages the three selected teachers at inference and gives a single score.}
+\label{tab:main}
+\end{table}
+
+\section{Results}
+
+\subsection{What does one student retain?}
+Table~\ref{tab:main} compares supervision on the same architecture. Pure distillation improves mean peak WF1 over hard labels by 1.52 points on IEMOCAP and 0.31 on MELD. All six paired changes are positive. The three IEMOCAP students score 73.38, 73.38 and 73.29. Their corresponding teachers score 72.06, 71.76 and 71.69. The advantage on MELD is smaller, with student scores of 66.54, 66.76 and 66.69.
+
+The student can outperform the three teachers evaluated as a single ensemble. On IEMOCAP the ensemble scores 72.82, 0.54 points below the student mean. A student fits the ensemble on training examples and can deviate from it on unseen dialogues. To measure those deviations, we count predictions corrected and broken relative to the ensemble. The three students correct 57, 54 and 63 errors while losing 48, 43 and 56 previously correct decisions. This turnover is substantially larger than the net change. The counts describe accuracy and do not additively explain WF1.
+
+Predictions also become more similar across seeds. The average fraction of test utterances on which two separately trained models disagree falls from 14.75\% to 7.87\% on IEMOCAP and from 6.08\% to 2.50\% on MELD. Sharing a training target can itself induce agreement. The remaining errors motivate a more direct test of which parts of the target matter.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & WF1 & Accuracy\\
+\midrule
+CSS & $50.56\pm0.33$ & $52.07\pm0.11$\\
+SDT & $50.16\pm0.21$ & $51.23\pm0.19$\\
+CDCP & $49.79\pm0.34$ & $51.11\pm0.30$\\
+\midrule
+\mm{} (hard) & $50.82\pm0.12$ & $52.77\pm0.60$\\
+\mm{} (distilled) & $\mathbf{51.30}\pm0.34$ & $\mathbf{53.56}\pm0.57$\\
+\bottomrule
+\end{tabular}
+\caption{M3ED test results after validation selection. All systems use the same wav2vec feature configuration and downstream history masks. Baselines are local adaptations.}
+\label{tab:m3}
+\end{table}
+
+\subsection{Does the gain hold on M3ED?}
+Table~\ref{tab:m3} reports validation-selected results with wav2vec audio. Distillation increases WF1 by 0.49 and accuracy by 0.79 points. The student scores 51.24, 51.67 and 51.00 across seeds, compared with 50.78, 50.71 and 50.95 for hard labels. The small gain on the third seed cautions against expecting the same improvement for every training run.
+
+We adapt CSS, SDT and CDCP \citep{css,sdt,cdcp} to the same seven classes, input widths and two speaker indicators. They use width 1,024, eight heads, Adam at $5\cdot10^{-6}$ and dropout 0.5. We retain their training objectives and use 100, 50 and 30 epochs with batches of 32, 8 and 16 dialogues, respectively. For SDT we exclude padded rows before computing KL to avoid nonfinite gradients. These runs compare complete training recipes. They do not isolate the effect of architecture from the optimizer or training budget.
+
+\paragraph{A reversal with a different audio representation.}
+With IS10 audio, the hard-label model reaches $53.79\pm0.49$ and the distilled model reaches $53.48\pm0.18$. Both scores exceed those in the wav2vec configuration, yet the direction of the distillation effect reverses. Teachers and students are retrained for the new inputs. Consequently the comparison changes the teachers' probability estimates as well as the features available to the student. It cannot identify which of these changes explains the reversal. We retain wav2vec for the matched baseline and mechanism comparisons and report IS10 to bound the scope of the claim.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Block 1 & Block 2 & IEMOCAP & MELD\\
+\midrule
+LMD & MLD & $71.68\pm0.42$ & $66.28\pm0.13$\\
+LMD & LMD & $71.71\pm0.18$ & $66.33\pm0.06$\\
+MLD & MLD & $71.84\pm0.19$ & $66.35\pm0.10$\\
+MLD & LMD & $71.45\pm0.71$ & $66.41\pm0.18$\\
+\bottomrule
+\end{tabular}
+\caption{Axis order with hard labels, measured by peak test WF1. M mixes slots, L attends over turns and D transforms channels. Both blocks have independent weights.}
+\label{tab:order}
+\end{table}
+
+\subsection{Separating architecture and supervision}
+We vary the position of modality exchange relative to temporal attention in each block (Table~\ref{tab:order}). Each permutation uses the same initial parameters for a given seed. The downstream model has 2,608,258 parameters on IEMOCAP and 2,278,271 on MELD. Input widths and class counts account for the difference. The permutations have equal counts within a corpus.
+
+Mixing modalities first in both blocks yields the highest mean on IEMOCAP. On MELD, changing only the second block to attend over turns first improves the mean by 0.05 points. Across the four orders, the spread of means is 0.39 on IEMOCAP and 0.13 on MELD. We use MLD twice to give every temporal operator access to the current cross-modal update. The order results provide little support for a universally preferred schedule. The student comparisons below hold this choice fixed.
+
+\section{What Do the Teachers Agree On?}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Corpus & Same turn & Within class & Excess\\
+\midrule
+IEMOCAP & 80.33 & 36.34 & 43.99\\
+MELD & 78.58 & 12.24 & 66.34\\
+M3ED & 60.73 & 16.81 & 43.93\\
+\bottomrule
+\end{tabular}
+\caption{Training turns on which all teachers select the same leading alternative (\%). The reference pairs the teachers independently within the annotated class. Excess is computed before rounding.}
+\label{tab:agreement}
+\end{table}
+
+\subsection{Shared alternatives despite different confidence}
+The same-turn agreement rate exceeds the class-conditioned expectation by at least 43 percentage points in each corpus (Table~\ref{tab:agreement}). On IEMOCAP, the teachers agree on 4,667 of 5,810 training turns. To examine whether this is confined to equally confident teachers, we isolate the 1,424 turns for which the range of probabilities assigned to the annotated class is at least 0.30. Even here, the teachers agree on an alternative in 1,217 cases (85.46\%). The corresponding class-conditioned expectation within this subset is 30.20\%.
+
+The class breakdown reveals why a reference is needed. For anger on IEMOCAP, teachers agree on 95.18\% of examples. Independently pairing their choices within anger already predicts 91.24\% agreement. Frustration is a frequent alternative across the class. For sadness, observed agreement is lower at 70.44\%, yet independent pairing predicts only 11.60\%. Agreement on sadness is much more specific to the individual example by this measure.
+
+A shared rival need not be a valid second annotation. On the 133 IEMOCAP training examples that all three teachers misclassify, their strongest alternatives agree 89.47\% of the time. In this group the alternative is the predicted label of each model. The teachers can therefore agree on the same error. We next test the training value of the rival directly.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Target & IEMOCAP & MELD\\
+\midrule
+Full mean & $73.35\pm0.05$ & $66.66\pm0.11$\\
+Uniform tail & $71.59\pm0.55$ & $66.02\pm0.12$\\
+Retain one & $73.34\pm0.06$ & $66.29\pm0.10$\\
+\midrule
+Strongest only & $73.11\pm0.24$ & $66.40\pm0.09$\\
+Random only & $70.58\pm0.36$ & $65.90\pm0.06$\\
+\bottomrule
+\end{tabular}
+\caption{Target interventions at fixed annotated-class probability. The last two rows match entropy exactly for every training example. Scores are peak test WF1.}
+\label{tab:identity}
+\end{table}
+
+\subsection{Matched entropy distinguishes competitor identity}
+Table~\ref{tab:identity} compares the interventions. Replacing all competing probabilities by their mean lowers the score by 1.76 points on IEMOCAP and 0.64 on MELD. Restoring the leading competitor at its original probability recovers 1.75 and 0.27 points, respectively. This intervention changes both the concentration of the tail and the identity of its largest entry.
+
+The bottom pair controls for concentration. The strongest alternative beats a random alternative for all six paired student seeds. On IEMOCAP, concentrating the remaining mass on the strongest rival sacrifices 0.24 points relative to full distillation. Concentrating it on a random rival costs 2.77 points. On MELD the respective costs are 0.26 and 0.77 points. The random assignment may actively harm the student, so this difference should not be read as the entire gain from distillation.
+
+We resample complete test dialogues with replacement 3,000 times, applying the same dialogue draws to both methods and all three seeds. We recompute WF1 for each seed and average the paired differences. The central 95\% intervals for strongest minus random are $[0.43,4.94]$ on IEMOCAP and $[-0.27,1.27]$ on MELD. These intervals describe variation across dialogues with the trained checkpoints held fixed. They do not capture uncertainty over teacher training or checkpoint selection.
+
+\subsection{How much of the tail is necessary?}
+On IEMOCAP the top two competing classes account for 97.51\% of the non-target probability on average across training examples. The corresponding fraction is 84.22\% on M3ED. Keeping three raises coverage to 99.57\% and 93.18\%. These fractions describe probability coverage conditional on excluding the label. They need not equal the fraction of useful supervision retained.
+
+With two probabilities retained and the remaining tail uniform, students reach 73.31 on IEMOCAP and 51.35 on M3ED. Retaining three yields 73.23 and 51.21. The M3ED results use validation selection. Neither choice has a consistent advantage over keeping the full distribution. The small differences place the matched-entropy result in context. Identifying a plausible competitor is consequential when the alternative is random, while redistributing the small remaining probabilities has a much smaller effect.
+
+\section{Should Competitors Have More Influence?}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Intervention & IEMOCAP & M3ED\\
+\midrule
+Original mean & $73.35\pm0.05$ & $51.30\pm0.34$\\
+Equal conditional & $73.47\pm0.32$ & $51.17\pm0.19$\\
+Selective & $73.35\pm0.12$ & $51.33\pm0.31$\\
+Matched random & $73.20\pm0.23$ & $51.35\pm0.31$\\
+\midrule
+Coefficient $0.5r$ & $73.25\pm0.27$ & $51.21\pm0.15$\\
+Coefficient $2r$ & $73.23\pm0.29$ & $51.36\pm0.37$\\
+Coefficient $4r$ & $73.36\pm0.11$ & $51.29\pm0.33$\\
+Coefficient $1$ & $73.01\pm0.27$ & $51.31\pm0.26$\\
+\bottomrule
+\end{tabular}
+\caption{Changing how teachers contribute to the target (upper group) or how the student weights its loss (lower group). IEMOCAP uses peak WF1 and M3ED uses validation-selected test WF1. Each row changes one aspect of the original mean.}
+\label{tab:weight}
+\end{table}
+
+\paragraph{When a minority preference wins.}
+Suppose two teachers assign 0.90 to happiness, 0.09 to excitement and 0.01 to neutral. The third assigns 0.30, 0.05 and 0.65. The mean puts 0.223 on neutral and 0.077 on excitement. Two teachers prefer excitement as an alternative, but the third contributes seven times as much non-target mass as either of the others. Equal averaging of conditional distributions reverses this ordering while keeping happiness at 0.70. This constructed example illustrates the weighting in Section~\ref{sec:decomp}.
+
+In the training data, exactly two teachers share a first alternative on 1,084 IEMOCAP turns and 6,262 M3ED turns. The probability mean does not follow the majority on 256 and 915 of them. Equal conditional averaging restores majority agreement in 208 and 492 cases, respectively. Applying it everywhere also moves 93 and 535 other turns away from the majority. The direction of this second effect is particularly important for M3ED, where more agreements are lost than restored.
+
+\paragraph{Selective replacement.}
+We apply conditional averaging only when a two-to-one majority exists and the ordinary mean disagrees with it. A control applies the same operation to an equal number of disjoint two-to-one examples where the mean follows the majority. For each selected example we sample without replacement from the three closest remaining examples of the same class by residual mass. We use one fixed matching across seeds. This controls the number of edits and approximately matches the available mass, but the sizes of the resulting probability changes can differ.
+
+Table~\ref{tab:weight} shows that the selective treatment matches the original mean on IEMOCAP and differs from the random control by only $-0.02$ on M3ED. It modifies the full training distribution very little. The mean total variation per example is 0.00060 on IEMOCAP and 0.00020 on M3ED. A changed rival ranking can correspond to a small shift in the actual target.
+
+\paragraph{Changing the loss coefficient.}
+The median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Giving every conditional distribution unit weight therefore amplifies the contribution of many high-confidence examples. This costs 0.34 points on IEMOCAP and has little effect on M3ED. A fourfold increase gives virtually the same IEMOCAP mean as the baseline, with a paired gain for only one seed. The observed value of competitor identity does not entail a general need to amplify it.
+
+\section{Conclusion}
+We studied which parts of a multimodal teacher ensemble's predictions are useful to a single dialogue model. Teachers often select the same competing emotion even when they assign very different probabilities to the annotation. On IEMOCAP, preserving that competitor at its original probability recovers nearly the entire gap between a uniform tail and full distillation. On MELD the recovery is smaller. The M3ED feature comparison further shows that even the sign of the distillation gain can depend on the input representation. We retain the original probability mean for training and use the proposed interventions to test what it conveys.
+
+\clearpage
+\section*{Limitations}
+We evaluate one IEMOCAP session and three student seeds. The entropy control uses one random draw per utterance and seed. Shuffling rivals within labels would help separate class priors from turn-specific information. Teacher agreement cannot establish which modalities each teacher used or whether annotators consider a rival plausible.
+
+\section*{Ethical Considerations}
+The labels describe perceived emotion in a recording. Predictions cannot establish internal states or justify decisions about individuals in clinical, educational or workplace settings.
+\bibliography{references}
+\end{document}

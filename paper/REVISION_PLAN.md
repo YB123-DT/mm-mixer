@@ -1,4 +1,4 @@
-# v023 初稿核查
+# v024 方法稿核查
 
 [历史审稿清单](archive/v022/REVISION_PLAN.md) 对应旧版模型。当前稿主要证据链接见 [README](README.md)。
 

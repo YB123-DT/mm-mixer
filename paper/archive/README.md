@@ -36,5 +36,7 @@
 
 | v022 | 四组三种子消融 | [Main.tex](v022/Main.tex) | [Main.pdf](v022/Main.pdf) | paper-v022 |
 | v021 | 统一新增基线行位置与格式 | [源码](v021/Main.tex) | [完整 PDF](v021/Main.pdf) | paper-v021 |
+| v022 | 旧模型消融对照 | [源码](v022/Main.tex) | [完整 PDF](v022/Main.pdf) | paper-v022 |
+| v023 | ACL 初稿 | [源码](v023/Main.tex) | [完整 PDF](v023/Main.pdf) | paper-v023 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。

@@ -316,18 +316,32 @@
     {
       "version": "v023",
       "description": "ACL 初稿，三教师蒸馏与竞争情绪对照",
-      "source": "Main.tex",
+      "source": "archive/v023/Main.tex",
       "source_sha256": "ac3af3506fad5f70fdf1a727a714b235e37f6ac41c1829339f98a6d1f91b8dc5",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v023/Main.pdf",
       "pdf_sha256": "9ea7db1462c424ac77288c18526e48ef7b6febdd6fb27cdeeb45b076ee8b0c75",
       "pages": 9,
       "body_pages": 8,
       "git_tag": "paper-v023",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v023"
+    },
+    {
+      "version": "v024",
+      "description": "竞争情绪蒸馏方法稿与三张单栏图",
+      "source": "Main.tex",
+      "source_sha256": "79fa2000683422e1b2036fab17be11d11edc40f2b97e710addc0753bee2a0325",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "805cd1266efe3036082c31dc8be383afee3e33024b9c8b96cc11fa1c248a51ae",
+      "pages": 9,
+      "body_pages": 8,
+      "git_tag": "paper-v024",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v023",
+  "latest": "v024",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }
