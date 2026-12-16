@@ -1,4 +1,4 @@
-"""Run in the experiment directory after all 24 replays."""
+"""Run in the experiment directory after all replays."""
 from pathlib import Path
 import json
 
@@ -21,5 +21,5 @@ for mode in read(Path('plan.json')):
             assert status['best'] == read(path/'best_test_metrics.json')
             records.append(dict(dataset=ds, seed=seed, **check, **status['best'],
                                 pickle_sha256=config['pickle_sha256']))
-assert len(records) == 24
+assert len(records) == 6 * len(read(Path("plan.json")))
 Path('records.json').write_text(json.dumps(records, indent=2)+'\n')

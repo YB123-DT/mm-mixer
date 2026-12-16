@@ -36,4 +36,12 @@ if __name__ == '__main__':
             gate = torch.full_like(x[..., :1], 0.5)
         else:
             gate = torch.sigmoid(self.gate(torch.cat((x, *tracks), dim=-1)))''')
+    patch('elif self.reverse:\n            value, route = self.modality(value, available, uncertainty, *modality_args)\n            value = self.temporal(value, available, speakers)',
+          """elif self.reverse:
+            value, route = self.modality(value, available, uncertainty, *modality_args)
+            if os.environ["AXIS_MODE"] != "no_l":
+                value = self.temporal(value, available, speakers)""")
+    patch('value = (value + self._feature_update(value)) * available.unsqueeze(-1)',
+          """if os.environ["AXIS_MODE"] != "no_d":
+            value = (value + self._feature_update(value)) * available.unsqueeze(-1)""")
     path.write_text(text)

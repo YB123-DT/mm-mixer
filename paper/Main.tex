@@ -262,72 +262,33 @@ The downstream student has 2,608,258 parameters on IEMOCAP and 2,278,271 on MELD
 \subsection{Ablation Study}
 \begin{table}[t]
 \centering\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Model & IEMOCAP & MELD\\
-\midrule
-Hard labels & $71.84\pm0.19$ & $66.35\pm0.10$\\
-Mixed loss & $72.73\pm0.71$ & $66.40\pm0.28$\\
-Full distillation & $\mathbf{73.35}\pm0.05$ & $\mathbf{66.66}\pm0.11$\\
-\midrule
-Inference ensemble & 72.82 & 66.09\\
-\bottomrule
-\end{tabular}
-\caption{WF1 on English dialogues. Mixed loss uses 70\% cross-entropy and 30\% KL. The last row averages three teachers at inference.}
-\label{tab:main}
-\end{table}
-
-\paragraph{Effect of distillation.}
-Table~\ref{tab:main} holds the student architecture fixed. Replacing hard labels with the full teacher distribution increases WF1 by 1.52 points on IEMOCAP and 0.31 on MELD. The gain is positive for all six paired runs. Combining the two losses yields a smaller improvement on each corpus.
-On IEMOCAP the student mean exceeds the inference ensemble by 0.54 points. Across seeds, students correct 57, 54 and 63 ensemble errors but lose 48, 43 and 56 correct predictions. These counts reflect changes in accuracy. Pairwise disagreement across seeds falls from 14.75\% to 7.87\% on IEMOCAP and from 6.08\% to 2.50\% on MELD. Students share the same training targets, which can itself encourage agreement.
-
-\paragraph{Effect of audio features.}
-On M3ED with wav2vec audio, distillation increases WF1 by 0.49 and accuracy by 0.79 points. The student scores 51.24, 51.67 and 51.00 across seeds, compared with 50.78, 50.71 and 50.95 for hard labels. The small gain on the third seed cautions against expecting the same improvement for every training run.
-
-With IS10 audio, the hard-label model reaches $53.79\pm0.49$ and the distilled model reaches $53.48\pm0.18$. Both scores exceed those in the wav2vec configuration, yet the direction of the distillation effect reverses. Teachers and students are retrained for the new inputs. Consequently the comparison changes the teachers' probability estimates as well as the features available to the student. It cannot identify which of these changes explains the reversal. We retain wav2vec for the matched baseline and mechanism comparisons and report IS10 to bound the scope of the claim.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}llrr@{}}
-\toprule
-Block 1 & Block 2 & IEMOCAP & MELD\\
-\midrule
-LMD & MLD & $71.68\pm0.42$ & $66.28\pm0.13$\\
-LMD & LMD & $71.71\pm0.18$ & $66.33\pm0.06$\\
-MLD & MLD & $71.84\pm0.19$ & $66.35\pm0.10$\\
-MLD & LMD & $71.45\pm0.71$ & $66.41\pm0.18$\\
-\bottomrule
-\end{tabular}
-\caption{Axis order with hard labels, measured by WF1. M mixes slots, L attends over turns and D transforms channels. Both blocks have independent weights.}
-\label{tab:order}
-\end{table}
-
-\paragraph{Order of mixing operations.}
-Table~\ref{tab:order} varies block order with matched initialization and parameter counts. We use MLD twice so that each temporal operation reads the current cross-modal update. This order leads on IEMOCAP and trails the best MELD order by 0.05 points.
-
-\begin{table}[t]
-\centering\small
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Backbone & IEMOCAP & MELD\\
+Variant & IEMOCAP & MELD\\
 \midrule
-\mm{} (hard labels) & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
-w/o modality mixing & $71.50{\pm}0.98$ & $65.99{\pm}0.11$\\
-Single speaker-agnostic history & $69.19{\pm}0.48$ & $66.35{\pm}0.27$\\
-w/o distance penalty & $71.01{\pm}0.32$ & $66.47{\pm}0.05$\\
-Equal history weights & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
+\mm{} & $73.35{\pm}0.05$ & $66.66{\pm}0.11$\\
+w/o distillation & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Changes to the hard-label backbone}}\\
+w/o M-axis & $71.50{\pm}0.98$ & $65.99{\pm}0.11$\\
+w/o L-axis & $63.46{\pm}0.13$ & $65.71{\pm}0.11$\\
+w/o D-axis & $71.69{\pm}0.58$ & $66.38{\pm}0.18$\\
+w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
 \bottomrule
 \end{tabular}}
-\caption{Backbone ablations before distillation. Each variant is trained from scratch with two MLD blocks and hard labels. We report WF1 as the mean and sample standard deviation over seeds 0, 1 and 42.}
-\label{tab:components}
+\caption{WF1 (mean $\pm$ sample standard deviation over three seeds). The first two rows isolate distillation. Each remaining row changes one component of the second row in both blocks.}
+\label{tab:main}
 \end{table}
 
-\paragraph{Backbone components.}
-Table~\ref{tab:components} changes one operation in both blocks at a time. Bypassing modality mixing preserves the final concatenation. The single-history variant treats every available turn as belonging to one speaker, using one causal attention distribution and the self-history projection. We also remove the distance penalty or average the two histories equally, retaining the sole available history when the other is empty.
+\paragraph{Effect of distillation.}
+Table~\ref{tab:main} compares the same architecture trained with hard labels and with the mean distribution of three teachers. Distillation improves WF1 by 1.52 points on IEMOCAP and 0.31 on MELD, with gains in all six paired runs. On M3ED the effect depends on the audio features (Appendix~\ref{ap:audio}).
 
-Pooling the histories reduces WF1 by 2.65 points on IEMOCAP but leaves the MELD mean nearly unchanged. Removing distance penalties lowers IEMOCAP performance and slightly improves MELD. Bypassing modality mixing or fixing the gate lowers mean WF1 on both corpora.
+\paragraph{Backbone components.}
+We retrain each variant with hard labels. Removing M bypasses intermediate modality exchange but keeps the final concatenation. Removing L bypasses downstream dialogue attention while preserving the input features. Removing D skips the channel feed-forward network. To test the gate, we average the two speaker histories equally when both are available and otherwise use the available history.
+
+Removing L lowers WF1 by 8.38 and 0.65 points on IEMOCAP and MELD, respectively. Removing M lowers the means by 0.33 and 0.37 points, although only one IEMOCAP seed favors the full backbone. Removing D changes WF1 by -0.14 and +0.03 points. Replacing the gate with equal weights lowers WF1 in all six paired runs, by 0.67 and 0.18 points on average across seeds for the two corpora, respectively.
 
 \subsection{Analysis of Competing Emotions}
 On IEMOCAP, teachers agree on the leading alternative for 80.33\% of turns, compared with 36.34\% under within-label reassignment (Appendix~\ref{ap:agree}).
@@ -493,5 +454,10 @@ We apply equal conditional averaging only to these departures. For each, we rand
 
 \paragraph{Changing the loss coefficient.}
 Median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Replacing it with unit weight amplifies confident examples and costs 0.34 points on IEMOCAP. No coefficient consistently improves both corpora.
+
+\section{Sensitivity to Audio Features}\label{ap:audio}
+On M3ED with wav2vec audio, distillation increases WF1 by 0.49 and accuracy by 0.79 points. The student scores 51.24, 51.67 and 51.00 across seeds, compared with 50.78, 50.71 and 50.95 for hard labels. The small gain on the third seed cautions against expecting the same improvement for every training run.
+
+With IS10 audio, the hard-label model reaches $53.79\pm0.49$ and the distilled model reaches $53.48\pm0.18$. Both scores exceed those in the wav2vec configuration, yet the direction of the distillation effect reverses. Teachers and students are retrained for the new inputs. Consequently the comparison changes the teachers' probability estimates as well as the features available to the student. It cannot identify which of these changes explains the reversal. We retain wav2vec for the matched baseline and mechanism comparisons and report IS10 to bound the scope of the claim.
 
 \end{document}

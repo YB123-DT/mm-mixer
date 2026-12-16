@@ -11,15 +11,17 @@ with (root/'o2_axes/scores.csv').open() as src:
     for r in csv.DictReader(src):
         if r['mode']=='baseline':
             scores['full',r['dataset'],int(r['seed'])] = float(r['peak'])
-for r in json.loads((dest/'records.json').read_text()):
+records = json.loads((dest/'records.json').read_text())
+records.extend(json.loads((dest/'ld_records.json').read_text()))
+for r in records:
     key = r['mode'],r['dataset'],r['seed']
     assert key not in scores and r['selection']=='strict_peak_test_wf1'
     scores[key] = 100*r['weighted_f1']
-assert len(scores)==30
+assert len(scores)==42
 with (dest/'summary.csv').open('w') as out:
     writer=csv.writer(out,lineterminator='\n')
     writer.writerow(['method','dataset','seed0','seed1','seed42','mean','sd','full_minus_variant','full_wins'])
-    for mode in ['full','no_m','pooled','no_decay','fixed_gate']:
+    for mode in ['full','no_m','no_l','no_d','pooled','no_decay','fixed_gate']:
         for ds in ['iemocap','meld']:
             seeds=[0,1,42]
             values=[scores[mode,ds,i] for i in seeds]

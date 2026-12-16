@@ -26,10 +26,13 @@ for ds in ['iemocap','meld']:
             continue
         t=m.blocks[0].temporal
         assert not torch.equal(ref,out["logits"])
-        p=t.qkv.weight
+        p=m.blocks[0].modality.value.weight if mode=="no_l" else t.qkv.weight
         origin=p.detach().clone()
         assert count==cfg["parameter_count"]
         out['logits'].square().mean().backward()
+        for block in m.blocks:
+            assert (block.temporal.qkv.weight.grad is None) == (mode=="no_l")
+            assert (block.ffn[0].weight.grad is None) == (mode=="no_d")
         assert p.grad.isfinite().all() and p.grad.norm()>0
         torch.optim.AdamW(m.parameters(),lr=.001).step()
         assert not torch.equal(origin,p)

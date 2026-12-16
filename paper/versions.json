@@ -582,18 +582,32 @@
     {
       "version": "v042",
       "description": "当前两层 MLD 骨干的四组独立消融",
-      "source": "Main.tex",
+      "source": "archive/v042/Main.tex",
       "source_sha256": "51935d2aec5b87dbe3f8e369743d1ba1131c4491b51670453bb16a0955861b85",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v042/Main.pdf",
       "pdf_sha256": "4c0cd94c00f7d6eae058870996bd44a5dd04caaa91e2054fb503d208643654f9",
       "pages": 11,
       "body_pages": 8,
       "git_tag": "paper-v042",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v042"
+    },
+    {
+      "version": "v043",
+      "description": "聚焦三轴、门控和蒸馏五项消融",
+      "source": "Main.tex",
+      "source_sha256": "e72126e5f60f1f55352ba46a70c9a978badb6df83cd00b211a99d12d001a4801",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "4874abf3baa3403f9c59318551d0ccab0cf4e4d98993963cdf40fee62ba15037",
+      "pages": 11,
+      "body_pages": 8,
+      "git_tag": "paper-v043",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v042",
+  "latest": "v043",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }
