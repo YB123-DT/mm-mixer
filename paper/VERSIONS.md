@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v037 | 补齐表 5 六教师与四视角等权消融 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v037 |
+| v038 | 区分教师等权和视角等权，报告三种子样本标准差 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v038 |
+| v037 | 补齐表 5 六教师与四视角等权消融 | [Main.tex](archive/v037/Main.tex) | [归档 PDF](archive/v037/Main.pdf) | paper-v037 |
 | v036 | 四视角六教师蒸馏与监督消融草稿 | [Main.tex](archive/v036/Main.tex) | [归档 PDF](archive/v036/Main.pdf) | paper-v036 |
 | v035 | M3ED 主表排除仅复现融合阶段的 MAGTKD，更新配对检验 | [Main.tex](archive/v035/Main.tex) | [归档 PDF](archive/v035/Main.pdf) | paper-v035 |
 | v034 | 补齐三库十个基线与 CDCP 三种子，区分完整对话参考 | [Main.tex](archive/v034/Main.tex) | [归档 PDF](archive/v034/Main.pdf) | paper-v034 |

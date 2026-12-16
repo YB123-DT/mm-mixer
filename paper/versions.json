@@ -512,18 +512,32 @@
     {
       "version": "v037",
       "description": "补齐表 5 六教师与四视角等权消融",
-      "source": "Main.tex",
+      "source": "archive/v037/Main.tex",
       "source_sha256": "57640168d99d0529ccee3fb421cd22c77727d2ad09a8616c7dc91c1e34beebf2",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v037/Main.pdf",
       "pdf_sha256": "edd72d1178165cfd48478e8b6671e4f0a224ada210f692d17bdce525b1995ca5",
       "pages": 11,
       "body_pages": 10,
       "git_tag": "paper-v037",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v037"
+    },
+    {
+      "version": "v038",
+      "description": "区分教师等权和视角等权，报告三种子样本标准差",
+      "source": "Main.tex",
+      "source_sha256": "75eaf29a77d87f8227010dbb9bb64cb6b1853cb2c533ae8aaf99015b7218f4ea",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "3ece438733cd25d824ea8ec2c7c30bab33ded4ca0ddc4a0d8afb96a2b1a703e7",
+      "pages": 11,
+      "body_pages": 8,
+      "git_tag": "paper-v038",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v037",
+  "latest": "v038",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

@@ -13,7 +13,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The same words can convey different emotions depending on delivery and dialogue history. Teachers trained on identical inputs may rely on the same cues, even when they agree on an incorrect interpretation. We propose \mm{}, a speaker-aware dialogue model that learns from teachers with different access to these cues. The model mixes modalities within each turn before attending to earlier turns by the same speaker and other participants. We estimate a weight for each full or partial modality view on held-out dialogues and distill the combined distribution into one student. Compared with hard-label training, the student gains 1.46 weighted F1 points on IEMOCAP, 0.37 on MELD and 4.01 on M3ED with wav2vec audio. The benefit of introducing partial views depends on the input features.
+The same words can convey different emotions depending on delivery and dialogue history. Teachers trained on identical inputs may rely on the same cues, even when they agree on an incorrect interpretation. We propose \mm{}, a speaker-aware dialogue model that learns from teachers with different access to these cues. The model mixes modalities within each turn before attending to earlier turns by the same speaker and other participants. We estimate a weight for each full or partial modality view on held-out dialogues and distill the combined distribution into one student. Compared with hard-label training, the student gains 1.46 weighted F1 points on IEMOCAP, 0.37 on MELD and 4.01 on M3ED with wav2vec audio. Fitting view weights improves over uniform view weighting on MELD and M3ED. Both strategies yield 73.30 on IEMOCAP.
 \end{abstract}
 
 \section{Introduction}
@@ -30,7 +30,7 @@ Two aspects of this task are closely related. First, the interpretation of a pas
 
 Even when two utterances share a label, recognizing that emotion may require different distinctions. Consider the two replies in Figure~\ref{fig:turns}. A sudden rise in pitch after good news makes happiness hard to separate from excitement. A gentle smile during an ordinary exchange may be the clearest cue separating happiness from a neutral response. A one-hot target gives the same supervision in both cases. Uniform label smoothing also treats every alternative alike.
 
-Knowledge distillation \citep{kd} offers a way to express these distinctions. We call the emotion with the highest predicted probability among the classes other than the annotated label the \emph{leading competitor}. For the two replies above, a teacher can assign different probabilities to excitement and neutrality while assigning the same probability to happiness. These predictions describe the alternatives considered by the model. Several teachers may interpret a subdued voice as evidence of neutrality. A teacher trained on words and facial expressions alone can offer a different judgment, but it may also miss the decisive vocal cue. How much should a student learn from each combination of modalities?
+Knowledge distillation \citep{kd} can express these distinctions. We call the most probable alternative to the annotation the \emph{leading competitor}. Teachers may agree on a competitor because they rely on the same cue. For instance, several teachers might interpret a subdued voice as evidence of neutrality. A teacher trained on words and facial expressions alone can offer a different judgment, but it may also miss the decisive vocal cue. How much should a student learn from each combination of modalities?
 
 To address these challenges, we propose \mm{}, a framework for multimodal emotion recognition in conversation. The Axis-wise Multimodal Mixer first combines textual, acoustic and visual cues within each utterance. It then relates the resulting representations to the speaker's own history and to other participants' turns. This order lets the delivery of an earlier remark influence how much attention it receives when the model interprets a reply.
 
@@ -62,7 +62,7 @@ Decoupled knowledge distillation separates confidence in the annotated class fro
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.98\textwidth]{MM-Mixer.pdf}
-\caption{\mm{} with the IEMOCAP input configuration. (a) Each turn retains a text, audio and visual slot. Two blocks mix modalities (M), dialogue turns (L) and features (D) in that order. (b) A signed matrix exchanges values across slots. Attention separates the current speaker from other speakers and masks future turns. (c) The three teachers shown form the full-input view. Section~\ref{sec:views} describes how we combine their mean with three partial views. Only the student in (a) runs at inference. The audio features vary by corpus.}
+\caption{\mm{} with the IEMOCAP input configuration. (a) Each turn retains a text, audio and visual slot. Two blocks mix modalities (M), dialogue turns (L) and features (D) in that order. (b) A signed matrix exchanges values across slots. Attention separates the current speaker from other speakers and masks future turns. (c) Three full-input teachers illustrate the reference condition. For the proposed model we combine their mean with predictions from TV, TA and AV teachers before computing the student loss (Section~\ref{sec:views}). Only the student in (a) runs at inference. The audio features vary by corpus.}
 \label{fig:model}
 \end{figure*}
 
@@ -168,7 +168,7 @@ We report per-class F1, accuracy (ACC) and support-weighted F1 (WF1) as percenta
 We follow the evaluation protocol in the released CSS implementation \citep{css} for IEMOCAP and MELD.\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}}
 For M3ED we select checkpoints by validation WF1. Each row summarizes three runs. We use seeds 0, 1 and 42 for \mm{}, CDCP and all M3ED models. Students share a teacher pool within each feature configuration. We compute differences before rounding.
 
-For each dataset we compare WF1 with the highest-scoring external model in the table. We use a two-sided paired $t$-test for matched runs and Welch's two-sided test for independent runs. These comparisons are exploratory. The English CSS and SDT results reuse three previously selected runs from ten per model. The reported $p$-values are unadjusted.
+For each dataset we compare WF1 with the highest-scoring external model in the table. We use a two-sided paired $t$-test for matched runs and Welch's two-sided test for independent runs. These comparisons are exploratory. English checkpoint selection uses test WF1, which may inflate scores. The English CSS and SDT results reuse three previously selected runs from ten per model. The reported $p$-values are unadjusted.
 
 \paragraph{Implementation details.}
 On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. We read the first 1,024-dimensional text field, following its loader. The audio widths are 1,582 and 300, respectively, and visual features have width 342. For M3ED we use the released configuration with fine-tuned Chinese RoBERTa, wav2vec and AffectDenseFace (768, 1,024 and 342 dimensions). A separate comparison substitutes 1,582-dimensional normalized IS10 audio while retaining the same text and visual feature types. These two configurations share all utterances.
@@ -292,67 +292,32 @@ Mixing modalities first in both blocks yields the highest mean on IEMOCAP. On ME
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Supervision & IEMOCAP & MELD & M3ED\\
 \midrule
-Hard labels & 71.84 & 66.35 & 50.82\\
-Six TAV teachers & 73.16 & 66.46 & 51.37\\
-Equal per teacher & \textbf{73.50} & 66.46 & 52.42\\
-Equal per view & 73.30 & 66.25 & 52.98\\
+Hard labels & $71.84{\pm}0.19$ & $66.35{\pm}0.10$ & $50.82{\pm}0.12$\\
+Six TAV & $73.16{\pm}0.30$ & $66.46{\pm}0.16$ & $51.37{\pm}0.04$\\
+Equal views & $73.30{\pm}0.13$ & $66.25{\pm}0.13$ & $52.98{\pm}0.22$\\
 \midrule
-\mm{} & 73.30 & \textbf{66.73} & \textbf{54.82}\\
+\mm{} & $73.30{\pm}0.27$ & $66.73{\pm}0.09$ & $54.82{\pm}0.19$\\
 \bottomrule
-\end{tabular}
-\caption{Mean student WF1 over three seeds. Bold marks the highest mean in each column. The last three rows use the same three TAV teachers and one teacher each for TV, TA and AV. M3ED uses wav2vec audio.}
+\end{tabular}}
+\caption{Student WF1 (mean $\pm$ sample SD over three seeds). Six TAV averages six full-input teachers. The last two rows share a teacher pool and differ only in view weights. M3ED uses wav2vec audio.}
 \label{tab:main}
 \end{table}
 
 \paragraph{Effect of distillation.}
-With the student architecture fixed, distillation improves WF1 over hard labels by 1.46 points on IEMOCAP, 0.37 on MELD and 4.01 on M3ED (Table~\ref{tab:main}).
-\paragraph{Teacher inputs.}
-With six equally weighted teachers, replacing three full-input teachers with one teacher per partial view changes WF1 from 73.16 to 73.50 on IEMOCAP and from 51.37 to 52.42 on M3ED. Both pools yield 66.46 on MELD after rounding. The replacement also changes the seeds of the three teachers.
+With the same student architecture, \mm{} gains 1.46, 0.37 and 4.01 WF1 points over hard labels on IEMOCAP, MELD and M3ED, respectively (Table~\ref{tab:main}). Against six full-input teachers, the corresponding gains are 0.14, 0.27 and 3.45 points. This comparison changes both the teacher inputs and the aggregation weights.
 
-\paragraph{Teacher and view weights.}
-Equal weighting per teacher assigns half the mass to TAV, while equal weighting per view assigns it a quarter. The fitted TAV weights are 37.3\%, 97.0\% and 47.6\% on IEMOCAP, MELD and M3ED. Relative to equal teacher weighting, fitting the weights raises WF1 by 0.27 points on MELD and 2.40 on M3ED, but lowers it by 0.21 on IEMOCAP. On M3ED, the TV view receives 52.1\% of the mass, up from 16.7\%. Appendix~\ref{app:teachers} compares teacher counts.
+\paragraph{Effect of view weighting.}
+Giving each view equal weight assigns 25\% to TAV. The fitted TAV weights are 37.3\% on IEMOCAP, 97.0\% on MELD and 47.6\% on M3ED. On MELD and M3ED, fitted weights improve WF1 in all three runs, by 0.48 and 1.85 points on average. The sample SD falls from 0.13 to 0.09 and from 0.22 to 0.19, respectively. On IEMOCAP both means round to 73.30, but the SD rises from 0.13 to 0.27. Weighting each teacher equally gives the highest IEMOCAP mean ($73.50\pm0.09$, Appendix~\ref{app:teachers}). These deviations measure variation across student seeds with the targets held fixed.
 
 \subsection{Analysis of Competing Emotions}
-For the following two analyses, we use the mean distribution of three full-input teachers as $q_i$. Keeping the inputs fixed lets us examine competitor identity and teacher agreement separately from view weighting.
+For the competitor analyses here and in Appendices~\ref{app:agree}--\ref{sec:decomp}, we use the mean distribution of three full-input teachers as $q_i$. Keeping the inputs fixed lets us examine competitor identity and teacher agreement separately from view weighting.
 
-\paragraph{Teacher agreement.}
-For teacher $k$, let $j_i^{(k)}$ be its strongest alternative. We count utterances on which all three alternatives coincide. As a reference, let $f_{ky}(c)$ be the empirical fraction of examples labeled $y$ for which teacher $k$ selects $c$. Independent permutations of utterances within each class yield expected agreement
-\begin{equation}
- A_0=\sum_y\frac{n_y}{N}\sum_{c\ne y}\prod_{k=1}^3 f_{ky}(c).
-\end{equation}
-Here $n_y$ counts training examples of class $y$ and $N$ is their sum. The expectation preserves the confusion preferences of each teacher. Any excess measures agreement associated with pairing predictions on the same examples. Shared training data, speakers or upstream features can all contribute to this excess.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Corpus & Same turn & Within class & Excess\\
-\midrule
-IEMOCAP & 80.33 & 36.34 & 43.99\\
-MELD & 78.58 & 12.24 & 66.34\\
-M3ED & 60.73 & 16.81 & 43.93\\
-\bottomrule
-\end{tabular}
-\caption{Training turns on which all teachers select the same leading alternative (\%). The reference pairs the teachers independently within the annotated class. Excess is computed before rounding.}
-\label{tab:agreement}
-\end{table}
-
-The same-turn agreement rate exceeds the class-conditioned expectation by at least 43 percentage points in each corpus (Table~\ref{tab:agreement}). On IEMOCAP, the teachers agree on 4,667 of 5,810 training turns. To examine whether this is confined to equally confident teachers, we isolate the 1,424 turns for which the range of probabilities assigned to the annotated class is at least 0.30. Even here, the teachers agree on an alternative in 1,217 cases (85.46\%). The corresponding class-conditioned expectation within this subset is 30.20\%.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{agreement.pdf}
-\caption{Agreement on the strongest alternative by annotated emotion in the IEMOCAP training set. The gap is the observed rate minus the within-class expectation in percentage points.}
-\label{fig:agreement}
-\end{figure}
-
-Figure~\ref{fig:agreement} shows why the reference matters. For anger on IEMOCAP, teachers agree on 95.18\% of examples. Independently pairing their choices within anger already predicts 91.24\% agreement. Frustration is a frequent alternative across the class. For sadness, observed agreement is lower at 70.44\%, yet independent pairing predicts only 11.60\%. Agreement on sadness is much more specific to the individual example by this measure.
-
-A shared rival need not be a valid second annotation. On the 133 IEMOCAP training examples that all three teachers misclassify, their strongest alternatives agree 89.47\% of the time. In this group the alternative is the predicted label of each model. The teachers can therefore agree on the same error. We next examine the training value of the rival directly.
+On IEMOCAP, the three teachers agree on the leading competitor for 80.33\% of training turns. Even among the 133 turns all three misclassify, they choose the same wrong label in 89.47\% of cases (Appendix~\ref{app:agree}). We therefore test the value of a competitor by changing the target used to train the student.
 
 \paragraph{Controlling the competing probabilities.}
 For one training utterance, let $y$ denote the annotated class, $r=1-q_y$ and $j=\arg\max_{c\ne y} q_c$. The strongest alternative $j$ can be the teacher ensemble's overall prediction when it disagrees with the annotation. It is not necessarily ranked second. We keep $q_y$ fixed and construct the following targets.
@@ -394,9 +359,86 @@ Table~\ref{tab:identity} compares the interventions. Replacing all competing pro
 \label{fig:paired}
 \end{figure}
 
-Figure~\ref{fig:paired} compares targets with identical entropy. The leading competitor beats a random one for every seed. The differences average 2.53 points on IEMOCAP and 0.51 on MELD. Across 3,000 paired bootstrap samples of held-out dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can actively hurt training, so the contrast cannot explain the entire gain over hard labels.
+Figure~\ref{fig:paired} compares targets with identical entropy. The leading competitor beats a random one for every seed. The differences average 2.53 points on IEMOCAP and 0.51 on MELD. Across 3,000 paired bootstrap samples of held-out dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can hurt training, so this contrast cannot explain the entire gain over hard labels.
 
-\paragraph{Matching competitors to turns.}
+A random alternative can also change how often a class appears as a competitor. When we shuffle alternatives within the same label and a narrow confidence range, the advantage of the original assignment shrinks to 0.61 points on IEMOCAP and 0.39 on M3ED. Both intervals include zero (Appendix~\ref{app:match}). Appendix~\ref{sec:decomp} examines how much weight to give these alternatives.
+
+\section{Conclusion}
+We presented \mm{}, which combines multimodal cues within each turn before modeling speaker histories. The student learns from full and partial modality views and outperforms hard-label training on all three corpora. Partial views contribute most clearly on M3ED with wav2vec audio. On IEMOCAP, equal weighting of the six teachers yields the highest mean in the ablation. The competitor controls show that the choice of alternative emotion can matter even at fixed target entropy.
+
+\section*{Limitations}
+The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. View weights depend on the calibration split and do not vary by utterance. We use one draw per seed for each shuffle. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
+
+\section*{Ethical Considerations}
+The labels describe perceived emotion in a recording. Predictions cannot establish internal states or justify decisions about individuals in clinical, educational or workplace settings.
+\bibliography{references}
+\appendix
+\section{Teacher Pools and View Weights}
+\label{app:teachers}
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pool and weights & IEMOCAP & MELD & M3ED\\
+\midrule
+Three TAV & $73.35{\pm}0.05$ & $66.66{\pm}0.11$ & $51.30{\pm}0.34$\\
+Four, equal & $73.32{\pm}0.20$ & $66.24{\pm}0.12$ & $52.94{\pm}0.22$\\
+Four, fitted & $73.37{\pm}0.30$ & $66.35{\pm}0.02$ & $55.03{\pm}0.26$\\
+Six, per teacher & $73.50{\pm}0.09$ & $66.46{\pm}0.12$ & $52.42{\pm}0.13$\\
+Six, per view & $73.30{\pm}0.13$ & $66.25{\pm}0.13$ & $52.98{\pm}0.22$\\
+Six, fitted & $73.30{\pm}0.27$ & $66.73{\pm}0.09$ & $54.82{\pm}0.19$\\
+Twelve, fitted & $73.34{\pm}0.28$ & $66.69{\pm}0.15$ & $55.21{\pm}0.04$\\
+\bottomrule
+\end{tabular}}
+\caption{WF1 over three student seeds (mean $\pm$ sample SD). Four teachers give one per view. Six add two TAV teachers. Twelve give three per view. Fitted weights are fixed across pool sizes.}
+\label{tab:pools}
+\end{table}
+
+\paragraph{Holding teacher count fixed.}
+Averaging six teachers directly gives TAV half the total weight. With this rule, replacing three full-input teachers with TV, TA and AV teachers raises WF1 from 73.16 to 73.50 on IEMOCAP and from 51.37 to 52.42 on M3ED. Both pools yield 66.46 on MELD after rounding. The replacement also changes the seeds of the three teachers. With the mixed pool fixed, fitting view weights changes WF1 by $-0.21$, $+0.27$ and $+2.40$ points on IEMOCAP, MELD and M3ED, respectively.
+
+\paragraph{Varying teacher count.}
+In Table~\ref{tab:pools}, fitting view weights with four teachers improves WF1 over equal weighting by 0.05, 0.10 and 2.09 points, respectively. With six teachers, the gain over three TAV teachers is 3.52 points on M3ED, while scores differ by less than 0.1 point on each English corpus. With IS10 audio on M3ED, hard labels, three TAV teachers and the six-teacher model yield 53.79, 53.48 and 54.17, respectively.
+
+A fixed mixture of three TAV and three TV teachers, with half the weight on each view, reaches 55.36 on M3ED with wav2vec audio. The same mixture yields 52.77 with IS10, 72.80 on IEMOCAP and 66.22 on MELD. Thus, always omitting audio for half the teachers helps in only one of these comparisons with three TAV teachers.
+\section{Agreement among Full-Input Teachers}\label{app:agree}
+For teacher $k$, let $j_i^{(k)}$ be its strongest alternative. We count utterances on which all three alternatives coincide. As a reference, let $f_{ky}(c)$ be the empirical fraction of examples labeled $y$ for which teacher $k$ selects $c$. Independent permutations of utterances within each class yield expected agreement
+\begin{equation}
+ A_0=\sum_y\frac{n_y}{N}\sum_{c\ne y}\prod_{k=1}^3 f_{ky}(c).
+\end{equation}
+Here $n_y$ counts training examples of class $y$ and $N$ is their sum. The expectation preserves the confusion preferences of each teacher. Any excess measures agreement associated with pairing predictions on the same examples. Shared training data, speakers or upstream features can all contribute to this excess.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Corpus & Same turn & Within class & Excess\\
+\midrule
+IEMOCAP & 80.33 & 36.34 & 43.99\\
+MELD & 78.58 & 12.24 & 66.34\\
+M3ED & 60.73 & 16.81 & 43.93\\
+\bottomrule
+\end{tabular}
+\caption{Training turns on which all teachers select the same leading alternative (\%). The reference pairs the teachers independently within the annotated class. Excess is computed before rounding.}
+\label{tab:agreement}
+\end{table}
+
+The same-turn agreement rate exceeds the class-conditioned expectation by at least 43 percentage points in each corpus (Table~\ref{tab:agreement}). On IEMOCAP, the teachers agree on 4,667 of 5,810 training turns. To examine whether this is confined to equally confident teachers, we isolate the 1,424 turns for which the range of probabilities assigned to the annotated class is at least 0.30. Even here, the teachers agree on an alternative in 1,217 cases (85.46\%). The corresponding class-conditioned expectation within this subset is 30.20\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{agreement.pdf}
+\caption{Agreement on the strongest alternative by annotated emotion in the IEMOCAP training set. The gap is the observed rate minus the within-class expectation in percentage points.}
+\label{fig:agreement}
+\end{figure}
+
+Figure~\ref{fig:agreement} shows why the reference matters. For anger on IEMOCAP, teachers agree on 95.18\% of examples. Independently pairing their choices within anger already predicts 91.24\% agreement. Frustration is a frequent alternative across the class. For sadness, observed agreement is lower at 70.44\%, yet independent pairing predicts only 11.60\%. Agreement on sadness is much more specific to the individual example by this measure.
+
+A shared rival need not be a valid second annotation. On the 133 IEMOCAP training examples that all three teachers misclassify, their strongest alternatives agree 89.47\% of the time. In this group the alternative is the predicted label of each model. The teachers can therefore agree on the same error.
+
+\section{Matching Competitors to Turns}\label{app:match}
 We shuffle competitors within labels, then separately within labels and $q_y$ bins of width 0.02. Each permutation preserves group counts, each turn's $q_y$ and entropy. Some competitors remain unchanged.
 
 \begin{table}[t]
@@ -421,7 +463,7 @@ Against the confidence-matched shuffle the original wins all six pairs. Both 95\
 
 Retaining two competitors at their original probabilities gives 73.31 and 51.35 on the respective corpora. Retaining three gives 73.23 and 51.21.
 
-\subsection{Weighting Competing Emotions}
+\section{Weighting Competing Emotions}
 \label{sec:decomp}
 Let $r_k=1-p_y^{(k)}$ and $u_k$ be the distribution of teacher $k$ conditioned on a class other than $y$. With $u$ defined analogously for $q$, probability averaging implies
 \begin{equation}
@@ -466,37 +508,4 @@ We apply equal conditional averaging only to these departures. For each, we rand
 \paragraph{Changing the loss coefficient.}
 Median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Replacing it with unit weight amplifies confident examples and costs 0.34 points on IEMOCAP. No coefficient consistently improves both corpora.
 
-\section{Conclusion}
-We presented \mm{}, which combines multimodal cues within each turn before modeling speaker histories. The student learns from full and partial modality views and outperforms hard-label training on all three corpora. Partial views contribute most clearly on M3ED with wav2vec audio. On IEMOCAP, equal weighting of the six teachers yields the highest mean in the ablation. The competitor controls show that the choice of alternative emotion can matter even at fixed target entropy.
-
-\section*{Limitations}
-The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. View weights depend on the calibration split and do not vary by utterance. We use one draw per seed for each shuffle. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
-
-\section*{Ethical Considerations}
-The labels describe perceived emotion in a recording. Predictions cannot establish internal states or justify decisions about individuals in clinical, educational or workplace settings.
-\bibliography{references}
-\appendix
-\section{Teacher Pools and View Weights}
-\label{app:teachers}
-\begin{table}[h]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Teacher pool & IEMOCAP & MELD & M3ED\\
-\midrule
-Three TAV & 73.35 & 66.66 & 51.30\\
-Four, equal & 73.32 & 66.24 & 52.94\\
-Four, fitted & 73.37 & 66.35 & 55.03\\
-Six, fitted & 73.30 & 66.73 & 54.82\\
-Twelve, fitted & 73.34 & 66.69 & 55.21\\
-\bottomrule
-\end{tabular}
-\caption{Mean WF1 over three student seeds. M3ED uses wav2vec audio. The four-teacher pool includes one teacher per view. The six-teacher pool adds two TAV teachers. The twelve-teacher pool uses three teachers per view.}
-\label{tab:pools}
-\end{table}
-
-In Table~\ref{tab:pools}, fitting view weights with four teachers improves WF1 over equal weighting by 0.05, 0.10 and 2.09 points, respectively. With six teachers, the gain over three TAV teachers is 3.52 points on M3ED, while scores differ by less than 0.1 point on each English corpus. With IS10 audio on M3ED, hard labels, three TAV teachers and the six-teacher model yield 53.79, 53.48 and 54.17, respectively.
-
-A fixed mixture of three TAV and three TV teachers, with half the weight on each view, reaches 55.36 on M3ED with wav2vec audio. The same mixture yields 52.77 with IS10, 72.80 on IEMOCAP and 66.22 on MELD. Thus, always omitting audio for half the teachers helps in only one of these comparisons with three TAV teachers.
 \end{document}
