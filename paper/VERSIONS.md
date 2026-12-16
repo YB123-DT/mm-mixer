@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v030 | 精简实验协议和英文数据集结果分析 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v030 |
+| v031 | 精简为 CSS 评测协议引用 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v031 |
+| v030 | 精简实验协议和英文数据集结果分析 | [Main.tex](archive/v030/Main.tex) | [归档 PDF](archive/v030/Main.pdf) | paper-v030 |
 | v029 | 增加英文数据集外部基线，集中说明选轮协议 | [Main.tex](archive/v029/Main.tex) | [归档 PDF](archive/v029/Main.pdf) | paper-v029 |
 | v028 | 统一第 7 页两张分析图与模型图的视觉风格 | [Main.tex](archive/v028/Main.tex) | [归档 PDF](archive/v028/Main.pdf) | paper-v028 |
 | v027 | 统一首页对话示意图和模型图风格 | [Main.tex](archive/v027/Main.tex) | [归档 PDF](archive/v027/Main.pdf) | paper-v027 |

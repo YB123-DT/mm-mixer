@@ -414,18 +414,32 @@
     {
       "version": "v030",
       "description": "精简实验协议和英文数据集结果分析",
-      "source": "Main.tex",
+      "source": "archive/v030/Main.tex",
       "source_sha256": "0956b6ab45b59e641830248cb3786723b032a5d08a6a28af93af016d86c33e0f",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v030/Main.pdf",
       "pdf_sha256": "09112d63f43ee32b5351821db02969b2cd6df0916ab0feb085fbb2e3f25cbcb5",
       "pages": 9,
       "body_pages": 8,
       "git_tag": "paper-v030",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v030"
+    },
+    {
+      "version": "v031",
+      "description": "精简为 CSS 评测协议引用",
+      "source": "Main.tex",
+      "source_sha256": "02554a5bd9b34a8091df301e6a77deb928e0a7f42540455b144ae2b3b50dba0d",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "3070dafb5a4ae083efd5ed1fe5fde0ef779ac57f34a54f91272b793095f1f4ad",
+      "pages": 9,
+      "body_pages": 8,
+      "git_tag": "paper-v031",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v030",
+  "latest": "v031",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

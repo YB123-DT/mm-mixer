@@ -1,9 +1,9 @@
 {
-  "version": "v030",
+  "version": "v031",
   "date": "2026-12-16",
-  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v030 Main.tex",
+  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v031 Main.tex",
   "inputs": {
-    "Main.tex": "0956b6ab45b59e641830248cb3786723b032a5d08a6a28af93af016d86c33e0f",
+    "Main.tex": "02554a5bd9b34a8091df301e6a77deb928e0a7f42540455b144ae2b3b50dba0d",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
     "references.bib": "ea99919458a485ba479fdb395da495b52fe35c9f547e9ea4aaacd9db1930630a",
@@ -12,7 +12,7 @@
     "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b"
   },
-  "pdf_sha256": "09112d63f43ee32b5351821db02969b2cd6df0916ab0feb085fbb2e3f25cbcb5",
+  "pdf_sha256": "3070dafb5a4ae083efd5ed1fe5fde0ef779ac57f34a54f91272b793095f1f4ad",
   "body_pages": 8,
   "pages": 9
 }
