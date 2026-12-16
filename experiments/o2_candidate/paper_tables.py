@@ -17,7 +17,7 @@ cdcp = json.loads((root/'o2_candidate/cdcp_triples.json').read_text())
 for file in ['graphs/summary.json','extra/extra_summary.json','reference.json']:
     for model, block in json.loads((root/'o2_m3ed'/file).read_text()).items():
         m3[model.lower().replace('-', '')] = block
-order = ['dialoguernn','mmgcn','mmdfn','m3net','ada2i','sdt','magtkd','confilmer','css','cdcp']
+all_models = ['dialoguernn','mmgcn','mmdfn','m3net','ada2i','sdt','magtkd','confilmer','css','cdcp']
 seeds = [0, 1, 42]
 report = {}
 
@@ -29,6 +29,8 @@ def rows(name):
 
 for ds in ['iemocap', 'meld', 'm3ed']:
     scores, ids = {}, {}
+    # M3ED lacks MAGTKD's supervised first stage. Keep its fusion-only run in reference.json.
+    order = [m for m in all_models if ds != 'm3ed' or m != 'magtkd']
     if ds == 'm3ed':
         names = 'Happy Neutral Sad Disgust Anger Fear Surprise'.split()
         for model in order + ['f4/kd']:

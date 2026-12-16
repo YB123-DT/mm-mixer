@@ -150,7 +150,7 @@ We use six emotions on IEMOCAP \citep{iemocap}, keeping happiness and excitement
 \paragraph{Baselines.}
 We compare \mm{} with DialogueRNN \citep{dialoguernn}, graph models MMGCN, MM-DFN and M3Net \citep{mmgcn,mmdfn,m3net}, and Ada2I \citep{ada2i}. We also evaluate SDT, CSS and CDCP \citep{sdt,css,cdcp}. These comparisons use history-restricted downstream implementations. The English results retain the input representations of the respective implementations.
 
-We include MAGTKD \citep{magtkd} and ConFilMER \citep{confilmer} as full-dialogue references. MAGTKD uses the authors' first-stage features on the English datasets. On M3ED, we adapt its fusion stage to the shared features with linear projections for audio and video. ConFilMER uses the same text vector in its four input positions and computes its entropy weights from transcript characters on M3ED.
+We include MAGTKD \citep{magtkd} and ConFilMER \citep{confilmer} as full-dialogue references. We evaluate MAGTKD only on IEMOCAP and MELD, for which the authors provide the features produced by their first-stage distillation. ConFilMER uses the same text vector in its four input positions and computes its entropy weights from transcript characters on M3ED.
 
 For M3ED all models receive the same feature file, official movie splits and two speaker indicators. We adapt CSS, SDT and CDCP to the seven classes. They use width 1,024, eight heads, Adam at $5\cdot10^{-6}$ and dropout 0.5. We retain their training objectives and use 100, 50 and 30 epochs with batches of 32, 8 and 16 dialogues, respectively. For SDT we exclude padded rows before computing KL to avoid nonfinite gradients. The comparisons reflect differences in both architecture and training schedule.
 
@@ -224,19 +224,18 @@ CDCP & $79.70{\pm}0.61$ & $57.58{\pm}0.54$ & $20.28{\pm}3.56$ & $40.96{\pm}0.96$
 \toprule
 Model & Happy & Neutral & Sad & Disgust & Anger & Fear & Surprise & ACC & WF1\\
 \midrule
-MAGTKD$^{\dagger}$ & $38.55{\pm}1.82$ & $\mathbf{66.28}{\pm}0.81$ & $\mathbf{38.73}{\pm}1.68$ & $\mathbf{17.79}{\pm}3.46$ & $\mathbf{61.88}{\pm}1.49$ & $1.77{\pm}1.54$ & $\mathbf{44.18}{\pm}2.26$ & $\mathbf{54.92}{\pm}0.82$ & $\mathbf{53.58}{\pm}0.85$\\
-ConFilMER$^{\dagger}$ & $37.22{\pm}0.20$ & $65.28{\pm}0.21$ & $34.84{\pm}1.19$ & $15.83{\pm}2.38$ & $55.53{\pm}1.43$ & $2.56{\pm}4.44$ & $38.66{\pm}1.14$ & $52.24{\pm}0.24$ & $50.83{\pm}0.03$\\
+ConFilMER$^{\dagger}$ & $37.22{\pm}0.20$ & $65.28{\pm}0.21$ & $\underline{34.84}{\pm}1.19$ & $\underline{15.83}{\pm}2.38$ & $55.53{\pm}1.43$ & $2.56{\pm}4.44$ & $38.66{\pm}1.14$ & $52.24{\pm}0.24$ & $\underline{50.83}{\pm}0.03$\\
 \midrule
 DialogueRNN & $36.12{\pm}1.89$ & $64.10{\pm}0.62$ & $34.45{\pm}0.43$ & $13.33{\pm}1.93$ & $54.89{\pm}1.09$ & $1.39{\pm}2.41$ & $37.85{\pm}1.65$ & $50.80{\pm}0.82$ & $49.85{\pm}0.57$\\
-MMGCN & $34.74{\pm}1.22$ & $64.68{\pm}0.79$ & $32.97{\pm}2.16$ & $\underline{17.44}{\pm}0.90$ & $54.58{\pm}0.52$ & $0.77{\pm}1.33$ & $38.16{\pm}5.73$ & $51.89{\pm}0.29$ & $49.90{\pm}0.16$\\
+MMGCN & $34.74{\pm}1.22$ & $64.68{\pm}0.79$ & $32.97{\pm}2.16$ & $\mathbf{17.44}{\pm}0.90$ & $54.58{\pm}0.52$ & $0.77{\pm}1.33$ & $38.16{\pm}5.73$ & $51.89{\pm}0.29$ & $49.90{\pm}0.16$\\
 MM-DFN & $35.12{\pm}0.07$ & $64.96{\pm}0.57$ & $34.04{\pm}0.78$ & $14.62{\pm}0.35$ & $54.55{\pm}0.56$ & $3.45{\pm}0.90$ & $38.48{\pm}0.37$ & $51.46{\pm}0.34$ & $50.15{\pm}0.16$\\
 M3Net & $33.61{\pm}2.05$ & $63.89{\pm}0.21$ & $32.75{\pm}0.44$ & $11.21{\pm}1.48$ & $53.78{\pm}0.62$ & $1.84{\pm}1.59$ & $33.89{\pm}3.60$ & $50.70{\pm}0.41$ & $48.73{\pm}0.37$\\
-Ada2I & $\underline{40.92}{\pm}0.79$ & $\underline{65.81}{\pm}0.14$ & $34.81{\pm}2.59$ & $11.14{\pm}0.83$ & $56.38{\pm}1.87$ & $0.00{\pm}0.00$ & $30.61{\pm}5.02$ & $53.53{\pm}0.55$ & $50.80{\pm}0.92$\\
-SDT & $34.82{\pm}0.17$ & $64.55{\pm}0.29$ & $\underline{35.37}{\pm}0.76$ & $13.11{\pm}0.49$ & $54.62{\pm}0.11$ & $\mathbf{5.96}{\pm}3.25$ & $38.82{\pm}0.42$ & $51.23{\pm}0.19$ & $50.16{\pm}0.21$\\
-CSS & $35.77{\pm}0.39$ & $65.39{\pm}0.10$ & $33.51{\pm}0.90$ & $13.60{\pm}0.51$ & $56.04{\pm}0.56$ & $3.59{\pm}3.20$ & $\underline{39.34}{\pm}4.23$ & $52.07{\pm}0.11$ & $50.56{\pm}0.33$\\
+Ada2I & $\underline{40.92}{\pm}0.79$ & $\mathbf{65.81}{\pm}0.14$ & $34.81{\pm}2.59$ & $11.14{\pm}0.83$ & $\underline{56.38}{\pm}1.87$ & $0.00{\pm}0.00$ & $30.61{\pm}5.02$ & $\underline{53.53}{\pm}0.55$ & $50.80{\pm}0.92$\\
+SDT & $34.82{\pm}0.17$ & $64.55{\pm}0.29$ & $\mathbf{35.37}{\pm}0.76$ & $13.11{\pm}0.49$ & $54.62{\pm}0.11$ & $\mathbf{5.96}{\pm}3.25$ & $\underline{38.82}{\pm}0.42$ & $51.23{\pm}0.19$ & $50.16{\pm}0.21$\\
+CSS & $35.77{\pm}0.39$ & $65.39{\pm}0.10$ & $33.51{\pm}0.90$ & $13.60{\pm}0.51$ & $56.04{\pm}0.56$ & $3.59{\pm}3.20$ & $\mathbf{39.34}{\pm}4.23$ & $52.07{\pm}0.11$ & $50.56{\pm}0.33$\\
 CDCP & $37.42{\pm}1.17$ & $64.31{\pm}0.52$ & $34.40{\pm}2.06$ & $11.24{\pm}1.70$ & $54.12{\pm}0.75$ & $\underline{3.91}{\pm}1.66$ & $37.04{\pm}3.29$ & $51.11{\pm}0.30$ & $49.79{\pm}0.34$\\
 \midrule
-\mm{} & $\mathbf{42.04}{\pm}1.67$ & $65.79{\pm}0.63$ & $33.17{\pm}0.87$ & $12.87{\pm}0.24$ & $\underline{58.44}{\pm}0.45$ & $0.00{\pm}0.00$ & $35.18{\pm}1.26$ & $\underline{53.56}{\pm}0.57$ & $\underline{51.30}{\pm}0.34$\\
+\mm{} & $\mathbf{42.04}{\pm}1.67$ & $\underline{65.79}{\pm}0.63$ & $33.17{\pm}0.87$ & $12.87{\pm}0.24$ & $\mathbf{58.44}{\pm}0.45$ & $0.00{\pm}0.00$ & $35.18{\pm}1.26$ & $\mathbf{53.56}{\pm}0.57$ & $\mathbf{51.30}{\pm}0.34$\\
 \bottomrule
 \end{tabular}}
 \caption{Per-class F1, ACC and WF1 on M3ED (\%). We report the mean $\pm$ sample standard deviation over three runs. Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
@@ -253,7 +252,7 @@ Table~\ref{tab:meld} reports 66.66 WF1 for \mm{} and 66.28 for CSS ($p=0.0295$).
 Compared with CSS, \mm{} improves fear F1 from 19.28 to 23.14. Fear accounts for only 50 of the 2,610 utterances, so this gain contributes little to WF1. CSS achieves 67.25 accuracy compared with 67.13 for the student.
 
 \paragraph{M3ED.}
-Among history-restricted models in Table~\ref{tab:m3ed}, \mm{} achieves 51.30 WF1, 0.51 points above Ada2I before rounding. The full-dialogue MAGTKD fusion variant scores 53.58, 2.28 points above \mm{} ($p=0.0450$). Access to future turns differs, so this comparison cannot isolate the effect of fusion.
+Table~\ref{tab:m3ed} reports 51.30 WF1 for \mm{} and 50.83 for ConFilMER ($p=0.1489$). Ada2I achieves 50.80 WF1, the highest score among the other history-restricted models.
 The student never predicts fear in any of the three runs. Across seeds, the student classifies 52--54 of the 65 fear utterances as neutral or sad. This confusion is also visible in the training targets. Among 280 training utterances labeled as fear, the mean teacher distribution ranks fear first on only 12. It assigns an average probability of 0.47 to sadness and 0.18 to fear.
 
 \paragraph{Model size.}

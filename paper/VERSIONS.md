@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v034 | 补齐三库十个基线与 CDCP 三种子，区分完整对话参考 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v034 |
+| v035 | M3ED 主表排除仅复现融合阶段的 MAGTKD，更新配对检验 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v035 |
+| v034 | 补齐三库十个基线与 CDCP 三种子，区分完整对话参考 | [Main.tex](archive/v034/Main.tex) | [归档 PDF](archive/v034/Main.pdf) | paper-v034 |
 | v033 | 恢复 CSS 与 SDT 三次统计，复核 WF1 检验 | [Main.tex](archive/v033/Main.tex) | [归档 PDF](archive/v033/Main.pdf) | paper-v033 |
 | v032 | 重写五章方法稿，增加三库逐类主表与 M3ED 配对检验 | [Main.tex](archive/v032/Main.tex) | [归档 PDF](archive/v032/Main.pdf) | paper-v032 |
 | v031 | 精简为 CSS 评测协议引用 | [Main.tex](archive/v031/Main.tex) | [归档 PDF](archive/v031/Main.pdf) | paper-v031 |

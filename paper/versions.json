@@ -470,18 +470,32 @@
     {
       "version": "v034",
       "description": "补齐三库十个基线与 CDCP 三种子，区分完整对话参考",
-      "source": "Main.tex",
+      "source": "archive/v034/Main.tex",
       "source_sha256": "0d9ac7014112dd8f4becbcef9626443521c03fa7210e8919d5d0773bd5bd39aa",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v034/Main.pdf",
       "pdf_sha256": "20e32eb802cc2a64bb051fa03e3364525c97fd94ad78c8999209a61cc05f3970",
       "pages": 11,
       "body_pages": 10,
       "git_tag": "paper-v034",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v034"
+    },
+    {
+      "version": "v035",
+      "description": "M3ED 主表排除仅复现融合阶段的 MAGTKD，更新配对检验",
+      "source": "Main.tex",
+      "source_sha256": "9f2882aa7a0d929b544fcd008eed21a5a77ea47dc0979f322932988a3d648898",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "79ec6e2ba2eead14dd920487fd32a5805732f84d26e9fab5e3a75728c359cdec",
+      "pages": 11,
+      "body_pages": 10,
+      "git_tag": "paper-v035",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v034",
+  "latest": "v035",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }
