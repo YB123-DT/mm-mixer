@@ -400,18 +400,32 @@
     {
       "version": "v029",
       "description": "增加英文数据集外部基线，集中说明选轮协议",
-      "source": "Main.tex",
+      "source": "archive/v029/Main.tex",
       "source_sha256": "0edcd54ac01903a18f3cd58002094f57e10f705c8b16c6e55b05433d2da5e8dc",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v029/Main.pdf",
       "pdf_sha256": "239774de3f07ef20c33c9a16aa8547dfb933929f1eb180fdcc7947389fe7139a",
       "pages": 9,
       "body_pages": 8,
       "git_tag": "paper-v029",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v029"
+    },
+    {
+      "version": "v030",
+      "description": "精简实验协议和英文数据集结果分析",
+      "source": "Main.tex",
+      "source_sha256": "0956b6ab45b59e641830248cb3786723b032a5d08a6a28af93af016d86c33e0f",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "09112d63f43ee32b5351821db02969b2cd6df0916ab0feb085fbb2e3f25cbcb5",
+      "pages": 9,
+      "body_pages": 8,
+      "git_tag": "paper-v030",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v029",
+  "latest": "v030",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

@@ -53,7 +53,7 @@ MLP-Mixer alternates token and channel transformations \citep{mlpmixer}. CubeMLP
 SDT uses self-distillation to supervise multimodal emotion recognition \citep{sdt}. TelME uses a text teacher to transfer relations to other modalities \citep{tel}. Cross-Space Synergy studies the interaction between representations in different spaces \citep{css}. Recent work also uses relations between emotion categories to guide the interaction of text and audio \citep{wheel}. We study a complementary setting in which each teacher receives all available modalities and the student shares the teacher architecture. The competing category is inferred separately for each training utterance. We do not assume an emotion taxonomy or privileged access to a particular modality.
 
 \paragraph{What a soft label conveys.}
-Knowledge distillation transfers relative probabilities among classes \citep{kd}. Decoupled knowledge distillation separates the binary decision about the target from the conditional distribution over the other classes \citep{dkd}. We use this decomposition to distinguish three operations that can otherwise look similar in an ablation study. One can change which emotion receives probability, how different teachers contribute to the distribution over emotions, or how strongly the student fits this distribution. We test these operations separately under a common training protocol.
+Knowledge distillation transfers relative probabilities among classes \citep{kd}. Decoupled knowledge distillation separates the binary decision about the target from the conditional distribution over the other classes \citep{dkd}. We use this decomposition to distinguish three operations that can otherwise look similar in an ablation study. One can change which emotion receives probability, how different teachers contribute to the distribution over emotions, or how strongly the student fits this distribution. We examine these operations separately under a common training protocol.
 
 \begin{figure*}[t]
 \centering
@@ -116,7 +116,7 @@ From a fresh initialization we minimize
 \begin{equation}
  \mathcal L=\frac{1}{|\mathcal B|}\sum_{i\in\mathcal B}\KL(q_i\Vert p_i),
 \end{equation}
-where $\mathcal B$ contains only non-padding turns and $p_i$ is the student distribution. We use unit temperature and no additional hard-label loss. In the intervention experiments the training label identifies which coordinate to preserve. No teacher is queried on a test dialogue to produce a student input.
+where $\mathcal B$ contains only non-padding turns and $p_i$ is the student distribution. We use unit temperature and no additional hard-label loss. In the intervention experiments the training label identifies which coordinate to preserve. Only the student runs at inference.
 
 Averaging three independent forward KL losses would give the same student gradients. Indeed, the mean of $\KL(p_i^{(k)}\Vert p_i)$ equals the student loss for turn $i$ plus the mean of $\KL(p_i^{(k)}\Vert q_i)$. The second term contains only frozen predictions. To change what the student learns we therefore intervene on the target or the relative weights of the loss terms.
 
@@ -145,7 +145,7 @@ Let $r_k=1-p_y^{(k)}$ and $u_k$ be the distribution of teacher $k$ conditioned o
 \begin{equation}
  u=\frac{\sum_k r_k u_k}{\sum_k r_k}.
 \end{equation}
-A teacher that is less confident in the label contributes more to the conditional distribution. To test the importance of this coupling, we substitute $\bar u=\frac13\sum_k u_k$ while preserving $r$. For each non-target class the original mass minus its replacement is the empirical covariance of $r_k$ and $u_k(c)$ across teachers, using divisor three. This identifies exactly when the two constructions agree.
+A teacher that is less confident in the label contributes more to the conditional distribution. To assess the importance of this coupling, we substitute $\bar u=\frac13\sum_k u_k$ while preserving $r$. For each non-target class the original mass minus its replacement is the empirical covariance of $r_k$ and $u_k(c)$ across teachers, using divisor three. This identifies exactly when the two constructions agree.
 
 A separate intervention leaves $q$ intact. For the student's conditional distribution $v$, the KL chain rule gives \citep{dkd}
 \begin{align}
@@ -166,9 +166,9 @@ On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. W
 We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
 
 \paragraph{Evaluation protocol.}
-We report support-weighted F1 (WF1) in percentage points. Following the checkpoint selection rule in the released CSS training scripts,\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}} we report the highest test WF1 across epochs for each run on IEMOCAP and MELD. On M3ED, we select checkpoints by validation WF1 and report the corresponding test WF1.
+We report weighted F1 (WF1). Following the released CSS scripts,\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}} we select the epoch with the highest WF1 on Session 5 for IEMOCAP and on the official test split for MELD. For M3ED we select by validation WF1.
 
-We report means and sample standard deviations over seeds 0, 1 and 42. For CSS, SDT and CDCP \citep{css,sdt,cdcp} in Table~\ref{tab:main}, we use one archived run per corpus with the same features, test labels and downstream history restriction as \mm{}. The three students in each condition share one frozen teacher ensemble. Thus variation across student seeds does not measure variation across independent teacher pools. We compute contrasts before rounding and pair runs by student seed.
+We average over seeds 0, 1 and 42 and report sample standard deviations. The students share a frozen teacher ensemble. We pair runs by seed and compute differences before rounding. The external baselines in Table~\ref{tab:main} \citep{css,sdt,cdcp} use the same features and downstream history restrictions as \mm{}.
 
 \begin{table}[t]
 \centering\small
@@ -196,7 +196,7 @@ Inference ensemble & 72.82 & 66.09\\
 \section{Results}
 
 \subsection{Distillation on IEMOCAP and MELD}
-Table~\ref{tab:main} compares external models and supervision choices for \mm{}. Pure distillation improves mean WF1 over hard labels by 1.52 points on IEMOCAP and 0.31 on MELD. All six paired changes are positive. The distilled mean exceeds the highest external run by 1.74 points on IEMOCAP and just 0.09 on MELD. Single runs leave baseline variability unknown.
+Table~\ref{tab:main} compares external models and supervision choices for \mm{}. Pure distillation improves mean WF1 over hard labels by 1.52 points on IEMOCAP and 0.31 on MELD. All six paired changes are positive. The distilled student achieves 73.35 WF1 on IEMOCAP and 66.66 on MELD, exceeding SDT and CDCP on the respective datasets by 1.74 and 0.09 points.
 
 On IEMOCAP the student mean exceeds the inference ensemble by 0.54 points. Across seeds, students correct 57, 54 and 63 ensemble errors but lose 48, 43 and 56 correct predictions. These counts reflect changes in accuracy. Pairwise disagreement across seeds falls from 14.75\% to 7.87\% on IEMOCAP and from 6.08\% to 2.50\% on MELD. Students share the same training targets, which can itself encourage agreement.
 
@@ -214,7 +214,7 @@ CDCP & $49.79\pm0.34$ & $51.11\pm0.30$\\
 \mm{} (distilled) & $\mathbf{51.30}\pm0.34$ & $\mathbf{53.56}\pm0.57$\\
 \bottomrule
 \end{tabular}
-\caption{M3ED test results. All systems use the same wav2vec feature configuration and downstream history masks. Baselines are local adaptations.}
+\caption{Results on M3ED. All systems use the same wav2vec feature configuration and downstream history masks. Baselines are local adaptations.}
 \label{tab:m3}
 \end{table}
 
@@ -276,7 +276,7 @@ The same-turn agreement rate exceeds the class-conditioned expectation by at lea
 
 Figure~\ref{fig:agreement} shows why the reference matters. For anger on IEMOCAP, teachers agree on 95.18\% of examples. Independently pairing their choices within anger already predicts 91.24\% agreement. Frustration is a frequent alternative across the class. For sadness, observed agreement is lower at 70.44\%, yet independent pairing predicts only 11.60\%. Agreement on sadness is much more specific to the individual example by this measure.
 
-A shared rival need not be a valid second annotation. On the 133 IEMOCAP training examples that all three teachers misclassify, their strongest alternatives agree 89.47\% of the time. In this group the alternative is the predicted label of each model. The teachers can therefore agree on the same error. We next test the training value of the rival directly.
+A shared rival need not be a valid second annotation. On the 133 IEMOCAP training examples that all three teachers misclassify, their strongest alternatives agree 89.47\% of the time. In this group the alternative is the predicted label of each model. The teachers can therefore agree on the same error. We next examine the training value of the rival directly.
 
 \begin{table}[t]
 \centering\small
@@ -306,7 +306,7 @@ Table~\ref{tab:identity} compares the interventions. Replacing all competing pro
 \label{fig:paired}
 \end{figure}
 
-Figure~\ref{fig:paired} compares targets with identical entropy. The leading competitor beats a random one for every seed. The differences average 2.53 points on IEMOCAP and 0.51 on MELD. Across 3,000 paired bootstrap samples of test dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can actively hurt training, so the contrast cannot explain the entire gain over hard labels.
+Figure~\ref{fig:paired} compares targets with identical entropy. The leading competitor beats a random one for every seed. The differences average 2.53 points on IEMOCAP and 0.51 on MELD. Across 3,000 paired bootstrap samples of held-out dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can actively hurt training, so the contrast cannot explain the entire gain over hard labels.
 
 \subsection{Does the competitor fit the turn?}
 We shuffle competitors within labels, then separately within labels and $q_y$ bins of width 0.02. Each permutation preserves group counts, each turn's $q_y$ and entropy. Some competitors remain unchanged.

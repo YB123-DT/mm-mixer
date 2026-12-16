@@ -43,5 +43,6 @@
 | v026 | 统一评测说明 | [源码](v026/Main.tex) | [完整 PDF](v026/Main.pdf) | paper-v026 |
 | v027 | 首页对话示意图 | [源码](v027/Main.tex) | [完整 PDF](v027/Main.pdf) | paper-v027 |
 | v028 | 分析图统一风格 | [源码](v028/Main.tex) | [完整 PDF](v028/Main.pdf) | paper-v028 |
+| v029 | 英文数据集基线对照 | [源码](v029/Main.tex) | [完整 PDF](v029/Main.pdf) | paper-v029 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。
