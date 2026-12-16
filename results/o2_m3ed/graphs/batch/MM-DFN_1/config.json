@@ -1,0 +1,34 @@
+{
+  "name": "MM-DFN",
+  "sha256": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+  "pickle": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+  "gpu": "GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e",
+  "torch": "2.2.2+cu121",
+  "selection": "val_wf1",
+  "labels": [
+    "Happy",
+    "Neutral",
+    "Sad",
+    "Disgust",
+    "Anger",
+    "Fear",
+    "Surprise"
+  ],
+  "causal": true,
+  "hashes": {
+    "run_train_erc.py": "0719d0b4cbbc1e9b487a659582492749d629f49a811753178ce1ea977ed780e9",
+    "extract_artifacts.py": "56bf559459cf925069c09c6b8c074a5c58ae233eed0c6d1f1b7efcf9e761eb1a",
+    "model_mm.py": "fbadc1643a9f7ea418635e6b398c95d32ed801e68621503ead2785a59877be9f",
+    "loss.py": "6a6bf0a30779d85efcc4dcff0bb62c962ae6340d31c12ad52dfad6f59158bb7e",
+    "model_fusion.py": "785fba8524447c11fa7715efdde5531d594e6dc27d17a5a438ca17212b25322a",
+    "model_GCN.py": "34bf0c1a406921ff907882db056a6095cfdd100776ad92d59df06f7a61fa10cf",
+    "model.py": "b7186e483a2764a9a5c2c4a8bc90162285121920377a7f672a7361dc5c1b6962",
+    "dataloader.py": "4d48f21b4f1509ba45557d179231420583439085afcd57429f94bf5df23fd056",
+    "graphs.py": "5adedd9410da948ffa573a4fc50f72b57333a00b150c1d4718b00577c80adc71"
+  },
+  "seed": 1,
+  "epochs": 30,
+  "batch_size": 32,
+  "lr": 0.0005,
+  "wd": 0.0001
+}

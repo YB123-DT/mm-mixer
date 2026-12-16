@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v033
+# MM-Mixer · ACL 方法稿 v034
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文 9 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v033 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 10 页，含文献共 11 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v034 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -18,6 +18,8 @@
 
 [表 1–3 分次统计](../results/o2_candidate/main_tables.json) · [脚本](../experiments/o2_candidate/paper_tables.py) · [历史混淆矩阵](../results/o2_candidate/legacy_matrices.json)
 
-IEMOCAP 和 MELD 按 CSS 的测试集 WF1 选轮。CSS、SDT 在 biggpu 各有十次历史记录，逐类 F1、ACC 和 WF1 的平均值与旧稿各列误差小于 0.012 点的三次组合各只有一组。按此恢复旧稿样本，未重新训练。SDT 只确认运行编号。使用未舍入混淆矩阵和样本标准差，旧稿使用总体标准差。CDCP 的英文结果沿用[单次记录](../results/o2_shift/cdcp.csv)。
+IEMOCAP 和 MELD 按 CSS 的测试集 WF1 选轮。CSS、SDT 在 biggpu 各有十次历史记录，逐类 F1、ACC 和 WF1 的平均值与旧稿各列误差小于 0.012 点的三次组合各只有一组。按此恢复旧稿样本，未重新训练。SDT 只确认运行编号。使用未舍入混淆矩阵和样本标准差，旧稿使用总体标准差。CDCP 英文两库已补齐 [0、1、42 三个种子](../results/o2_candidate/cdcp_triples.json)。[旧稿七个基线](../results/o2_candidate/restored_rows.json)按运行记录恢复。MMGCN 按最低损失对应的分类报告统一各列，MM-DFN 同样对齐逐类与总体指标。历史方法的输入与选择规则有差异。
 
-历史选择规则未确认，双侧 Welch 检验仅供探索。MELD 检验对象 CSS 在有三次记录的外部方法中最高，不能解释成超过 CDCP 的显著性。M3ED 按验证集选轮，wav2vec 配置按 0、1、42 与 CSS 配对。三项 p 均未做多重校正。
+M3ED 固定 f4，按验证 WF1 选轮。见[图模型](../results/o2_m3ed/graphs/README.md)、[对话基线](../experiments/o2_m3ed/extra.md)、[完整对话适配](../experiments/o2_m3ed/reference.md)和[Fear 复核](../results/o2_m3ed/fear_f4.json)。MAGTKD 只迁移融合阶段，ConFilMER 另从台词字符计算熵。
+
+英语两库与 CSS 做双侧 Welch 检验。M3ED 按种子配对，最强完整对话参考 MAGTKD 比学生高 2.28 点。仅限历史时学生比 Ada2I 高 0.51 点，配对 p 约 0.4135。种子相同不能保证有效配对，历史三次的选择依据未完全确认，各检验均未校正多重比较，仅供探索。

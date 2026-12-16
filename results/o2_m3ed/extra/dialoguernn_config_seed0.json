@@ -1,0 +1,30 @@
+{
+  "dataset": "M3ED",
+  "feature": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+  "sha256": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+  "seed": 0,
+  "name": "dialoguernn",
+  "selection": "val_wf1",
+  "speaker_count": 2,
+  "labels": [
+    "Happy",
+    "Neutral",
+    "Sad",
+    "Disgust",
+    "Anger",
+    "Fear",
+    "Surprise"
+  ],
+  "args": {
+    "batch_size": 30,
+    "epochs": 100,
+    "learning_rate": 0.0005,
+    "weight_decay": 1e-05,
+    "optimizer": "adam",
+    "dropout": 0.1,
+    "dropout_rec": 0.1,
+    "causal_history": true
+  },
+  "torch": "2.2.2+cu121",
+  "parameters": 5258007
+}

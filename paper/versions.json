@@ -456,18 +456,32 @@
     {
       "version": "v033",
       "description": "恢复 CSS 与 SDT 三次统计，复核 WF1 检验",
-      "source": "Main.tex",
+      "source": "archive/v033/Main.tex",
       "source_sha256": "a02b57510d7358f4b1c2321c4658708f7f82d43618aedc41aa00d8a5989c3a7e",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v033/Main.pdf",
       "pdf_sha256": "d966dcf33384c88961047b316d1760a113c5c163033f1423f07d3e5dd6cfc91d",
       "pages": 10,
       "body_pages": 9,
       "git_tag": "paper-v033",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v033"
+    },
+    {
+      "version": "v034",
+      "description": "补齐三库十个基线与 CDCP 三种子，区分完整对话参考",
+      "source": "Main.tex",
+      "source_sha256": "0d9ac7014112dd8f4becbcef9626443521c03fa7210e8919d5d0773bd5bd39aa",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "20e32eb802cc2a64bb051fa03e3364525c97fd94ad78c8999209a61cc05f3970",
+      "pages": 11,
+      "body_pages": 10,
+      "git_tag": "paper-v034",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v033",
+  "latest": "v034",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

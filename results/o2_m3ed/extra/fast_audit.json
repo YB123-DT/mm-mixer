@@ -1,0 +1,50 @@
+[
+  {
+    "batch": 0,
+    "reference": 4.992044043028727,
+    "optimized": 0.18665032600983977,
+    "bitwise_equal": true
+  },
+  {
+    "batch": 1,
+    "reference": 4.576192708918825,
+    "optimized": 0.14291145000606775,
+    "bitwise_equal": true
+  },
+  {
+    "batch": 2,
+    "reference": 4.071474171010777,
+    "optimized": 0.16996068181470037,
+    "bitwise_equal": true
+  },
+  {
+    "batch": 3,
+    "reference": 4.408578441943973,
+    "optimized": 0.14225682383403182,
+    "bitwise_equal": true
+  },
+  {
+    "batch": 4,
+    "reference": 4.406912011094391,
+    "optimized": 0.10288291703909636,
+    "bitwise_equal": true
+  },
+  {
+    "batch": 5,
+    "reference": 4.915193403838202,
+    "optimized": 0.1953691670205444,
+    "bitwise_equal": true
+  },
+  {
+    "batch": 6,
+    "reference": 5.5805527698248625,
+    "optimized": 0.17349782399833202,
+    "bitwise_equal": true
+  },
+  {
+    "batch": 7,
+    "reference": 3.836337025044486,
+    "optimized": 0.15215956792235374,
+    "bitwise_equal": true
+  }
+]
