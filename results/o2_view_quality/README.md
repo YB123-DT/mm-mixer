@@ -26,3 +26,9 @@ NLL and binary Brier average -log p(y) and (1-p(y))² over all labels. They meas
 [Metrics and checkpoint hashes](metrics.json) include NLL on that same subset and percentile intervals on differences from TAV, from 3,000 paired dialogue resamples (seed 42). No adjustment for multiple comparisons or teacher variation. M3ED f4 shows a descriptive split in winners, but the TAV advantage on alternatives is unresolved. A rank reversal alone would not establish that combining teachers helps.
 
 On biggpu run [replay.py](../../experiments/o2_view_quality/replay.py) and a copy of experiments/o2_rival_support/human.py from /data2/yb/multimodalERC/O2_ViewQuality_20261216 using source ../O2_ThreeViews_20261215/env.sh then $py replay.py DATASET for iemocap, meld, f1, f4. CPU only. Keep the four private npz files outside Git in ../.o2_view_quality on the licensed host. Run python experiments/o2_view_quality/score.py from repository root. Only aggregate results are published.
+
+## Four-view simplex check
+
+[Weights and objective values](simplex.csv) use the same seed-42 audit samples and splits above. Fit one global nonnegative vector summing to one per corpus and loss. Columns follow TAV, TV, TA, AV. Compare with a separate fit restricted to TAV and TV. The gap is the convex first-order bound w·gradient − min(gradient). Both fits use the evaluation labels and describe in-sample optima only. Do not use these weights as training settings. M3ED f4 assigns TV 57.0% under NLL and 52.1% under binary Brier. MELD assigns 52.2% and 0% respectively.
+
+Run `python experiments/o2_view_quality/simplex.py ../.o2_view_quality results/o2_view_quality/metrics.json` to reproduce the aggregate CSV.
