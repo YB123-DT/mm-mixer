@@ -484,18 +484,32 @@
     {
       "version": "v035",
       "description": "M3ED 主表排除仅复现融合阶段的 MAGTKD，更新配对检验",
-      "source": "Main.tex",
+      "source": "archive/v035/Main.tex",
       "source_sha256": "9f2882aa7a0d929b544fcd008eed21a5a77ea47dc0979f322932988a3d648898",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v035/Main.pdf",
       "pdf_sha256": "79ec6e2ba2eead14dd920487fd32a5805732f84d26e9fab5e3a75728c359cdec",
       "pages": 11,
       "body_pages": 10,
       "git_tag": "paper-v035",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v035"
+    },
+    {
+      "version": "v036",
+      "description": "四视角六教师蒸馏与监督消融草稿",
+      "source": "Main.tex",
+      "source_sha256": "ac876d4822a16aee54b50eb111f2ac29bc3838401a089d885ddf287743375faa",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "396ab0e7d046916f0d42af74144262df8f6e7be66a784930c84e00e67bdcb597",
+      "pages": 11,
+      "body_pages": 10,
+      "git_tag": "paper-v036",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v035",
+  "latest": "v036",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

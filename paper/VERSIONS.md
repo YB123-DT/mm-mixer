@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v035 | M3ED 主表排除仅复现融合阶段的 MAGTKD，更新配对检验 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v035 |
+| v036 | 四视角六教师蒸馏与监督消融草稿 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v036 |
+| v035 | M3ED 主表排除仅复现融合阶段的 MAGTKD，更新配对检验 | [Main.tex](archive/v035/Main.tex) | [归档 PDF](archive/v035/Main.pdf) | paper-v035 |
 | v034 | 补齐三库十个基线与 CDCP 三种子，区分完整对话参考 | [Main.tex](archive/v034/Main.tex) | [归档 PDF](archive/v034/Main.pdf) | paper-v034 |
 | v033 | 恢复 CSS 与 SDT 三次统计，复核 WF1 检验 | [Main.tex](archive/v033/Main.tex) | [归档 PDF](archive/v033/Main.pdf) | paper-v033 |
 | v032 | 重写五章方法稿，增加三库逐类主表与 M3ED 配对检验 | [Main.tex](archive/v032/Main.tex) | [归档 PDF](archive/v032/Main.pdf) | paper-v032 |
@@ -42,6 +43,6 @@
 
 文件哈希见 `versions.json`、当前编译清单及各归档目录的 `archive-manifest.json`；操作见 [TEX_CHANGELOG.md](TEX_CHANGELOG.md)。后续更新先归档上一版，再覆盖顶层的当前稿，不在顶层保留带版号的重复 PDF。
 
-独立写作消融见 [v035-story](archive/v035-story/comparison.md)，主稿维持 v035。
+独立写作消融见 [v035-story](archive/v035-story/comparison.md)，对应 v035。
 
-补充匹配置换分析见 [v035-controls](archive/v035-controls/comparison.md)，主稿维持 v035。
+补充匹配置换分析见 [v035-controls](archive/v035-controls/comparison.md)，对应 v035。
