@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v038 | 区分教师等权和视角等权，报告三种子样本标准差 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v038 |
+| v039 | 附录 E 分组核对早期 M 轴和说话人历史对照 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v039 |
+| v038 | 区分教师等权和视角等权，报告三种子样本标准差 | [Main.tex](archive/v038/Main.tex) | [归档 PDF](archive/v038/Main.pdf) | paper-v038 |
 | v037 | 补齐表 5 六教师与四视角等权消融 | [Main.tex](archive/v037/Main.tex) | [归档 PDF](archive/v037/Main.pdf) | paper-v037 |
 | v036 | 四视角六教师蒸馏与监督消融草稿 | [Main.tex](archive/v036/Main.tex) | [归档 PDF](archive/v036/Main.pdf) | paper-v036 |
 | v035 | M3ED 主表排除仅复现融合阶段的 MAGTKD，更新配对检验 | [Main.tex](archive/v035/Main.tex) | [归档 PDF](archive/v035/Main.pdf) | paper-v035 |

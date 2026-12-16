@@ -526,18 +526,32 @@
     {
       "version": "v038",
       "description": "区分教师等权和视角等权，报告三种子样本标准差",
-      "source": "Main.tex",
+      "source": "archive/v038/Main.tex",
       "source_sha256": "75eaf29a77d87f8227010dbb9bb64cb6b1853cb2c533ae8aaf99015b7218f4ea",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v038/Main.pdf",
       "pdf_sha256": "3ece438733cd25d824ea8ec2c7c30bab33ded4ca0ddc4a0d8afb96a2b1a703e7",
       "pages": 11,
       "body_pages": 8,
       "git_tag": "paper-v038",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v038"
+    },
+    {
+      "version": "v039",
+      "description": "附录 E 分组核对早期 M 轴和说话人历史对照",
+      "source": "Main.tex",
+      "source_sha256": "b46f9b1b444810ec6279830ead34c663985b226b38daa5c1657f4b61e34c267f",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "045d16ea5ce12dbcde0bea5bfb770dc21e841e0dedeeed12af03aacce5c88b34",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v039",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v038",
+  "latest": "v039",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

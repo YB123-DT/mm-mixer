@@ -287,7 +287,7 @@ MLD & LMD & $71.45\pm0.71$ & $66.41\pm0.18$\\
 \paragraph{Order of mixing operations.}
 We vary the position of modality exchange relative to temporal attention in each block (Table~\ref{tab:order}). Each permutation uses the same initial parameters for a given seed. The permutations have equal counts within a corpus.
 
-Mixing modalities first in both blocks yields the highest mean on IEMOCAP. On MELD, changing only the second block to attend over turns first improves the mean by 0.05 points. Across the four orders, the spread of means is 0.39 on IEMOCAP and 0.13 on MELD. We use MLD twice to give every temporal operator access to the current cross-modal update. The order results provide little support for a universally preferred schedule. The student comparisons below hold this choice fixed.
+Mixing modalities first in both blocks yields the highest mean on IEMOCAP. On MELD, changing only the second block to attend over turns first improves the mean by 0.05 points. Across the four orders, the spread of means is 0.39 on IEMOCAP and 0.13 on MELD. We use MLD twice to give every temporal operator access to the current cross-modal update. Appendix~\ref{app:structure} examines modality exchange and speaker histories in earlier configurations.
 
 \begin{table}[t]
 \centering\small
@@ -507,5 +507,49 @@ We apply equal conditional averaging only to these departures. For each, we rand
 
 \paragraph{Changing the loss coefficient.}
 Median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Replacing it with unit weight amplifies confident examples and costs 0.34 points on IEMOCAP. No coefficient consistently improves both corpora.
+
+\clearpage
+\section{Component Controls in Earlier Configurations}
+\label{app:structure}
+
+Table~\ref{tab:components} separates three sets of retraining experiments. Each panel changes a different part of the network. Comparisons are meaningful within a panel. The final student uses MLD in both blocks, so none of these contrasts measures the effect of removing a component from the distilled student.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variant & IEMOCAP & MELD\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{A. Modality mixing with LMD followed by MLD}}\\
+No M update & $70.95{\pm}0.89$ & $66.10{\pm}0.10$\\
+Identity & $70.99{\pm}0.30$ & $66.19{\pm}0.18$\\
+Learned diagonal & $70.97{\pm}0.86$ & $66.25{\pm}0.08$\\
+Off-diagonal only & $71.48{\pm}0.68$ & $66.33{\pm}0.27$\\
+Row softmax & $71.67{\pm}0.15$ & $66.16{\pm}0.18$\\
+Full signed matrix & $71.68{\pm}0.42$ & $66.28{\pm}0.13$\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{B. Temporal attention with weighted pooling}}\\
+Shared output & $70.31{\pm}0.65$ & $65.86{\pm}0.15$\\
+Separate outputs, finer decay & $71.27{\pm}0.37$ & $65.75{\pm}0.23$\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{C. Speaker histories with auxiliary supervision}}\\
+Single history & $68.95$ & $65.55$\\
+Separate histories and gate & $70.56$ & $65.86$\\
+\bottomrule
+\end{tabular}}
+\caption{WF1 for earlier architectures. Panels A and B report the mean and sample standard deviation over seeds 0, 1 and 42. Panel C uses seed 2025 only.}
+\label{tab:components}
+\end{table}
+
+\newpage
+\paragraph{Cross-modal exchange.}
+Panel A uses the first order in Table~\ref{tab:order} and concatenates the three final slots in every variant. The identity and diagonal controls retain the value projection but block exchange between slots. Relative to the learned diagonal, the full matrix gains 0.71 points on IEMOCAP and 0.03 on MELD. The off-diagonal variant has the highest mean on MELD. The full matrix and row softmax have the same parameter count and differ by 0.02 points on IEMOCAP and 0.12 on MELD, computed from unrounded scores. Softmax constrains both signs and row sums, so this comparison cannot attribute the difference to negative weights alone.
+
+\paragraph{Speaker histories.}
+Both variants in Panel B learn distance penalties and separate same-speaker from other-speaker attention. The first uses one decay rate per relation and a shared output projection. The second learns a rate for each modality, relation and head and separates the output projections by relation. Together these changes yield $+0.95$ points on IEMOCAP and $-0.11$ on MELD.
+
+Panel C uses a dynamic modality router and auxiliary classifiers. Replacing a single causal attention distribution with two separately normalized histories and a learned gate improves WF1 by 1.61 and 0.31 points in one run. This comparison changes the history partition and gate together. Neither temporal comparison isolates the gain from learning the distance penalties or the gate alone.
 
 \end{document}

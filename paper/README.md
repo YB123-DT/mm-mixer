@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v038
+# MM-Mixer · ACL 方法稿 v039
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文至第 8 页，含文献和附录共 11 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v038 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 8 页，含文献和附录共 12 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v039 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -24,3 +24,5 @@ IEMOCAP 和 MELD 按 CSS 的测试集 WF1 选轮。CSS、SDT 在 biggpu 各有�
 M3ED 固定 f4，按验证 WF1 选轮。见[图模型](../results/o2_m3ed/graphs/README.md)、[对话基线](../experiments/o2_m3ed/extra.md)、[完整对话适配](../experiments/o2_m3ed/reference.md)和[Fear 复核](../results/o2_m3ed/fear_f4.json)。MAGTKD 只迁移融合阶段，ConFilMER 另从台词字符计算熵。
 
 英语两库与 CSS 做双侧 Welch 检验，p 为 0.0014 和 0.0196。M3ED 按种子与 ConFilMER 双侧配对，p 为 0.0006。种子相同不能保证有效配对，各检验均未校正多重比较，仅供探索。
+
+表 11 历史对照来自 [M0–M4](../results/dialogue_css_m_axis_controls_20261211/summary.json)、[M5](../results/dialogue_css_m_axis_softmax_20261211/summary.json)、[C0/C1](../results/dialogue_css_clean_matrix_20261210/summary.json) 和 [Run A](../results/dialogue_css_ablation_20261209/summary.json)。三组各自比较。最终 O2 的距离衰减和门控仍缺独立重训对照。
