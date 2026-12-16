@@ -1,0 +1,32 @@
+{
+  "iemocap": {
+    "n": 5810,
+    "max_rival_error": 2.6288297205745437e-08,
+    "mean_tv_distance": 0.007371501997113228,
+    "mean_change_from_tav_y": 0.03138863295316696
+  },
+  "f1": {
+    "n": 17427,
+    "max_rival_error": 2.5487539190294228e-08,
+    "mean_tv_distance": 0.03751249238848686,
+    "mean_change_from_tav_y": 0.06763428449630737
+  },
+  "f4": {
+    "n": 17427,
+    "max_rival_error": 2.3535660254037083e-08,
+    "mean_tv_distance": 0.06419874727725983,
+    "mean_change_from_tav_y": 0.11410471796989441
+  },
+  "meldA": {
+    "n": 11098,
+    "max_rival_error": 2.228573270368628e-08,
+    "mean_tv_distance": 0.008300945162773132,
+    "mean_change_from_tav_y": 0.011993780732154846
+  },
+  "meldB": {
+    "n": 11098,
+    "max_rival_error": 2.687866762496327e-08,
+    "mean_tv_distance": 0.002163129625841975,
+    "mean_change_from_tav_y": 0.0033397828228771687
+  }
+}
