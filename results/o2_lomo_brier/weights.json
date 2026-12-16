@@ -1,0 +1,541 @@
+{
+  "iemocap": {
+    "views": [
+      "tav",
+      "tv",
+      "ta",
+      "av"
+    ],
+    "weights": [
+      0.3729511346885796,
+      0.18764201260599528,
+      0.39837892653047013,
+      0.04102792617495503
+    ],
+    "brier": 0.24937426151005007,
+    "gap": 8.318057354017583e-11,
+    "single": [
+      0.26639210286033405,
+      0.30040704794318435,
+      0.2575504022231204,
+      0.41782740514303296
+    ],
+    "dialogues": [
+      78,
+      12,
+      30
+    ],
+    "n": 1512,
+    "split_hash": "527723f9c66b59442b4e8dffcca8447994e3b9e5e88cb0e2126009928604c1f5",
+    "teacher": [
+      {
+        "view": "tav",
+        "epoch": 21,
+        "checkpoint": "eceed77006de5858875d959eec2ee775dd07d8e06db4a6ff1488c30430d29da1",
+        "n": 1512,
+        "feature": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "tv",
+        "epoch": 13,
+        "checkpoint": "6ef11e7d6516e0b216c48e17fa3b006f12581f4bed015bd9a25f83e0b5ff8f22",
+        "n": 1512,
+        "feature": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "ta",
+        "epoch": 11,
+        "checkpoint": "3ddfa055e9d27bb808acfab7fb9af69f9d88d6d40c9174baa42135c59b2ea637",
+        "n": 1512,
+        "feature": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "av",
+        "epoch": 22,
+        "checkpoint": "ba67ab57ade4d82db68ee9e1525831f2fe224450e846cca091e272dee0d4ab3e",
+        "n": 1512,
+        "feature": "368c20fa87ea49fe9f068a5755085538e4d5d44ef4f1431794975c7ddbcbcbe2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      }
+    ],
+    "bootstrap": [
+      [
+        0.10603096161704967,
+        0.005733794216585849,
+        0.05256135337193194,
+        0.0
+      ],
+      [
+        0.6493157411993419,
+        0.4087168698600112,
+        0.6839209077983722,
+        0.14342046330813962
+      ]
+    ]
+  },
+  "meldA": {
+    "views": [
+      "tav",
+      "tv",
+      "ta",
+      "av"
+    ],
+    "weights": [
+      0.4347100258677361,
+      1.0408340855860843e-16,
+      0.5652899741322638,
+      8.673617379884035e-19
+    ],
+    "brier": 0.2277619867945809,
+    "gap": 4.996003610813204e-16,
+    "single": [
+      0.22831050205754982,
+      0.23316880938391274,
+      0.22808636036710156,
+      0.4519001532084103
+    ],
+    "dialogues": [
+      840,
+      104,
+      208
+    ],
+    "n": 2036,
+    "split_hash": "259fce522b320c454e3c72f8e9a49abf6c97f92f6aa9f354a259a55204675532",
+    "teacher": [
+      {
+        "view": "tav",
+        "epoch": 15,
+        "checkpoint": "7cecec6b318e7418a05632dda1ab910ac8e1a2c3fbfaa11794e05471d59777d8",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "tv",
+        "epoch": 16,
+        "checkpoint": "aef2900110dddfb840912b81f44b3c84d46c0b4961a41207b943f517bda74241",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "ta",
+        "epoch": 17,
+        "checkpoint": "69bb04f7e9d683e0ba1fe92a760e222bef79d2dcd4fc6f25686c8b7c39a4963d",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "av",
+        "epoch": 28,
+        "checkpoint": "6751702f57c97e4ff338002ec689494ed2708c5cf0bb92dbf9c1772c1f2b7003",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      }
+    ],
+    "bootstrap": [
+      [
+        0.0,
+        0.0,
+        0.02562535900443659,
+        0.0
+      ],
+      [
+        0.9678185522603417,
+        0.16436632795303668,
+        1.0,
+        0.0
+      ]
+    ]
+  },
+  "meldB": {
+    "views": [
+      "tav",
+      "tv",
+      "ta",
+      "av"
+    ],
+    "weights": [
+      0.8795031432130825,
+      9.8879238130678e-17,
+      0.1204968567869174,
+      0.0
+    ],
+    "brier": 0.2275189879042327,
+    "gap": 1.942890293094024e-16,
+    "single": [
+      0.22759953661880547,
+      0.235350023711218,
+      0.23181021965357032,
+      0.4592721589264967
+    ],
+    "dialogues": [
+      726,
+      104,
+      208
+    ],
+    "n": 2036,
+    "split_hash": "16ea7fa11359cd8322977e2ac47d388f46c3ceeee471407bb6359a5d784a8876",
+    "teacher": [
+      {
+        "view": "tav",
+        "epoch": 26,
+        "checkpoint": "f29df48ae9c0feb4c0ad3b08fc15240d8176dc242d0220bf47739d23b2407ed5",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "tv",
+        "epoch": 27,
+        "checkpoint": "3c00ad04e2713ebc9ffbf81ac69ffa029850beb4e74c024fe9c1f38b3023c1b9",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "ta",
+        "epoch": 9,
+        "checkpoint": "fe504523342897aed0198070bcf8b2ec8491c4c05f2875c31c0c4c02ae9b2001",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "av",
+        "epoch": 21,
+        "checkpoint": "14198348c187fdd64df92568359c901724cecb2867a10242ca8e2bec7933d686",
+        "n": 2036,
+        "feature": "7ad660ebd929861b0cbaada5b406223f58787fb1b0dc152aab3746164a355af2",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      }
+    ],
+    "bootstrap": [
+      [
+        0.5870262912615465,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.41297370873845346,
+        0.0
+      ]
+    ]
+  },
+  "show_f1": {
+    "views": [
+      "tav",
+      "tv",
+      "ta",
+      "av"
+    ],
+    "weights": [
+      0.2848115078948174,
+      0.5321112395084611,
+      0.18307725259672153,
+      0.0
+    ],
+    "brier": 0.23378304593575194,
+    "gap": 3.3306690738754696e-16,
+    "single": [
+      0.2453815592735268,
+      0.2412531646038982,
+      0.25462013644099485,
+      0.4197922861954175
+    ],
+    "dialogues": [
+      464,
+      77,
+      144
+    ],
+    "n": 3965,
+    "split_hash": "944184d2b2f68a4a1f11bc8f71fd2977b563f800b2009320eaa37086aec0da27",
+    "teacher": [
+      {
+        "view": "tav",
+        "epoch": 26,
+        "checkpoint": "e5360b093b2ad08885b04b4737108584d6f52934149d07bebef956d98e086d3a",
+        "n": 3965,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      },
+      {
+        "view": "tv",
+        "epoch": 18,
+        "checkpoint": "30ed4b439b910e2fce44dab3c161428faf4487df2fe56ebb1d1981d0be448037",
+        "n": 3965,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      },
+      {
+        "view": "ta",
+        "epoch": 17,
+        "checkpoint": "82a25e9ba1a0eaadfbd0da678470e31c53c57244886c030779acd0ced10c7bef",
+        "n": 3965,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      },
+      {
+        "view": "av",
+        "epoch": 12,
+        "checkpoint": "3e14994147ff0247c5f2d3219f822c438ef7b93b9fd4ac03c1c5b0933a0b2ba0",
+        "n": 3965,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      }
+    ],
+    "bootstrap": [
+      [
+        0.11137498584040068,
+        0.3927393034853809,
+        0.03958343410606823,
+        0.0
+      ],
+      [
+        0.46781021193923866,
+        0.6652907675470098,
+        0.3234960744513433,
+        0.0
+      ]
+    ]
+  },
+  "show_f4": {
+    "views": [
+      "tav",
+      "tv",
+      "ta",
+      "av"
+    ],
+    "weights": [
+      0.14284085673736394,
+      0.008165927789350437,
+      0.629239066850975,
+      0.21975414862231074
+    ],
+    "brier": 0.04004951598809606,
+    "gap": 1.9424371833220988e-11,
+    "single": [
+      0.0416874218879126,
+      0.24392997731366933,
+      0.04091895830413445,
+      0.04750316458015645
+    ],
+    "dialogues": [
+      464,
+      77,
+      144
+    ],
+    "n": 3965,
+    "split_hash": "944184d2b2f68a4a1f11bc8f71fd2977b563f800b2009320eaa37086aec0da27",
+    "teacher": [
+      {
+        "view": "tav",
+        "epoch": 35,
+        "checkpoint": "b2f71b8c93e323e29f78b9a3df8eff6634ed3af49d1a6bb1fedb259ae680abfc",
+        "n": 3965,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      },
+      {
+        "view": "tv",
+        "epoch": 18,
+        "checkpoint": "9cc8bc481726537e9bd9c0d4b336aca3a220d7e49d6300e4f9c2282a91654eee",
+        "n": 3965,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      },
+      {
+        "view": "ta",
+        "epoch": 38,
+        "checkpoint": "a6e86e497daf48f81aead2a8c286a2137554f1cb2d6c51896bb3badc4f85bc7b",
+        "n": 3965,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      },
+      {
+        "view": "av",
+        "epoch": 39,
+        "checkpoint": "2c950629b015fe9109d934464b11ee881ecc8a4e5eb56c444b8f15ff2b15a6c0",
+        "n": 3965,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3f02daa528acead3572efe81c4df9bbc7304319ad7d24fe6ae3906ef87545416"
+      }
+    ],
+    "bootstrap": [
+      [
+        0.0,
+        0.0,
+        0.31338935198600565,
+        0.09485374320884211
+      ],
+      [
+        0.45780586477213847,
+        0.021459355528437894,
+        0.8562081601745933,
+        0.34092448750882515
+      ]
+    ]
+  },
+  "f1": {
+    "views": [
+      "tav",
+      "tv",
+      "ta",
+      "av"
+    ],
+    "weights": [
+      0.3842677143981062,
+      0.5295162625312928,
+      0.08621602307060107,
+      0.0
+    ],
+    "brier": 0.22812085761175893,
+    "gap": 9.952999535656204e-11,
+    "single": [
+      0.23809574394749927,
+      0.23602084863089398,
+      0.26112387037335966,
+      0.4284092835909288
+    ],
+    "dialogues": [
+      481,
+      68,
+      136
+    ],
+    "n": 3387,
+    "split_hash": "f969a7f168ed6022d78fca7d750c92062bf04ba1c7653f643109a9a5353a4a97",
+    "teacher": [
+      {
+        "view": "tav",
+        "epoch": 17,
+        "checkpoint": "d1933c535b241f86a021a3779135688112fd04e1442ddfb39447b05acf1ef36a",
+        "n": 3387,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "tv",
+        "epoch": 28,
+        "checkpoint": "ddd5f2e2605601b7a4eb08e14ae2fe1d0ae9547c83c056a8e1591b088907b1a1",
+        "n": 3387,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "ta",
+        "epoch": 23,
+        "checkpoint": "227d35f85b7ceae1cd53e32a5761a0254b76dc60c7ae6c1b7fe8d32410ed9aaa",
+        "n": 3387,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "av",
+        "epoch": 13,
+        "checkpoint": "db532bcab93bdf760a092417991e324e11130d6d898ff22218ce4048b28ab99a",
+        "n": 3387,
+        "feature": "a8be0dc4eac326676e989412232252ed3f66a9314fd14a76b09275d8687cc3d1",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      }
+    ],
+    "bootstrap": [
+      [
+        0.17605273050176828,
+        0.3805783598515901,
+        0.0,
+        0.0
+      ],
+      [
+        0.5520923559479681,
+        0.6797634502699333,
+        0.23284477046300867,
+        0.0
+      ]
+    ]
+  },
+  "f4": {
+    "views": [
+      "tav",
+      "tv",
+      "ta",
+      "av"
+    ],
+    "weights": [
+      0.3105692646223976,
+      0.0037999782865179256,
+      0.44061487604917066,
+      0.2450158810419139
+    ],
+    "brier": 0.04399866614476484,
+    "gap": 5.835609773185979e-15,
+    "single": [
+      0.04544612015027377,
+      0.23916263481500688,
+      0.04542346510733789,
+      0.052144854137208575
+    ],
+    "dialogues": [
+      481,
+      68,
+      136
+    ],
+    "n": 3387,
+    "split_hash": "f969a7f168ed6022d78fca7d750c92062bf04ba1c7653f643109a9a5353a4a97",
+    "teacher": [
+      {
+        "view": "tav",
+        "epoch": 14,
+        "checkpoint": "4067b60d01249b85bb5dd5a71fc65187226c9307f2129c14683472b58154ded7",
+        "n": 3387,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "tv",
+        "epoch": 33,
+        "checkpoint": "7ff09a436cdbf171150d7e253a74b50d0de46eb44232c5e9757a8cca56fcdf0e",
+        "n": 3387,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "ta",
+        "epoch": 18,
+        "checkpoint": "917f2b85742c6cc9e89bd7320ace99e925490341a3551c18b79e0423d7aa80ae",
+        "n": 3387,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      },
+      {
+        "view": "av",
+        "epoch": 37,
+        "checkpoint": "8cc201e0bfc7cc4d706aad40570c2cd6b3b60f4bb223de74fd800d1a597da02d",
+        "n": 3387,
+        "feature": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+        "code": "3ef5f83052dd4fbe16e790cfd6e73edb49ecb9e481145e314bb13f36917817d5"
+      }
+    ],
+    "bootstrap": [
+      [
+        0.0,
+        0.0,
+        0.14521432879580004,
+        0.09920623687464668
+      ],
+      [
+        0.5966079343047048,
+        0.025267238396941265,
+        0.7624253187533641,
+        0.39054959885299145
+      ]
+    ]
+  }
+}
