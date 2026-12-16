@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v032
+# MM-Mixer · ACL 方法稿 v033
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文 9 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v032 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文 9 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v033 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -16,6 +16,8 @@
 
 [论文主线与证据核查](REVISION_PLAN.md)
 
-表 1、2 外部单次复现来自 [CSS 与 SDT](../results/o2_shift/css_sdt.csv) 和 [CDCP](../results/o2_shift/cdcp.csv) 的 causal_peak 行。特征和标签核验见[说明](../results/o2_shift/README.md)。实验预算与随机种子有差异。
+[表 1–3 分次统计](../results/o2_candidate/main_tables.json) · [脚本](../experiments/o2_candidate/paper_tables.py) · [历史混淆矩阵](../results/o2_candidate/legacy_matrices.json)
 
-[表 1–3 逐次统计](../results/o2_candidate/main_tables.json) · [计算脚本](../experiments/o2_candidate/paper_tables.py)。IEMOCAP、MELD 依照 CSS 实现按测试集 WF1 选轮，结果限于该协议，外部单次记录不做种子配对。M3ED 按验证集选轮，使用 wav2vec 配置，按 0、1、42 配对，对最高外部 WF1 的 CSS 作双侧配对 t 检验，p = 0.135605。表格按显示精度并列，差值与检验用未舍入数据。
+IEMOCAP 和 MELD 按 CSS 的测试集 WF1 选轮。CSS、SDT 在 biggpu 各有十次历史记录，逐类 F1、ACC 和 WF1 的平均值与旧稿各列误差小于 0.012 点的三次组合各只有一组。按此恢复旧稿样本，未重新训练。SDT 只确认运行编号。使用未舍入混淆矩阵和样本标准差，旧稿使用总体标准差。CDCP 的英文结果沿用[单次记录](../results/o2_shift/cdcp.csv)。
+
+历史选择规则未确认，双侧 Welch 检验仅供探索。MELD 检验对象 CSS 在有三次记录的外部方法中最高，不能解释成超过 CDCP 的显著性。M3ED 按验证集选轮，wav2vec 配置按 0、1、42 与 CSS 配对。三项 p 均未做多重校正。

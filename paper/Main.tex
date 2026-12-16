@@ -154,7 +154,7 @@ On M3ED we adapt all three baselines to the same seven classes, input widths and
 \paragraph{Evaluation metrics.}
 We report per-class F1, accuracy (ACC) and support-weighted F1 (WF1) as percentages. WF1 weights each class by its share of the evaluation utterances.
 We follow the evaluation protocol in the released CSS implementation \citep{css} for IEMOCAP and MELD.\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}}
-For M3ED we use the validation partition for model selection. We compute means and sample standard deviations over seeds 0, 1 and 42 for \mm{} and the M3ED baselines. All students on a given feature configuration share the same teacher pool. We compute differences before rounding. Where paired runs are available, we compare WF1 with the strongest external baseline using a two-sided paired $t$-test across seeds at the 0.05 level.
+For M3ED we use the validation partition for model selection. We compute means and sample standard deviations over seeds 0, 1 and 42 for \mm{} and the M3ED baselines. All students on a given feature configuration share the same teacher pool. We compute differences before rounding. We compare WF1 with CSS, the highest-scoring baseline with three runs on each dataset. For IEMOCAP and MELD we reuse the three historical runs selected for each baseline from ten available runs. We treat two-sided Welch tests on these unmatched runs as exploratory. On M3ED we use a two-sided paired $t$-test across matched seeds. We use a nominal threshold of 0.05.
 
 \paragraph{Implementation details.}
 On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. We read the first 1,024-dimensional text field, following its loader. The audio widths are 1,582 and 300, respectively, and visual features have width 342. For M3ED we use the released configuration with fine-tuned Chinese RoBERTa, wav2vec and AffectDenseFace (768, 1,024 and 342 dimensions). A separate comparison substitutes 1,582-dimensional normalized IS10 audio while retaining the same text and visual feature types. These two configurations share all utterances.
@@ -169,14 +169,14 @@ We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogu
 \toprule
 Model & Happy & Sad & Neutral & Angry & Excited & Frustrated & ACC & WF1\\
 \midrule
-CSS & $58.17$ & $\underline{79.50}$ & $\underline{72.55}$ & $\underline{69.38}$ & $76.79$ & $66.39$ & $\underline{71.47}$ & $71.33$\\
-SDT & $\mathbf{66.45}$ & $78.89$ & $70.35$ & $67.58$ & $\underline{78.85}$ & $66.25$ & $71.35$ & $\underline{71.61}$\\
-CDCP & $\underline{59.81}$ & $78.42$ & $70.57$ & $67.05$ & $75.58$ & $\underline{67.93}$ & $70.55$ & $70.74$\\
+CSS & $\underline{61.58}{\pm}3.08$ & $\underline{79.74}{\pm}0.83$ & $\underline{72.27}{\pm}0.59$ & $\underline{68.70}{\pm}0.59$ & $77.23{\pm}0.38$ & $66.00{\pm}0.69$ & $\underline{71.51}{\pm}0.19$ & $\underline{71.51}{\pm}0.29$\\
+SDT & $\mathbf{62.27}{\pm}1.72$ & $78.32{\pm}0.95$ & $71.46{\pm}0.58$ & $67.90{\pm}1.24$ & $\underline{79.21}{\pm}1.18$ & $65.04{\pm}1.67$ & $71.19{\pm}0.47$ & $71.23{\pm}0.58$\\
+CDCP & $59.81$ & $78.42$ & $70.57$ & $67.05$ & $75.58$ & $\underline{67.93}$ & $70.55$ & $70.74$\\
 \midrule
 \mm{} & $56.60{\pm}0.51$ & $\mathbf{80.24}{\pm}0.90$ & $\mathbf{75.42}{\pm}0.30$ & $\mathbf{70.01}{\pm}2.01$ & $\mathbf{80.93}{\pm}0.34$ & $\mathbf{68.71}{\pm}0.51$ & $\mathbf{73.32}{\pm}0.12$ & $\mathbf{73.35}{\pm}0.05$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on IEMOCAP (\%). Baseline scores are from individual runs. For \mm{} we report the mean $\pm$ sample standard deviation over three seeds. Bold and underline indicate the best and second-best scores in each column.}
+\caption{Per-class F1, ACC and WF1 on IEMOCAP (\%). Values are means $\pm$ sample standard deviations over three runs except for CDCP (one run). Bold and underline indicate the best and second-best scores in each column.}
 \label{tab:iemocap}
 \end{table*}
 \begin{table*}[t]
@@ -186,14 +186,14 @@ CDCP & $\underline{59.81}$ & $78.42$ & $70.57$ & $67.05$ & $75.58$ & $\underline
 \toprule
 Model & Neutral & Surprise & Fear & Sadness & Joy & Disgust & Anger & ACC & WF1\\
 \midrule
-CSS & $\mathbf{80.02}$ & $57.83$ & $19.75$ & $\underline{42.20}$ & $63.87$ & $29.91$ & $\underline{54.37}$ & $\mathbf{67.24}$ & $66.28$\\
-SDT & $79.69$ & $\underline{59.02}$ & $\underline{19.78}$ & $40.47$ & $63.49$ & $\underline{31.15}$ & $52.66$ & $66.63$ & $65.86$\\
-CDCP & $\underline{79.94}$ & $58.91$ & $19.57$ & $41.77$ & $\mathbf{65.12}$ & $\mathbf{31.58}$ & $\mathbf{54.52}$ & $67.09$ & $\underline{66.57}$\\
+CSS & $\mathbf{80.04}{\pm}0.02$ & $57.90{\pm}0.25$ & $19.28{\pm}2.42$ & $41.70{\pm}0.94$ & $64.10{\pm}0.42$ & $29.97{\pm}0.91$ & $\underline{54.36}{\pm}0.56$ & $\mathbf{67.25}{\pm}0.13$ & $66.28{\pm}0.15$\\
+SDT & $79.85{\pm}0.20$ & $58.13{\pm}0.30$ & $17.20{\pm}1.44$ & $\underline{42.64}{\pm}2.35$ & $63.95{\pm}0.25$ & $28.35{\pm}2.47$ & $53.63{\pm}0.72$ & $67.06{\pm}0.54$ & $66.09{\pm}0.47$\\
+CDCP & $\underline{79.94}$ & $\underline{58.91}$ & $\underline{19.57}$ & $41.77$ & $\mathbf{65.12}$ & $\mathbf{31.58}$ & $\mathbf{54.52}$ & $67.09$ & $\underline{66.57}$\\
 \midrule
-\mm{} & $79.80{\pm}0.20$ & $\mathbf{59.19}{\pm}0.67$ & $\mathbf{23.14}{\pm}1.76$ & $\mathbf{43.11}{\pm}0.22$ & $\underline{64.88}{\pm}0.14$ & $31.10{\pm}1.70$ & $\mathbf{54.52}{\pm}0.24$ & $\underline{67.13}{\pm}0.10$ & $\mathbf{66.66}{\pm}0.11$\\
+\mm{} & $79.80{\pm}0.20$ & $\mathbf{59.19}{\pm}0.67$ & $\mathbf{23.14}{\pm}1.76$ & $\mathbf{43.11}{\pm}0.22$ & $\underline{64.88}{\pm}0.14$ & $\underline{31.10}{\pm}1.70$ & $\mathbf{54.52}{\pm}0.24$ & $\underline{67.13}{\pm}0.10$ & $\mathbf{66.66}{\pm}0.11$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on MELD (\%). Baseline scores are from individual runs. For \mm{} we report the mean $\pm$ sample standard deviation over three seeds. Bold and underline indicate the best and second-best scores in each column.}
+\caption{Per-class F1, ACC and WF1 on MELD (\%). Values are means $\pm$ sample standard deviations over three runs except for CDCP (one run). Bold and underline indicate the best and second-best scores in each column.}
 \label{tab:meld}
 \end{table*}
 \begin{table*}[t]
@@ -216,10 +216,10 @@ CDCP & $\underline{37.42}{\pm}1.17$ & $64.31{\pm}0.52$ & $\underline{34.40}{\pm}
 
 \subsection{Main Results}
 \paragraph{IEMOCAP.}
-Table~\ref{tab:iemocap} shows that \mm{} achieves 73.35 WF1, 1.74 points above SDT. The student obtains the highest F1 for five of the six emotions. The contrast between excitement and happiness is particularly clear. Relative to SDT, F1 rises from 78.85 to 80.93 for excitement but falls from 66.45 to 56.60 for happiness. The overall improvement therefore leaves a substantial gap on happiness.
+Table~\ref{tab:iemocap} shows that \mm{} achieves 73.35 WF1, 1.84 points above CSS (exploratory $p=0.0065$). The student obtains the highest F1 for five of the six emotions. Relative to CSS, F1 rises from 77.23 to 80.93 for excitement but falls from 61.58 to 56.60 for happiness. The gain on one of these closely related emotions does not extend to the other.
 
 \paragraph{MELD.}
-The margin over CDCP is smaller on MELD, where \mm{} reaches 66.66 WF1 (Table~\ref{tab:meld}). The student improves on CDCP by 3.57 points for fear and 1.34 for sadness. Fear accounts for only 50 of the 2,610 utterances, so its gain contributes little to WF1. CSS retains the highest accuracy and neutral F1.
+The margin over CDCP is smaller on MELD, where \mm{} reaches 66.66 WF1 (Table~\ref{tab:meld}). The gain over CSS is 0.38 points (exploratory $p=0.0295$). This comparison excludes the single CDCP run. The student improves on CDCP by 3.57 points for fear and 1.34 for sadness. Fear accounts for only 50 of the 2,610 utterances, so its gain contributes little to WF1. CSS retains the highest accuracy and neutral F1.
 
 \paragraph{M3ED.}
 With wav2vec audio, \mm{} reaches 51.30 WF1 and 53.56 ACC (Table~\ref{tab:m3ed}). Happiness and anger show the largest gains over CSS. The student scores zero F1 for fear in all three runs and trails CSS on surprise. The WF1 differences from CSS are $+1.02$, $+1.08$ and $+0.13$ points. The mean gain of 0.75 points does not reach statistical significance ($t(2)=2.43$, $p=0.136$).

@@ -46,5 +46,6 @@
 | v029 | 英文数据集基线对照 | [源码](v029/Main.tex) | [完整 PDF](v029/Main.pdf) | paper-v029 |
 | v030 | 精简结果说明 | [源码](v030/Main.tex) | [完整 PDF](v030/Main.pdf) | paper-v030 |
 | v031 | CSS 评测协议引用 | [源码](v031/Main.tex) | [完整 PDF](v031/Main.pdf) | paper-v031 |
+| v032 | 五章方法稿 | [源码](v032/Main.tex) | [完整 PDF](v032/Main.pdf) | paper-v032 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。

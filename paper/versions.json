@@ -442,18 +442,32 @@
     {
       "version": "v032",
       "description": "重写五章方法稿，增加三库逐类主表与 M3ED 配对检验",
-      "source": "Main.tex",
+      "source": "archive/v032/Main.tex",
       "source_sha256": "fafa7a4e58301ec2804a76e1ccbf7016fe79644ea384431394c233460b700513",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v032/Main.pdf",
       "pdf_sha256": "37bec3776617044dce6736fd9161bc261e0ecb567777bef05cf267d5d72e6e1a",
       "pages": 10,
       "body_pages": 9,
       "git_tag": "paper-v032",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v032"
+    },
+    {
+      "version": "v033",
+      "description": "恢复 CSS 与 SDT 三次统计，复核 WF1 检验",
+      "source": "Main.tex",
+      "source_sha256": "a02b57510d7358f4b1c2321c4658708f7f82d43618aedc41aa00d8a5989c3a7e",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "d966dcf33384c88961047b316d1760a113c5c163033f1423f07d3e5dd6cfc91d",
+      "pages": 10,
+      "body_pages": 9,
+      "git_tag": "paper-v033",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v032",
+  "latest": "v033",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }
