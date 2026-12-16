@@ -12,7 +12,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Two utterances labeled as happy may be difficult to distinguish from different emotions. An exuberant reply may sound excited, while a quiet acknowledgment may sound neutral. A single class label leaves this distinction implicit. We present \mm{}, a multimodal dialogue model that learns from the distribution of competing emotions assigned to each utterance. It mixes textual, acoustic and visual cues within a turn before attending separately to the speaker's own history and to other speakers. Three independently initialized models supply their mean predictive distribution to one student. To isolate what the student learns from the alternatives, we change which emotion receives the remaining probability while holding the annotated emotion's probability and target entropy fixed. Choosing the teachers' strongest alternative over a random one improves peak weighted F1 by 2.53 points on IEMOCAP and 0.51 on MELD. On M3ED, the benefit of full distillation over hard labels depends on the audio features.
+A happy reply can sound excited in one conversation and almost neutral in another. A single label leaves these distinctions implicit. We present \mm{}, a dialogue model that mixes multimodal cues within each turn before attending separately to the speaker's history and to other participants. Three teachers supply their mean predictive distribution to a single student. We examine which competing emotions make this supervision useful. At fixed annotated-class probability and target entropy, assigning the remaining mass to the teachers' strongest alternative instead of a random class improves peak weighted F1 by 2.53 points on IEMOCAP and 0.51 on MELD. The corresponding validation-selected gain on M3ED is only 0.13 points. Comparisons against alternatives shuffled within label and confidence groups remain inconclusive. The evidence is strongest for the choice of competitor. How precisely that choice must match each turn remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -28,17 +28,17 @@ Multimodal emotion recognition in conversation (MERC) aims to identify the emoti
 
 Even when two utterances share a label, recognizing that emotion may require different distinctions. Consider the two replies in Figure~\ref{fig:turns}. A sudden rise in pitch after good news makes happiness hard to separate from excitement. A gentle smile during an ordinary exchange may be the clearest cue separating happiness from a neutral response. A one-hot target gives the same supervision in both cases. Uniform label smoothing also treats every alternative alike.
 
-Knowledge distillation \citep{kd} offers a way to express these distinctions. A teacher can place different amounts of probability on excitement and neutrality even when it assigns happiness the same probability in both cases. We call the highest-scoring class other than the annotation the \emph{leading competitor}. A frequent competitor may simply reflect a common confusion between two classes. To understand what a teacher contributes for a particular turn, we need to separate that tendency from the evidence associated with the turn itself.
+Knowledge distillation \citep{kd} lets a teacher express which alternatives it considers plausible. We call the highest-scoring class other than the annotation the \emph{leading competitor}. Suppose a teacher favors excitement whenever the label is happiness. Its predictions could help a student learn a common distinction while revealing little about the particular reply. The challenge is to separate the value of choosing a plausible competitor from the value of pairing it with a specific turn.
 
-We propose \mm{}, a dialogue model that learns these distinctions from multimodal conversations. Our design follows the order in which evidence becomes available. At each turn, the model mixes words, voice and facial cues while retaining a separate representation for each modality. A later speaker can thus attend to an earlier remark in light of how it was delivered. Separate attention over the current speaker's turns and the interlocutors' turns lets the model distinguish continuity in a speaker's expression from a response to someone else.
+We propose \mm{} to model the evidence behind these distinctions. Each block mixes textual, acoustic and visual cues within a turn, retaining three modality slots. When the model later attends to a past remark, its representation already reflects how it was delivered. Separate attention over the speaker's own turns and other participants' turns lets the model draw on both personal history and the exchange that prompted a reply.
 
-During training, three copies of \mm{} learn from the same labeled dialogues with different random seeds. We average their predicted probabilities for each turn and train a single student on the full distribution. This preserves probability assigned to a competing emotion even when no teacher predicts it as the most likely class. Only the student runs at inference.
+We train three copies of \mm{} from different initializations and distill their mean probabilities into one student. Only the student runs at inference. To examine what it learns, we first replace the leading competitor with a random alternative. In a separate experiment, we use a stricter control that exchanges competitors between utterances while preserving how often each competitor occurs within an annotated class.
 
 Our contributions are threefold.
 \begin{itemize}
 \item We introduce \mm{}, which mixes evidence across modalities before propagating it through speaker-specific histories in each of two dialogue blocks.
 \item We measure how often teachers agree on a competitor beyond what their class preferences predict. We find excess agreement on IEMOCAP, MELD and M3ED.
-\item We isolate competitor identity by matching target entropy and annotated-class probability. The strongest competitor consistently outperforms a random one across student seeds on both English corpora.
+\item We compare random and class-matched alternatives at fixed target entropy. These controls distinguish the effect of competitor identity from the additional benefit of matching competitors to turns.
 \end{itemize}
 
 \section{Related Work}
@@ -266,7 +266,7 @@ The same-turn agreement rate exceeds the class-conditioned expectation by at lea
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{agreement.pdf}
-\caption{Agreement on the strongest alternative by annotated emotion in the IEMOCAP training set. Each line connects the class-conditioned expectation to the observed rate on the same turns.}
+\caption{Agreement on the strongest alternative by annotated emotion in the IEMOCAP training set. The gap is the observed rate minus the within-class expectation in percentage points.}
 \label{fig:agreement}
 \end{figure}
 
@@ -284,7 +284,7 @@ Full mean & $73.35\pm0.05$ & $66.66\pm0.11$\\
 Uniform tail & $71.59\pm0.55$ & $66.02\pm0.12$\\
 Retain one & $73.34\pm0.06$ & $66.29\pm0.10$\\
 \midrule
-Strongest only & $73.11\pm0.24$ & $66.40\pm0.09$\\
+Strongest only & $73.11\pm0.11$ & $66.40\pm0.09$\\
 Random only & $70.58\pm0.36$ & $65.90\pm0.06$\\
 \bottomrule
 \end{tabular}
@@ -298,16 +298,36 @@ Table~\ref{tab:identity} compares the interventions. Replacing all competing pro
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{paired.pdf}
-\caption{Peak test WF1 for the strongest competitor minus a random competitor, paired by student seed. Both targets have the same entropy on every turn.}
+\caption{Peak test WF1 by seed for random and strongest competitors at matched entropy. Bars show gains on a common scale, computed before rounding.}
 \label{fig:paired}
 \end{figure}
 
-Figure~\ref{fig:paired} breaks down the matched-entropy comparison by seed. The strongest alternative beats a random alternative for all six paired student seeds. On IEMOCAP, concentrating the remaining mass on the strongest rival sacrifices 0.24 points relative to full distillation. Concentrating it on a random rival costs 2.77 points. On MELD the respective costs are 0.26 and 0.77 points. The random assignment may actively harm the student, so this difference should not be read as the entire gain from distillation.
+Figure~\ref{fig:paired} compares targets with identical entropy. The leading competitor beats a random one for every seed. The differences average 2.53 points on IEMOCAP and 0.51 on MELD. Across 3,000 paired bootstrap samples of test dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can actively hurt training, so the contrast cannot explain the entire gain over hard labels.
 
-Across 3,000 paired bootstrap samples of test dialogues, we recompute WF1 and average the seed differences. The central 95\% intervals are $[0.43,4.94]$ on IEMOCAP and $[-0.27,1.27]$ on MELD. They condition on the fitted checkpoints and exclude selection uncertainty.
+\subsection{Does the competitor fit the turn?}
+We shuffle competitors within labels, then separately within labels and $q_y$ bins of width 0.02. Each permutation preserves group counts, each turn's $q_y$ and entropy. Some competitors remain unchanged.
 
-\subsection{Retaining more competitors}
-The two leading alternatives account for 97.51\% of non-target mass on IEMOCAP and 84.22\% on M3ED. Keeping both probabilities and distributing the rest uniformly yields 73.31 peak WF1 and 51.35 validation-selected WF1, respectively. Keeping three raises coverage to 99.57\% and 93.18\%, yet scores fall to 73.23 and 51.21.
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Assignment & IEMOCAP & M3ED\\
+\midrule
+Original & $73.11\pm0.11$ & $51.28\pm0.15$\\
+Random & $70.58\pm0.36$ & $51.14\pm0.55$\\
+Within label & $72.02\pm0.28$ & $50.53\pm0.40$\\
+Within label and bin & $72.50\pm0.37$ & $50.89\pm0.30$\\
+\bottomrule
+\end{tabular}
+\caption{Single-competitor targets under reassignment. We report peak test WF1 on IEMOCAP and validation-selected test WF1 on M3ED with wav2vec.}
+\label{tab:match}
+\end{table}
+
+On M3ED the original beats random by 0.13 points $[-0.36,0.63]$, winning one seed. Its advantage over a within-label shuffle is larger at 0.75 $[0.33,1.20]$ (Table~\ref{tab:match}).
+
+Against the confidence-matched shuffle the original wins all six pairs. Both 95\% intervals include zero, with gains of 0.61 $[-1.11,2.32]$ on IEMOCAP and 0.39 $[-0.03,0.84]$ on M3ED. The additional value of precise turn matching remains uncertain.
+
+Retaining two competitors at their original probabilities gives 73.31 and 51.35 on the respective corpora. Retaining three gives 73.23 and 51.21.
 
 \section{Weighting Competing Emotions}
 
@@ -342,11 +362,11 @@ We apply equal conditional averaging only to these departures. For each, we rand
 Median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Replacing it with unit weight amplifies confident examples and costs 0.34 points on IEMOCAP. No coefficient consistently improves both corpora.
 
 \section{Conclusion}
-We presented \mm{}, which mixes modalities within turns and attends separately to the current speaker and other participants. Three teachers supply a single student with turn-specific distributions over competing emotions. Retaining the leading competitor nearly recovers full distillation on IEMOCAP, with a smaller recovery on MELD. On M3ED the effect of distillation reverses with the audio features.
+We presented \mm{}, which mixes multimodal cues before attending to speaker histories. Three teachers supervise one student. At fixed entropy, choosing the leading competitor over a random one helps most clearly on IEMOCAP. Matching label and confidence narrows this gap there. On M3ED the effect of full distillation depends on the audio features.
 
 \clearpage
 \section*{Limitations}
-We evaluate one IEMOCAP session and three student seeds. The entropy control uses one random draw per utterance and seed. Shuffling rivals within labels would help separate class priors from turn-specific information. Teacher agreement cannot establish which modalities each teacher used or whether annotators consider a rival plausible.
+We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. Test peak selection on IEMOCAP and MELD may inflate scores. We use one draw per seed for each shuffle. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
 
 \section*{Ethical Considerations}
 The labels describe perceived emotion in a recording. Predictions cannot establish internal states or justify decisions about individuals in clinical, educational or workplace settings.

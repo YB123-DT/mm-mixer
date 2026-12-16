@@ -1,18 +1,18 @@
 {
-  "version": "v024",
-  "date": "2026-12-15",
-  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v024 Main.tex",
+  "version": "v025",
+  "date": "2026-12-16",
+  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v025 Main.tex",
   "inputs": {
-    "Main.tex": "79fa2000683422e1b2036fab17be11d11edc40f2b97e710addc0753bee2a0325",
+    "Main.tex": "f7da3857e229f00a70d6ff9f4ae6505846133664e91e9e0323ae89cd8e24409e",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
     "references.bib": "ea99919458a485ba479fdb395da495b52fe35c9f547e9ea4aaacd9db1930630a",
     "MM-Mixer.pdf": "80c93aeb800bc7bd8298fdcc02a0d4917a62c976644281b08fadcf0ee077d1f4",
-    "turns.pdf": "5d94c6dab5bc28003b12d5ee7af54c1ce0aa7f6f73fb0123f7335da8244fef3e",
-    "agreement.pdf": "ba494a6686612a6d3607ae6269b9f25121619fe04a9fb734b0ded55ab4ee1468",
-    "paired.pdf": "4db06a27c3b2f42a98d03f209d806dd3d7ccadea4de6d5b4c639859f7c85e717"
+    "turns.pdf": "0049b813616363c13cdd0dce10a293b5cc0069aaea649c407c25fef6a0cb9640",
+    "agreement.pdf": "495a79a2165dd02f781a12d22c99ce76b721f7d7fc0227a2c514d95a24d2cd77",
+    "paired.pdf": "519e2e7cc4b442c5be1562f585fcc4ae268b66d679ca845e9897ef5d65165e50"
   },
-  "pdf_sha256": "805cd1266efe3036082c31dc8be383afee3e33024b9c8b96cc11fa1c248a51ae",
+  "pdf_sha256": "7551ef99bb0195c21ac5789a4290830a71846776513f21157de1182bf7320a16",
   "body_pages": 8,
   "pages": 9
 }
