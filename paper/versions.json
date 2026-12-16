@@ -610,18 +610,32 @@
     {
       "version": "v044",
       "description": "方法稿：说话人感知混合与三教师蒸馏",
-      "source": "Main.tex",
+      "source": "archive/v044/Main.tex",
       "source_sha256": "73a612d47f07012500131dcb93aabef247a03bbc80f4a9ab307eb2459b762efb",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v044/Main.pdf",
       "pdf_sha256": "fbe34cdf77be6669bc5d63d832adcc88adaf36119c3ce9cf7774d9b2ca8a02f6",
       "pages": 11,
       "body_pages": 8,
       "git_tag": "paper-v044",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v044"
+    },
+    {
+      "version": "v045",
+      "description": "方法稿区分竞争情绪选择与逐句匹配",
+      "source": "Main.tex",
+      "source_sha256": "297058d9d9ed304153af9a4f535ae054cd8c7680c030f2447f2f2d1471e7fbf1",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "381977a70272237fa95975970e484a0af67ac7a803c332b1205478516dfffbdc",
+      "pages": 11,
+      "body_pages": 8,
+      "git_tag": "paper-v045",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v044",
+  "latest": "v045",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }
