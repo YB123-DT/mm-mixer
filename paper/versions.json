@@ -372,18 +372,32 @@
     {
       "version": "v027",
       "description": "统一首页对话示意图和模型图风格",
-      "source": "Main.tex",
+      "source": "archive/v027/Main.tex",
       "source_sha256": "5a60ac4dad138fdec56b86823bb4caea0f0736cc5e6484f537ca3e337f5f8433",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v027/Main.pdf",
       "pdf_sha256": "ddcc7d9901697e18143f5bde0388b23591487bfe14ea6ed67505bc9a95e3b97e",
       "pages": 9,
       "body_pages": 8,
       "git_tag": "paper-v027",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v027"
+    },
+    {
+      "version": "v028",
+      "description": "统一第 7 页两张分析图与模型图的视觉风格",
+      "source": "Main.tex",
+      "source_sha256": "5a60ac4dad138fdec56b86823bb4caea0f0736cc5e6484f537ca3e337f5f8433",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "d7129783c234efcf0bf2db3fdc9d8ee096adc0853ce9d212e0410945a14498a5",
+      "pages": 9,
+      "body_pages": 8,
+      "git_tag": "paper-v028",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v027",
+  "latest": "v028",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

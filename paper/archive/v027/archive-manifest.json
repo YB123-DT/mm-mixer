@@ -1,0 +1,21 @@
+{
+  "version": "v027",
+  "source_git_tag": "paper-v027",
+  "entry": "Main.tex",
+  "pdf": "Main.pdf",
+  "pages": 9,
+  "files_sha256": {
+    "Main.pdf": "ddcc7d9901697e18143f5bde0388b23591487bfe14ea6ed67505bc9a95e3b97e",
+    "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
+    "turns.pdf": "afbfc642c93ef1abd5bcff4561f7f131855cd8523f7c8416364bb53c3ca89f5b",
+    "paired.pdf": "519e2e7cc4b442c5be1562f585fcc4ae268b66d679ca845e9897ef5d65165e50",
+    "references.bib": "ea99919458a485ba479fdb395da495b52fe35c9f547e9ea4aaacd9db1930630a",
+    "Main-build-manifest.json": "d913925bfddf831ba2f71a54dbc6db7edab14bfcd1fe1e965208020612ca0b1e",
+    "agreement.pdf": "495a79a2165dd02f781a12d22c99ce76b721f7d7fc0227a2c514d95a24d2cd77",
+    "Main.tex": "5a60ac4dad138fdec56b86823bb4caea0f0736cc5e6484f537ca3e337f5f8433",
+    "MM-Mixer.pdf": "80c93aeb800bc7bd8298fdcc02a0d4917a62c976644281b08fadcf0ee077d1f4",
+    "REVISION_PLAN.md": "4a2aeb28b32e328f5c002a9c104abe141e095d62d89b5631d05e500a8bf0c88f",
+    "README.md": "2f5036161b71b930c4eb42ad9fb91e23118745988186fc43032ad963ee90e97e",
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de"
+  }
+}
