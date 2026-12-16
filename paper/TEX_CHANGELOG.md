@@ -280,3 +280,7 @@
 ## 2026-12-16 v035
 
 Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸馏的 MAGTKD 适配对比，保留英文两库和原始记录。重新排序逐列标记，与 ConFilMER 配对检验 p=0.1489。latexmk 编译 11 页，核对第 6 页三张表与 v034 归档哈希。
+
+## 2026-12-16 v035-story 写作消融
+
+仅在独立副本改变标题、摘要、引言和贡献，以竞争情绪选择为研究主线。核对 Related Work 至文末字节相同，编译 11 页，完成 P-Accept 一次。正式主稿仍为 v035。[对照](archive/v035-story/comparison.md)

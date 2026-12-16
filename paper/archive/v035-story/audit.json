@@ -1,0 +1,84 @@
+{
+  "v035": {
+    "pdf_sha256": "79ec6e2ba2eead14dd920487fd32a5805732f84d26e9fab5e3a75728c359cdec",
+    "novelty_ranks": [
+      6,
+      5,
+      5
+    ],
+    "mean_ranks": {
+      "novelty": 5.333333333333333,
+      "methodology": 1.0,
+      "experiments": 2.6666666666666665,
+      "clarity": 1.0,
+      "veto_resistance": 2.3333333333333335,
+      "overall": 4.666666666666667
+    },
+    "anchors": [
+      "2026.acl-long.539",
+      "2026.acl-long.1813",
+      "2026.acl-long.1904"
+    ],
+    "audit": "The conceptual and architectural delta is incremental and derivative. Figure 2 combines CubeMLP-style axis separation with signed linear modality mixing, familiar speaker-aware causal attention, and standard feed-forward blocks. Averaging three same-architecture teachers and training a student with forward KL is standard ensemble distillation. The most original contribution is the controlled test of which emotion receives the residual probability mass, especially the confidence-matched within-label shuffle, whose results leave the value of turn-specific matching unresolved.",
+    "rationales": [
+      "Matched-entropy and within-label interventions make this a strong empirical study, even though the tighter controls leave the benefit of turn-specific rival assignment uncertain.",
+      "The matched-entropy interventions give this incremental distillation study empirical value, although the stronger shuffle control leaves the benefit of matching a rival emotion to each turn uncertain.",
+      "The rival-label interventions make this a credible empirical study, though the strongest confidence-matched control leaves the value of turn-specific matching uncertain."
+    ],
+    "model": "codex-cli:gpt-6.2-sol",
+    "pipeline": "v2.5",
+    "reference_hashes": [
+      "17ef673d47c0",
+      "2e2801d88203",
+      "3fe5383f6f72",
+      "4894bfbea4ba",
+      "6239c4f45e35",
+      "85761cf880b4",
+      "8fd6a46342eb",
+      "a723ba20902e",
+      "af8f380d2eaf",
+      "e9785282334d"
+    ]
+  },
+  "story": {
+    "pdf_sha256": "ca65e7ec033de0a591794b1424bf52b15aaa49bc12c3d028ccae6eddf587b824",
+    "novelty_ranks": [
+      3,
+      3,
+      4
+    ],
+    "mean_ranks": {
+      "novelty": 3.3333333333333335,
+      "methodology": 1.0,
+      "experiments": 2.3333333333333335,
+      "clarity": 1.0,
+      "veto_resistance": 2.0,
+      "overall": 4.333333333333333
+    },
+    "anchors": [
+      "2026.acl-long.2012",
+      "2026.acl-long.1813",
+      "2026.acl-long.1875"
+    ],
+    "audit": "The conceptual and architectural delta is incremental/derivative. MM-Mixer combines CubeMLP-style axis separation with speaker-conditioned causal attention, learned distance penalties, a gate, and standard probability-averaged ensemble distillation. The genuinely distinct contribution is an experimental control that fixes each target's annotated-class probability and entropy while reassigning its leading competitor within class and confidence strata. That control sharpens an existing question about non-target probabilities, but the experiments leave the added value of matching a competitor to an individual turn unresolved.",
+    "rationales": [
+      "The entropy-matched intervention makes this a rigorous distillation study, even though the strongest control leaves the turn-specific benefit compatible with zero.",
+      "The entropy- and confidence-matched intervention is a substantive experimental contribution, and its strongest comparisons leave the benefit of turn-specific teacher information unresolved.",
+      "The entropy-matched intervention is a substantive empirical contribution, but the stronger shuffle control leaves the value of turn-specific teacher information unresolved."
+    ],
+    "model": "codex-cli:gpt-6.2-sol",
+    "pipeline": "v2.5",
+    "reference_hashes": [
+      "17ef673d47c0",
+      "2e2801d88203",
+      "3fe5383f6f72",
+      "4894bfbea4ba",
+      "6239c4f45e35",
+      "85761cf880b4",
+      "8fd6a46342eb",
+      "a723ba20902e",
+      "af8f380d2eaf",
+      "e9785282334d"
+    ]
+  }
+}
