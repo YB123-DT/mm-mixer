@@ -1,0 +1,21 @@
+{
+  "version": "v035-controls",
+  "base": "paper-v035-story",
+  "pages": 11,
+  "files_sha256": {
+    "comparison.md": "9f24fb243555b50776b31ab7fba9464b853a3c1a0f4220ce81b304472b210455",
+    "Main.pdf": "6403d653d1ea3e51e4c81c55bb885d6db1ca8065501ea6e70adfba3b15e68a7a",
+    "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
+    "turns.pdf": "afbfc642c93ef1abd5bcff4561f7f131855cd8523f7c8416364bb53c3ca89f5b",
+    "report.pdf": "38d0824c619e17f8f45f8548f3604c7bf125bb34e9df65a72a4b921533626f7c",
+    "audit.json": "3baf2c2ebe6e9354fd04611cc6b9fb1dad74d5e785fc92ad16bf42bf0c2b94f5",
+    "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
+    "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
+    "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
+    "Main.tex": "4fe33a114cce2017332ee6ab4135c939ff8ed3c4dcda81c6599dc5897a640be4",
+    "MM-Mixer.pdf": "80c93aeb800bc7bd8298fdcc02a0d4917a62c976644281b08fadcf0ee077d1f4",
+    "report.md": "3595356e8a4b5446cd306fe1a882cb4e5d3b37761f347bd29cab8751dbc5e112",
+    "gaps.md": "067cbae36727b2d42fd528860b06d52d83b24b07ba546ae0fc6a36e818cb6e43",
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de"
+  }
+}

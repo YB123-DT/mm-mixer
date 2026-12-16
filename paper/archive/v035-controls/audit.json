@@ -1,0 +1,84 @@
+{
+  "story": {
+    "pdf_sha256": "ca65e7ec033de0a591794b1424bf52b15aaa49bc12c3d028ccae6eddf587b824",
+    "novelty_ranks": [
+      3,
+      3,
+      4
+    ],
+    "mean_ranks": {
+      "novelty": 3.3333333333333335,
+      "methodology": 1.0,
+      "experiments": 2.3333333333333335,
+      "clarity": 1.0,
+      "veto_resistance": 2.0,
+      "overall": 4.333333333333333
+    },
+    "anchors": [
+      "2026.acl-long.2012",
+      "2026.acl-long.1813",
+      "2026.acl-long.1875"
+    ],
+    "audit": "The conceptual and architectural delta is incremental/derivative. MM-Mixer combines CubeMLP-style axis separation with speaker-conditioned causal attention, learned distance penalties, a gate, and standard probability-averaged ensemble distillation. The genuinely distinct contribution is an experimental control that fixes each target's annotated-class probability and entropy while reassigning its leading competitor within class and confidence strata. That control sharpens an existing question about non-target probabilities, but the experiments leave the added value of matching a competitor to an individual turn unresolved.",
+    "rationales": [
+      "The entropy-matched intervention makes this a rigorous distillation study, even though the strongest control leaves the turn-specific benefit compatible with zero.",
+      "The entropy- and confidence-matched intervention is a substantive experimental contribution, and its strongest comparisons leave the benefit of turn-specific teacher information unresolved.",
+      "The entropy-matched intervention is a substantive empirical contribution, but the stronger shuffle control leaves the value of turn-specific teacher information unresolved."
+    ],
+    "model": "codex-cli:gpt-6.2-sol",
+    "pipeline": "v2.5",
+    "reference_hashes": [
+      "17ef673d47c0",
+      "2e2801d88203",
+      "3fe5383f6f72",
+      "4894bfbea4ba",
+      "6239c4f45e35",
+      "85761cf880b4",
+      "8fd6a46342eb",
+      "a723ba20902e",
+      "af8f380d2eaf",
+      "e9785282334d"
+    ]
+  },
+  "controls": {
+    "pdf_sha256": "6403d653d1ea3e51e4c81c55bb885d6db1ca8065501ea6e70adfba3b15e68a7a",
+    "novelty_ranks": [
+      4,
+      4,
+      4
+    ],
+    "mean_ranks": {
+      "novelty": 4.0,
+      "methodology": 1.0,
+      "experiments": 1.3333333333333333,
+      "clarity": 1.6666666666666667,
+      "veto_resistance": 2.0,
+      "overall": 3.0
+    },
+    "anchors": [
+      "2026.acl-long.2012",
+      "2026.acl-long.1813",
+      "2026.acl-long.1875"
+    ],
+    "audit": "The architectural delta is incremental/derivative. MM-Mixer combines CubeMLP-style axis separation with causal attention over same-speaker and other-speaker histories, a learned gate, and conventional probability-averaged distillation. The most original contribution is the experimental control that holds each target's annotated-class probability and entropy fixed while preserving competitor frequencies within label and confidence groups. That control asks a sharper question than a hard-label comparison, but the measured turn-specific gains are too uncertain to establish a substantial empirical advance.",
+    "rationales": [
+      "The confidence-matched shuffle is a distinctive and rigorous empirical control, and its inconclusive results bound the evidence for turn-specific supervision.",
+      "The entropy- and confidence-matched interventions make competitor identity a testable scientific question, even though the tightest comparisons leave the turn-specific benefit unresolved.",
+      "The entropy- and confidence-matched interventions add scientific value even though the closest control leaves the benefit of turn-specific supervision inconclusive."
+    ],
+    "model": "codex-cli:gpt-6.2-sol",
+    "pipeline": "v2.5",
+    "reference_hashes": [
+      "17ef673d47c0",
+      "2e2801d88203",
+      "3fe5383f6f72",
+      "4894bfbea4ba",
+      "6239c4f45e35",
+      "85761cf880b4",
+      "8fd6a46342eb",
+      "a723ba20902e",
+      "af8f380d2eaf",
+      "e9785282334d"
+    ]
+  }
+}

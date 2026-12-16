@@ -43,3 +43,5 @@
 文件哈希见 `versions.json`、当前编译清单及各归档目录的 `archive-manifest.json`；操作见 [TEX_CHANGELOG.md](TEX_CHANGELOG.md)。后续更新先归档上一版，再覆盖顶层的当前稿，不在顶层保留带版号的重复 PDF。
 
 独立写作消融见 [v035-story](archive/v035-story/comparison.md)，主稿维持 v035。
+
+补充匹配置换分析见 [v035-controls](archive/v035-controls/comparison.md)，主稿维持 v035。
