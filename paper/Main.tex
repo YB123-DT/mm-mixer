@@ -297,22 +297,24 @@ Mixing modalities first in both blocks yields the highest mean on IEMOCAP. On ME
 Supervision & IEMOCAP & MELD & M3ED\\
 \midrule
 Hard labels & 71.84 & 66.35 & 50.82\\
-Six TAV teachers & --- & --- & 51.37\\
-Equal per teacher & --- & --- & ---\\
-Equal per view & --- & --- & ---\\
+Six TAV teachers & 73.16 & 66.46 & 51.37\\
+Equal per teacher & \textbf{73.50} & 66.46 & 52.42\\
+Equal per view & 73.30 & 66.25 & 52.98\\
 \midrule
-\mm{} & 73.30 & 66.73 & 54.82\\
+\mm{} & 73.30 & \textbf{66.73} & \textbf{54.82}\\
 \bottomrule
 \end{tabular}
-\caption{Mean student WF1 over three seeds. The final three rows use the same six teachers. Dashes denote pending comparisons. M3ED uses wav2vec audio.}
+\caption{Mean student WF1 over three seeds. Bold marks the highest mean in each column. The last three rows use the same three TAV teachers and one teacher each for TV, TA and AV. M3ED uses wav2vec audio.}
 \label{tab:main}
 \end{table}
 
 \paragraph{Effect of distillation.}
-With the student architecture fixed, distillation improves WF1 over hard labels by 1.46 points on IEMOCAP, 0.37 on MELD and 4.01 on M3ED (Table~\ref{tab:main}). On M3ED, averaging six full-input teachers yields 51.37. Changing the teacher inputs and their weights together raises WF1 to 54.82. This comparison cannot separate the two changes.
+With the student architecture fixed, distillation improves WF1 over hard labels by 1.46 points on IEMOCAP, 0.37 on MELD and 4.01 on M3ED (Table~\ref{tab:main}).
+\paragraph{Teacher inputs.}
+With six equally weighted teachers, replacing three full-input teachers with one teacher per partial view changes WF1 from 73.16 to 73.50 on IEMOCAP and from 51.37 to 52.42 on M3ED. Both pools yield 66.46 on MELD after rounding. The replacement also changes the seeds of the three teachers.
 
 \paragraph{Teacher and view weights.}
-Giving each teacher equal weight allocates half the probability mass to TAV. Giving each view equal weight allocates one quarter to TAV, shared equally among its three teachers. Our fitted TAV weights are 37.3\%, 97.0\% and 47.6\% on IEMOCAP, MELD and M3ED, respectively. Appendix~\ref{app:teachers} compares teacher pools and isolates weighting with one teacher per view.
+Equal weighting per teacher assigns half the mass to TAV, while equal weighting per view assigns it a quarter. The fitted TAV weights are 37.3\%, 97.0\% and 47.6\% on IEMOCAP, MELD and M3ED. Relative to equal teacher weighting, fitting the weights raises WF1 by 0.27 points on MELD and 2.40 on M3ED, but lowers it by 0.21 on IEMOCAP. On M3ED, the TV view receives 52.1\% of the mass, up from 16.7\%. Appendix~\ref{app:teachers} compares teacher counts.
 
 \subsection{Analysis of Competing Emotions}
 For the following two analyses, we use the mean distribution of three full-input teachers as $q_i$. Keeping the inputs fixed lets us examine competitor identity and teacher agreement separately from view weighting.
@@ -465,7 +467,7 @@ We apply equal conditional averaging only to these departures. For each, we rand
 Median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Replacing it with unit weight amplifies confident examples and costs 0.34 points on IEMOCAP. No coefficient consistently improves both corpora.
 
 \section{Conclusion}
-We presented \mm{}, which combines multimodal cues within each turn before modeling speaker histories. The student learns from full and partial modality views and outperforms hard-label training on all three corpora. Partial views contribute most clearly on M3ED with wav2vec audio. On IEMOCAP, three full-input teachers already yield a comparable score. The competitor controls show that the choice of alternative emotion can matter even at fixed target entropy.
+We presented \mm{}, which combines multimodal cues within each turn before modeling speaker histories. The student learns from full and partial modality views and outperforms hard-label training on all three corpora. Partial views contribute most clearly on M3ED with wav2vec audio. On IEMOCAP, equal weighting of the six teachers yields the highest mean in the ablation. The competitor controls show that the choice of alternative emotion can matter even at fixed target entropy.
 
 \section*{Limitations}
 The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. View weights depend on the calibration split and do not vary by utterance. We use one draw per seed for each shuffle. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.

@@ -498,18 +498,32 @@
     {
       "version": "v036",
       "description": "四视角六教师蒸馏与监督消融草稿",
-      "source": "Main.tex",
+      "source": "archive/v036/Main.tex",
       "source_sha256": "ac876d4822a16aee54b50eb111f2ac29bc3838401a089d885ddf287743375faa",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v036/Main.pdf",
       "pdf_sha256": "396ab0e7d046916f0d42af74144262df8f6e7be66a784930c84e00e67bdcb597",
       "pages": 11,
       "body_pages": 10,
       "git_tag": "paper-v036",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v036"
+    },
+    {
+      "version": "v037",
+      "description": "补齐表 5 六教师与四视角等权消融",
+      "source": "Main.tex",
+      "source_sha256": "57640168d99d0529ccee3fb421cd22c77727d2ad09a8616c7dc91c1e34beebf2",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "edd72d1178165cfd48478e8b6671e4f0a224ada210f692d17bdce525b1995ca5",
+      "pages": 11,
+      "body_pages": 10,
+      "git_tag": "paper-v037",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v036",
+  "latest": "v037",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

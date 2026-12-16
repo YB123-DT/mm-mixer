@@ -1,14 +1,14 @@
-# MM-Mixer · ACL 方法稿 v036
+# MM-Mixer · ACL 方法稿 v037
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文至第 10 页，含文献共 11 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v036 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 10 页，含文献和附录共 11 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v037 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
 - [下游 O2 架构](../experiments/o2_architecture/model.py) · [教师缓存与训练](../experiments/o2_seedkd/kd.py)。图取自作者 12 月 14 日提供的 PDF 第 4 页，图中音频为 IEMOCAP 示例。
 - 表 1–3 学生来自[六教师记录](../results/o2_lomo_six/records.json)，MELD-B 和 M3ED④。图 2(c) 仅示 TAV 子组。
-- 表 4 为[轴顺序](../results/dialogue_css_block_order_20261211/)，表 5 为[蒸馏消融](../results/o2_lomo_six/)，[六个 TAV 对照](../results/o2_view_transfer/f4_view_seeds.csv)使用 val 行。八格待测。
+- 表 4 为[轴顺序](../results/dialogue_css_block_order_20261211/)，表 5 为[蒸馏消融](../results/o2_lomo_six/)，[六个 TAV 对照](../results/o2_view_transfer/f4_view_seeds.csv)使用 val 行。[八组新增对照](../results/o2_table5/)已补齐。
 - 表 7 见[三 TAV 候选实验](../results/o2_candidate/summary.csv)。表 10 见[四教师](../results/o2_lomo_four/)、[十二教师](../results/o2_lomo_students/)。
 - 表 6 见 [英语数据](../results/o2_kd_consensus/summary.csv) 与 [M3ED 和 IEMOCAP](../results/o2_e/agreement.csv)。表 8 见 [类内打乱](../results/o2_e/shuffle.md) 和 [匹配打乱](../results/o2_e/matched.md)。表 9 见 [条件平均](../results/o2_e/conditional.csv) 和 [非目标损失权重](../results/o2_e/strength.csv)。
 - IEMOCAP 与 MELD 的测试选峰对齐 CSS 训练脚本。M3ED 的验证选轮列和测试峰值列不能混用。研究中观察的是教师对类别的选择，未观测到人的第二情绪标签。
