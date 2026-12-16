@@ -540,18 +540,32 @@
     {
       "version": "v039",
       "description": "附录 E 分组核对早期 M 轴和说话人历史对照",
-      "source": "Main.tex",
+      "source": "archive/v039/Main.tex",
       "source_sha256": "b46f9b1b444810ec6279830ead34c663985b226b38daa5c1657f4b61e34c267f",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v039/Main.pdf",
       "pdf_sha256": "045d16ea5ce12dbcde0bea5bfb770dc21e841e0dedeeed12af03aacce5c88b34",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v039",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v039"
+    },
+    {
+      "version": "v040",
+      "description": "正文消融表 5 汇总结构对照",
+      "source": "Main.tex",
+      "source_sha256": "4dcc6ac3ee77c367690883cb672632337401ae99f9d83f39e15ef4474a9054c5",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "e0874d64535ad72b7cb5a1da5d34c97b2369500d88bf380fccd3773e94922090",
+      "pages": 11,
+      "body_pages": 8,
+      "git_tag": "paper-v040",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v039",
+  "latest": "v040",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

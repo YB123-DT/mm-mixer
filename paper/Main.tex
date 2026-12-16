@@ -285,9 +285,42 @@ MLD & LMD & $71.45\pm0.71$ & $66.41\pm0.18$\\
 \end{table}
 
 \paragraph{Order of mixing operations.}
-We vary the position of modality exchange relative to temporal attention in each block (Table~\ref{tab:order}). Each permutation uses the same initial parameters for a given seed. The permutations have equal counts within a corpus.
+Table~\ref{tab:order} varies block order with matched initialization and parameter counts. We use MLD twice so that each temporal operation reads the current cross-modal update. This order leads on IEMOCAP and trails the best MELD order by 0.05 points.
 
-Mixing modalities first in both blocks yields the highest mean on IEMOCAP. On MELD, changing only the second block to attend over turns first improves the mean by 0.05 points. Across the four orders, the spread of means is 0.39 on IEMOCAP and 0.13 on MELD. We use MLD twice to give every temporal operator access to the current cross-modal update. Appendix~\ref{app:structure} examines modality exchange and speaker histories in earlier configurations.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variant & IEMOCAP & MELD\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{A. Modality mixing with LMD followed by MLD}}\\
+No M update & $70.95{\pm}0.89$ & $66.10{\pm}0.10$\\
+Identity & $70.99{\pm}0.30$ & $66.19{\pm}0.18$\\
+Learned diagonal & $70.97{\pm}0.86$ & $66.25{\pm}0.08$\\
+Off-diagonal only & $71.48{\pm}0.68$ & $66.33{\pm}0.27$\\
+Row softmax & $71.67{\pm}0.15$ & $66.16{\pm}0.18$\\
+Full signed matrix & $71.68{\pm}0.42$ & $66.28{\pm}0.13$\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{B. Temporal attention with weighted pooling}}\\
+Shared output & $70.31{\pm}0.65$ & $65.86{\pm}0.15$\\
+Separate outputs, finer decay & $71.27{\pm}0.37$ & $65.75{\pm}0.23$\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{C. Speaker histories with auxiliary supervision}}\\
+Single history & $68.95$ & $65.55$\\
+Separate histories and gate & $70.56$ & $65.86$\\
+\bottomrule
+\end{tabular}}
+\caption{WF1 for earlier architectures. Panels A and B report the mean and sample standard deviation over seeds 0, 1 and 42. Panel C uses seed 2025 only.}
+\label{tab:components}
+\end{table}
+
+\paragraph{Modality mixing.}
+Table~\ref{tab:components} compares earlier architectures within each panel. Under LMD followed by MLD (A), allowing cross-modal exchange improves over diagonal mixing by 0.71 points on IEMOCAP and 0.03 on MELD. Row softmax nearly matches signed mixing on IEMOCAP. It constrains both signs and row sums.
+
+\paragraph{Speaker histories.}
+With weighted pooling (B), replacing a shared output and one learned decay per relation with separate relation outputs and modality- and head-specific rates yields $+0.95$ and $-0.11$ points. With auxiliary supervision (C), splitting a single history by speaker and gating the two contexts yields $+1.61$ and $+0.31$ points in one run. These joint changes do not isolate the gate or decay alone.
 
 \begin{table}[t]
 \centering\small
@@ -315,21 +348,10 @@ With the same student architecture, \mm{} gains 1.46, 0.37 and 4.01 WF1 points o
 Giving each view equal weight assigns 25\% to TAV. The fitted TAV weights are 37.3\% on IEMOCAP, 97.0\% on MELD and 47.6\% on M3ED. On MELD and M3ED, fitted weights improve WF1 in all three runs, by 0.48 and 1.85 points on average. The sample SD falls from 0.13 to 0.09 and from 0.22 to 0.19, respectively. On IEMOCAP both means round to 73.30, but the SD rises from 0.13 to 0.27. Weighting each teacher equally gives the highest IEMOCAP mean ($73.50\pm0.09$, Appendix~\ref{app:teachers}). These deviations measure variation across student seeds with the targets held fixed.
 
 \subsection{Analysis of Competing Emotions}
-For the competitor analyses here and in Appendices~\ref{app:agree}--\ref{sec:decomp}, we use the mean distribution of three full-input teachers as $q_i$. Keeping the inputs fixed lets us examine competitor identity and teacher agreement separately from view weighting.
+We average three full-input teachers to hold the input view fixed. They agree on the leading alternative for 80.33\% of IEMOCAP training turns (Appendix~\ref{app:agree}).
 
-On IEMOCAP, the three teachers agree on the leading competitor for 80.33\% of training turns. Even among the 133 turns all three misclassify, they choose the same wrong label in 89.47\% of cases (Appendix~\ref{app:agree}). We therefore test the value of a competitor by changing the target used to train the student.
-
-\paragraph{Controlling the competing probabilities.}
-For one training utterance, let $y$ denote the annotated class, $r=1-q_y$ and $j=\arg\max_{c\ne y} q_c$. The strongest alternative $j$ can be the teacher ensemble's overall prediction when it disagrees with the annotation. It is not necessarily ranked second. We keep $q_y$ fixed and construct the following targets.
-
-\paragraph{Uniform tail.}
-Assign $r/(C-1)$ to every alternative. The student retains the teacher's confidence in the label but loses the ordering of competing emotions.
-
-\paragraph{Retained competitors.}
-Keep each of the $k$ largest non-target probabilities at its original value. Divide the unassigned mass equally among the remaining $C-1-k$ classes. For $k=1$ this preserves the strongest rival and its probability. For $k=2,3$ it preserves progressively more of the tail.
-
-\paragraph{Matched entropy.}
-Concentrate all of $r$ on $j$, or on a uniformly sampled class $J\ne y$. We draw $J$ once per training turn and student seed, keeping it fixed across epochs. The random draw may coincide with $j$. Each pair has the same probability vector $(q_y,r,0,\ldots,0)$ up to permutation and hence the same entropy. The pair isolates the assignment of probability to a class. It does not compare two different degrees of teacher confidence.
+\paragraph{Target controls.}
+We fix the annotated-class probability $q_y$. We either spread $r=1-q_y$ uniformly over all alternatives or retain the largest $k$ competing probabilities and spread the remainder uniformly over the other alternatives. To match entropy exactly, we assign all of $r$ to the strongest alternative or to a random non-target class drawn uniformly once per turn and seed and held fixed across epochs.
 
 \begin{table}[t]
 \centering\small
@@ -507,49 +529,5 @@ We apply equal conditional averaging only to these departures. For each, we rand
 
 \paragraph{Changing the loss coefficient.}
 Median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Replacing it with unit weight amplifies confident examples and costs 0.34 points on IEMOCAP. No coefficient consistently improves both corpora.
-
-\clearpage
-\section{Component Controls in Earlier Configurations}
-\label{app:structure}
-
-Table~\ref{tab:components} separates three sets of retraining experiments. Each panel changes a different part of the network. Comparisons are meaningful within a panel. The final student uses MLD in both blocks, so none of these contrasts measures the effect of removing a component from the distilled student.
-
-\begin{table}[ht]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Variant & IEMOCAP & MELD\\
-\midrule
-\multicolumn{3}{@{}l}{\textit{A. Modality mixing with LMD followed by MLD}}\\
-No M update & $70.95{\pm}0.89$ & $66.10{\pm}0.10$\\
-Identity & $70.99{\pm}0.30$ & $66.19{\pm}0.18$\\
-Learned diagonal & $70.97{\pm}0.86$ & $66.25{\pm}0.08$\\
-Off-diagonal only & $71.48{\pm}0.68$ & $66.33{\pm}0.27$\\
-Row softmax & $71.67{\pm}0.15$ & $66.16{\pm}0.18$\\
-Full signed matrix & $71.68{\pm}0.42$ & $66.28{\pm}0.13$\\
-\midrule
-\multicolumn{3}{@{}l}{\textit{B. Temporal attention with weighted pooling}}\\
-Shared output & $70.31{\pm}0.65$ & $65.86{\pm}0.15$\\
-Separate outputs, finer decay & $71.27{\pm}0.37$ & $65.75{\pm}0.23$\\
-\midrule
-\multicolumn{3}{@{}l}{\textit{C. Speaker histories with auxiliary supervision}}\\
-Single history & $68.95$ & $65.55$\\
-Separate histories and gate & $70.56$ & $65.86$\\
-\bottomrule
-\end{tabular}}
-\caption{WF1 for earlier architectures. Panels A and B report the mean and sample standard deviation over seeds 0, 1 and 42. Panel C uses seed 2025 only.}
-\label{tab:components}
-\end{table}
-
-\newpage
-\paragraph{Cross-modal exchange.}
-Panel A uses the first order in Table~\ref{tab:order} and concatenates the three final slots in every variant. The identity and diagonal controls retain the value projection but block exchange between slots. Relative to the learned diagonal, the full matrix gains 0.71 points on IEMOCAP and 0.03 on MELD. The off-diagonal variant has the highest mean on MELD. The full matrix and row softmax have the same parameter count and differ by 0.02 points on IEMOCAP and 0.12 on MELD, computed from unrounded scores. Softmax constrains both signs and row sums, so this comparison cannot attribute the difference to negative weights alone.
-
-\paragraph{Speaker histories.}
-Both variants in Panel B learn distance penalties and separate same-speaker from other-speaker attention. The first uses one decay rate per relation and a shared output projection. The second learns a rate for each modality, relation and head and separates the output projections by relation. Together these changes yield $+0.95$ points on IEMOCAP and $-0.11$ on MELD.
-
-Panel C uses a dynamic modality router and auxiliary classifiers. Replacing a single causal attention distribution with two separately normalized histories and a learned gate improves WF1 by 1.61 and 0.31 points in one run. This comparison changes the history partition and gate together. Neither temporal comparison isolates the gain from learning the distance penalties or the gate alone.
 
 \end{document}
