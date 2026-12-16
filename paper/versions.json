@@ -428,18 +428,32 @@
     {
       "version": "v031",
       "description": "精简为 CSS 评测协议引用",
-      "source": "Main.tex",
+      "source": "archive/v031/Main.tex",
       "source_sha256": "02554a5bd9b34a8091df301e6a77deb928e0a7f42540455b144ae2b3b50dba0d",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v031/Main.pdf",
       "pdf_sha256": "3070dafb5a4ae083efd5ed1fe5fde0ef779ac57f34a54f91272b793095f1f4ad",
       "pages": 9,
       "body_pages": 8,
       "git_tag": "paper-v031",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v031"
+    },
+    {
+      "version": "v032",
+      "description": "重写五章方法稿，增加三库逐类主表与 M3ED 配对检验",
+      "source": "Main.tex",
+      "source_sha256": "fafa7a4e58301ec2804a76e1ccbf7016fe79644ea384431394c233460b700513",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "37bec3776617044dce6736fd9161bc261e0ecb567777bef05cf267d5d72e6e1a",
+      "pages": 10,
+      "body_pages": 9,
+      "git_tag": "paper-v032",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v031",
+  "latest": "v032",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }
