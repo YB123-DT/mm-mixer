@@ -39,5 +39,6 @@
 | v022 | 旧模型消融对照 | [源码](v022/Main.tex) | [完整 PDF](v022/Main.pdf) | paper-v022 |
 | v023 | ACL 初稿 | [源码](v023/Main.tex) | [完整 PDF](v023/Main.pdf) | paper-v023 |
 | v024 | 竞争情绪蒸馏方法稿 | [源码](v024/Main.tex) | [完整 PDF](v024/Main.pdf) | paper-v024 |
+| v025 | 竞争类别选择与话语匹配对照 | [源码](v025/Main.tex) | [完整 PDF](v025/Main.pdf) | paper-v025 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。

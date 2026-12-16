@@ -166,7 +166,7 @@ On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. W
 We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
 
 \paragraph{Evaluation protocol.}
-We report support-weighted F1 (WF1) in percentage points. Following the checkpoint criterion in the released CSS training scripts for IEMOCAP and MELD,\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}} we report the maximum test WF1 over the training budget for each run on these corpora. This convention applies to both teachers and students. The test scores inform selection, so these are matched peak comparisons. For M3ED we select checkpoints by validation WF1 and report the corresponding test scores. We keep these protocols distinct throughout.
+We report support-weighted F1 (WF1) in percentage points. Following the released CSS training scripts,\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}} we report each teacher's and student's highest test WF1 across training epochs on IEMOCAP and MELD. Using test scores to select checkpoints can inflate these estimates. On M3ED, we select checkpoints by validation WF1 and report the corresponding test WF1.
 
 Each mean and sample standard deviation summarizes three runs with seeds 0, 1 and 42. The three students in each condition share one frozen teacher ensemble. Thus variation across student seeds does not measure variation across independent teacher pools. We compute contrasts before rounding and pair runs by student seed.
 
@@ -366,7 +366,7 @@ We presented \mm{}, which mixes multimodal cues before attending to speaker hist
 
 \clearpage
 \section*{Limitations}
-We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. Test peak selection on IEMOCAP and MELD may inflate scores. We use one draw per seed for each shuffle. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
+We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. We use one draw per seed for each shuffle. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
 
 \section*{Ethical Considerations}
 The labels describe perceived emotion in a recording. Predictions cannot establish internal states or justify decisions about individuals in clinical, educational or workplace settings.
