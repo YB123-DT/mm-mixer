@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v026 | 集中说明 CSS 选轮对齐与 M3ED 验证选轮 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v026 |
+| v027 | 统一首页对话示意图和模型图风格 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v027 |
+| v026 | 集中说明 CSS 选轮对齐与 M3ED 验证选轮 | [Main.tex](archive/v026/Main.tex) | [归档 PDF](archive/v026/Main.pdf) | paper-v026 |
 | v025 | 竞争类别选择与话语匹配对照 | [Main.tex](archive/v025/Main.tex) | [归档 PDF](archive/v025/Main.pdf) | paper-v025 |
 | v024 | 竞争情绪蒸馏方法稿与三张单栏图 | [Main.tex](archive/v024/Main.tex) | [归档 PDF](archive/v024/Main.pdf) | paper-v024 |
 | v023 | ACL 初稿，三教师蒸馏与竞争情绪对照 | [Main.tex](archive/v023/Main.tex) | [归档 PDF](archive/v023/Main.pdf) | paper-v023 |

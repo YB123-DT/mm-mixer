@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v026
+# MM-Mixer · ACL 方法稿 v027
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文 8 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v026 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文 8 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v027 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -12,6 +12,6 @@
 - 表 4 见 [英语数据](../results/o2_kd_consensus/summary.csv) 与 [M3ED 和 IEMOCAP](../results/o2_e/agreement.csv)。表 6 见 [类内打乱](../results/o2_e/shuffle.md) 和 [匹配打乱](../results/o2_e/matched.md)。表 7 见 [条件平均](../results/o2_e/conditional.csv) 和 [非目标损失权重](../results/o2_e/strength.csv)。
 - IEMOCAP 与 MELD 的测试选峰对齐 CSS 训练脚本。M3ED 的验证选轮列和测试峰值列不能混用。研究中观察的是教师对类别的选择，未观测到人的第二情绪标签。
 
-[图稿生成代码](../experiments/o2_candidate/preview/render.py) 在 preview 目录复建图 1、3、4。图 1 是构造示例。图 3 读取 IEMOCAP 分类别一致率，图 4 用 K4 和 K5 的同种子峰值做差。图 2 沿用作者模型图。
+[图稿生成代码](../experiments/o2_candidate/preview/render.py) 在 preview 目录复建图 3、4。[图 1 脚本](../experiments/o2_candidate/turns.py) 使用 TeX Gyre Termes X 生成构造示例。图 3 读取 IEMOCAP 分类别一致率，图 4 用 K4 和 K5 的同种子峰值做差。图 2 沿用作者模型图。
 
 [论文主线与证据核查](REVISION_PLAN.md)

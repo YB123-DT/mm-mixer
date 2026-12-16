@@ -358,18 +358,32 @@
     {
       "version": "v026",
       "description": "集中说明 CSS 选轮对齐与 M3ED 验证选轮",
-      "source": "Main.tex",
+      "source": "archive/v026/Main.tex",
       "source_sha256": "533bf069aa03a0a5ebd5d56464db1ebf883d25bd2b0c878c237e61308666fa09",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v026/Main.pdf",
       "pdf_sha256": "ba840c33579207c5e0d4dcee49ba1494c2e3ca40902f8ac418c4cfb67270a997",
       "pages": 9,
       "body_pages": 8,
       "git_tag": "paper-v026",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v026"
+    },
+    {
+      "version": "v027",
+      "description": "统一首页对话示意图和模型图风格",
+      "source": "Main.tex",
+      "source_sha256": "5a60ac4dad138fdec56b86823bb4caea0f0736cc5e6484f537ca3e337f5f8433",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "ddcc7d9901697e18143f5bde0388b23591487bfe14ea6ed67505bc9a95e3b97e",
+      "pages": 9,
+      "body_pages": 8,
+      "git_tag": "paper-v027",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v026",
+  "latest": "v027",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

@@ -1,18 +1,18 @@
 {
-  "version": "v026",
+  "version": "v027",
   "date": "2026-12-16",
-  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v026 Main.tex",
+  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v027 Main.tex",
   "inputs": {
-    "Main.tex": "533bf069aa03a0a5ebd5d56464db1ebf883d25bd2b0c878c237e61308666fa09",
+    "Main.tex": "5a60ac4dad138fdec56b86823bb4caea0f0736cc5e6484f537ca3e337f5f8433",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
     "references.bib": "ea99919458a485ba479fdb395da495b52fe35c9f547e9ea4aaacd9db1930630a",
     "MM-Mixer.pdf": "80c93aeb800bc7bd8298fdcc02a0d4917a62c976644281b08fadcf0ee077d1f4",
-    "turns.pdf": "0049b813616363c13cdd0dce10a293b5cc0069aaea649c407c25fef6a0cb9640",
+    "turns.pdf": "afbfc642c93ef1abd5bcff4561f7f131855cd8523f7c8416364bb53c3ca89f5b",
     "agreement.pdf": "495a79a2165dd02f781a12d22c99ce76b721f7d7fc0227a2c514d95a24d2cd77",
     "paired.pdf": "519e2e7cc4b442c5be1562f585fcc4ae268b66d679ca845e9897ef5d65165e50"
   },
-  "pdf_sha256": "ba840c33579207c5e0d4dcee49ba1494c2e3ca40902f8ac418c4cfb67270a997",
+  "pdf_sha256": "ddcc7d9901697e18143f5bde0388b23591487bfe14ea6ed67505bc9a95e3b97e",
   "body_pages": 8,
   "pages": 9
 }
