@@ -54,5 +54,6 @@
 | v037 | 完整消融初稿 | [源码](v037/Main.tex) | [完整 PDF](v037/Main.pdf) | paper-v037 |
 | v038 | 蒸馏消融与样本标准差 | [源码](v038/Main.tex) | [完整 PDF](v038/Main.pdf) | paper-v038 |
 | v039 | 结构对照附录 | [源码](v039/Main.tex) | [完整 PDF](v039/Main.pdf) | paper-v039 |
+| v040 | 六教师正文消融 | [源码](v040/Main.tex) | [完整 PDF](v040/Main.pdf) | paper-v040 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。

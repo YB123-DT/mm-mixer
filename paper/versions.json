@@ -554,18 +554,32 @@
     {
       "version": "v040",
       "description": "正文消融表 5 汇总结构对照",
-      "source": "Main.tex",
+      "source": "archive/v040/Main.tex",
       "source_sha256": "4dcc6ac3ee77c367690883cb672632337401ae99f9d83f39e15ef4474a9054c5",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v040/Main.pdf",
       "pdf_sha256": "e0874d64535ad72b7cb5a1da5d34c97b2369500d88bf380fccd3773e94922090",
       "pages": 11,
       "body_pages": 8,
       "git_tag": "paper-v040",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v040"
+    },
+    {
+      "version": "v041",
+      "description": "v035-controls 三教师两阶段稿，正文结构消融",
+      "source": "Main.tex",
+      "source_sha256": "6a3716a22740eca9b445eb830f1e5bf2eb3d6f82eb0dd7abdd62b5a1a84ad32d",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "db2f6ed2d55c2d005ea61ea49516d2a379d76dac821ca9e0979260fd57468209",
+      "pages": 11,
+      "body_pages": 8,
+      "git_tag": "paper-v041",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v040",
+  "latest": "v041",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }
