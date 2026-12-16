@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v028
+# MM-Mixer · ACL 方法稿 v029
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文 8 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v028 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文 8 页，局限、伦理与文献另 1 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v029 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -15,3 +15,5 @@
 [图稿生成代码](../experiments/o2_candidate/analysis_figures.py) 在 paper 目录复建图 3、4。[图 1 脚本](../experiments/o2_candidate/turns.py) 使用 TeX Gyre Termes X 生成构造示例。图 3 读取 IEMOCAP 分类别一致率，图 4 用 K4 和 K5 的同种子峰值做差。图 2 沿用作者模型图。
 
 [论文主线与证据核查](REVISION_PLAN.md)
+
+表 1 外部单次复现来自 [CSS 与 SDT](../results/o2_shift/css_sdt.csv) 和 [CDCP](../results/o2_shift/cdcp.csv) 的 causal_peak 行。特征和标签核验见[说明](../results/o2_shift/README.md)。实验预算与随机种子有差异。

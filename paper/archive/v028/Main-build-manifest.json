@@ -1,0 +1,18 @@
+{
+  "version": "v028",
+  "date": "2026-12-16",
+  "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v028 Main.tex",
+  "inputs": {
+    "Main.tex": "5a60ac4dad138fdec56b86823bb4caea0f0736cc5e6484f537ca3e337f5f8433",
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
+    "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
+    "references.bib": "ea99919458a485ba479fdb395da495b52fe35c9f547e9ea4aaacd9db1930630a",
+    "MM-Mixer.pdf": "80c93aeb800bc7bd8298fdcc02a0d4917a62c976644281b08fadcf0ee077d1f4",
+    "turns.pdf": "afbfc642c93ef1abd5bcff4561f7f131855cd8523f7c8416364bb53c3ca89f5b",
+    "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
+    "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b"
+  },
+  "pdf_sha256": "d7129783c234efcf0bf2db3fdc9d8ee096adc0853ce9d212e0410945a14498a5",
+  "body_pages": 8,
+  "pages": 9
+}

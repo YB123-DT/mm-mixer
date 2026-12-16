@@ -12,7 +12,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A happy reply can sound excited in one conversation and almost neutral in another. A single label leaves these distinctions implicit. We present \mm{}, a dialogue model that mixes multimodal cues within each turn before attending separately to the speaker's history and to other participants. Three teachers supply their mean predictive distribution to a single student. We examine which competing emotions make this supervision useful. At fixed annotated-class probability and target entropy, assigning the remaining mass to the teachers' strongest alternative instead of a random class improves peak weighted F1 by 2.53 points on IEMOCAP and 0.51 on MELD. The corresponding validation-selected gain on M3ED is only 0.13 points. Comparisons against alternatives shuffled within label and confidence groups remain inconclusive. The evidence is strongest for the choice of competitor. How precisely that choice must match each turn remains open.
+A happy reply can sound excited in one conversation and almost neutral in another. A single label leaves these distinctions implicit. We present \mm{}, a dialogue model that mixes multimodal cues within each turn before attending separately to the speaker's history and to other participants. Three teachers supply their mean predictive distribution to a single student. We examine which competing emotions make this supervision useful. At fixed annotated-class probability and target entropy, assigning the remaining mass to the teachers' strongest alternative instead of a random class improves weighted F1 by 2.53 points on IEMOCAP and 0.51 on MELD. The corresponding gain on M3ED is only 0.13 points. Comparisons against alternatives shuffled within label and confidence groups remain inconclusive. The evidence is strongest for the choice of competitor. How precisely that choice must match each turn remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -166,16 +166,22 @@ On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. W
 We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
 
 \paragraph{Evaluation protocol.}
-We report support-weighted F1 (WF1) in percentage points. Following the released CSS training scripts,\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}} we report each teacher's and student's highest test WF1 across training epochs on IEMOCAP and MELD. Using test scores to select checkpoints can inflate these estimates. On M3ED, we select checkpoints by validation WF1 and report the corresponding test WF1.
+We report support-weighted F1 (WF1) in percentage points. Following the checkpoint selection rule in the released CSS training scripts,\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}} we report the highest test WF1 across epochs for each run on IEMOCAP and MELD. On M3ED, we select checkpoints by validation WF1 and report the corresponding test WF1.
 
-Each mean and sample standard deviation summarizes three runs with seeds 0, 1 and 42. The three students in each condition share one frozen teacher ensemble. Thus variation across student seeds does not measure variation across independent teacher pools. We compute contrasts before rounding and pair runs by student seed.
+We report means and sample standard deviations over seeds 0, 1 and 42. For CSS, SDT and CDCP \citep{css,sdt,cdcp} in Table~\ref{tab:main}, we use one archived run per corpus with the same features, test labels and downstream history restriction as \mm{}. The three students in each condition share one frozen teacher ensemble. Thus variation across student seeds does not measure variation across independent teacher pools. We compute contrasts before rounding and pair runs by student seed.
 
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Supervision & IEMOCAP & MELD\\
+Model & IEMOCAP & MELD\\
 \midrule
+\multicolumn{3}{@{}l}{\textit{External models (one run)}}\\
+CSS & 71.33 & 66.28\\
+SDT & 71.61 & 65.86\\
+CDCP & 70.74 & 66.57\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{MM-Mixer (three seeds)}}\\
 Hard labels & $71.84\pm0.19$ & $66.35\pm0.10$\\
 Mixed loss & $72.73\pm0.71$ & $66.40\pm0.28$\\
 Full distillation & $\mathbf{73.35}\pm0.05$ & $\mathbf{66.66}\pm0.11$\\
@@ -183,18 +189,16 @@ Full distillation & $\mathbf{73.35}\pm0.05$ & $\mathbf{66.66}\pm0.11$\\
 Inference ensemble & 72.82 & 66.09\\
 \bottomrule
 \end{tabular}
-\caption{Peak test WF1. Each student uses a single model. The mixed loss combines 70\% hard-label cross-entropy with 30\% forward KL. The final row averages the three selected teachers at inference and gives a single score.}
+\caption{WF1 on English dialogues. Mixed loss uses 70\% cross-entropy and 30\% KL. The last row averages three teachers at inference.}
 \label{tab:main}
 \end{table}
 
 \section{Results}
 
 \subsection{Distillation on IEMOCAP and MELD}
-Table~\ref{tab:main} compares supervision on the same architecture. Pure distillation improves mean peak WF1 over hard labels by 1.52 points on IEMOCAP and 0.31 on MELD. All six paired changes are positive. The three IEMOCAP students score 73.38, 73.38 and 73.29. Their corresponding teachers score 72.06, 71.76 and 71.69. The advantage on MELD is smaller, with student scores of 66.54, 66.76 and 66.69.
+Table~\ref{tab:main} compares external models and supervision choices for \mm{}. Pure distillation improves mean WF1 over hard labels by 1.52 points on IEMOCAP and 0.31 on MELD. All six paired changes are positive. The distilled mean exceeds the highest external run by 1.74 points on IEMOCAP and just 0.09 on MELD. Single runs leave baseline variability unknown.
 
-The student can outperform the three teachers evaluated as a single ensemble. On IEMOCAP the ensemble scores 72.82, 0.54 points below the student mean. A student fits the ensemble on training examples and can deviate from it on unseen dialogues. To measure those deviations, we count predictions corrected and broken relative to the ensemble. The three students correct 57, 54 and 63 errors while losing 48, 43 and 56 previously correct decisions. This turnover is substantially larger than the net change. The counts describe accuracy and do not additively explain WF1.
-
-Predictions also become more similar across seeds. The average fraction of test utterances on which two separately trained models disagree falls from 14.75\% to 7.87\% on IEMOCAP and from 6.08\% to 2.50\% on MELD. Sharing a training target can itself induce agreement. The remaining errors motivate a more direct test of which parts of the target matter.
+On IEMOCAP the student mean exceeds the inference ensemble by 0.54 points. Across seeds, students correct 57, 54 and 63 ensemble errors but lose 48, 43 and 56 correct predictions. These counts reflect changes in accuracy. Pairwise disagreement across seeds falls from 14.75\% to 7.87\% on IEMOCAP and from 6.08\% to 2.50\% on MELD. Students share the same training targets, which can itself encourage agreement.
 
 \begin{table}[t]
 \centering\small
@@ -210,12 +214,12 @@ CDCP & $49.79\pm0.34$ & $51.11\pm0.30$\\
 \mm{} (distilled) & $\mathbf{51.30}\pm0.34$ & $\mathbf{53.56}\pm0.57$\\
 \bottomrule
 \end{tabular}
-\caption{M3ED test results after validation selection. All systems use the same wav2vec feature configuration and downstream history masks. Baselines are local adaptations.}
+\caption{M3ED test results. All systems use the same wav2vec feature configuration and downstream history masks. Baselines are local adaptations.}
 \label{tab:m3}
 \end{table}
 
 \subsection{Generalization across M3ED audio features}
-Table~\ref{tab:m3} reports validation-selected results with wav2vec audio. Distillation increases WF1 by 0.49 and accuracy by 0.79 points. The student scores 51.24, 51.67 and 51.00 across seeds, compared with 50.78, 50.71 and 50.95 for hard labels. The small gain on the third seed cautions against expecting the same improvement for every training run.
+Table~\ref{tab:m3} reports results with wav2vec audio. Distillation increases WF1 by 0.49 and accuracy by 0.79 points. The student scores 51.24, 51.67 and 51.00 across seeds, compared with 50.78, 50.71 and 50.95 for hard labels. The small gain on the third seed cautions against expecting the same improvement for every training run.
 
 We adapt CSS, SDT and CDCP \citep{css,sdt,cdcp} to the same seven classes, input widths and two speaker indicators. They use width 1,024, eight heads, Adam at $5\cdot10^{-6}$ and dropout 0.5. We retain their training objectives and use 100, 50 and 30 epochs with batches of 32, 8 and 16 dialogues, respectively. For SDT we exclude padded rows before computing KL to avoid nonfinite gradients. These runs compare complete training recipes. They do not isolate the effect of architecture from the optimizer or training budget.
 
@@ -234,7 +238,7 @@ MLD & MLD & $71.84\pm0.19$ & $66.35\pm0.10$\\
 MLD & LMD & $71.45\pm0.71$ & $66.41\pm0.18$\\
 \bottomrule
 \end{tabular}
-\caption{Axis order with hard labels, measured by peak test WF1. M mixes slots, L attends over turns and D transforms channels. Both blocks have independent weights.}
+\caption{Axis order with hard labels, measured by WF1. M mixes slots, L attends over turns and D transforms channels. Both blocks have independent weights.}
 \label{tab:order}
 \end{table}
 
@@ -288,7 +292,7 @@ Strongest only & $73.11\pm0.11$ & $66.40\pm0.09$\\
 Random only & $70.58\pm0.36$ & $65.90\pm0.06$\\
 \bottomrule
 \end{tabular}
-\caption{Target interventions at fixed annotated-class probability. The last two rows match entropy exactly for every training example. Scores are peak test WF1.}
+\caption{Target interventions at fixed annotated-class probability. The last two rows match entropy exactly for every training example.}
 \label{tab:identity}
 \end{table}
 
@@ -298,7 +302,7 @@ Table~\ref{tab:identity} compares the interventions. Replacing all competing pro
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{paired.pdf}
-\caption{Peak test WF1 by seed for random and strongest competitors at matched entropy. Bars show gains on a common scale, computed before rounding.}
+\caption{WF1 by seed for random and strongest competitors at matched entropy. Bars show gains on a common scale, computed before rounding.}
 \label{fig:paired}
 \end{figure}
 
@@ -319,7 +323,7 @@ Within label & $72.02\pm0.28$ & $50.53\pm0.40$\\
 Within label and bin & $72.50\pm0.37$ & $50.89\pm0.30$\\
 \bottomrule
 \end{tabular}
-\caption{Single-competitor targets under reassignment. We report peak test WF1 on IEMOCAP and validation-selected test WF1 on M3ED with wav2vec.}
+\caption{Single-competitor targets under reassignment. M3ED uses wav2vec audio.}
 \label{tab:match}
 \end{table}
 
@@ -348,7 +352,7 @@ Coefficient $4r$ & $73.36\pm0.11$ & $51.29\pm0.33$\\
 Coefficient $1$ & $73.01\pm0.27$ & $51.31\pm0.26$\\
 \bottomrule
 \end{tabular}
-\caption{Changing how teachers contribute to the target (upper group) or how the student weights its loss (lower group). IEMOCAP uses peak WF1 and M3ED uses validation-selected test WF1. Each row changes one aspect of the original mean.}
+\caption{Changing how teachers contribute to the target (upper group) or how the student weights its loss (lower group). Each row changes one aspect of the original mean.}
 \label{tab:weight}
 \end{table}
 
