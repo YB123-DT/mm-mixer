@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v043 | 聚焦三轴、门控和蒸馏五项消融 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v043 |
+| v044 | 方法稿：说话人感知混合与三教师蒸馏 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v044 |
+| v043 | 聚焦三轴、门控和蒸馏五项消融 | [Main.tex](archive/v043/Main.tex) | [归档 PDF](archive/v043/Main.pdf) | paper-v043 |
 | v042 | 当前两层 MLD 骨干的四组独立消融 | [Main.tex](archive/v042/Main.tex) | [归档 PDF](archive/v042/Main.pdf) | paper-v042 |
 | v041 | v035-controls 三教师两阶段稿，正文结构消融 | [Main.tex](archive/v041/Main.tex) | [归档 PDF](archive/v041/Main.pdf) | paper-v041 |
 | v040 | 正文消融表 5 汇总结构对照 | [Main.tex](archive/v040/Main.tex) | [归档 PDF](archive/v040/Main.pdf) | paper-v040 |

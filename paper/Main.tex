@@ -7,20 +7,18 @@
 \newcommand{\KL}{\operatorname{KL}}
 \newcommand{\soft}{\operatorname{softmax}}
 \newcommand{\mm}{MM-Mixer}
-\title{Which Emotion Gets the Remaining Probability?\\
-A Controlled Study of Distillation in Multimodal Conversations}
+\title{MM-Mixer: Speaker-Aware Multimodal Mixing and Knowledge Distillation for Emotion Recognition in Conversation}
 \author{Anonymous ACL submission}
 \setcounter{dbltopnumber}{3}
 \begin{document}
 \maketitle
 \begin{abstract}
-Two teachers can assign the same probability to happiness and the same uncertainty to a reply, yet disagree on whether it sounds excited or neutral. Does a student benefit from learning which emotion competes with happiness? We study this question with \mm{}, a speaker-aware multimodal dialogue model. We keep the probability of the annotated class fixed and reassign the remaining probability to a single alternative. This preserves the entropy of every training target. On IEMOCAP, following the teachers' choice improves weighted F1 by 2.53 points over a random choice. The advantage falls to 0.61 points when we exchange alternatives among turns with the same label and similar teacher confidence. This exchange redirects 46\% of the remaining probability while closely preserving how often each pair of emotions competes. The results support choosing plausible alternatives on IEMOCAP. Whether students also benefit from matching each alternative to a particular turn remains uncertain on both IEMOCAP and M3ED.
+A happy reply can sound excited in one conversation and almost neutral in another. Both replies receive the same training label, which leaves the competing emotion unspecified. We propose \mm{}, a framework for multimodal emotion recognition in conversation that learns from both dialogue context and the probabilities teachers assign to competing emotions. Each mixer block exchanges textual, acoustic and visual information within a turn before attending separately to the speaker's own turns and those of other participants. A learned gate combines the two contexts. We train a single student on the mean predictive distribution of three independently trained teachers. The student achieves weighted F1 scores of 73.35 on IEMOCAP, 66.66 on MELD and 51.30 on M3ED. On IEMOCAP, distributing the teachers' remaining probability uniformly across competing emotions lowers weighted F1 to 71.59. Preserving the strongest alternative's original probability recovers a score of 73.34.
 \end{abstract}
 
 \section{Introduction}
 
-Consider the two replies in Figure~\ref{fig:turns}. After good news, a speaker's rising pitch may make happiness hard to distinguish from excitement. In an ordinary exchange, a slight smile may be the only cue separating a happy reply from a neutral one. A classifier must learn both distinctions from training examples that carry the same label.
-
+Multimodal emotion recognition in conversation (MERC) requires a model to interpret a speaker's words, tone of voice and facial expressions \citep{mmgcn,sdt} in light of the preceding dialogue \citep{dialoguernn,dialoguegcn}. Consider the two replies in Figure~\ref{fig:turns}. A sudden rise in pitch after good news may make happiness hard to distinguish from excitement. In a routine exchange, a slight smile may be the only cue separating a happy reply from a neutral one.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{turns.pdf}
@@ -28,23 +26,20 @@ Consider the two replies in Figure~\ref{fig:turns}. After good news, a speaker's
 \label{fig:turns}
 \end{figure}
 
-Multimodal emotion recognition in conversation (MERC) draws on a speaker's words, voice and facial expressions \citep{mmgcn,sdt} and the preceding dialogue \citep{dialoguernn,dialoguegcn}. Knowledge distillation \citep{kd} allows a teacher to express which other emotions it considers plausible given these cues. We call the highest-probability alternative to the annotated emotion the \emph{leading competitor}. A gain over hard labels alone tells us little about its value. The teacher also changes how much probability the annotated emotion receives.
+These examples pose two related challenges. First, the meaning of a cue depends on who spoke and what came before. A raised voice may continue the speaker's own excitement or mark a reaction to another participant's news. To interpret the change, a model needs to relate the current delivery to both sources of context. Second, a single label gives the same training target to both happy replies. It leaves unspecified which alternative the model should learn to distinguish from happiness in each case.
 
-To separate these effects, we hold the annotated emotion's probability fixed and assign all remaining probability to a single competitor. Changing that competitor preserves the entire sorted probability vector, including its entropy. We can now ask a precise question. \emph{How much does a student gain from knowing which emotion the teachers chose?}
+We propose \textbf{\mm{}} to address these challenges. The model first exchanges information across modalities within each turn. This order lets a cue such as a change in pitch influence which earlier remarks the model retrieves. It then attends separately to the current speaker's turns and those of other participants. A learned gate controls how much each source contributes to each modality slot. A shared feed-forward network updates the feature channels, and a classifier reads the three slots together.
 
-Suppose the teachers always choose excitement when a reply is labeled happy. That rule might help a student more than a random guess, even if the teachers ignore how the speaker sounds. We therefore ask two separate questions. Does the choice of a competing emotion matter at fixed confidence? And once we know which emotions generally compete, does it matter which reply receives each alternative?
+To supervise these distinctions, we use knowledge distillation \citep{kd}. Three independently trained instances of \mm{} predict a distribution over emotions for each training turn. We train one student on their mean distribution. Even when the teachers assign the same probability to happiness in both examples, they can assign more of the remaining probability to excitement in one and to neutrality in the other. Only the student is needed at inference.
 
-We test the second question by shuffling the teachers' choices among replies with the same label and similar teacher confidence. The student still sees excitement paired with happiness just as often. What can change is whether excitement accompanies the reply with the rising pitch or the one with the slight smile. We measure how much probability moves to a different class because exchanging two identical choices leaves the supervision intact.
-
-We conduct these tests with \mm{}. It mixes modalities within each turn before attending separately to the speaker's own history and to other participants' remarks. Three teachers trained from different initializations supply a single student with their mean class probabilities. We vary the supervision while keeping the student's access to dialogue history fixed.
+We call the highest-probability alternative to the annotated emotion the \emph{leading competitor}. A teacher might often pair happiness with excitement regardless of the dialogue. We therefore test both whether the choice of competitor matters and whether the student benefits from matching that choice to a particular reply.
 
 Our main contributions are summarized as follows.
 \begin{itemize}
-\item We distinguish agreement on a competing emotion for a given turn from agreement expected when teachers share common class confusions.
-\item We introduce controlled comparisons that isolate competitor identity at fixed target entropy and test the additional value of matching a competitor to an individual turn.
-\item We evaluate \mm{} on IEMOCAP, MELD and M3ED. The advantage over random assignment is clearest on IEMOCAP. Giving competitors more weight in the loss yields no consistent improvement across the two corpora tested.
+\item We introduce \mm{}, which mixes multimodal cues within each turn and uses a learned gate to combine separately normalized contexts from the speaker and other participants.
+\item We train \mm{} with full teacher distributions and design controlled comparisons that distinguish the effect of competitor identity from that of teacher confidence and target entropy.
+\item We evaluate \mm{} on IEMOCAP, MELD and M3ED. Distillation improves weighted F1 over hard-label training on both English corpora. On M3ED, the effect depends on the audio features.
 \end{itemize}
-
 \section{Related Work}
 
 \subsection{Context Modeling in Emotion Recognition in Conversation}
@@ -70,9 +65,7 @@ Decoupled knowledge distillation separates confidence in the annotated class fro
 \section{Methodology}
 \label{sec:method}
 \subsection{Overview}
-Figure~\ref{fig:model} shows how \mm{} represents a dialogue along three axes. Each block first exchanges cues across modalities (M), then links turns by speaker (L), and finally transforms the feature channels (D). Each slot retains its position in the tensor until classification.
-The student and teachers use the same network. The teachers supply supervision during training, and the student predicts an emotion for each completed turn.
-
+Figure~\ref{fig:model} shows how \mm{} processes a dialogue and how we train it. The network repeatedly mixes information across modalities (M), dialogue turns (L) and feature channels (D). Each block preserves three slots per turn until the final classifier reads them together. We first train teachers on annotated emotions and then train a student of the same architecture on their predictions.
 \subsection{Unimodal Feature Representation}
 For a dialogue of length $L$, let $x_{im}$ denote the frozen feature vector for turn $i$ and modality $m\in\{T,A,V\}$. Let $s_i$ identify its speaker. The dialogue network uses only features and speaker indicators up to and including turn $i$.
 
@@ -129,8 +122,8 @@ We concatenate the final slots so that the classifier can assign a different wei
 \end{align}
 where $W_c\in\mathbb R^{C\times 3D}$. A slot can contain information from all available modalities after mixing.
 
-\subsection{Competing Emotion Distillation}
-We train $K$ teachers independently by minimizing cross-entropy with the annotated labels. Each frozen teacher supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average the probabilities after softmax,
+\subsection{Distillation with Competing Emotions}
+The classifier maps each turn to a distribution over emotions. To preserve the distinctions it makes among alternatives, we use the entire distribution as supervision. We train $K$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
 \begin{equation}
  q_i=\frac{1}{K}\sum_{k=1}^{K}p_i^{(k)}.
 \end{equation}
@@ -324,8 +317,7 @@ Random only & $70.58\pm0.36$ & $65.90\pm0.06$\\
 \end{table}
 
 \paragraph{Effect of competitor identity.}
-Table~\ref{tab:identity} compares the interventions. Replacing all competing probabilities by their mean lowers the score by 1.76 points on IEMOCAP and 0.64 on MELD. Restoring the leading competitor at its original probability recovers 1.75 and 0.27 points, respectively. This intervention changes both the concentration of the tail and the identity of its largest entry.
-
+On IEMOCAP, keeping the teachers' probability for the annotated emotion but spreading the rest uniformly lowers WF1 from 73.35 to 71.59 (Table~\ref{tab:identity}). Restoring the leading competitor at its original probability brings WF1 back to 73.34. On MELD the same intervention recovers only 0.27 of the 0.64 points lost. Restoring one competitor changes both its identity and the concentration of the distribution. We next hold concentration fixed.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{paired.pdf}
@@ -338,8 +330,7 @@ Figure~\ref{fig:paired} compares targets with identical entropy. The leading com
 \paragraph{Matching competitors to turns.} Within the same label and confidence bin, shuffling the leading alternative reduces WF1 by 0.61 points on IEMOCAP and 0.39 on M3ED. Both intervals include zero. Appendix~\ref{ap:match} reports the controls and tests alternative weighting rules.
 
 \section{Conclusion}
-At fixed target confidence and entropy, a student trained on IEMOCAP learns more from the teachers' leading alternative than from a randomly chosen emotion. A stricter question is whether the student needs the exact pairing between a reply and its alternative. Shuffling within labels and confidence bins moves nearly half the residual probability on IEMOCAP and more than half on M3ED. The original pairing wins across seeds, but the size of its advantage remains uncertain. These comparisons separate the value of learning common emotion confusions from the harder question of what teachers convey about an individual reply.
-
+We presented \mm{}, which combines multimodal evidence within each turn before weighing the speaker's own remarks and those of other participants. Removing dialogue attention led to the largest decline on IEMOCAP. Training one student on three teachers' predictions improved weighted F1 on both English datasets without adding inference cost to the student. On IEMOCAP, retaining the leading alternative at its original probability recovered nearly all the performance lost by distributing the competing probabilities uniformly. How much of this benefit comes from matching alternatives to individual turns remains uncertain.
 \section*{Limitations}
 The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. We use one draw per seed for each shuffle. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
 
