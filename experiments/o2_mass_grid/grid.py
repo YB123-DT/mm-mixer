@@ -4,7 +4,7 @@ from pathlib import Path
 import torch
 import factor
 
-MODES = {f'mass{i}': i/10 for i in range(1,5)}
+MODES = {f'mass{i}': i/10 for i in (6,8,10)}
 
 
 def prepare(ds):

@@ -7,8 +7,8 @@ from statistics import mean, stdev
 root = Path('results/o2_mass_grid')
 records = json.loads((root/'records.json').read_text())
 data = {(x['dataset'], x['alpha'], x['seed']):x for x in records}
-assert len(records)==len(data)==54
-alphas = [i/10 for i in range(6)]
+assert len(records)==len(data)==81
+alphas = [i/10 for i in (*range(6),6,8,10)]
 seeds = [0,1,42]
 corpora = ['iemocap','meld','f4']
 out = []

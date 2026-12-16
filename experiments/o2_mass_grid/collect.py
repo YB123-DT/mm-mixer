@@ -1,4 +1,4 @@
-"""Run on biggpu inside O2_MassGrid_20261216 after all verified markers exist."""
+"""Run on biggpu inside O2_MassHigh_20261216 after all verified markers exist."""
 import hashlib
 import json
 from pathlib import Path
@@ -20,7 +20,7 @@ def row(ds, i, seed):
         d = (Path('../O2_M3ED_20261213/f4')/f'kd_{seed}' if m3 else
              Path('../O2_KDHigh_20261213')/ds/'T1_A1')
     else:
-        d = Path('../O2_ViewFactor_20261215')/f'{ds}_mass_{seed}' if i==5 else Path(job)
+        d = Path('../O2_ViewFactor_20261215')/f'{ds}_mass_{seed}' if i==5 else (Path("../O2_MassGrid_20261216")/job if i<5 else Path(job))
         if not (d/'verified').is_file():
             return
     start = d
@@ -40,7 +40,7 @@ def row(ds, i, seed):
         checkpoint = d/'best.pt'
         if i:
             assert read(d/'verified.json')['val_selected']==wf
-        if 0<i<5:
+        if i not in (0,5):
             assert cfg['transfer']['tv_alpha']==i/10
         feature = cfg['sha256']
     else:
@@ -54,7 +54,7 @@ def row(ds, i, seed):
         wf,acc=100*test['weighted_f1'],100*test['accuracy']
         classes=[100*x for x in test['class_f1']]
         checkpoint=d/'best_test.pt'
-        if 0<i<5:
+        if i not in (0,5):
             assert read(start/f'{ds}.json')['tv_alpha']==i/10
         feature=cfg['pickle_sha256']
     return dict(dataset=ds,alpha=i/10,seed=seed,epoch=epoch,val_wf1=v,wf1=wf,acc=acc,
@@ -64,7 +64,7 @@ def row(ds, i, seed):
 
 rows=[]
 for ds in ['iemocap','meld','f4']:
-    for i in range(6):
+    for i in (*range(6),6,8,10):
         group=[r for seed in (0,1,42) if (r:=row(ds,i,seed))]
         rows.extend(group)
         if group:
@@ -73,5 +73,5 @@ for ds in ['iemocap','meld','f4']:
                   'sd',round(stdev(scores),3) if len(group)>1 else None,
                   'val',round(mean(r['val_wf1'] for r in group),3) if ds=='f4' else '-')
     assert len({r['feature_sha256'] for r in rows if r['dataset']==ds})==1
-if len(rows)==54:
+if len(rows)==81:
     Path('records.json').write_text(json.dumps(rows,indent=2)+'\n')

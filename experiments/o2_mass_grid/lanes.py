@@ -26,8 +26,8 @@ def run(args):
     assert (d/'verified').exists()
     print(time.ctime(),d,'verified',flush=True)
 
-cases=[(ds,'mass'+str(i),s,3 if (s+dsid+i)%2 else 5)
-       for i in (3,1,2,4) for s in (0,1,42) for dsid,ds in enumerate(('f4','iemocap','meld'))]
+cases=[(ds,'mass'+str(i),s,(3,5)[(s+dsid+i//2)%2])
+       for i in (6,8,10) for s in (0,1,42) for dsid,ds in enumerate(('f4','iemocap','meld'))]
 def lane(gpu):
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(run,[r for r in cases if r[-1]==gpu]))

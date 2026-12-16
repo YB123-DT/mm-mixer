@@ -14,15 +14,18 @@
 |0.3|73.21 ± 0.02|66.53 ± 0.03|53.48 ± 0.24|58.18|
 |0.4|73.43 ± 0.15|66.45 ± 0.07|53.85 ± 0.12|59.18|
 |0.5|73.45 ± 0.12|66.40 ± 0.17|54.48 ± 0.29|60.10|
+|0.6|72.95 ± 0.25|66.35 ± 0.17|55.29 ± 0.24|60.72|
+|0.8|72.56 ± 0.20|66.32 ± 0.11|55.15 ± 0.07|60.94|
+|1.0|72.06 ± 0.16|66.22 ± 0.10|55.28 ± 0.21|60.93|
 
-36 次新训练重载通过，另核验 18 条端点记录。M3ED④ 的验证均值在本轮最高权重 0.5 处最大，尚未检验更高权重。降低 TV 权重时 MELD 均值回升，IEMOCAP 无单调趋势。四个中间点均未同时改善三个数据集。
+追加的 27 次训练均通过重载核验。此前 54 条记录的指标和哈希一致。按 M3ED④ 验证均值选出 0.8，测试 WF1 较 0.5 增加 0.68 点，三个种子均提高。验证均值与 1.0 仅差 0.01 点。权重高于 0.5 时，IEMOCAP 和 MELD 的均值均下降。即使权重为 1，竞争类比例仍由 TAV 教师提供。
 
 ## 口径
 
-- 预设 0.1、0.2、0.3、0.4。复用原有 0 和 0.5 两个端点。每组学生种子 0、1、42，共用固定教师池。标准差按三个学生计算。每个条件均报告，不能按测试最高分给三个数据集分别挑超参数。
+- 首轮预设 0.1、0.2、0.3、0.4，追加 0.6、0.8、1.0。复用原有 0 和 0.5 两个端点。每组学生种子 0、1、42，共用固定教师池。标准差按三个学生计算。每个条件均报告，不能按测试最高分给三个数据集分别挑超参数。
 - IEMOCAP 第五场测试，100 轮，学习率 0.0005，dropout 0.5，模态失活 0.1。MELD 合并训练和开发集，50 轮，学习率 0.0000625，dropout 0.4，模态失活 0。英语沿用历史测试 WF1 选轮，结果可能偏高，仅用于探索。M3ED④ 用相同的微调 wav2vec 特征，50 轮，学习率 0.0000625，dropout 0.4，按验证 WF1 选轮。只用 M3ED④ 的三种子平均验证 WF1 比较系数。三库 batch 均为 32 段对话。
 - 逐类顺序分别为 IEMOCAP 的 Happy/Sad/Neutral/Angry/Excited/Frustrated，MELD 的 Neutral/Surprise/Fear/Sadness/Joy/Disgust/Anger，以及 M3ED④ 的 Happy/Neutral/Sad/Disgust/Anger/Fear/Surprise。
 
 ## 复现
 
-biggpu 的 /data2/yb/multimodalERC/O2_MassGrid_20261216，tmux mass_grid16，宿主机 3 和 5，按 UUID 指定，每卡 3 个进程。基于 78836d3，沿用 O2_ViewFactor_20261215 (b88576a) 的模型、缓存与训练代码。在同级新目录复制本组脚本后执行 bash setup.sh，再用 python3 collect.py 导出 records.json。训练目录保留 environment.txt、devices.csv、queue.log 和各次配置与日志。原始特征、单条预测和模型权重留在服务器。复制 records.json 回本目录，在仓库根目录运行 python experiments/o2_mass_grid/report.py。脚本逐一对照两端历史记录并计算三种子统计。
+biggpu 的 /data2/yb/multimodalERC/O2_MassGrid_20261216，tmux mass_grid16，宿主机 3 和 5，按 UUID 指定，每卡 3 个进程。基于 78836d3，沿用 O2_ViewFactor_20261215 (b88576a) 的模型、缓存与训练代码。首轮脚本见提交 3ce0b4b。追加实验在 O2_MassHigh_20261216 中执行，tmux mass_high16、mass_fix16 和 mass_extra16。6 号卡初始化失败，未进入训练，相关任务已由 3 和 5 号卡接管，调度日志见 queue.log、reroute.log 和 extra.log。复现脚本直接限定在 3 和 5 号卡。保留首轮目录，在同级新目录复制本组脚本后执行 bash setup.sh，再用 python3 collect.py 导出 records.json。训练目录保留 environment.txt、devices.csv、queue.log 和各次配置与日志。原始特征、单条预测和模型权重留在服务器。复制 records.json 回本目录，在仓库根目录运行 python experiments/o2_mass_grid/report.py。脚本逐一对照两端历史记录并计算三种子统计。
