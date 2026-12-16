@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v041
+# MM-Mixer · ACL 方法稿 v042
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文至第 8 页，含文献共 11 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v041 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 8 页，含文献和附录共 11 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v042 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -24,4 +24,4 @@ M3ED 固定 f4，按验证 WF1 选轮。见[图模型](../results/o2_m3ed/graphs
 
 英语两库与 CSS 做双侧 Welch 检验。M3ED 按种子配对，学生比 ConFilMER 高 0.47 点，双侧配对 p 为 0.1489。MAGTKD 缺少第一阶段蒸馏，融合网络适配结果 53.58 ± 0.85 保留在[实验记录](../results/o2_m3ed/reference.json)，不计入 M3ED 主表。仅限历史时学生比 Ada2I 高 0.51 点，配对 p 约 0.4135。种子相同不能保证有效配对，历史三次的选择依据未完全确认，各检验均未校正多重比较，仅供探索。
 
-正文消融表 6 历史对照来自 [M0–M4](../results/dialogue_css_m_axis_controls_20261211/summary.json)、[M5](../results/dialogue_css_m_axis_softmax_20261211/summary.json)、[C0/C1](../results/dialogue_css_clean_matrix_20261210/summary.json) 和 [Run A](../results/dialogue_css_ablation_20261209/summary.json)。三组各自比较。最终 O2 的距离衰减和门控仍缺独立重训对照。
+正文消融表 6 使用 [O2 两层 MLD 骨干对照](../results/o2_component/)，三个种子分别从头训练。

@@ -311,34 +311,23 @@ Table~\ref{tab:order} varies block order with matched initialization and paramet
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Variant & IEMOCAP & MELD\\
+Backbone & IEMOCAP & MELD\\
 \midrule
-\multicolumn{3}{@{}l}{\textit{A. Modality mixing with LMD followed by MLD}}\\
-No M update & $70.95{\pm}0.89$ & $66.10{\pm}0.10$\\
-Identity & $70.99{\pm}0.30$ & $66.19{\pm}0.18$\\
-Learned diagonal & $70.97{\pm}0.86$ & $66.25{\pm}0.08$\\
-Off-diagonal only & $71.48{\pm}0.68$ & $66.33{\pm}0.27$\\
-Row softmax & $71.67{\pm}0.15$ & $66.16{\pm}0.18$\\
-Full signed matrix & $71.68{\pm}0.42$ & $66.28{\pm}0.13$\\
-\midrule
-\multicolumn{3}{@{}l}{\textit{B. Temporal attention with weighted pooling}}\\
-Shared output & $70.31{\pm}0.65$ & $65.86{\pm}0.15$\\
-Separate outputs, finer decay & $71.27{\pm}0.37$ & $65.75{\pm}0.23$\\
-\midrule
-\multicolumn{3}{@{}l}{\textit{C. Speaker histories with auxiliary supervision}}\\
-Single history & $68.95$ & $65.55$\\
-Separate histories and gate & $70.56$ & $65.86$\\
+\mm{} (hard labels) & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
+w/o modality mixing & $71.50{\pm}0.98$ & $65.99{\pm}0.11$\\
+Single speaker-agnostic history & $69.19{\pm}0.48$ & $66.35{\pm}0.27$\\
+w/o distance penalty & $71.01{\pm}0.32$ & $66.47{\pm}0.05$\\
+Equal history weights & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
 \bottomrule
 \end{tabular}}
-\caption{WF1 for earlier architectures. Panels A and B report the mean and sample standard deviation over seeds 0, 1 and 42. Panel C uses seed 2025 only.}
+\caption{Backbone ablations before distillation. Each variant is trained from scratch with two MLD blocks and hard labels. We report WF1 as the mean and sample standard deviation over seeds 0, 1 and 42.}
 \label{tab:components}
 \end{table}
 
-\paragraph{Modality mixing.}
-Table~\ref{tab:components} compares earlier architectures within each panel. Under LMD followed by MLD (A), allowing cross-modal exchange improves over diagonal mixing by 0.71 points on IEMOCAP and 0.03 on MELD. Row softmax nearly matches signed mixing on IEMOCAP. It constrains both signs and row sums.
+\paragraph{Backbone components.}
+Table~\ref{tab:components} changes one operation in both blocks at a time. Bypassing modality mixing preserves the final concatenation. The single-history variant treats every available turn as belonging to one speaker, using one causal attention distribution and the self-history projection. We also remove the distance penalty or average the two histories equally, retaining the sole available history when the other is empty.
 
-\paragraph{Speaker histories.}
-With weighted pooling (B), replacing a shared output and one learned decay per relation with separate relation outputs and modality- and head-specific rates yields $+0.95$ and $-0.11$ points. With auxiliary supervision (C), splitting a single history by speaker and gating the two contexts yields $+1.61$ and $+0.31$ points in one run. These joint changes do not isolate the gate or decay alone.
+Pooling the histories reduces WF1 by 2.65 points on IEMOCAP but leaves the MELD mean nearly unchanged. Removing distance penalties lowers IEMOCAP performance and slightly improves MELD. Bypassing modality mixing or fixing the gate lowers mean WF1 on both corpora.
 
 \subsection{Analysis of Competing Emotions}
 On IEMOCAP, teachers agree on the leading alternative for 80.33\% of turns, compared with 36.34\% under within-label reassignment (Appendix~\ref{ap:agree}).

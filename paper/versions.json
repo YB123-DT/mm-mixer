@@ -568,18 +568,32 @@
     {
       "version": "v041",
       "description": "v035-controls 三教师两阶段稿，正文结构消融",
-      "source": "Main.tex",
+      "source": "archive/v041/Main.tex",
       "source_sha256": "6a3716a22740eca9b445eb830f1e5bf2eb3d6f82eb0dd7abdd62b5a1a84ad32d",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v041/Main.pdf",
       "pdf_sha256": "db2f6ed2d55c2d005ea61ea49516d2a379d76dac821ca9e0979260fd57468209",
       "pages": 11,
       "body_pages": 8,
       "git_tag": "paper-v041",
       "validation_status": "passed",
+      "single_tex_source": true,
+      "archive_directory": "archive/v041"
+    },
+    {
+      "version": "v042",
+      "description": "当前两层 MLD 骨干的四组独立消融",
+      "source": "Main.tex",
+      "source_sha256": "51935d2aec5b87dbe3f8e369743d1ba1131c4491b51670453bb16a0955861b85",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "4c0cd94c00f7d6eae058870996bd44a5dd04caaa91e2054fb503d208643654f9",
+      "pages": 11,
+      "body_pages": 8,
+      "git_tag": "paper-v042",
+      "validation_status": "passed",
       "single_tex_source": true
     }
   ],
-  "latest": "v041",
+  "latest": "v042",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

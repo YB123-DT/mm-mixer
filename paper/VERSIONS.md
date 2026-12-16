@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v041 | v035-controls 三教师两阶段稿，正文结构消融 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v041 |
+| v042 | 当前两层 MLD 骨干的四组独立消融 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v042 |
+| v041 | v035-controls 三教师两阶段稿，正文结构消融 | [Main.tex](archive/v041/Main.tex) | [归档 PDF](archive/v041/Main.pdf) | paper-v041 |
 | v040 | 正文消融表 5 汇总结构对照 | [Main.tex](archive/v040/Main.tex) | [归档 PDF](archive/v040/Main.pdf) | paper-v040 |
 | v039 | 附录 E 分组核对早期 M 轴和说话人历史对照 | [Main.tex](archive/v039/Main.tex) | [归档 PDF](archive/v039/Main.pdf) | paper-v039 |
 | v038 | 区分教师等权和视角等权，报告三种子样本标准差 | [Main.tex](archive/v038/Main.tex) | [归档 PDF](archive/v038/Main.pdf) | paper-v038 |
