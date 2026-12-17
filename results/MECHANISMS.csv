@@ -42,6 +42,7 @@ N02,K5,共识与互补诊断,诊断,四视角独立质量,seed 42 教师的 NLL�
 N15,K5,共识与互补诊断,诊断,按预测情绪对选择教师,按 TAV 前二类分组，跨划分统计纠错与误伤。单种子，未训练学生。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_teacher_pair_audit
 N16,K5,共识与互补诊断,诊断,学生最强竞争类错配,以学生最强非真类为方向，检查教师竞争类和概率。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_rival_audit
 N17,K5,共识与互补诊断,诊断,槽位证据与反事实,对照间隔分解、删模态及屏蔽历史。不能将槽位视为纯输入。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_rival_audit/evidence.md
+N26,K5,共识与互补诊断,诊断,历史与人类次要标注,固定当前输入，检查单句、同人历史重排和主类都正确子集。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_context_rival/factorial/
 R035,K6,概率聚合与教师选择,训练,唯一正确者加权,0.6/0.2/0.2，加权后的真类质量匹配对照。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_vote/
 R038,K6,概率聚合与教师选择,训练,自适应平均与课程 E0–E3,每批优化教师权重、逐步增加竞争类、反向课程。未实现跨库稳定提升。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_e/
 R039,K6,概率聚合与教师选择,训练,M3ED 候选迁移,①④ 同时列出测试峰值与验证选轮后的测试值。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/M3ED.md
@@ -66,6 +67,9 @@ R059,K7,真类质量与竞争分布,训练,质量匹配,TA、AV、早期 TV、�
 R066,K7,真类质量与竞争分布,训练,同类先验和混淆对照,cehalf、centroid、return、directed、flat，以及投票混合、只换质量、只换候选、分层打乱、同类平均。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_rival_support/competition.csv
 N05,K7,真类质量与竞争分布,训练,双视角 Mass 网格,改变 TV 对真类质量的贡献，固定 TAV 竞争类条件分布。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mass_grid
 N06,K7,真类质量与竞争分布,训练,十二教师 Full 与 Mass,四视角各三位，比较整分布和只换真类质量。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_lomo_students
+N25,K7,真类质量与竞争分布,训练,历史竞争分布 D4/D2,固定完整主类质量，替换全部非真类分布。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_context_rival/
+N27,K7,真类质量与竞争分布,训练,竞争排序与概率形状,交叉交换非真类排序和排序后概率，成对等熵。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_context_rival/factorial/
+N28,K7,真类质量与竞争分布,训练,重排历史蒸馏,仅打乱同说话人的历史特征，保留主类质量及学生输入。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_context_rival/factorial/
 R046,K8,错误教师与边界纠正,训练,教师错误纠正,仅错例软硬混合、完全替换、全局等预算、边界概率转移、释放与重复、成对视图及一致性对照。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/correction.md
 R047,K8,错误教师与边界纠正,训练,纠错分项,change 跨轮对数赔率、release 解除成对 KL、repeat 双 dropout 一致性、boundary 边界、errors/uniform/replace，mixture、pairmean、twice、agree、stop。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/correction_summary.csv
 R049,K9,额外标注与模拟,训练,人工投票额外监督,只改候选、无额外候选时硬标签、两者联合、直接票分布与标注预算。IEMOCAP 74.00 用了额外标注。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_rival_support/
