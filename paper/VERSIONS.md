@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v045 | 方法稿区分竞争情绪选择与逐句匹配 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v045 |
+| v046 | 三教师完整分布蒸馏与竞争情绪对照 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v046 |
+| v045 | 方法稿区分竞争情绪选择与逐句匹配 | [Main.tex](archive/v045/Main.tex) | [归档 PDF](archive/v045/Main.pdf) | paper-v045 |
 | v044 | 方法稿：说话人感知混合与三教师蒸馏 | [Main.tex](archive/v044/Main.tex) | [归档 PDF](archive/v044/Main.pdf) | paper-v044 |
 | v043 | 聚焦三轴、门控和蒸馏五项消融 | [Main.tex](archive/v043/Main.tex) | [归档 PDF](archive/v043/Main.pdf) | paper-v043 |
 | v042 | 当前两层 MLD 骨干的四组独立消融 | [Main.tex](archive/v042/Main.tex) | [归档 PDF](archive/v042/Main.pdf) | paper-v042 |
