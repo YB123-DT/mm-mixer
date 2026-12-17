@@ -60,5 +60,6 @@
 | v043 | 五项消融 | [源码](v043/Main.tex) | [完整 PDF](v043/Main.pdf) | paper-v043 |
 | v044 | 方法稿 | [源码](v044/Main.tex) | [完整 PDF](v044/Main.pdf) | paper-v044 |
 | v045 | 竞争情绪与逐句匹配 | [源码](v045/Main.tex) | [完整 PDF](v045/Main.pdf) | paper-v045 |
+| v046 | 三教师蒸馏 | [源码](v046/Main.tex) | [完整 PDF](v046/Main.pdf) | paper-v046 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。
