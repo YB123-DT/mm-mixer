@@ -1,0 +1,22 @@
+max target drift 0.0
+train
+all 5690 {'topflip': 0.033919, 'rivalflip': 0.047627, 'targetflip': 0.004921, 'raw_tv': 0.035588, 'rival_tv': 0.046733, 'target_tv': 0.005485, 'raw_js': 0.005169, 'target_js': 0.00095, 'full_y': 0.862993, 'shuffle_y': 0.84964, 'full_H': 0.272815, 'target_H': 0.272983}
+moved 5374 {'topflip': 0.035914, 'rivalflip': 0.050428, 'targetflip': 0.00521, 'raw_tv': 0.03768, 'rival_tv': 0.049481, 'target_tv': 0.005807, 'raw_js': 0.005472, 'target_js': 0.001006, 'full_y': 0.860271, 'shuffle_y': 0.846132, 'full_H': 0.275527, 'target_H': 0.275706}
+flip 271 {'topflip': 0.070111, 'rivalflip': 1.0, 'targetflip': 0.04797, 'raw_tv': 0.06784, 'rival_tv': 0.305541, 'target_tv': 0.034501, 'raw_js': 0.017511, 'target_js': 0.008489, 'full_y': 0.892409, 'shuffle_y': 0.868538, 'full_H': 0.277089, 'target_H': 0.274217}
+same 5419 {'topflip': 0.032109, 'rivalflip': 0.0, 'targetflip': 0.002768, 'raw_tv': 0.033975, 'rival_tv': 0.03379, 'target_tv': 0.004034, 'raw_js': 0.004551, 'target_js': 0.000573, 'full_y': 0.861522, 'shuffle_y': 0.848695, 'full_H': 0.272601, 'target_H': 0.272922}
+raw_tv [0.00058225 0.0061807  0.03667111 0.1030867  0.17021504 0.36257084] [1706, 3182, 4533] 587
+target_tv [7.11445832e-06 1.12480842e-04 1.41407970e-03 8.99186066e-03
+ 2.62777496e-02 1.06708300e-01] [4108, 5159, 5538] 63
+share of TV 0.2995899406590088
+test
+all 1592 {'topflip': 0.051508, 'rivalflip': 0.066583, 'targetflip': 0.016332, 'raw_tv': 0.053962, 'rival_tv': 0.056948, 'target_tv': 0.014092, 'raw_js': 0.007852, 'target_js': 0.002282, 'full_y': 0.684645, 'shuffle_y': 0.675858, 'full_H': 0.385405, 'target_H': 0.388959}
+moved 1514 {'topflip': 0.054161, 'rivalflip': 0.070013, 'targetflip': 0.017173, 'raw_tv': 0.056742, 'rival_tv': 0.059882, 'target_tv': 0.014818, 'raw_js': 0.008256, 'target_js': 0.0024, 'full_y': 0.687316, 'shuffle_y': 0.678077, 'full_H': 0.383267, 'target_H': 0.387005}
+flip 106 {'topflip': 0.226415, 'rivalflip': 1.0, 'targetflip': 0.207547, 'raw_tv': 0.124083, 'rival_tv': 0.283519, 'target_tv': 0.074224, 'raw_js': 0.028687, 'target_js': 0.015648, 'full_y': 0.734951, 'shuffle_y': 0.720091, 'full_H': 0.486241, 'target_H': 0.497747}
+same 1486 {'topflip': 0.039031, 'rivalflip': 0.0, 'targetflip': 0.002692, 'raw_tv': 0.04896, 'rival_tv': 0.040786, 'target_tv': 0.009802, 'raw_js': 0.006365, 'target_js': 0.001329, 'full_y': 0.681056, 'shuffle_y': 0.672703, 'full_H': 0.378212, 'target_H': 0.381199}
+raw_tv [0.00271811 0.01685002 0.06865337 0.15881415 0.23201881 0.3988402 ] [290, 657, 1086] 280
+target_tv [5.33210751e-05 6.62457893e-04 6.77179522e-03 3.45770080e-02
+ 6.75412340e-02 2.36531704e-01] [863, 1266, 1476] 58
+share of TV 0.3507056645760798
+0 changed/fix/harm 64 27 29 delta at full peak [-0.05370862]
+1 changed/fix/harm 38 17 17 delta at full peak [-0.09408318]
+42 changed/fix/harm 59 29 24 delta at full peak [0.09317815]
