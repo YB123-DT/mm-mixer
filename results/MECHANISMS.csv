@@ -1,0 +1,203 @@
+﻿编号,机制组,主要变量,证据类型,实验,对照与范围,来源
+R001,K1,教师构成与集成预算,训练,跨种子同构教师,O2 三教师概率平均，硬 CE 0.7 + KL 0.3，学生独立训练。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_seedkd/
+R002,K1,教师构成与集成预算,训练,单教师对照,同种子单教师与三教师逐类、逐句翻转。λ=0.3，不可直接解释纯 KL 的增量。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_singlekd/
+R003,K1,教师构成与集成预算,训练,教师数量,IEMOCAP 1–5 位教师、不同组合与配对。2–5 位均值跨度约 0.09，未见数量单调收益。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_count/
+R004,K1,教师构成与集成预算,训练,MELD 教师数,λ=0.3 时单教师 66.47，三教师 66.40，五教师 66.38。不能外推到 λ=1。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_kd_count/meld/summary.csv
+R016,K1,教师构成与集成预算,归档,集成推理,三个模型的概率平均，用于区别集成自身与单学生成绩。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_ensemble/
+R017,K1,教师构成与集成预算,诊断,集成与学生,教师概率集成、原模型、单学生峰值及差异。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_peak_gain/
+R018,K1,教师构成与集成预算,训练,跨代蒸馏,第一代学生再做教师，检查第二代的增益。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_generations/
+R020,K1,教师构成与集成预算,训练,异构教师,MELD 的 O2、CSS、SDT、CDCP 单教师及 A/B/C 组合、同构平均。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_hetero/
+N07,K1,教师构成与集成预算,训练,四教师等权与加权,每个视角一位，对照十二位。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_lomo_four
+N08,K1,教师构成与集成预算,训练,六教师加权,三位 TAV 和三位双模态各一，沿用单种子估计权重。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_lomo_six
+R005,K2,蒸馏强度与尺度,训练,温度与权重首扫,IEMOCAP 第一代蒸馏的 T × λ。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_grid/
+R006,K2,蒸馏强度与尺度,训练,逐话语 Logit Z-score KD,T=λ=1，三位 TAV 教师分别标准化后平均。IEMOCAP 与 M3ED④ 的 Z0 原始、Z1 仅教师、Z2 仅学生、Z3 双端。双端相对原始分别 −0.09、+0.14 个百分点，均仅一个种子提升。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_zkd/
+R014,K2,蒸馏强度与尺度,训练,扩展网格与纯蒸馏,IEMOCAP、MELD，T=0.5–2，λ 至 1。锁定 T=1、λ=1 作为统一参考。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_extended/
+R019,K2,蒸馏强度与尺度,训练,跨代温度,调整教师分布温度、比较不同代的概率信息。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_temperature/
+R027,K2,蒸馏强度与尺度,训练,不确定性加权,Beta-KD 适配，固定混合、全局、教师级、逐句逐教师精度系数。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_beta/
+R174,K2,蒸馏强度与尺度,归档,M3ED① 蒸馏权重,降低 λ，固定温度。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_m3ed/weight/
+R175,K2,蒸馏强度与尺度,归档,M3ED① 测试峰值,λ 从 0 到 1，峰值和验证选轮并列。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_m3ed/peak/
+N10,K2,蒸馏强度与尺度,训练,四教师学生调参,MELD 单独划分，学习率与 dropout，独立于 MELD-B。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_meld4_tune
+R007,K3,教师轨迹与可见信息,训练,分阶段教师蒸馏,五阶段固定平均、正序、倒序。固定平均相对原三教师在 IEMOCAP、M3ED①、④ 分别为 −0.40、+0.27、−0.33 个百分点。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_phase/
+R028,K3,教师轨迹与可见信息,训练,时间特权信息,教师看未来 0、1、2 句或更长上下文，学生保持因果。与双向学生分开。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_p5/
+R051,K3,教师轨迹与可见信息,训练,固定教师阶段,IEMOCAP 多个固定 epoch 教师，学生预算固定，分析训练进度。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_stages/
+R052,K3,教师轨迹与可见信息,训练,跨特征阶段,MELD 与 M3ED 不同进度，检查泛化和过早拟合。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_cross_stage/
+R053,K3,教师轨迹与可见信息,训练,场次交叉拟合,OOF 与见过学生样本的教师，固定学生训练阶段。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_folds/
+R021,K4,蒸馏基线迁移,训练,CSS 式蒸馏,软监督分项与原实现对齐，初期用四个留出场次。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_csskd/
+R022,K4,蒸馏基线迁移,训练,第五场复跑,单独核对 Session 5 的 CSS 式蒸馏与 CE。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_csskd_ses05/
+R023,K4,蒸馏基线迁移,训练,额外随机种子,种子 42–45，检查偶然高峰。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_csskd_seeds/
+R024,K4,蒸馏基线迁移,训练,第五场超参,学习率、dropout 和蒸馏设置的探索性比较。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kdtune/
+R025,K4,蒸馏基线迁移,训练,MELD P1,配方搜索与种子配对验证。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_meld_tune/
+R015,K5,共识与互补诊断,诊断,全错、分歧、类别坍缩,测试分歧组 IEMOCAP ACC 46.14→54.80，MELD 36.91→38.20。三教师均错时学生命中率 4.00% 和 0.52%。事后分组不能证明因果。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_extended/pure/
+R030,K5,共识与互补诊断,诊断,分歧收益分层,正确教师数、JS 分位、置信度选教师、模态槽位增量，参照为单教师。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_evidence/
+R031,K5,共识与互补诊断,诊断,熵与概率来源,平均熵分解、第二名来源。IEMOCAP 94.40% 的 JS 来自真类与其余类总质量分歧，不等于 94.40% 的性能贡献。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_entropy/
+R032,K5,共识与互补诊断,诊断,候选共识,真类置信跨度、第一竞争类、同类置乱期望。IEMOCAP 首选分歧时 85.49% 的首选竞争类相同。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_consensus/
+R033,K5,共识与互补诊断,诊断,均值之外的信息,探针检验均值以外的教师信息是否有增量预测价值。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_mean/
+R034,K5,共识与互补诊断,诊断,唯一正确教师,少数正确者的删模态翻转、真实类对竞争类间隔。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_minority/
+R055,K5,共识与互补诊断,诊断,模型间共错,教师与学生错误 Jaccard、共同盲区、表示相似度、移除输入后翻转。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_views/
+R063,K5,共识与互补诊断,归档,同构教师冗余,JS 删除向量余弦、主导模态、逆相似度加权、少数投票、独特教师，未救回原平均也错的三教师全错样本。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_redundancy/
+R064,K5,共识与互补诊断,诊断,共同干扰,共同删除后真类概率增加 5 或 10 个百分点、同时纠正与类内随机期望。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_redundancy/interference.csv
+R065,K5,共识与互补诊断,诊断,跨教师干扰选择,轮流用一位教师选 JS、Gain 或乘积，检验另两位的纠错与新错。使用标签的诊断。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_redundancy/transfer.csv
+R067,K5,共识与互补诊断,诊断,跨对话候选判断,候选质量的留出检查，另见同目录 cv_runs 与 cv_summary。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_rival_support/heldout.csv
+N02,K5,共识与互补诊断,诊断,四视角独立质量,seed 42 教师的 NLL、Brier、条件误差和人工次选命中。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_view_quality
+N15,K5,共识与互补诊断,诊断,按预测情绪对选择教师,按 TAV 前二类分组，跨划分统计纠错与误伤。单种子，未训练学生。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_teacher_pair_audit
+N16,K5,共识与互补诊断,诊断,学生最强竞争类错配,以学生最强非真类为方向，检查教师竞争类和概率。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_rival_audit
+N17,K5,共识与互补诊断,诊断,槽位证据与反事实,对照间隔分解、删模态及屏蔽历史。不能将槽位视为纯输入。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_rival_audit/evidence.md
+R035,K6,概率聚合与教师选择,训练,唯一正确者加权,0.6/0.2/0.2，加权后的真类质量匹配对照。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_vote/
+R038,K6,概率聚合与教师选择,训练,自适应平均与课程 E0–E3,每批优化教师权重、逐步增加竞争类、反向课程。未实现跨库稳定提升。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_e/
+R039,K6,概率聚合与教师选择,训练,M3ED 候选迁移,①④ 同时列出测试峰值与验证选轮后的测试值。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/M3ED.md
+N03,K6,概率聚合与教师选择,拟合,NLL 与 Brier 单纯形,在同批预测上求四视角最优权重，英语含测试集探索。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_view_quality/simplex.csv
+N04,K6,概率聚合与教师选择,拟合,内部留出 Brier,训练校准教师，仅估计权重，未在本记录训练学生。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_lomo_brier
+N09,K6,概率聚合与教师选择,训练,固定教师池等权,六教师等权、四视角等权、六 TAV，以及已有六教师 Brier。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_table5
+N11,K6,概率聚合与教师选择,训练,校温后 NLL 收缩,IEMOCAP 单种子校准，按教师等权先验正则化，几何池。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_calpool/scores.csv
+N12,K6,概率聚合与教师选择,训练,Reg-Brier Linear,未校温概率上拟合 Brier + 0.05 KL，算术池。MELD-B 单种子校准代理。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_calpool/reg_scores.csv
+N13,K6,概率聚合与教师选择,训练,Cal-PoE Prior,按视角校温后用固定先验对数池。MELD-B 同上。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_calpool/reg_scores.csv
+N14,K6,概率聚合与教师选择,训练,Cal-PoE Reg-Brier,温度与正则权重共同使用，仍为全局系数。MELD-B 同上。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_calpool/reg_scores.csv
+R029,K7,真类质量与竞争分布,训练,拆分监督来源,标签平滑、真类概率加权、仅正确教师、仅目标类项或非目标类项、CE、单教师与三教师。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_parts/
+R036,K7,真类质量与竞争分布,训练,均分非真类,保留每句真类概率，其余均分。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_uniform/
+R037,K7,真类质量与竞争分布,训练,最强竞争类 K0–K5,完整、均分、保留真类与最强候选、全部余量给最强或随机类。IEMOCAP 73.35、71.59、73.34、73.11、70.58。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_candidate/
+R040,K7,真类质量与竞争分布,训练,固定 Top-2、Top-3,全程不变的候选数、候选质量覆盖与共识。IEMOCAP 73.31、73.23。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/fixed.md
+R041,K7,真类质量与竞争分布,训练,候选置乱,同真类打乱首选候选，保持类别计数、每句真类概率与熵。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/shuffle.md
+R042,K7,真类质量与竞争分布,训练,置信度匹配置乱,进一步按真类概率分箱，控制话语难度。M3ED④ 原配对优于匹配置乱，IEMOCAP 区间跨零。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/matched.md
+R043,K7,真类质量与竞争分布,诊断,学生保留什么,教师与学生的最强竞争类别一致率、非真类 Spearman 排名相关。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/retention.md
+R044,K7,真类质量与竞争分布,训练,置信度与竞争分布解耦,平均乘积与乘积平均、两票一票门控、匹配随机。全量解耦 IEMOCAP 73.47，④ 51.62，未稳定获益。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/conditional.md
+R045,K7,真类质量与竞争分布,训练,竞争类条件 KL,拆分二元真类 KL 与其余类条件 KL，改变 r 的倍数及固定系数。没有统一提升。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/strength.md
+R048,K7,真类质量与竞争分布,训练,错误排序修正,pool、mass、partial，对齐真类质量后再比较竞争类重分配。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_rival/
+R059,K7,真类质量与竞争分布,训练,质量匹配,TA、AV、早期 TV、温度匹配、同类别难度排序。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_mass_controls/
+R066,K7,真类质量与竞争分布,训练,同类先验和混淆对照,cehalf、centroid、return、directed、flat，以及投票混合、只换质量、只换候选、分层打乱、同类平均。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_rival_support/competition.csv
+N05,K7,真类质量与竞争分布,训练,双视角 Mass 网格,改变 TV 对真类质量的贡献，固定 TAV 竞争类条件分布。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mass_grid
+N06,K7,真类质量与竞争分布,训练,十二教师 Full 与 Mass,四视角各三位，比较整分布和只换真类质量。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_lomo_students
+R046,K8,错误教师与边界纠正,训练,教师错误纠正,仅错例软硬混合、完全替换、全局等预算、边界概率转移、释放与重复、成对视图及一致性对照。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/correction.md
+R047,K8,错误教师与边界纠正,训练,纠错分项,change 跨轮对数赔率、release 解除成对 KL、repeat 双 dropout 一致性、boundary 边界、errors/uniform/replace，mixture、pairmean、twice、agree、stop。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_e/correction_summary.csv
+R049,K9,额外标注与模拟,训练,人工投票额外监督,只改候选、无额外候选时硬标签、两者联合、直接票分布与标注预算。IEMOCAP 74.00 用了额外标注。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_rival_support/
+R050,K9,额外标注与模拟,训练,模仿投票,教师熵百分位、固定质量、真实投票质量、人工分布。教师熵替代没有复现 IEMOCAP 的人工监督提升。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_vote_mimic/
+R068,K9,额外标注与模拟,训练,多人标注与主标签,联合选择比例、反转、重分配，训练、回放与配对。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_rival_support/co/
+R069,K9,额外标注与模拟,训练,分清晰与有候选话语,无候选时采用硬标签、同数量随机硬标签；另比较按主类误差选择、均匀混合、分层置乱。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_rival_support/clear/
+R070,K9,额外标注与模拟,训练,标注预算,固定教师数下对比 onece、onevote、allvotes、halfvote，另列六教师。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_rival_support/budget/
+R071,K9,额外标注与模拟,训练,标注员集合,候选先归一或后归一、句内打乱、投票教师及 panelid、panelcross、panelmix。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_rival_support/panel/
+R054,K10,模态依赖与排序校准,诊断,模态轨迹,only、drop、输入与输出槽位、真类 margin 的训练和测试变化。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_axes/
+R056,K10,模态依赖与排序校准,诊断,依赖传递,删模态对教师与学生的影响及训练与测试差距。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_transfer/
+R057,K10,模态依赖与排序校准,诊断,模态响应继承,匹配完整输入预测再比较删除后的响应、纠错与损失。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_student/
+R058,K10,模态依赖与排序校准,训练,音频删除与去饱和,修正训练话语的真类质量，保留或替换其余分配。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_attenuate/
+R060,K10,模态依赖与排序校准,训练,早晚期排序,真类置信轨迹、训练阶段和排名信息。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_time_rank/
+R061,K10,模态依赖与排序校准,训练,FinalRank,最终教师概率排序变换与打乱控制。FinalRank 是目标构造方式，和学生选轮有区别。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_final_rank/
+R062,K10,模态依赖与排序校准,训练,R0–R3,均值、排序、敏感度、两者联合。固定阶段，跨特征结果不一致。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_kd_rank_sensitivity/
+R072,K11,教师输入与特化,训练,同一对话换特征,②③ 补测完整+TV，验证替换音频后效应是否相反。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_view_transfer/replication.csv
+R073,K11,教师输入与特化,训练,完整与缺失视图,独立 TV、六 TAV、TV-only、原教师二次推理、学生遮音频或文本、教师 LA、mass、rivals、共同盲区恢复、M3ED②③复核。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_view_transfer/
+R074,K11,教师输入与特化,训练,顺序训练的三位 TAV 教师,第一位不变，第二位按 Gain，第三位按共同 Gain，阈值 0.05，遮蔽概率 0.30。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_gainkd/
+R075,K11,教师输入与特化,训练,等预算模态替换,原 0、1 两位不动，种子 42 分别替换为 TV、AV、TA。只在①④及两个英文数据配置进行。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/experiments/o2_three_views/
+R026,K12,关系与表示迁移,训练,对话关系蒸馏,先平均概率再算话语 Gram、先算 Gram 再平均、仅 KL。固定轮次。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_relation/
+N18,K12,关系与表示迁移,训练,同说话人跨轮间隔变化,教师逐人计算当前及上次同说话人对数赔率差再汇总。IEMOCAP 73.20。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_motion/scores.csv
+N19,K12,关系与表示迁移,诊断,教师结构一致性,扣除概率相似后，检查隐空间几何、同异说话人注意力及门控。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_struct/results.md
+N20,K12,关系与表示迁移,训练,隐空间几何蒸馏,KL 加几何监督，三个配置 WF1 均值均下降。仅训练几何项。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_struct/results.md
+N21,K13,学生优化与隐空间监督,训练,G1 SupCon,投影至 128 维，监督对比权重 0.05。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_g14/results.md
+N22,K13,学生优化与隐空间监督,训练,G2 类原型,投影后可学习单位球面原型，权重 0.05。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_g14/results.md
+N23,K13,学生优化与隐空间监督,训练,G3 SAM,KL 基础上半径 0.05 的二次扰动更新，非 ASAM。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_g14/results.md
+N24,K13,学生优化与隐空间监督,训练,G4 Manifold Mixup,最后线性头前混合表示及软标签，与分类 logits 混合等价。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/experiments/o2_g14/results.md
+R077,A1,O2 轴与顺序,训练,冻结与重训四项,QK 与 V 来源解耦、分头联合混合、FFN 秩 128、跨层共享。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_axes/
+R086,A1,O2 轴与顺序,训练,分层 M 重训,区分 M1、M2 的作用。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_stages_20261212/
+R165,A1,O2 轴与顺序,归档,O0–O3,LMD+MLD、LMD×2、MLD×2、MLD+LMD。O2 采用 MLD×2。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_block_order_20261211/
+R166,A1,O2 轴与顺序,归档,堆叠深度,独立参数下比较 O0/O2 的 2、3、4 层，与共享迭代区分。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_depth_20261211/
+N01,A1,O2 轴与顺序,训练,O2 原位结构消融,双层同步去 M、L、D，合并同异说话人，移除距离衰减或改固定门控。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_component/summary.csv
+R091,A2,M 轴特征映射,归档,变换算子,有向边通道旋转、Kronecker 展开、角度学习率。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_operators/
+R093,A2,M 轴特征映射,归档,条件残差化与图滤波,留一槽岭回归、均值与偏差分解、仅首层方案。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_residual_graph/
+R094,A2,M 轴特征映射,归档,双分支与投影,graph、linear、shrink、project，冻结重绑。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_branch/
+R095,A2,M 轴特征映射,归档,独立 Value,G1/G2 与 Graph、shrink 比较。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_value/
+R098,A2,M 轴特征映射,归档,接近基线的结构复查,重审第一层 Kron、双层 Kron、旋转、图及联合混合。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_shortlist/
+R099,A2,M 轴特征映射,归档,四视角 Mixer,四组 64 维，同视角与跨视角。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_views/
+R100,A2,M 轴特征映射,归档,小规模 Mixer 改写,Hire 和 Local/Global。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_hirelocal/
+R101,A2,M 轴特征映射,归档,扩大 Mixer 变体,Hire、Local/Global、Dense、Shuffle、History。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_wide/
+R108,A2,M 轴特征映射,归档,有符号矩阵谱性质,正交初始化、训练期维持、配方与额外种子。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_spectral/
+R109,A2,M 轴特征映射,归档,谱方法外推,MELD 对照。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_spectral_meld/
+R110,A2,M 轴特征映射,归档,放松正交约束,第五场对照。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_relax/
+R078,A3,跨时间跨模态传播,归档,联合时间模态边,直接跨时间跨模态交互与原 M→L 串行分解。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_joint_ml/
+R079,A3,跨时间跨模态传播,归档,显式时滞,增加 36 个时滞系数，检验来源模态与滞后关系。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_lag36/
+R080,A3,跨时间跨模态传播,归档,软时滞门控,保留原更新，调节附加时滞消息。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_softlag/
+R081,A3,跨时间跨模态传播,归档,关系筛选,静态和样本动态选择、关闭内容项的反事实干预。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_filter/
+R085,A3,跨时间跨模态传播,归档,跨层信息来源,第一、二层传播路径与来源组合。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_source12/
+R082,A4,上下文方向与感受野,诊断,历史距离,不同距离的因果历史依赖诊断。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_horizon/
+R083,A4,上下文方向与感受野,诊断,短程与长程头,冻结注意力头干预。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_heads/
+R084,A4,上下文方向与感受野,归档,短程头门控,因果局部信息调制。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_headgate/
+R089,A4,上下文方向与感受野,归档,方向性,过去、未来与方向对照。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_direction/
+R090,A4,上下文方向与感受野,归档,平行双路与扩宽,单因果、单双向、正向+反向、等参双正向，扩宽与约 30M 容量。未来可见组只适合离线。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_parallel/
+R087,A5,递推与状态更新,训练,共享块迭代,共享一块运行 1–4 步，重引入输入，检查输出变化。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_iter/
+R088,A5,递推与状态更新,训练,多步情绪判别,四步迭代与中间监督、分类反馈变体。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_refine/
+R128,A5,递推与状态更新,归档,说话人历史差分,历史摘要、当前减同人或异人、仅减异人。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_contrast/
+R129,A5,递推与状态更新,归档,第二层差分,跨模态差分与时间关系。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_diff/
+R130,A5,递推与状态更新,归档,预测与观测,说话人状态递推和情绪判断。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_state/
+R131,A5,递推与状态更新,归档,状态替换 L,W2、W3，比较 WF1、转折、延续与历史误导。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_state_axes/
+R132,A5,递推与状态更新,归档,状态动态门控,W4 动态分配 L 轴状态信息。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_gate/
+R008,B1,模态平衡与正则,训练,MSCR,CE 和三教师 KD 分别叠加三模态 MSCR，M3ED④ 两组峰值均约 +0.025。含逐轮 JS 和门控。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mscr/
+R009,B1,模态平衡与正则,训练,MSCR 门控,CE 主任务。固定门控在 IEMOCAP 达到 72.00。M3ED④ 两种门控均增强正则，音频 JS 变化很小。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mscr/gates/
+R010,B1,模态平衡与正则,训练,MSCR 投影与权重,M3ED④ 接通投影梯度并提高反主导权重。M8 测试峰值 53.54，验证选轮测试 53.45。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mscr/projection/
+R011,B1,模态平衡与正则,训练,MSCR 扩库,三档常开与 JS 门控。动态门控在 M3ED④ 达 53.96，在 MELD 低于 CE 1.31 个百分点。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mscr/cross/
+R012,B1,模态平衡与正则,训练,过拟合感知门控,IEMOCAP 96 段训练、24 段门控。Gap 70.53，CE 70.65。三个种子均主要选中音频。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mscr/gap/
+R013,B1,模态平衡与正则,训练,上下文 MNL,共享 L/D 跳过 M，控制辅助 CE 和接收方额外 CE。未见跨库稳定收益。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mnl/
+R076,B1,模态平衡与正则,训练,零教师对照,训练期模态失活与槽位边际约束，另查输入依赖变化。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_brake/
+R092,B2,梯度冲突与优化路径,归档,训练干扰,旋转分支与原始优化轨迹。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_training/
+R096,B2,梯度冲突与优化路径,诊断,梯度冲突诊断,音视频改对、改错样本的 CE 梯度相似性。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_ce_groups/
+R097,B2,梯度冲突与优化路径,训练,梯度解耦,保护互补学习，抑制干扰梯度，检查跨数据集效果。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_mgrad/
+R122,B2,梯度冲突与优化路径,诊断,梯度视角,共享梯度与出口可替代性。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/GRADVIEW.md
+R104,B3,初始化与复现波动,归档,随机性分解,27 个初始化、顺序、GPU 随机数组合。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_seed_split/
+R105,B3,初始化与复现波动,归档,初始化交换,不同随机初始化的影响。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_init_swap/
+R106,B3,初始化与复现波动,归档,初始化方案,0、1、42 的多种策略运行记录。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_init_policy/
+R107,B3,初始化与复现波动,归档,初始化复核,43、44、45 的追加运行记录。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_init_confirm/
+R111,B4,损失与边界,诊断,损失峰值轨迹,逐种子最高轮、逐轮均值的峰值及选择偏差。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_losses_20261212/trajectory/
+R112,B4,损失与边界,归档,损失与决策距离,训练期 Logit Adjustment 0.25/0.50/0.75、DARTS 非对称约束。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_losses_20261212/
+R103,D1,槽位与输入归因,归档,声学说话人基线,音频出边去均值诊断。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_speakerprobe/
+R113,D1,槽位与输入归因,诊断,三层尺度诊断,输入与出口范数、带符号 logit 和 margin 贡献、分类头权重、类别幅度、边界距离、置信度。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_scale_20261212/
+R114,D1,槽位与输入归因,诊断,匹配类别对,近邻错、少数类→Neutral、槽位与偏置。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/PAIRS.md
+R115,D1,槽位与输入归因,诊断,槽位同质性,输入与出口余弦及独立单模态共错。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/CLOSURE.md
+R123,D1,槽位与输入归因,诊断,架构同质性,表示相似与错误集合重合。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_similarity/
+R116,D2,路径干预,诊断,六条有向边,IEMOCAP 冻结删边。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/EDGES.md
+R117,D2,路径干预,诊断,逐层逐边,第一层、第二层分别删除。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/LAYER_EDGES.md
+R118,D2,路径干预,诊断,有向路径,传播路径干预、路径拆分与滞后。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/PATHS.md
+R119,D2,路径干预,诊断,传播分量,拆分路径，核查跨层作用。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/SPLIT_PATHS.md
+R120,D2,路径干预,诊断,T/A 跨层,文本和声学路径的层间差异。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/TA_LAYERS.md
+R121,D2,路径干预,诊断,历史滞后,滞后干预证据。,https://github.com/YB123-DT/mm-mixer/blob/experiment/m-axis-controls-20261211/results/o2_scale_20261212/LAG.md
+R102,D3,说话人与情境泛化,归档,边的跨场次稳定性,有向交互在不同留出场次是否一致。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_edgecv/
+R124,D3,说话人与情境泛化,归档,留场泛化,IEMOCAP 分场验证、类别、曲线与误差。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_general/
+R125,D3,说话人与情境泛化,诊断,一致错例,多种配置与原始标注员选择对齐，检查标签歧义。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_consensus/
+R126,D3,说话人与情境泛化,归档,转折与延续,Shift / Non-Shift ACC、HER、历史方向、置信度、残差探针，含 CSS、SDT、CDCP 对照记录。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_shift/
+R127,D3,说话人与情境泛化,诊断,历史预测残差,有历史与屏蔽历史的预测差值及识别能力。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_shift/residual/
+R171,D4,数据和评测协议,归档,M3ED 复现,四套特征，O2 CE、KD，④ 上 CSS、SDT、CDCP，单列验证选轮。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_m3ed/
+R172,D4,数据和评测协议,归档,音频独立对照,A、T、TV 与全模态，检查音频信息来源。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_m3ed/audio/
+R173,D4,数据和评测协议,归档,M3ED① 调参,按验证集选择学习率、dropout 和批量，固定配置训练学生。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/o2_m3ed/tune/
+R133,H1,前身训练协议,归档,对话级第一版,CSS pickle、变长对话、缺失掩码、同异说话人注意力、动态路由、辅助头。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_20261209/
+R134,H1,前身训练协议,归档,批量与学习率,IEMOCAP 的 batch 以对话计。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_b16_b32_20261209/
+R135,H1,前身训练协议,归档,Run A / B,物理与随机缺失分离、投影后或首层 L 后辅助头、类权重与对角线问题。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_controlled_20261209/
+R138,H1,前身训练协议,归档,余弦调度,固定批量后扫 LR。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_run_a_cosine_20261209/
+R139,H1,前身训练协议,归档,独立 LR,固定宽度 256 补测。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_run_a_lr_only_20261209/
+R140,H1,前身训练协议,归档,容量与正则,宽度、层数、dropout、辅助权重、模态失活，按实际已跑配置查表。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_staged_capacity_20261209/
+R158,H1,前身训练协议,归档,MELD LR,F1-linear 第一轮学习率细扫。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_meld_lr_refine_20261211/
+R159,H1,前身训练协议,归档,MELD LR 复核,第二轮细扫。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_meld_lr_refine2_20261211/
+R136,H2,前身输入与辅助头,归档,Run A 四项消融,无 L、无说话人解耦、静态 M、无辅助与熵。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_ablation_20261209/
+R137,H2,前身输入与辅助头,归档,先验校正熵,训练先验与原始熵比较。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_entropy_audit_20261209/
+R141,H2,前身输入与辅助头,诊断,Run A 输入干预,推理删掉模态，区别于独立训练。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_input_removal_20261209/
+R142,H2,前身输入与辅助头,诊断,CSS 输入干预,原版 MELD 的删模态对照。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/css_meld_input_removal_20261209/
+R143,H2,前身输入与辅助头,归档,辅助监督 A0–A6,关辅助、只开 CE、熵进入路由或聚合或两处、加性熵偏置。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_aux_entropy_20261210/
+R178,H2,前身输入与辅助头,训练·分支,输入 dropout,详见分支训练或诊断记录,https://github.com/YB123-DT/mm-mixer/tree/experiment/input-speaker-20261211/results/dialogue_css_input_speaker_20261211
+R144,H3,前身路由与时间建模,归档,L/M 升级,A4、A0、A1、静态 M、模态×关系×头衰减、独立输出、四组路由及模态嵌入。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_multiseed_structure_20261210/
+R145,H3,前身路由与时间建模,归档,时间轴归因,分别关闭 T、A、V 的时间混合。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_temporal_modalities_20261210/
+R146,H3,前身路由与时间建模,归档,C0–C4,去辅助，原始与升级 L、静态有符号 M、去 M、TinyNet、双向。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_clean_matrix_20261210/
+R155,H3,前身路由与时间建模,归档,N1–N5,个体历史差分、情绪转移、分类头音视频收缩、R-Drop、非对称跨说话人联合 K/V。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_mechanisms_20261210/
+R156,H3,前身路由与时间建模,归档,双支路 M,有符号 Value × Gate。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_gated_m_20261211/
+R157,H3,前身路由与时间建模,归档,正则与第四槽,模态失活、全局 dropout、学习率、协同槽、类别权重。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_regularization_synergy_20261211/
+R160,H3,前身路由与时间建模,归档,M0–M4,无 M、单位矩阵、可学习对角、纯非对角、完整有符号矩阵。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_m_axis_controls_20261211/
+R161,H3,前身路由与时间建模,归档,M5,等参行 Softmax 与有符号矩阵。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_m_axis_softmax_20261211/
+R162,H3,前身路由与时间建模,归档,非线性 M,线性基座加零初始化 GELU、SwiGLU 残差。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_m_axis_nonlinear_20261211/
+R163,H3,前身路由与时间建模,归档,非线性分支训练,输出投影学习率 ×10。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_m_axis_up_lr_20261211/
+R164,H3,前身路由与时间建模,归档,双向 F1-linear,单因果与开放未来比较。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_f1_bidirectional_20261211/
+R176,H3,前身路由与时间建模,诊断·分支,注意力距离,详见分支训练或诊断记录,https://github.com/YB123-DT/mm-mixer/tree/experiment/causal-dwconv-k3-20261210/results/dialogue_css_attention_distance_20261210
+R177,H3,前身路由与时间建模,训练·分支,因果深度卷积 k=3,详见分支训练或诊断记录,https://github.com/YB123-DT/mm-mixer/tree/experiment/causal-dwconv-k3-20261210/results/dialogue_css_causal_conv_20261210
+R147,H4,前身读出与参数共享,归档,读出与参数共享,F0 加权和、F1 拼接、F2 加权拼接、F1-linear，G=16/256、Z-score、L 模态特定参数。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_extended_axes_20261210/
+R148,H4,前身读出与参数共享,归档,T3a/T3b 与类别权重,独立 FFN、L+FFN、音频标准化、温和幂次权重。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_power_ffn_20261210/
+R149,H4,前身读出与参数共享,归档,仅出口独立,末层私有 FFN、共享主干加低秩 Adapter。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_exit_adapter_20261210/
+R150,H4,前身读出与参数共享,归档,出口方案诊断,MELD 输入删除。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_exit_adapter_inputs_20261210/
+R151,H4,前身读出与参数共享,归档,仅入口独立,早期 FFN 和偏置、模态干预。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_early_calibration_20261210/
+R152,H4,前身读出与参数共享,归档,偏置原始记录,F1-linear、T3a 的 logits 元数据。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_bias_logits_20261210/
+R153,H4,前身读出与参数共享,归档,类别校准,判别排序、阈值与精确率召回率取舍。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_bias_calibration_20261210/
+R154,H5,前身冲突与捷径,诊断,类别 × 模态,逐类别输入干预、Disgust 等少数类。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_css_class_modality_20261210/
+R167,H5,前身冲突与捷径,诊断,协同需求,七种输入、文本充分、双模态及三模态候选、负迁移与未解决样本。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_synib_phase1_20261211/
+R168,H5,前身冲突与捷径,诊断,稳定负迁移,跨种子交集、TA/TV/AV/T 桶、独立 T/A/V、熵与间隔。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_synib_negative_followup_20261211/
+R169,H5,前身冲突与捷径,诊断,T/A 冲突,同说话人历史一致性、有无对话上下文。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_synib_history_20261211/
+R170,H5,前身冲突与捷径,归档,捷径探针,近邻错误、Top-2、说话人、音频去基线、温度和 ECE、台词审计与噪声扰动。,https://github.com/YB123-DT/mm-mixer/tree/experiment/m-axis-controls-20261211/results/dialogue_shortcut_probes_20261211/
