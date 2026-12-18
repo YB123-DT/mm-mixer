@@ -1,0 +1,13 @@
+substantial 147 111 0.7551
+matched 40 discordant 11
+gain higher on supported 7 11 mean delta 0.03156638774638154
+eligible 1121 754 0.6726
+consensus 874 646 0.7391
+strict 443 325 0.7336
+matched 164 discordant 53
+gain higher on supported 32 53 mean delta 0.04879300463392144
+strict_single_correct 363 266 0.7328
+matched 138 discordant 46
+gain higher on supported 27 46 mean delta 0.0598896237545683
+both_correct 564 changed 158 gained 83 lost 40 both 1 neither 34
+strict 363 changed 77 gained 50 lost 16 both 0 neither 11
