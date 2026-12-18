@@ -1,0 +1,5 @@
+all 1623 correct counts full,human,placebo,restore [[1190, 1192, 1188], [1194, 1197, 1186], [1183, 1171, 1176], [1185, 1190, 1188]]
+gained 83 correct counts full,human,placebo,restore [[76, 78, 79], [77, 78, 78], [79, 76, 79], [78, 79, 77]]
+lost 40 correct counts full,human,placebo,restore [[39, 39, 38], [38, 40, 38], [39, 40, 37], [38, 39, 39]]
+unsupported 367 correct counts full,human,placebo,restore [[263, 269, 271], [266, 270, 270], [263, 267, 270], [257, 264, 269]]
+supported 754 correct counts full,human,placebo,restore [[507, 501, 496], [509, 502, 498], [502, 484, 490], [506, 505, 496]]
