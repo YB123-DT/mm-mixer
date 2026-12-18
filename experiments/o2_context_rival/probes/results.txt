@@ -1,0 +1,45 @@
+iemocap A mismatch / errors 73 1299 teacher right on mismatch errors 12
+B disagree / eligible 176 503
+B overlap per group, adjusted error gap pp 169 4.174
+C adjacent 1592 mean TV 0.01636 Brier improvement over product [ 0.00079  -0.001322  0.002902] vs shuffled [ 0.001941 -0.000666  0.00457 ]
+ shift / stable gains [-0.005727  0.005686]
+ oracle previous label net correct 7
+ diagonal direction clipped share 0.024 vs diagonal [-0.000483 -0.00123   0.000202] mean extra same mass 0.00775
+ adaptive diagonal vs constant [-0.000318 -0.001717  0.001177]
+ student previous distribution -> teacher current ACC delta pp [ 0.020938 -0.331285  0.350237]
+C speaker 1561 mean TV 0.02136 Brier improvement over product [0.002283 0.000383 0.004383] vs shuffled [0.004139 0.001842 0.006748]
+ shift / stable gains [-0.016167  0.008855]
+ oracle previous label net correct 8
+ diagonal direction clipped share 0.008 vs diagonal [-0.000649 -0.001133 -0.000199] mean extra same mass 0.013762
+ adaptive diagonal vs constant [-1.446e-03 -2.778e-03 -8.600e-05]
+ student previous distribution -> teacher current ACC delta pp [-0.085415 -0.461186  0.278188]
+meld A mismatch / errors 74 2574 teacher right on mismatch errors 3
+B disagree / eligible 24 1498
+B overlap per group, adjusted error gap pp 24 -0.708
+C adjacent 2330 mean TV 0.00311 Brier improvement over product [ 4.80e-05 -1.16e-04  2.15e-04] vs shuffled [ 8.10e-05 -1.18e-04  2.83e-04]
+ shift / stable gains [-0.000496  0.000801]
+ oracle previous label net correct 6
+ diagonal direction clipped share 0.0 vs diagonal [-2.5e-05 -1.1e-04  6.6e-05] mean extra same mass 0.001061
+ adaptive diagonal vs constant [ 1.80e-05 -7.50e-05  1.18e-04]
+ student previous distribution -> teacher current ACC delta pp [-0.       -0.043067  0.042699]
+C speaker 1864 mean TV 0.00317 Brier improvement over product [ 1.37e-04 -3.50e-05  3.00e-04] vs shuffled [ 1.86e-04 -1.90e-05  3.86e-04]
+ shift / stable gains [-0.000489  0.000865]
+ oracle previous label net correct 7
+ diagonal direction clipped share 0.0 vs diagonal [-1.0e-05 -8.7e-05  6.8e-05] mean extra same mass 0.001228
+ adaptive diagonal vs constant [-5.0e-06 -1.1e-04  9.7e-05]
+ student previous distribution -> teacher current ACC delta pp [0.089413 0.       0.222949]
+f4 A mismatch / errors 204 5853 teacher right on mismatch errors 14
+B disagree / eligible 128 1937
+B overlap per group, adjusted error gap pp 120 -16.369
+C adjacent 4022 mean TV 0.00967 Brier improvement over product [ 0.000185 -0.000184  0.000564] vs shuffled [4.76e-04 3.00e-05 9.48e-04]
+ shift / stable gains [-0.001861  0.001013]
+ oracle previous label net correct 25
+ diagonal direction clipped share 0.002 vs diagonal [-0.000498 -0.000665 -0.000345] mean extra same mass 0.002314
+ adaptive diagonal vs constant [-1.97e-04 -4.62e-04  8.10e-05]
+ student previous distribution -> teacher current ACC delta pp [ 0.033151 -0.063433  0.126972]
+C speaker 3843 mean TV 0.00984 Brier improvement over product [4.78e-04 9.80e-05 8.84e-04] vs shuffled [0.000831 0.000363 0.001336]
+ shift / stable gains [-0.00211   0.001237]
+ oracle previous label net correct 24
+ diagonal direction clipped share 0.002 vs diagonal [-0.00045  -0.000615 -0.000298] mean extra same mass 0.00265
+ adaptive diagonal vs constant [-1.86e-04 -4.62e-04  9.60e-05]
+ student previous distribution -> teacher current ACC delta pp [ 0.034695 -0.064746  0.136594]
