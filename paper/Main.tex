@@ -7,17 +7,17 @@
 \newcommand{\KL}{\operatorname{KL}}
 \newcommand{\soft}{\operatorname{softmax}}
 \newcommand{\mm}{MM-Mixer}
-\title{MM-Mixer: Distilling Competing Emotions\\from Multimodal Dialogue Context}
+\title{MM-Mixer: Learning Context-Dependent Competing Emotions\\for Multimodal Emotion Recognition in Conversation}
 \author{Anonymous ACL submission}
 \setcounter{dbltopnumber}{3}
 \begin{document}
 \maketitle
 \begin{abstract}
-A reply can sound excited in isolation and in context, yet the conversation can change whether happiness or neutrality is the more plausible alternative. A single emotion label leaves that distinction unspecified. We present \mm{}, a framework for multimodal emotion recognition in conversation. It mixes textual, acoustic and visual cues within each turn before attending separately to the speaker's own turns and those of other participants. Three instances of the model provide a distribution over emotions for each training turn. A single student learns their mean distribution. On IEMOCAP, even when teachers predict the annotated emotion correctly with and without history, access to history improves agreement with secondary human judgments by 7.62 percentage points. Holding the annotated emotion's probability fixed, replacing the competing probabilities with a uniform allocation lowers student weighted F1 by 1.76 points on IEMOCAP and 0.64 on MELD.
+Dialogue history can change which emotions are plausible alternatives even when the predicted emotion stays the same. A single label for each utterance leaves these alternatives unspecified. We present \mm{}, a model for multimodal emotion recognition in conversation that mixes language, voice and facial cues within each turn before attending separately to turns by the same speaker and by others. We train a single student on the mean predictions of three such models. To isolate what history contributes, we vary the teachers' context while holding their probability for the annotated emotion fixed in the student's targets. On IEMOCAP, access to history improves agreement with alternative human judgments by 7.62 percentage points on turns that teachers classify correctly in both conditions. Removing history from the teachers' choice of alternatives lowers student weighted F1 by 1.06 points. Keeping the strongest alternative's probability and spreading the rest uniformly nearly matches full distillation on IEMOCAP, but falls short on MELD.
 \end{abstract}
 
 \section{Introduction}
-Multimodal emotion recognition in conversation (MERC) draws on what people say, how they sound, and what they express visually to interpret each turn in a dialogue \citep{mmgcn,sdt,dialoguernn}. In Figure~\ref{fig:turns}, two annotators labeled a reply as excitement and a third chose happiness. Our models predict excitement both with and without the preceding exchange. What changes is their second choice. With the reply alone, they favor neutrality as the alternative. With the conversation, they favor happiness.
+What does a conversation tell us about a reply that we can already recognize as excited? In Figure~\ref{fig:turns}, two listeners heard excitement and a third heard happiness. Our models predict excitement both with and without the preceding exchange. With the reply alone, their next choice is neutrality. After seeing the conversation, they rank happiness second. The primary prediction hides a change in how the models interpret the reply.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{turns.pdf}
@@ -25,7 +25,7 @@ Multimodal emotion recognition in conversation (MERC) draws on what people say, 
 \label{fig:turns}
 \end{figure}
 
-Dialogue models track a speaker's emotional state and responses to other participants \citep{dialoguernn,dialoguegcn}. Yet a one-hot training label gives every excited reply the same target. It leaves open which other emotion a listener might plausibly hear in that particular exchange. This distinction matters even when a model already predicts the annotated emotion correctly.
+Multimodal emotion recognition in conversation (MERC) combines words, vocal delivery and facial expressions with dialogue history \citep{mmgcn,sdt,dialoguernn}. Dialogue models use earlier turns to track a speaker's state and responses to others \citep{dialoguegcn,dagerc}. Yet every reply labeled as excited receives the same one-hot target. How can a model learn which other emotion a listener might hear in a particular exchange?
 
 \begin{figure}[t]
 \centering
@@ -49,24 +49,24 @@ Student & \probcell{blank}{70\%} & \probcell{blank}{15\%} & \probcell{blank}{15\
 \label{fig:counterexample}
 \end{figure}
 
-Knowledge distillation \citep{kd} lets us specify these alternatives. In Figure~\ref{fig:counterexample}, the student already matches both targets on excitement. The two targets even yield the same KL loss, yet they teach opposite distinctions between happiness and neutrality. Does the conversation help determine which distinction to teach?
+We call the alternatives to the annotated label \emph{competing emotions}. Knowledge distillation \citep{kd} lets a teacher assign each one a probability. Figure~\ref{fig:counterexample} shows why the assignment matters. Two targets agree on excitement and give the student the same loss. One raises the student's logit for happiness and lowers it for neutrality. The other reverses both updates.
 
-\textbf{\mm{}} mixes textual, acoustic and visual cues within each turn before attending separately to the speaker's own turns and those of others. A learned gate combines these histories. A speaker's delivery can thus influence which earlier remarks the model retrieves.
+To learn these distinctions, we introduce \textbf{\mm{}}. Each turn first combines evidence across modalities, so a change in delivery can affect which earlier remarks the model retrieves. The model separately attends to the speaker's own turns and those of other participants, then learns how much to draw from each.
 
-Three independently trained instances of \mm{} provide an emotion distribution for each training turn. A single student learns their mean distribution and processes new conversations on its own.
+Three independently trained instances of \mm{} supply a mean probability distribution for each turn. A single student learns from these targets and recognizes emotions on its own at inference.
 
-Teachers may often pair excitement with happiness regardless of context. We therefore vary only the teachers' history, compare their alternatives with human judgments, and test whether the student benefits from the resulting class assignments at fixed confidence.
+A teacher could routinely pair excitement with happiness. To distinguish this tendency from the influence of a particular conversation, we change the history available to the teachers. We check their alternatives against human judgments, then change only the competing probabilities in the student's targets.
 
 Our main contributions are summarized as follows.
 \begin{itemize}
-\item We introduce \mm{}, a dialogue model that mixes modalities within each turn before attending separately to the speaker's own turns and those of other participants.
-\item We use distributions from multiple instances of the mixer to supervise a single student and develop controlled comparisons that separate teacher confidence from the assignment of probability to competing emotions.
-\item We evaluate \mm{} on IEMOCAP, MELD, and M3ED. On IEMOCAP, access to dialogue history improves agreement with alternative human judgments even when the teachers correctly identify the primary emotion in both conditions.
+\item We introduce \mm{}, which combines multimodal evidence within turns and retrieves context along separate paths for the speaker and other participants.
+\item We isolate how dialogue history shapes supervision by varying the teachers' context while fixing their confidence in the annotated emotion. We then separate the ranking of alternatives from their probability values.
+\item We evaluate \mm{} on IEMOCAP, MELD and M3ED. On IEMOCAP, history improves agreement with alternative human judgments even when the primary prediction stays correct.
 \end{itemize}
 \section{Related Work}
 
 \subsection{Context Modeling in Emotion Recognition in Conversation}
-DialogueRNN tracks individual speakers \citep{dialoguernn}, while DialogueGCN and DAG-ERC model relations between turns \citep{dialoguegcn,dagerc}. We normalize attention separately over a speaker's own turns and those of others. A long exchange between other participants thus need not dilute attention to the speaker's last turn.
+DialogueRNN tracks each speaker's state \citep{dialoguernn}. DialogueGCN and DAG-ERC represent relations among turns with graphs \citep{dialoguegcn,dagerc}. These models address how earlier turns inform the current prediction. We also ask what history contributes when the primary prediction stays the same.
 
 \subsection{Multimodal Interaction and Fusion}
 MMGCN models relations among utterances and modalities through graph propagation \citep{mmgcn}. Cross-Space Synergy explores interactions between representations in different spaces \citep{css}. Another line of work uses relations among emotions to guide text and audio interaction \citep{wheel}.
@@ -74,7 +74,7 @@ MMGCN models relations among utterances and modalities through graph propagation
 Axis-wise mixing provides a way to specify when modalities exchange information. MLP-Mixer separates token mixing from channel transformations \citep{mlpmixer}, and CubeMLP extends this principle to sequence, modality and feature dimensions \citep{cube}. In conversation, the relevant turns depend on who speaks and how far apart the remarks occur. We therefore use speaker-aware attention \citep{vaswani2017attention} along a variable-length dialogue axis. Mixing modalities before this operation lets the joint evidence at an earlier turn influence its retrieval.
 
 \subsection{Knowledge Distillation for Multimodal Emotion Recognition}
-SDT uses self-distillation \citep{sdt}, and TelME transfers knowledge from text to other modalities \citep{tel}. Our teachers and student share the same modalities. Following the distinction between target confidence and non-target probabilities \citep{dkd}, we vary the teachers' dialogue history to trace how context shapes the alternatives a student learns.
+SDT uses self-distillation \citep{sdt}, while TelME transfers knowledge from text to other modalities \citep{tel}. Our teachers and student have access to the same modalities. Building on the distinction between target confidence and conditional probabilities over other classes \citep{dkd}, we ask whether the conversation helps teachers identify plausible alternatives and whether those choices help the student.
 
 \begin{figure*}[t]
 \centering
@@ -86,7 +86,7 @@ SDT uses self-distillation \citep{sdt}, and TelME transfers knowledge from text 
 \section{Methodology}
 \label{sec:method}
 \subsection{Overview}
-Figure~\ref{fig:model} summarizes \mm{}. Each block mixes modalities (M), dialogue turns (L) and feature channels (D), in that order. Mixing modalities first allows acoustic and visual cues to influence which turns the text slot retrieves. Each turn retains three slots until classification. Teachers and student share this architecture and are trained separately.
+Figure~\ref{fig:model} follows a turn through three operations. The modality axis (M) exchanges evidence within a turn. The dialogue axis (L) uses the resulting representations to retrieve turns from each speaker group. The feature axis (D) transforms the channels of each slot. We repeat this order in every block and keep the three slots separate until classification.
 \subsection{Unimodal Feature Representation}
 For a dialogue of length $L$, let $x_{im}$ denote the frozen feature vector for turn $i$ and modality $m\in\{T,A,V\}$. Let $s_i$ identify its speaker. The dialogue network uses only features and speaker indicators up to and including turn $i$.
 
@@ -152,7 +152,7 @@ For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y
 \begin{equation}
  r_i(c)=q_{i,c}/(1-q_{i,y_i}).
 \end{equation}
-Two teachers can assign identical mass to excitement while disagreeing on $r_i$. We use this conditional distribution to analyze the targets in Section~\ref{sec:competitors}. Training retains the original $q_i$.
+In Figure~\ref{fig:counterexample}, the two targets agree on $q_{i,y_i}$ and assign all remaining mass to different classes. This changes $r_i$ while preserving entropy. We use $r_i$ to construct controlled comparisons in Section~\ref{sec:competitors}. The full model learns from $q_i$ directly.
 
 \subsection{Learning Objective}
 We initialize a new student and minimize
@@ -344,7 +344,7 @@ Original & Current only & $73.21\pm0.29$ \\
 \label{tab:context}
 \end{table}
 
-Table~\ref{tab:context} shows a 1.66-point advantage for original over unrelated histories ($[0.08,3.46]$). Replacement also reduces raw teacher WF1 from 72.82 to 40.18, so this contrast includes the cost of an incoherent input. Reordering has little effect on student WF1. It changes the actual training targets by less than 0.01 in total variation on 90.67\% of noninitial turns.
+With the student's history unchanged, using alternatives from teachers that see only the current turn lowers WF1 from 73.35 to 72.29 (Table~\ref{tab:context}). An unrelated dialogue lowers it further to 71.69, but also reduces teacher WF1 from 72.82 to 40.18. Reordering turns within speakers leaves student WF1 nearly unchanged. For 90.67\% of noninitial turns, this reordering changes the target by less than 0.01 in total variation.
 
 \paragraph{Class order or probability values?}
 We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
@@ -380,7 +380,7 @@ At matched entropy (Appendix Figure~\ref{fig:paired}), the two targets differ on
 Shuffling competitors within label and confidence groups lowers mean WF1 by 0.61 on IEMOCAP and 0.39 on M3ED. Both intervals include zero (Appendix~\ref{ap:match}).
 
 \section{Conclusion}
-\mm{} distills contextual emotion judgments into one student. On IEMOCAP, history helps teachers identify human alternatives even when their primary prediction stays correct. One competitor recovers nearly all of the gain on IEMOCAP. MELD benefits from a broader distribution.
+Dialogue history can help identify a plausible competing emotion even when the primary prediction stays correct. On IEMOCAP, these alternatives agree more often with human judgments and improve supervision for a single \mm{} student. Keeping the leading alternative nearly matches full distillation on IEMOCAP. On MELD, the remaining alternatives also matter.
 
 \section*{Limitations}
 The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. The history interventions use one fixed draw shared across seeds. The intervals condition on selected checkpoints and omit selection variability. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
