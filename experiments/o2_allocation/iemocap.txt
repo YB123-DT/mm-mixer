@@ -1,0 +1,4 @@
+iemocap pooled ordered pairs 113412 scale, KD minus CE full, single, interaction pp
+0 [ 1.731 -0.318  2.049]
+1 [ 2.234 -0.104  2.338]
+1.5 [ 2.132 -0.006  2.138]
