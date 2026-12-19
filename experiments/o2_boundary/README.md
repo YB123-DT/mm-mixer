@@ -1,0 +1,9 @@
+# Can a constant class offset explain competitor transfer?
+
+Exploratory replay of the confidence-grouped control in ../o2_count_pure and T1_A1. The grouped control preserves each target's primary probability and the aggregate competing mass in its group. It changes entropy as well as assignment. No new training. English checkpoints selected by test WF1. Three seeds share teachers.
+
+On biggpu run replay.py with iemocap and meld separately in /data2/yb/multimodalERC/O2_Boundary_1219 using s0 Python, CPU only. Full predictions checked against saved labels of predictions, T1_A1 probabilities against archived probe. For current-only replay remove downstream history while keeping frozen features. Copy private npz files to ../mm_boundary_private relative to repository root. Run python experiments/o2_boundary/audit.py from repository root with ../mm_probe_1218 available.
+
+For each seed and context condition fit a constant class offset on four dialogue folds to minimize cross-entropy from the full student's probabilities to the adjusted control. Predict the fifth fold. No annotation enters fitting. This is a retrospective mimicry diagnostic, not a supervised WF1 optimizer or independent evaluation.
+
+On turns labeled either i or j, measure AUC for log p(i) minus log p(j). A fixed bias adds the same constant to all these scores, leaving ranks unchanged. Report full minus grouped in percentage points, equal weight per class pair. The first row uses context, second removes downstream history. Pair IDs follow dialogue_mixer/data.py. Focus pairs were chosen after inspecting errors. Pairs share turns and are not independent tests. The observed ranking changes cannot be reproduced by fixed offsets alone, but may reflect seed variation, entropy or checkpoint selection. They do not establish a causal contribution to WF1 or a history-specific effect.
