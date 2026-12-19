@@ -121,8 +121,8 @@ We concatenate the final slots so that the classifier can assign a different wei
 \end{align}
 where $W_c\in\mathbb R^{C\times 3D}$. A slot can contain information from all available modalities after mixing.
 
-\subsection{Multi-Teacher Knowledge Distillation}
-The classifier maps each turn to a distribution over emotions. To preserve the distinctions it makes among alternatives, we use the entire distribution as supervision. We train $K$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
+\subsection{Distillation with Competing Emotions}
+In Figure~\ref{fig:turns}, the teachers predict excitement with or without the preceding exchange. Context changes the leading alternative from neutrality to happiness. We distill the full distribution. We train $K$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
 \begin{equation}
  q_i=\frac{1}{K}\sum_{k=1}^{K}p_i^{(k)}.
 \end{equation}
@@ -130,7 +130,7 @@ For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y
 \begin{equation}
  r_i(c)=q_{i,c}/(1-q_{i,y_i}).
 \end{equation}
-Two teachers can assign identical mass to excitement while disagreeing on $r_i$. We use this conditional distribution to analyze the targets in Section~\ref{sec:competitors}. Training retains the original $q_i$.
+Section~\ref{sec:competitors} varies $r_i$ while holding $q_{i,y_i}$ fixed to isolate what students learn from competing emotions. For the full model we distill $q_i$ directly.
 
 \subsection{Learning Objective}
 We initialize a new student and minimize
@@ -342,7 +342,7 @@ On IEMOCAP, keeping the teachers' probability for the annotated emotion but spre
 At matched entropy (Appendix Figure~\ref{fig:paired}), the two targets differ only in the class receiving the residual mass. The leading competitor beats a random one for every seed. The differences average 2.53 points on IEMOCAP and 0.51 on MELD. Across 3,000 paired bootstrap samples of held-out dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can actively hurt training, so the contrast cannot explain the entire gain over hard labels.
 
 \paragraph{Utterance-specific emotion distributions.}
-We shuffle competitors within groups defined by the annotated emotion and teacher confidence. This preserves competitor counts within each group. On IEMOCAP the original assignment scores 73.11, compared with 72.50 after shuffling and 70.58 with random competitors. The original also leads after matching on M3ED by 0.39 points. Both matched differences favor the original in all three seeds, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}).
+A teacher may identify a common confusion for an entire class. To test whether its choice also matters for a particular turn, we shuffle competitors among turns matched by label and teacher confidence. This preserves competitor counts within each group. On IEMOCAP the original assignment scores 73.11, compared with 72.50 after shuffling and 70.58 with random competitors. The original also leads after matching on M3ED by 0.39 points. Both matched differences favor the original in all three seeds, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}).
 
 \subsection{Influence of Dialogue Context on Teacher Predictions}
 We revisit the example in Figure~\ref{fig:turns} across IEMOCAP Session~5. We freeze the teachers and keep each current turn intact. We remove prior turns, reorder earlier turns within each speaker, or replace them with turns from another dialogue in the same session. Reordering and replacement preserve prefix length and speaker sequence. All three modalities move together.
@@ -399,7 +399,7 @@ We keep $q$ for initial turns and whenever $b<10^{-7}$. This fixes the mass redi
 The gap between reordering and replacement shrinks from 1.70 points to 0.02 ($73.39\pm0.16$ versus $73.37\pm0.18$ WF1). Moving the same mass toward the current-turn distribution gives $73.46\pm0.33$ WF1. Moving it toward a randomly chosen feasible alternative gives $73.23\pm0.13$. The common change is small, averaging 0.0047 across 5,690 noninitial turns and exceeding 0.01 on only 482. At this scale, the four directions yield similar results. Table~\ref{tab:context} alone cannot separate the effect of which emotions receive probability from the effect of how much probability moves.
 
 \section{Conclusion}
-On IEMOCAP, dialogue history helps \mm{} identify alternatives that human listeners also choose, even when the primary prediction stays correct. One competitor nearly matches full distillation on IEMOCAP. MELD benefits from a broader distribution. How much students gain from matching competitors to individual turns remains uncertain.
+\mm{} uses dialogue history to distinguish competing emotions and transfers the teachers' predictions to a single student. On IEMOCAP, history improves agreement with secondary human annotations even when the primary prediction stays correct. At fixed confidence and entropy, the teachers' leading alternative beats a random one by 2.53 WF1 points on IEMOCAP. Preserving its original probability nearly matches full distillation on IEMOCAP. MELD benefits from a broader distribution.
 
 \section*{Limitations}
 The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. The history interventions use one fixed draw shared across seeds. The intervals condition on selected checkpoints and omit selection variability. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.

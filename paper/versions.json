@@ -769,19 +769,32 @@
     {
       "version": "v056",
       "description": "补充历史替换与等幅软标签干预对照",
-      "source": "Main.tex",
+      "source": "archive/v056/Main.tex",
       "source_sha256": "79c8c0684a0139af467ca4b6eadf3a66bd3cd203916642ffa4043999b99d64db",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v056/Main.pdf",
       "pdf_sha256": "ca2e71b24c1ff602f29067b080f8bdae2b77073b07262d1fbd4cb22066f3fab2",
       "pages": 13,
       "body_pages": 8,
       "git_tag": "paper-v056",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v057",
+      "description": "方法与结论聚焦竞争情绪，区分类别选择与逐句匹配",
+      "source": "Main.tex",
+      "source_sha256": "89362f1d37bfc77066f8bf15bb18bb023b2526171fbc26ea97183707c2d7a9c8",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "a301b13a922751ee0a9fd7135247d849ae36f8a127381e09bde13be2f28f7acb",
+      "pages": 13,
+      "body_pages": 8,
+      "git_tag": "paper-v057",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v056",
+  "latest": "v057",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v056"
+  "active_manuscript": "v057"
 }
