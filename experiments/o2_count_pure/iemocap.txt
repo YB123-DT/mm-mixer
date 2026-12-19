@@ -1,0 +1,8 @@
+iemocap 1 combinations 5 top1/rival change vs five, TV 0.06065 0.10231 0.07332
+iemocap 2 combinations 10 top1/rival change vs five, TV 0.03413 0.06985 0.04479
+iemocap 3 combinations 10 top1/rival change vs five, TV 0.02448 0.04537 0.02986
+iemocap 4 combinations 5 top1/rival change vs five, TV 0.01714 0.02334 0.01833
+iemocap 5 combinations 1 top1/rival change vs five, TV 0.0 0.0 0.0
+early fraction 0.7535284161567688 effective count 2.7394147515296936
+agreement n 4378 rival change 2 to 5 0.03700319677591324
+disagreement n 1432 rival change 2 to 5 0.18645250797271729

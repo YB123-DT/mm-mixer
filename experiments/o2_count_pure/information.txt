@@ -1,0 +1,8 @@
+iemocap 1 in-pool and disjoint gains in nats per residual mass [0.8594061806392039, 0.8214300770540142] disjoint range 0.7900162127097778 0.8659218503641102
+iemocap 2 in-pool and disjoint gains in nats per residual mass [0.8672371236923271, 0.8307152593223244] disjoint range 0.7916163841472323 0.8915245004797964
+iemocap 3 in-pool and disjoint gains in nats per residual mass [0.8672359688386919, 0.8357645017173221] disjoint range 0.7946839333772653 0.9047436962409857
+iemocap 4 in-pool and disjoint gains in nats per residual mass [0.8653705678278856, 0.8388850207143103] disjoint range 0.796281749155368 0.9085388973976757
+meld 1 in-pool and disjoint gains in nats per residual mass [0.7755041168160272, 0.7379948486319368] disjoint range 0.7002896547051098 0.7501150631962568
+meld 2 in-pool and disjoint gains in nats per residual mass [0.7661038268137659, 0.7477775909809314] disjoint range 0.7219594869216277 0.7682191683015804
+meld 3 in-pool and disjoint gains in nats per residual mass [0.7629577061792112, 0.7510256901549932] disjoint range 0.7221771340948449 0.7838269708149392
+meld 4 in-pool and disjoint gains in nats per residual mass [0.7613761834340108, 0.7531301239735309] disjoint range 0.7149212311663193 0.8162543205945175

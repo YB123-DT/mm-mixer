@@ -1,0 +1,8 @@
+meld 1 combinations 5 top1/rival change vs five, TV 0.03451 0.10065 0.03827
+meld 2 combinations 10 top1/rival change vs five, TV 0.02214 0.06351 0.02382
+meld 3 combinations 10 top1/rival change vs five, TV 0.01454 0.04235 0.01588
+meld 4 combinations 5 top1/rival change vs five, TV 0.00874 0.02545 0.00957
+meld 5 combinations 1 top1/rival change vs five, TV 0.0 0.0 0.0
+early fraction 0.8059110045433044 effective count 2.5822669863700867
+agreement n 8944 rival change 2 to 5 0.023814847692847252
+disagreement n 2154 rival change 2 to 5 0.22284123301506042

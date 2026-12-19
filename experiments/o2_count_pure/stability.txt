@@ -1,0 +1,8 @@
+iemocap main agreement, hidden split, disjoint rival change raw/matched, primary change
+[90.453, 13.398, 6.278, 45.129, 8.091, 45.149, 3.699, 0.814]
+matched difference range across 10 splits 30.042 42.188
+residual mass and TV by group, fraction of total mass [0.08676575124263763, 0.03297256678342819, 0.06361027806997299, 0.04038466885685921, 0.03746479004621506]
+meld main agreement, hidden split, disjoint rival change raw/matched, primary change
+[94.54, 13.783, 5.545, 37.682, 6.312, 37.676, 1.956, 0.378]
+matched difference range across 10 splits 26.161 36.188
+residual mass and TV by group, fraction of total mass [0.3141087293624878, 0.1049870103597641, 0.03762275353074074, 0.026349980384111404, 0.047115880995988846]
