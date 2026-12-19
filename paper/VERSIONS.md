@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v053 | 正文精简基线介绍，附录逐模型说明，训练配置归入实现细节 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v053 |
+| v054 | 统一章节标题，独立效率分析，明确竞争情绪对照 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v054 |
+| v053 | 正文精简基线介绍，附录逐模型说明，训练配置归入实现细节 | [Main.tex](archive/v053/Main.tex) | [归档 PDF](archive/v053/Main.pdf) | paper-v053 |
 | v052 | IEMOCAP 全基线推理效率与实验设置精简 | [Main.tex](archive/v052/Main.tex) | [归档 PDF](archive/v052/Main.pdf) | paper-v052 |
 | v051 | 固定教师的学生消融与硬标签对照 | [Main.tex](archive/v051/Main.tex) | [归档 PDF](archive/v051/Main.pdf) | paper-v051 |
 | v050 | 恢复 v047 送评原稿，内容与 v047 完全相同 | [Main.tex](archive/v050/Main.tex) | [归档 PDF](archive/v050/Main.pdf) | paper-v050 |

@@ -730,19 +730,32 @@
     {
       "version": "v053",
       "description": "正文精简基线介绍，附录逐模型说明，训练配置归入实现细节",
-      "source": "Main.tex",
+      "source": "archive/v053/Main.tex",
       "source_sha256": "520f778b61d2777b95c324421856ef3dfb99bfbb124fa48cbc6923f54e8a5660",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v053/Main.pdf",
       "pdf_sha256": "cb9b701f9fe1b83bc199f43fd0c419b9d0ce8caac7a9361351192494b1879fc7",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v053",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v054",
+      "description": "统一章节标题，独立效率分析，明确竞争情绪对照",
+      "source": "Main.tex",
+      "source_sha256": "dccb843b298b146dcc3643fcd577364f3208b7bf3b69c8f28897c78820bf9d58",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "e53d99da8073a4a7731cbb4f5bf2a3bcf652c61c1caf8f95732c8c8683f4b7e6",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v054",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v053",
+  "latest": "v054",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v053"
+  "active_manuscript": "v054"
 }

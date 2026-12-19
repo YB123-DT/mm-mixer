@@ -67,5 +67,6 @@
 | v050 | 恢复 v047 | [源码](v050/Main.tex) | [完整 PDF](v050/Main.pdf) | paper-v050 |
 | v051 | 固定教师的学生消融 | [源码](v051/Main.tex) | [完整 PDF](v051/Main.pdf) | paper-v051 |
 | v052 | IEMOCAP 全基线推理效率与实验设置精简 | [源码](v052/Main.tex) | [完整 PDF](v052/Main.pdf) | paper-v052 |
+| v053 | 正文精简基线介绍，附录逐模型说明，训练配置归入实现细节 | [源码](v053/Main.tex) | [完整 PDF](v053/Main.pdf) | paper-v053 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。
