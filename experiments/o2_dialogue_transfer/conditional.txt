@@ -1,0 +1,39 @@
+iemocap 1623 1561 mean [72.8158182   0.85333819] student [73.3813, 73.3841, 73.2906]
+012 hard delta 0.197468 0.008541 wf1_by_prior 0.19747 changes 24
+012 soft delta -0.093178 0.000762 wf1_by_prior -0.13725 0.2527 -0.39499 changes 15 13 14
+021 hard delta -0.139888 0.008473 wf1_by_prior -0.13989 changes 23
+021 soft delta 0.05382 0.00065 wf1_by_prior 0.11322 -0.00139 0.04963 changes 14 11 16
+102 hard delta 0.32198 -0.001505 wf1_by_prior 0.32198 changes 33
+102 soft delta 0.030785 0.000545 wf1_by_prior 0.11463 -0.06074 0.03847 changes 23 13 13
+120 hard delta -0.248184 3.4e-05 wf1_by_prior -0.24818 changes 23
+120 soft delta 0.122945 -0.000331 wf1_by_prior 0.30444 0.00868 0.05571 changes 15 10 9
+201 hard delta 0.2317 0.002921 wf1_by_prior 0.2317 changes 24
+201 soft delta 0.043232 0.003856 wf1_by_prior 0.04471 0.10502 -0.02004 changes 18 17 14
+210 hard delta 0.1053 0.00426 wf1_by_prior 0.1053 changes 24
+210 soft delta -0.235682 0.003055 wf1_by_prior -0.19378 -0.1253 -0.38797 changes 9 14 9
+meld 2610 1864 mean [66.08620957  1.05317139] student [66.5404, 66.7647, 66.6879]
+012 hard delta 0.063043 0.000278 wf1_by_prior 0.06304 changes 9
+012 soft delta 0.083851 6.9e-05 wf1_by_prior 0.10655 0.0892 0.0558 changes 3 3 2
+021 hard delta 0.004866 -8.5e-05 wf1_by_prior 0.00487 changes 1
+021 soft delta 0.004866 1.7e-05 wf1_by_prior 0.00487 0.00487 0.00487 changes 1 1 1
+102 hard delta 0.097377 0.000372 wf1_by_prior 0.09738 changes 8
+102 soft delta 0.067836 -1.2e-05 wf1_by_prior 0.10166 0.05093 0.05093 changes 2 1 1
+120 hard delta 0.0 0.000245 wf1_by_prior 0.0 changes 0
+120 soft delta 0.0 -8.3e-05 wf1_by_prior 0.0 0.0 0.0 changes 0 0 0
+201 hard delta 0.036049 -0.000269 wf1_by_prior 0.03605 changes 2
+201 soft delta 0.0 3.4e-05 wf1_by_prior 0.0 0.0 0.0 changes 0 0 0
+210 hard delta 0.040943 -3.3e-05 wf1_by_prior 0.04094 changes 3
+210 soft delta 0.027133 1.5e-05 wf1_by_prior 0.03827 0.03827 0.00487 changes 2 2 1
+f4 4201 3843 mean [50.79697034  1.8992924 ] student [51.2397, 51.6735, 50.9982]
+012 hard delta 0.105117 0.005299 wf1_by_prior 0.10512 changes 23
+012 soft delta 0.015118 0.001132 wf1_by_prior -0.00786 0.05044 0.00278 changes 7 9 9
+021 hard delta 0.025939 -0.001941 wf1_by_prior 0.02594 changes 18
+021 soft delta -0.022223 -0.000448 wf1_by_prior -0.02083 -0.02638 -0.01946 changes 10 9 9
+102 hard delta 0.080857 0.001425 wf1_by_prior 0.08086 changes 21
+102 soft delta 0.034525 0.000286 wf1_by_prior 0.0475 -0.00444 0.06052 changes 7 10 9
+120 hard delta 0.024738 0.00028 wf1_by_prior 0.02474 changes 25
+120 soft delta -0.03358 -0.000197 wf1_by_prior -0.02135 -0.05064 -0.02875 changes 9 10 10
+201 hard delta 0.047567 -0.000905 wf1_by_prior 0.04757 changes 22
+201 soft delta 0.054473 -0.000103 wf1_by_prior 0.04701 0.04579 0.07061 changes 7 12 10
+210 hard delta 0.018794 0.005177 wf1_by_prior 0.01879 changes 27
+210 soft delta 0.007093 0.000993 wf1_by_prior -0.02621 0.05262 -0.00513 changes 11 12 10
