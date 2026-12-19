@@ -145,11 +145,7 @@ where $\mathcal B$ contains only valid turns. This objective gives the same stud
 We use six emotions on IEMOCAP \citep{iemocap}, keeping happiness and excitement separate. Sessions 1--4 supply 5,810 training utterances in 120 dialogues. Session 5 contains 1,623 test utterances in 31 dialogues. This is a single held-out session. MELD \citep{meld} has seven labels and multi-party conversations. We combine training and development data (11,098 utterances) and evaluate on 2,610 utterances in 280 test dialogues. The seven-class Chinese M3ED task uses the main emotion annotation of each utterance \citep{m3ed}. Its official movie splits contain 17,427 training, 2,821 validation and 4,201 test utterances in 685, 126 and 179 dialogues, respectively.
 
 \paragraph{Baselines.}
-We compare \mm{} with DialogueRNN \citep{dialoguernn}, graph models MMGCN, MM-DFN and M3Net \citep{mmgcn,mmdfn,m3net}, and Ada2I \citep{ada2i}. We also evaluate SDT, CSS and CDCP \citep{sdt,css,cdcp}. These comparisons use history-restricted downstream implementations. The English results retain the input representations of the respective implementations.
-
-We include MAGTKD \citep{magtkd} and ConFilMER \citep{confilmer} as full-dialogue references. We evaluate MAGTKD only on IEMOCAP and MELD, for which the authors provide the features produced by their first-stage distillation. ConFilMER uses the same text vector in its four input positions and computes its entropy weights from transcript characters on M3ED.
-
-For M3ED all models receive the same feature file, official movie splits and two speaker indicators. We adapt CSS, SDT and CDCP to the seven classes. They use width 1,024, eight heads, Adam at $5\cdot10^{-6}$ and dropout 0.5. We retain their training objectives and use 100, 50 and 30 epochs with batches of 32, 8 and 16 dialogues, respectively. For SDT we exclude padded rows before computing KL to avoid nonfinite gradients. The comparisons reflect differences in both architecture and training schedule.
+We compare \mm{} with DialogueRNN, MMGCN, MM-DFN, M3Net, Ada2I, SDT, CSS and CDCP under the same downstream history restriction. We also report MAGTKD and ConFilMER as full-dialogue references. Appendix~\ref{ap:baselines} describes each model.
 
 \paragraph{Evaluation metrics.}
 We report per-class F1, accuracy (ACC) and support-weighted F1 (WF1) as percentages. WF1 weights each class by its share of the evaluation utterances.
@@ -163,6 +159,12 @@ On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. W
 
 Available slots have feature norms above $10^{-6}$ on a valid turn. Each of the two mixer blocks uses width 256, eight attention heads and a feed-forward width of 1,024. We initialize distance penalties on a logarithmic grid from 0.005 to 0.5 across heads. We average the three teachers' softmax probabilities at unit temperature and train each student solely on this distribution. The modified targets in Section~\ref{sec:competitors} serve only as controls.
 We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
+
+\noindent\textit{Inputs for comparison models.}
+On IEMOCAP and MELD, we retain the input representations of each baseline implementation. On M3ED, all models use the same feature file, official movie splits and two speaker indicators. For ConFilMER, we reuse the same text vector in all four input positions and compute entropy weights from transcript characters.
+
+\noindent\textit{Training on M3ED.}
+We adapt CSS, SDT and CDCP to seven classes and retain their original training objectives. All three use a hidden size of 1,024, eight attention heads, dropout of 0.5 and Adam with a learning rate of $5\cdot10^{-6}$ and weight decay of $10^{-5}$. We train CSS for 100 epochs with 32 dialogues per batch, SDT for 50 epochs with eight and CDCP for 30 epochs with 16. For SDT, we exclude padded rows from the KL divergence computation to avoid nonfinite gradients.
 
 \begin{table*}[t]
 \centering\small
@@ -541,4 +543,27 @@ w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
 \caption{WF1 with hard labels. The full backbone corresponds to the last row of Table~\ref{tab:main}.}
 \label{tab:hard}
 \end{table}
+
+\section{Baseline Models}\label{ap:baselines}
+
+\noindent\textbf{DialogueRNN} \citep{dialoguernn} maintains a recurrent state for each speaker and updates it with the current utterance and dialogue context.
+
+\noindent\textbf{MMGCN} \citep{mmgcn} connects graph nodes across turns within each modality and across modalities within each turn.
+
+\noindent\textbf{MM-DFN} \citep{mmdfn} uses dynamic gates to regulate how much information each modality contributes during graph propagation.
+
+\noindent\textbf{M3Net} \citep{m3net} uses multiple graph frequencies to model similarities and differences among utterances across modalities.
+
+\noindent\textbf{Ada2I} \citep{ada2i} balances modalities by adjusting both feature weights and each modality's contribution to classification.
+
+\noindent\textbf{SDT} \citep{sdt} uses Transformer layers for multimodal fusion and distills the fused prediction into unimodal branches.
+
+\noindent\textbf{CSS} \citep{css} combines information across representation spaces to capture complementary emotional cues from text, audio and video.
+
+\noindent\textbf{CDCP} \citep{cdcp} uses two paths to propagate dialogue context, accounting for conflicts between the evidence in an utterance and its context.
+
+\noindent\textbf{MAGTKD} \citep{magtkd} combines knowledge distillation with an anchor-gated Transformer. We evaluate the fusion stage on IEMOCAP and MELD using the authors' released first-stage features.
+
+\noindent\textbf{ConFilMER} \citep{confilmer} filters contextual information before propagating it across multiple graph frequencies.
+
 \end{document}

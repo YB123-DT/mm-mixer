@@ -385,3 +385,8 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 - 归档 v051。将 Model size 改为 Inference efficiency，在消融前加入表 4，对照 IEMOCAP 十个基线和单个学生的参数量、矩阵及卷积 MFLOPs、单线程 CPU 批量推理的每句均摊时间。CSS 使用保存配置初始化，未重训模型。
 - 将种子编号与重复实验的统计说明集中到实验设置，精简消融图表说明、IEMOCAP 和 M3ED 结果讨论，保留 fear 错误分析。引言、方法及图源不变。
 - 编译核验正文 8 页，含附录共 12 页。第 7 页表 4 覆盖全部 11 个模型。
+
+## v053 · 2026-12-19
+
+- 归档 v052。Main.tex 的 Experimental Settings 将 Baselines 压缩为一段，区分历史受限与完整对话对照。附录 E 逐段介绍十个模型并列出引用。
+- 将输入适配与 M3ED 训练配置移至 Implementation Details，按运行记录补充 CSS、SDT、CDCP 的权重衰减。核对全部表格行未改，正文 8 页，全文 12 页，编译无未定义引用或超宽警告。

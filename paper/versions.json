@@ -717,19 +717,32 @@
     {
       "version": "v052",
       "description": "IEMOCAP 全基线推理效率与实验设置精简",
-      "source": "Main.tex",
+      "source": "archive/v052/Main.tex",
       "source_sha256": "406ff5f61d10f8880ecc956ee59ad095349c81d308c324bd5629e051d150ef4d",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v052/Main.pdf",
       "pdf_sha256": "cbdfb81449385aa4338c1bd31c438ed1ce114ab78392e128d1a5ca6aec9c664a",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v052",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v053",
+      "description": "正文精简基线介绍，附录逐模型说明，训练配置归入实现细节",
+      "source": "Main.tex",
+      "source_sha256": "520f778b61d2777b95c324421856ef3dfb99bfbb124fa48cbc6923f54e8a5660",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "cb9b701f9fe1b83bc199f43fd0c419b9d0ce8caac7a9361351192494b1879fc7",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v053",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v052",
+  "latest": "v053",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v052"
+  "active_manuscript": "v053"
 }

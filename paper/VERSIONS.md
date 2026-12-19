@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v052 | IEMOCAP 全基线推理效率与实验设置精简 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v052 |
+| v053 | 正文精简基线介绍，附录逐模型说明，训练配置归入实现细节 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v053 |
+| v052 | IEMOCAP 全基线推理效率与实验设置精简 | [Main.tex](archive/v052/Main.tex) | [归档 PDF](archive/v052/Main.pdf) | paper-v052 |
 | v051 | 固定教师的学生消融与硬标签对照 | [Main.tex](archive/v051/Main.tex) | [归档 PDF](archive/v051/Main.pdf) | paper-v051 |
 | v050 | 恢复 v047 送评原稿，内容与 v047 完全相同 | [Main.tex](archive/v050/Main.tex) | [归档 PDF](archive/v050/Main.pdf) | paper-v050 |
 | v049 | 对话历史如何改变竞争情绪监督与等熵反例 | [Main.tex](archive/v049/Main.tex) | [归档 PDF](archive/v049/Main.pdf) | paper-v049 |
