@@ -756,19 +756,32 @@
     {
       "version": "v055",
       "description": "实验六节并列，输入特征随数据集说明，训练细节移至附录 F",
-      "source": "Main.tex",
+      "source": "archive/v055/Main.tex",
       "source_sha256": "6db595c866aeea7e867c4ba9fba96b442e294582da572663d17c22ce989ccb69",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v055/Main.pdf",
       "pdf_sha256": "8b655ef5da3ae0881c3d84a8b116c5088ca8092132a7bb658470628d7bd5c945",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v055",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v056",
+      "description": "补充历史替换与等幅软标签干预对照",
+      "source": "Main.tex",
+      "source_sha256": "79c8c0684a0139af467ca4b6eadf3a66bd3cd203916642ffa4043999b99d64db",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "ca2e71b24c1ff602f29067b080f8bdae2b77073b07262d1fbd4cb22066f3fab2",
+      "pages": 13,
+      "body_pages": 8,
+      "git_tag": "paper-v056",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v055",
+  "latest": "v056",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v055"
+  "active_manuscript": "v056"
 }

@@ -401,3 +401,8 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 
 - 归档 v054。Main.tex 第 4 节改为 Datasets、Baselines、Evaluation Metrics、Main Results、Ablation Study、Efficiency Analysis 六个同级小节。输入特征随数据集描述，训练配置单列附录 F，正文引用。
 - 核对所有表格内容不变，编译无未定义引用或溢出，结论位于第 8 页，共 12 页。
+
+## v056 · 2026-12-19
+
+- 归档 v055。Main.tex 第 5.2 节加入替换前后主类均判对的 365 句对照，第 5.3 节加入相同总变差下的四个方向，区分历史内容与软标签改动幅度。复算已有逐种子记录，未新增训练。
+- 结论在第 8 页末，局限性从第 9 页开始，全文 13 页。编译无未定义引用或溢出。

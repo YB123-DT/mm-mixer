@@ -357,6 +357,9 @@ We revisit the example in Figure~\ref{fig:turns} across IEMOCAP Session~5. We fr
 \paragraph{Agreement with human annotations.}
 We include turns with a history, an original six-class label and at least one alternative annotation in the label set. The leading competitor matches an alternative on 67.26\% of turns with history and 57.63\% without it (Figure~\ref{fig:history}). Even on the 564 turns where both conditions predict the annotated emotion correctly, the advantage is 7.62 points (95\% dialogue-bootstrap interval $[2.86,12.59]$). Thus the change in agreement extends to turns where history leaves the primary decision intact.
 
+\paragraph{History from a different conversation.}
+We next replace the history with turns from another dialogue while preserving the speaker sequence and excluding the same script. On 365 turns where the teachers predict the annotated emotion correctly under both conditions, agreement with a secondary annotation falls from 66.30\% to 50.68\% (95\% interval for the drop $[8.40,22.25]$ points). By comparison, reordering each speaker's turns barely changes agreement across all 1,121 turns (67.26\% versus 66.99\%).
+
 \subsection{Effect of Contextual Knowledge Distillation}
 For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})r_i^{(v)}(c)$, where $r_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
 
@@ -383,6 +386,17 @@ Table~\ref{tab:context} shows a 1.66-point advantage for original over unrelated
 
 \paragraph{Emotion rankings and probability values.}
 We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
+
+\paragraph{Controlling the size of the change.}
+Replacing the conversation can alter the soft label more than reordering the same turns. We control for this difference separately on each training turn.
+
+For each training turn, let $q$ be the original distribution and $q^{(v)}$ the target under intervention $v$. We measure the change by total variation, $d_v=\tfrac12\lVert q^{(v)}-q\rVert_1$. We take the smallest distance $b$ across reordering, removing history and replacing history. We then train separate students with
+\begin{equation}
+  \tilde q^{(v)}=q+\frac{b}{d_v}\bigl(q^{(v)}-q\bigr).
+\end{equation}
+We keep $q$ for initial turns and whenever $b<10^{-7}$. This fixes the mass redistributed among alternatives.
+
+The gap between reordering and replacement shrinks from 1.70 points to 0.02 ($73.39\pm0.16$ versus $73.37\pm0.18$ WF1). Moving the same mass toward the current-turn distribution gives $73.46\pm0.33$ WF1. Moving it toward a randomly chosen feasible alternative gives $73.23\pm0.13$. The common change is small, averaging 0.0047 across 5,690 noninitial turns and exceeding 0.01 on only 482. At this scale, the four directions yield similar results. Table~\ref{tab:context} alone cannot separate the effect of which emotions receive probability from the effect of how much probability moves.
 
 \section{Conclusion}
 On IEMOCAP, dialogue history helps \mm{} identify alternatives that human listeners also choose, even when the primary prediction stays correct. One competitor nearly matches full distillation on IEMOCAP. MELD benefits from a broader distribution. How much students gain from matching competitors to individual turns remains uncertain.
