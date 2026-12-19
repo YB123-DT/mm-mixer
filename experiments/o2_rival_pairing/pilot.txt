@@ -1,0 +1,17 @@
+0 100 47 73.2936 73.3813 -0.0877 True
+1 100 56 72.8203 73.3841 -0.5638 True
+42 100 57 73.4467 73.2906 0.1562 True
+verified 73.18687230187604 0.3265804637818688
+f15830d79824b447873c47d95114c708fb28abd001b319d33b389f69411741ef  train_pair.py
+bfe620eb3d8143236aae943b53c6a470bb9a052e3655b61ace1966753782906c  queue.sh
+dbfb51a64367499d972b3e3bf7920de95ce59280a0c72f0c35e4de4550a38c60  ../O2_KDHigh_20261213/iemocap/kd.py
+7789ff2f91af782d3b80b5ac210c4114804991881bc6eeb27f391bec04d81ed8  ../O2_ContextRival_1217/diag.pt
+index, uuid, memory.free [MiB], utilization.gpu [%]
+7, GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e, 32491 MiB, 0 %
+0 443536
+index, uuid, memory.free [MiB], utilization.gpu [%]
+7, GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e, 32491 MiB, 0 %
+1 444030
+index, uuid, memory.free [MiB], utilization.gpu [%]
+7, GPU-c38d9fe1-0b58-158f-a289-32d21e96df2e, 32479 MiB, 0 %
+42 444041
