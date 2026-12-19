@@ -1,0 +1,5 @@
+# M3ED f4 student ablations
+
+biggpu /data2/yb/multimodalERC/O2_F4Abl_1219, Dec 19. Archived runner and model from O2_M3ED_20261213, hashes in manifest. Prepare once using f4.py prepare with the archived experiments directory. Then run f4.py AXIS 0 1 42 for no_m, no_l, no_d and fixed_gate. Python /data2/yb/reproduction_envs/s0/bin/python, OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=1, CUDA_VISIBLE_DEVICES from launch.log. tmux sessions f4abl_AXIS, logs AXIS.log. GPU 6 failed CUDA initialization before training. Jobs used GPUs 0 and 1. Run collect_f4.py to verify selection and export scores.
+
+The three frozen CE teachers were reloaded and checked against their archived scores. Training uses the same cached probability targets for every student, T=1, pure KD. Both blocks bypass the selected axis or use gate 0.5 (1 when no other speaker is available). All 12 runs completed 50 epochs and reloaded the first best validation WF1 checkpoint. kd and ce rows are the original references. No changes to the manuscript.

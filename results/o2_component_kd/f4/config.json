@@ -1,0 +1,30 @@
+{
+  "pickle": "Asent_wav2vec_zh2chmed2e5last-Vsent_avg_affectdenseface-Lsent_cls_robert_wwm_base_chinese4chmed.pkl",
+  "sha256": "74bd6668cb8135fd8b0efc32d461d85f57b08f69a837a01b92a74260d5efee2e",
+  "torch": "2.2.2+cu121",
+  "cuda": "12.1",
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "epochs": 50,
+  "lr": 6.25e-05,
+  "batch_size": 32,
+  "wd": 0.0001,
+  "optimizer": "AdamW",
+  "scheduler": "cosine",
+  "dropout": 0.4,
+  "selection": "val_wf1",
+  "temperature": 1.0,
+  "kd_weight": 1.0,
+  "labels": [
+    "Happy",
+    "Neutral",
+    "Sad",
+    "Disgust",
+    "Anger",
+    "Fear",
+    "Surprise"
+  ]
+}
