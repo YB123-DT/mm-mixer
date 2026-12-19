@@ -92,7 +92,7 @@ For slot $m$, we normalize $U_{im}$ and compute queries, keys and values with pr
  S_i &= \{j\leq i : s_j=s_i,\ a_{jm}=1\},\\
  O_i &= \{j<i : s_j\ne s_i,\ a_{jm}=1\}.
 \end{align}
-The first set includes the current turn. The second contains earlier turns by other speakers. We suppress the slot index on both sets.
+The first set includes the current turn. The second contains earlier turns by other speakers. We omit the slot index on both sets. An empty set receives zero attention weights.
 
 For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
 \begin{equation}
@@ -101,7 +101,7 @@ For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
 \end{equation}
 We normalize over $j\in R_i$ only, use attention dropout, and sum the corresponding values. The two relations have separate output projections following head concatenation, producing $c^S$ and $c^O$. Distance penalties are learned for each slot, relation and head.
 
-A scalar gate $g$ is the sigmoid of an affine map of $[\mathrm{LN}(U_{im});c^S;c^O]$. With no other speaker available, we set $g=1$ and the other-speaker context to zero. The residual update is
+A scalar gate $g$ is the sigmoid of an affine map of $[\mathrm{LN}(U_{im});c^S;c^O]$. With no other speaker available, we set $g=1$ so the other-speaker term vanishes. The residual update is
 \begin{equation}
  B_{im}=a_{im}[U_{im}+\mathrm{Drop}(gc^S+(1-g)c^O)].
 \end{equation}
@@ -265,26 +265,26 @@ The downstream student has 2,608,258 parameters on IEMOCAP and 2,278,271 on MELD
 Variant & IEMOCAP & MELD\\
 \midrule
 \mm{} & $73.35{\pm}0.05$ & $66.66{\pm}0.11$\\
-w/o distillation & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Changes to the hard-label backbone}}\\
-w/o M-axis & $71.50{\pm}0.98$ & $65.99{\pm}0.11$\\
-w/o L-axis & $63.46{\pm}0.13$ & $65.71{\pm}0.11$\\
-w/o D-axis & $71.69{\pm}0.58$ & $66.38{\pm}0.18$\\
-w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
+w/o M-axis & $72.96{\pm}0.74$ & $66.50{\pm}0.11$\\
+w/o L-axis & $65.19{\pm}0.14$ & $65.98{\pm}0.05$\\
+w/o D-axis & $73.20{\pm}0.41$ & $66.48{\pm}0.14$\\
+w/o adaptive gate & $72.39{\pm}0.36$ & $66.57{\pm}0.06$\\
+\midrule
+w/o distillation & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
 \bottomrule
 \end{tabular}}
-\caption{WF1 (mean $\pm$ sample standard deviation over three seeds). The first two rows isolate distillation. Each remaining row changes one component of the second row in both blocks.}
+\caption{Student WF1 (mean $\pm$ sample standard deviation over three seeds). Each row changes one aspect of the full model. All distilled students share the same teacher targets within each dataset.}
 \label{tab:main}
 \end{table}
 
 \paragraph{Effect of distillation.}
 Table~\ref{tab:main} compares the same architecture trained with hard labels and with the mean distribution of three teachers. Distillation improves WF1 by 1.52 points on IEMOCAP and 0.31 on MELD, with gains in all six paired runs. On M3ED, WF1 rises from 50.82 to 51.30 with wav2vec audio but falls from 53.79 to 53.48 with IS10 (Appendix~\ref{ap:audio}).
 
-\paragraph{Backbone components.}
-We retrain each variant with hard labels. Removing M bypasses intermediate modality exchange but keeps the final concatenation. Removing L bypasses downstream dialogue attention while preserving the input features. Removing D skips the channel feed-forward network. To test the gate, we average the two speaker histories equally when both are available and otherwise use the available history.
+\paragraph{Student components.}
+For each structural ablation, we fix the teachers and retrain the student. We remove one axis at a time from both blocks. All students retain the final concatenation. The fixed gate averages available speaker contexts.
 
-Removing L lowers WF1 by 8.38 and 0.65 points on IEMOCAP and MELD, respectively. Removing M lowers the means by 0.33 and 0.37 points, although only one IEMOCAP seed favors the full backbone. Removing D changes WF1 by -0.14 and +0.03 points. Replacing the gate with equal weights lowers WF1 in all six paired runs, by 0.67 and 0.18 points on average across seeds for the two corpora, respectively.
+Removing L costs 8.16 WF1 points on IEMOCAP and 0.69 on MELD, the largest drops. Fixing the gate costs 0.96 and 0.10 points. Removing M or D lowers both means, though each variant wins on one IEMOCAP seed. See Appendix~\ref{ap:hard} for hard-label controls.
 
 \section{Analysis}
 \subsection{Which Competing Emotions Help the Student?}\label{sec:competitors}
@@ -368,7 +368,8 @@ Table~\ref{tab:context} shows a 1.66-point advantage for original over unrelated
 We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
 
 \section{Conclusion}
-\mm{} uses multimodal cues to retrieve speaker-specific context and transfers the resulting emotion distributions to one student. On IEMOCAP, dialogue history helps teachers identify alternatives that other annotators also selected, even when the primary prediction stays correct. The student benefits from the identity of these alternatives. Retaining one competitor nearly recovers full distillation on IEMOCAP, whereas MELD benefits from a broader distribution.
+On IEMOCAP, dialogue history helps \mm{} identify alternatives that human listeners also choose, even when the primary prediction stays correct. One competitor nearly matches full distillation on IEMOCAP. MELD benefits from a broader distribution. How much students gain from matching competitors to individual turns remains uncertain.
+
 \section*{Limitations}
 The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. The history interventions use one fixed draw shared across seeds. The intervals condition on selected checkpoints and omit selection variability. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
 
@@ -496,4 +497,23 @@ On M3ED with wav2vec audio, distillation increases WF1 by 0.49 and accuracy by 0
 
 With IS10 audio, the hard-label model reaches $53.79\pm0.49$ and the distilled model reaches $53.48\pm0.18$. Both scores exceed those in the wav2vec configuration, yet the direction of the distillation effect reverses. Teachers and students are retrained for the new inputs. Consequently the comparison changes the teachers' probability estimates as well as the features available to the student. It cannot identify which of these changes explains the reversal. We retain wav2vec for the matched baseline and mechanism comparisons and report IS10 to bound the scope of the claim.
 
+\section{Hard-Label Ablations}\label{ap:hard}
+We repeat the structural comparisons in Table~\ref{tab:main} using cross-entropy with the annotated labels throughout. Without distillation, removing dialogue attention again causes the largest drop. Removing D on MELD changes mean WF1 by only $+0.03$ points. With distillation, the same removal lowers mean WF1 by 0.18 points.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variant & IEMOCAP & MELD\\
+\midrule
+Full backbone & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
+w/o M-axis & $71.50{\pm}0.98$ & $65.99{\pm}0.11$\\
+w/o L-axis & $63.46{\pm}0.13$ & $65.71{\pm}0.11$\\
+w/o D-axis & $71.69{\pm}0.58$ & $66.38{\pm}0.18$\\
+w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
+\bottomrule
+\end{tabular}
+\caption{WF1 with hard labels (mean $\pm$ sample standard deviation over three seeds). The full backbone corresponds to the last row of Table~\ref{tab:main}.}
+\label{tab:hard}
+\end{table}
 \end{document}

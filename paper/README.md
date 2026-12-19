@@ -1,13 +1,13 @@
-# MM-Mixer · ACL 方法稿 v047
+# MM-Mixer · ACL 方法稿 v051
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文至第 8 页，含文献和附录共 12 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v047 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 8 页，含文献和附录共 12 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v051 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
 - [下游 O2 架构](../experiments/o2_architecture/model.py) · [教师缓存与训练](../experiments/o2_seedkd/kd.py)。图取自作者 12 月 14 日提供的 PDF 第 4 页，图中音频为 IEMOCAP 示例。
-- 表 4 和表 5 见 [逐种子](../results/o2_candidate/peaks.csv)、[对话重抽样](../results/o2_candidate/paired.csv)和 [骨干消融](../results/o2_component/summary.csv)。
+- 表 4 和附录表 10 见[学生与硬标签逐种子消融](../results/o2_component_kd/scores.csv)。表 5 见 [逐种子](../results/o2_candidate/peaks.csv)、[对话重抽样](../results/o2_candidate/paired.csv)和 [骨干消融](../results/o2_component/summary.csv)。
 - 表 3 见 [M3ED 验证选轮](../results/o2_m3ed/README.md) 及 [基线适配](../experiments/o2_m3ed/README.md)。
 - 表 6 与图 3 见[历史干预](../experiments/o2_context_rival/factorial/README.md)和[跨对话替换](../experiments/o2_context_rival/cross/README.md)。图 1 选自 Ses05M_script03_1_M007。[图 1、3 脚本](../experiments/o2_context_rival/figures47.py)需要本地逐句预测。原始多人标注仅用于分析。
 - 表 7 见 [一致性](../results/o2_e/agreement.csv)，表 8 见 [匹配打乱](../results/o2_e/matched.md)，表 9 见 [条件平均](../results/o2_e/conditional.csv) 和 [损失权重](../results/o2_e/strength.csv)。[附录图源](../experiments/o2_candidate/analysis_figures.py)。

@@ -690,9 +690,9 @@
     {
       "version": "v050",
       "description": "恢复 v047 送评原稿，内容与 v047 完全相同",
-      "source": "Main.tex",
+      "source": "archive/v050/Main.tex",
       "source_sha256": "f209a501eb313e8032925b76e97a307d53a89f5415d5c9f5da5f39a6c10dd790",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v050/Main.pdf",
       "pdf_sha256": "1468a1fd0b588761f1203cca6843725a99cdedad7d5c36d98616b97f339dbdb2",
       "pages": 12,
       "body_pages": 8,
@@ -700,10 +700,23 @@
       "validation_status": "passed",
       "single_tex_source": true,
       "restored_from": "v047"
+    },
+    {
+      "version": "v051",
+      "description": "固定教师的学生消融与硬标签对照",
+      "source": "Main.tex",
+      "source_sha256": "93019388a59f5473f0d1380d25a9b91caf8b88afa03ac7abe0168ddd497019aa",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "5edd95fca3fff1ffc88206b5e6fc7885ffe9819158c6e0b533fd32ed7cb326c1",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v051",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v050",
+  "latest": "v051",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v047"
+  "active_manuscript": "v051"
 }
