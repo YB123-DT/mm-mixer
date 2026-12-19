@@ -1,0 +1,20 @@
+{
+  "model": "ada2i",
+  "mode": "count",
+  "parameters": 35670850,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "b7728bde50ed81b9678540c3aa4d9dbb760bcd45d22e176b8473641c657ca407",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    816,
+    807
+  ],
+  "flops": [
+    95229435520,
+    98083257240
+  ],
+  "mflops": 119.10825185459026
+}

@@ -704,19 +704,32 @@
     {
       "version": "v051",
       "description": "固定教师的学生消融与硬标签对照",
-      "source": "Main.tex",
+      "source": "archive/v051/Main.tex",
       "source_sha256": "93019388a59f5473f0d1380d25a9b91caf8b88afa03ac7abe0168ddd497019aa",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v051/Main.pdf",
       "pdf_sha256": "5edd95fca3fff1ffc88206b5e6fc7885ffe9819158c6e0b533fd32ed7cb326c1",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v051",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v052",
+      "description": "IEMOCAP 全基线推理效率与实验设置精简",
+      "source": "Main.tex",
+      "source_sha256": "406ff5f61d10f8880ecc956ee59ad095349c81d308c324bd5629e051d150ef4d",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "cbdfb81449385aa4338c1bd31c438ed1ce114ab78392e128d1a5ca6aec9c664a",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v052",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v051",
+  "latest": "v052",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v051"
+  "active_manuscript": "v052"
 }

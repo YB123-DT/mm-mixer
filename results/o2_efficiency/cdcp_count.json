@@ -1,0 +1,20 @@
+{
+  "model": "cdcp",
+  "mode": "count",
+  "parameters": 165279869,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "checkpoint",
+  "sha": "32510e555516af9be916aea4297ce52eb675c9a589806d14b23636bb57abbf12",
+  "script": "adb9f64e1b09a864f7e107fd943a2ae22a402e9c57f5ca1a055db59a154ffc48",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "flops": [
+    881731241664,
+    751561286580
+  ],
+  "mflops": 1006.3416686654343
+}

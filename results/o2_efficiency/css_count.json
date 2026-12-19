@@ -1,0 +1,20 @@
+{
+  "model": "css",
+  "mode": "count",
+  "parameters": 50452563,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "architecture_reconstructed_missing_checkpoint",
+  "sha": null,
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "flops": [
+    168339644928,
+    143699493600
+  ],
+  "mflops": 192.260713818854
+}

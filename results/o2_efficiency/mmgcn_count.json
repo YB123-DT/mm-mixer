@@ -1,0 +1,20 @@
+{
+  "model": "mmgcn",
+  "mode": "count",
+  "parameters": 2702015,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "cb73aa4611e024111d55ad751d53773af6603ae8d6e043bd3f49215a51c5ebea",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "flops": [
+    163698034748,
+    122880803424
+  ],
+  "mflops": 176.57352937276647
+}

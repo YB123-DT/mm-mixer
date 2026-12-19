@@ -142,7 +142,7 @@ where $\mathcal B$ contains only valid turns. This objective gives the same stud
 \section{Experiments}
 \subsection{Experimental Settings}
 \paragraph{Datasets.}
-We use six emotions on IEMOCAP \citep{iemocap}, keeping happiness and excitement separate. Sessions 1--4 supply 5,810 training utterances in 120 dialogues. Session 5 contains 1,623 test utterances in 31 dialogues. This is a single held-out session. MELD \citep{meld} has seven labels and multi-party conversations. We train on the combined training and development partitions (11,098 utterances) and evaluate on 2,610 utterances in 280 test dialogues. The seven-class Chinese M3ED task uses the main emotion annotation of each utterance \citep{m3ed}. Its official movie splits contain 17,427 training, 2,821 validation and 4,201 test utterances in 685, 126 and 179 dialogues, respectively.
+We use six emotions on IEMOCAP \citep{iemocap}, keeping happiness and excitement separate. Sessions 1--4 supply 5,810 training utterances in 120 dialogues. Session 5 contains 1,623 test utterances in 31 dialogues. This is a single held-out session. MELD \citep{meld} has seven labels and multi-party conversations. We combine training and development data (11,098 utterances) and evaluate on 2,610 utterances in 280 test dialogues. The seven-class Chinese M3ED task uses the main emotion annotation of each utterance \citep{m3ed}. Its official movie splits contain 17,427 training, 2,821 validation and 4,201 test utterances in 685, 126 and 179 dialogues, respectively.
 
 \paragraph{Baselines.}
 We compare \mm{} with DialogueRNN \citep{dialoguernn}, graph models MMGCN, MM-DFN and M3Net \citep{mmgcn,mmdfn,m3net}, and Ada2I \citep{ada2i}. We also evaluate SDT, CSS and CDCP \citep{sdt,css,cdcp}. These comparisons use history-restricted downstream implementations. The English results retain the input representations of the respective implementations.
@@ -154,14 +154,14 @@ For M3ED all models receive the same feature file, official movie splits and two
 \paragraph{Evaluation metrics.}
 We report per-class F1, accuracy (ACC) and support-weighted F1 (WF1) as percentages. WF1 weights each class by its share of the evaluation utterances.
 We follow the evaluation protocol in the released CSS implementation \citep{css} for IEMOCAP and MELD.\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}}
-For M3ED we select checkpoints by validation WF1. Each row summarizes three runs. We use seeds 0, 1 and 42 for \mm{}, CDCP and all M3ED models. Students share a teacher pool within each feature configuration. We compute differences before rounding.
+For M3ED we select checkpoints by validation WF1. We report means and sample standard deviations over three runs. We use seeds 0, 1 and 42 for \mm{} teachers and students, CDCP and all M3ED models. Students share one teacher pool per feature configuration. We compute differences before rounding.
 
 For each dataset we compare WF1 with the highest-scoring external model in the table. We use a two-sided paired $t$-test for matched runs and Welch's two-sided test for independent runs. These comparisons are exploratory. The English CSS and SDT results reuse three previously selected runs from ten per model. The reported $p$-values are unadjusted.
 
 \paragraph{Implementation details.}
 On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. We read the first 1,024-dimensional text field, following its loader. The audio widths are 1,582 and 300, respectively, and visual features have width 342. For M3ED we use the released configuration with fine-tuned Chinese RoBERTa, wav2vec and AffectDenseFace (768, 1,024 and 342 dimensions). A separate comparison substitutes 1,582-dimensional normalized IS10 audio while retaining the same text and visual feature types. These two configurations share all utterances.
 
-We mark a slot available if its feature norm exceeds $10^{-6}$ on a valid turn. Each of the two mixer blocks uses width 256, eight attention heads and a feed-forward width of 1,024. We initialize distance penalties on a logarithmic grid from 0.005 to 0.5 across heads. We train three teachers with seeds 0, 1 and 42. At unit temperature, we average their softmax probabilities and train each student solely on this distribution. We use the full distribution throughout training. The modified targets in Section~\ref{sec:competitors} serve only as controls.
+Available slots have feature norms above $10^{-6}$ on a valid turn. Each of the two mixer blocks uses width 256, eight attention heads and a feed-forward width of 1,024. We initialize distance penalties on a logarithmic grid from 0.005 to 0.5 across heads. We average the three teachers' softmax probabilities at unit temperature and train each student solely on this distribution. The modified targets in Section~\ref{sec:competitors} serve only as controls.
 We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
 
 \begin{table*}[t]
@@ -186,7 +186,7 @@ CDCP & $56.82{\pm}3.32$ & $78.30{\pm}2.00$ & $\underline{72.52}{\pm}1.89$ & $66.
 \mm{} & $56.60{\pm}0.51$ & $\underline{80.24}{\pm}0.90$ & $\mathbf{75.42}{\pm}0.30$ & $\mathbf{70.01}{\pm}2.01$ & $\mathbf{80.93}{\pm}0.34$ & $\mathbf{68.71}{\pm}0.51$ & $\mathbf{73.32}{\pm}0.12$ & $\mathbf{73.35}{\pm}0.05$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on IEMOCAP (\%). We report the mean $\pm$ sample standard deviation over three runs. Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
+\caption{Per-class F1, ACC and WF1 on IEMOCAP (\%). Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
 \label{tab:iemocap}
 \end{table*}
 \begin{table*}[t]
@@ -211,7 +211,7 @@ CDCP & $79.70{\pm}0.61$ & $57.58{\pm}0.54$ & $20.28{\pm}3.56$ & $40.96{\pm}0.96$
 \mm{} & $79.80{\pm}0.20$ & $\underline{59.19}{\pm}0.67$ & $\mathbf{23.14}{\pm}1.76$ & $\mathbf{43.11}{\pm}0.22$ & $\mathbf{64.88}{\pm}0.14$ & $\underline{31.10}{\pm}1.70$ & $\mathbf{54.52}{\pm}0.24$ & $\underline{67.13}{\pm}0.10$ & $\mathbf{66.66}{\pm}0.11$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on MELD (\%). We report the mean $\pm$ sample standard deviation over three runs. Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
+\caption{Per-class F1, ACC and WF1 on MELD (\%). Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
 \label{tab:meld}
 \end{table*}
 \begin{table*}[t]
@@ -235,14 +235,14 @@ CDCP & $37.42{\pm}1.17$ & $64.31{\pm}0.52$ & $34.40{\pm}2.06$ & $11.24{\pm}1.70$
 \mm{} & $\mathbf{42.04}{\pm}1.67$ & $\underline{65.79}{\pm}0.63$ & $33.17{\pm}0.87$ & $12.87{\pm}0.24$ & $\mathbf{58.44}{\pm}0.45$ & $0.00{\pm}0.00$ & $35.18{\pm}1.26$ & $\mathbf{53.56}{\pm}0.57$ & $\mathbf{51.30}{\pm}0.34$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on M3ED (\%). We report the mean $\pm$ sample standard deviation over three runs. Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
+\caption{Per-class F1, ACC and WF1 on M3ED (\%). Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
 \label{tab:m3ed}
 \end{table*}
 
 \subsection{Main Results}
 \paragraph{IEMOCAP.}
 Table~\ref{tab:iemocap} reports 73.35 WF1 for \mm{} and 71.51 for CSS ($p=0.0065$).
-Compared with CSS, F1 rises from 77.23 to 80.93 for excitement but falls from 61.58 to 56.60 for happiness. The improvement for excitement does not extend to the other positive emotion.
+Compared with CSS, F1 rises from 77.23 to 80.93 for excitement but falls from 61.58 to 56.60 for happiness.
 
 \paragraph{MELD.}
 Table~\ref{tab:meld} reports 66.66 WF1 for \mm{} and 66.28 for CSS ($p=0.0295$).
@@ -250,10 +250,35 @@ Compared with CSS, \mm{} improves fear F1 from 19.28 to 23.14. Fear accounts for
 
 \paragraph{M3ED.}
 Table~\ref{tab:m3ed} reports 51.30 WF1 for \mm{} and 50.83 for ConFilMER ($p=0.1489$). Ada2I achieves 50.80 WF1, the highest score among the other history-restricted models.
-The student never predicts fear in any of the three runs. Across seeds, the student classifies 52--54 of the 65 fear utterances as neutral or sad. This confusion is also visible in the training targets. Among 280 training utterances labeled as fear, the mean teacher distribution ranks fear first on only 12. It assigns an average probability of 0.47 to sadness and 0.18 to fear.
+The student never predicts fear, assigning 52--54 of 65 fear utterances to neutral or sad in each run. The teachers rank fear first on only 12 of 280 training turns labeled as fear.
 
-\paragraph{Model size.}
-The downstream student has 2,608,258 parameters on IEMOCAP and 2,278,271 on MELD. The difference comes from input widths and class counts. Distillation requires training the teachers and generating their predictions once. It leaves the student's parameter count and inference operations unchanged.
+\paragraph{Inference efficiency.}
+Table~\ref{tab:efficiency} compares downstream inference on IEMOCAP. We count two FLOPs per matrix or convolution multiply-add. On one Xeon Gold 6148 thread, we time seven passes over preloaded features after two warm-ups (16 dialogues per batch). We divide the median by 1,623 turns. The student uses 94.8\% fewer parameters and 88.4\% fewer counted FLOPs than CSS.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Params (M) & MFLOPs & Time (ms)\\
+\midrule
+MAGTKD & 44.33 & 145.41 & 2.251\\
+ConFilMER & 8.14 & 34.04 & 30.257\\
+DialogueRNN & 8.88 & 40.82 & 1.539\\
+MMGCN & 2.70 & 176.57 & 3.275\\
+MM-DFN & 2.06 & 114.91 & 2.974\\
+M3Net & 6.55 & 11.31 & 6.656\\
+Ada2I & 35.67 & 119.11 & 1.797\\
+SDT & 79.69 & 277.24 & 7.154\\
+CSS & 50.45 & 192.26 & 6.177\\
+CDCP & 165.28 & 1006.34 & 24.803\\
+\midrule
+\mm{} & 2.61 & 22.22 & 0.824\\
+\bottomrule
+\end{tabular}
+\caption{Downstream inference on IEMOCAP. FLOPs and CPU time are per valid utterance, including padding costs. CSS uses its recorded configuration with initialized weights. Input features vary by model.}
+\label{tab:efficiency}
+\end{table}
 
 \subsection{Ablation Study}
 \begin{table}[t]
@@ -274,7 +299,7 @@ w/o adaptive gate & $72.39{\pm}0.36$ & $66.57{\pm}0.06$\\
 w/o distillation & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
 \bottomrule
 \end{tabular}}
-\caption{Student WF1 (mean $\pm$ sample standard deviation over three seeds). Each row changes one aspect of the full model. All distilled students share the same teacher targets within each dataset.}
+\caption{Student WF1. Each row changes one aspect of the full model. All distilled students share the same teacher targets within each dataset.}
 \label{tab:main}
 \end{table}
 
@@ -358,7 +383,7 @@ Current only & Original & $72.45\pm0.46$ \\
 Original & Current only & $73.21\pm0.29$ \\
 \bottomrule
 \end{tabular}
-\caption{Student WF1 on IEMOCAP across three seeds. Columns identify the teacher history used to rank competing classes and to supply their sorted probabilities.}
+\caption{Student WF1 on IEMOCAP. Columns identify the teacher history used to rank competing classes and to supply their sorted probabilities.}
 \label{tab:context}
 \end{table}
 
@@ -513,7 +538,7 @@ w/o D-axis & $71.69{\pm}0.58$ & $66.38{\pm}0.18$\\
 w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
 \bottomrule
 \end{tabular}
-\caption{WF1 with hard labels (mean $\pm$ sample standard deviation over three seeds). The full backbone corresponds to the last row of Table~\ref{tab:main}.}
+\caption{WF1 with hard labels. The full backbone corresponds to the last row of Table~\ref{tab:main}.}
 \label{tab:hard}
 \end{table}
 \end{document}

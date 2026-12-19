@@ -1,0 +1,20 @@
+{
+  "model": "mixer",
+  "mode": "count",
+  "parameters": 2608258,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "checkpoint",
+  "sha": "39a27595315e03aa45cac1c962e93184cc7a9a2cc3738e16e7a4ba0ca77b144f",
+  "script": "adb9f64e1b09a864f7e107fd943a2ae22a402e9c57f5ca1a055db59a154ffc48",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "flops": [
+    19490679936,
+    16574266680
+  ],
+  "mflops": 22.221162425138633
+}

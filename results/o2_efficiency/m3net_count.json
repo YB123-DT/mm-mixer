@@ -1,0 +1,20 @@
+{
+  "model": "m3net",
+  "mode": "count",
+  "parameters": 6553160,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "03809eabe6a5995bc2f29b892cb10e17b6ceac33d638bc4a26023e9d8c3a9772",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "flops": [
+    9885716480,
+    8472145920
+  ],
+  "mflops": 11.311067406038202
+}

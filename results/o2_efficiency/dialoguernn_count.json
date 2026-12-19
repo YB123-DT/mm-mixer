@@ -1,0 +1,20 @@
+{
+  "model": "dialoguernn",
+  "mode": "count",
+  "parameters": 8880406,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "b23acb1e1553034a2752a521347e159772ede2024bc3b3582dc47bb7a0781c5d",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    816,
+    807
+  ],
+  "flops": [
+    32654976000,
+    33600024000
+  ],
+  "mflops": 40.822550831792974
+}

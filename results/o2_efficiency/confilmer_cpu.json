@@ -1,0 +1,25 @@
+{
+  "model": "confilmer",
+  "mode": "cpu",
+  "parameters": 8137288,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "2dc5af6ba2c61fa562f3706b27704b4d1cf35cd7039216e49661e616150dfae7",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "raw_ms": [
+    49107.49925579876,
+    48930.62984384596,
+    48722.18654491007,
+    48631.66656764224,
+    49273.8579348661,
+    59928.70908277109,
+    50526.360178831965
+  ],
+  "ms": 30.257239221071323
+}

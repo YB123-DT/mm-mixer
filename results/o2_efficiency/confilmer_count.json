@@ -1,0 +1,20 @@
+{
+  "model": "confilmer",
+  "mode": "count",
+  "parameters": 8137288,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "2dc5af6ba2c61fa562f3706b27704b4d1cf35cd7039216e49661e616150dfae7",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "flops": [
+    30363133952,
+    24889307136
+  ],
+  "mflops": 34.043401779420826
+}

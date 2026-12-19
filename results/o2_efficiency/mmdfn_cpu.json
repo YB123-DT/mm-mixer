@@ -1,0 +1,25 @@
+{
+  "model": "mmdfn",
+  "mode": "cpu",
+  "parameters": 2064415,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "9d83e79cf1c926cddce606627e48f669f9eaf5bc9db802dadd8ba7094d8d769e",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "raw_ms": [
+    4828.2691817730665,
+    4826.851272955537,
+    4570.657372009009,
+    4432.719120755792,
+    4415.857948362827,
+    4926.12739931792,
+    5579.728483688086
+  ],
+  "ms": 2.974030359183941
+}

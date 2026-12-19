@@ -1,0 +1,20 @@
+{
+  "model": "magtkd",
+  "mode": "count",
+  "parameters": 44332050,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "checkpoint",
+  "sha": "480b2a3bf4174e39eae690dc9ae1c753d9ca806a1609704065e8fb7791f0ba28",
+  "script": "8c692740b96426e16fec7e786e6f28cc1db21953bb977a808469d457a006c0cf",
+  "device": "cpu",
+  "valid": [
+    860,
+    763
+  ],
+  "flops": [
+    127368364032,
+    108635074560
+  ],
+  "mflops": 145.41185372273569
+}

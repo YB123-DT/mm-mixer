@@ -1,0 +1,20 @@
+{
+  "model": "mmdfn",
+  "mode": "count",
+  "parameters": 2064415,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "trained_checkpoint",
+  "sha": "9d83e79cf1c926cddce606627e48f669f9eaf5bc9db802dadd8ba7094d8d769e",
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "flops": [
+    107241500348,
+    79255801824
+  ],
+  "mflops": 114.90899702526185
+}

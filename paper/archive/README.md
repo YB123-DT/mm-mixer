@@ -65,5 +65,6 @@
 | v048 | 对话情绪蒸馏与等熵反例图 | [源码](v048/Main.tex) | [完整 PDF](v048/Main.pdf) | paper-v048 |
 | v049 | 对话历史如何改变竞争情绪监督与等熵反例 | [源码](v049/Main.tex) | [完整 PDF](v049/Main.pdf) | paper-v049 |
 | v050 | 恢复 v047 | [源码](v050/Main.tex) | [完整 PDF](v050/Main.pdf) | paper-v050 |
+| v051 | 固定教师的学生消融 | [源码](v051/Main.tex) | [完整 PDF](v051/Main.pdf) | paper-v051 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。

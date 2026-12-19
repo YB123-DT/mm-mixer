@@ -1,0 +1,25 @@
+{
+  "model": "css",
+  "mode": "cpu",
+  "parameters": 50452563,
+  "batch": 16,
+  "torch": "2.2.2+cu121",
+  "source": "architecture_reconstructed_missing_checkpoint",
+  "sha": null,
+  "script": "fb2f0cce1fefa7552b3d65e817b24acffdaed6b44f3797f9a0ad6b49a94983df",
+  "device": "cpu",
+  "valid": [
+    861,
+    762
+  ],
+  "raw_ms": [
+    10401.922537013888,
+    9836.2170830369,
+    10082.567851990461,
+    10129.35079401359,
+    9855.272239074111,
+    9708.109491039068,
+    10026.069258805364
+  ],
+  "ms": 6.17749184153134
+}
