@@ -396,3 +396,8 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 - 归档 v053。Main.tex 按确认的目录统一相关工作、方法、实验与附录标题，Section 5 改为 Further Analysis，直接标明竞争情绪分布、对话上下文与蒸馏效果。
 - 将效率分析移至消融后独立成 4.4，表 4 为消融，表 5 为效率。表 6 明确不同蒸馏策略与 Top-1 的范围。未增加 M3ED 消融。
 - 核对所有表格数据列不变，正文 8 页，全文 12 页，编译无未定义引用及溢出。
+
+## v055 · 2026-12-19
+
+- 归档 v054。Main.tex 第 4 节改为 Datasets、Baselines、Evaluation Metrics、Main Results、Ablation Study、Efficiency Analysis 六个同级小节。输入特征随数据集描述，训练配置单列附录 F，正文引用。
+- 核对所有表格内容不变，编译无未定义引用或溢出，结论位于第 8 页，共 12 页。

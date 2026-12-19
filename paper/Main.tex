@@ -140,31 +140,21 @@ We initialize a new student and minimize
 where $\mathcal B$ contains only valid turns. This objective gives the same student gradients as averaging the forward KL losses from all teachers. For each turn, the difference between that average and the student loss is $K^{-1}\sum_k\KL(p_i^{(k)}\Vert q_i)$, which is independent of the student. We can thus cache a single target per training turn. At inference, one student processes the dialogue without consulting the teachers.
 
 \section{Experiments}
-\subsection{Experimental Setup}
-\paragraph{Datasets.}
+Appendix~\ref{ap:impl} details the model configuration and training schedules.
+\subsection{Datasets}
 We use six emotions on IEMOCAP \citep{iemocap}, keeping happiness and excitement separate. Sessions 1--4 supply 5,810 training utterances in 120 dialogues. Session 5 contains 1,623 test utterances in 31 dialogues. This is a single held-out session. MELD \citep{meld} has seven labels and multi-party conversations. We combine training and development data (11,098 utterances) and evaluate on 2,610 utterances in 280 test dialogues. The seven-class Chinese M3ED task uses the main emotion annotation of each utterance \citep{m3ed}. Its official movie splits contain 17,427 training, 2,821 validation and 4,201 test utterances in 685, 126 and 179 dialogues, respectively.
 
-\paragraph{Baselines.}
+On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. We read the first 1,024-dimensional text field, following its loader. The audio widths are 1,582 and 300, respectively, and visual features have width 342. For M3ED we use the released configuration with fine-tuned Chinese RoBERTa, wav2vec and AffectDenseFace (768, 1,024 and 342 dimensions). A separate comparison substitutes 1,582-dimensional normalized IS10 audio while retaining the same text and visual feature types. These two configurations share all utterances.
+
+\subsection{Baselines}
 We compare \mm{} with DialogueRNN, MMGCN, MM-DFN, M3Net, Ada2I, SDT, CSS and CDCP under the same downstream history restriction. We also report MAGTKD and ConFilMER as full-dialogue references. Appendix~\ref{ap:baselines} describes each model.
 
-\paragraph{Evaluation metrics.}
+\subsection{Evaluation Metrics}
 We report per-class F1, accuracy (ACC) and support-weighted F1 (WF1) as percentages. WF1 weights each class by its share of the evaluation utterances.
 We follow the evaluation protocol in the released CSS implementation \citep{css} for IEMOCAP and MELD.\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}}
 For M3ED we select checkpoints by validation WF1. We report means and sample standard deviations over three runs. We use seeds 0, 1 and 42 for \mm{} teachers and students, CDCP and all M3ED models. Students share one teacher pool per feature configuration. We compute differences before rounding.
 
 For each dataset we compare WF1 with the highest-scoring external model in the table. We use a two-sided paired $t$-test for matched runs and Welch's two-sided test for independent runs. These comparisons are exploratory. The English CSS and SDT results reuse three previously selected runs from ten per model. The reported $p$-values are unadjusted.
-
-\paragraph{Implementation details.}
-On IEMOCAP and MELD we use the feature files distributed with CSS \citep{css}. We read the first 1,024-dimensional text field, following its loader. The audio widths are 1,582 and 300, respectively, and visual features have width 342. For M3ED we use the released configuration with fine-tuned Chinese RoBERTa, wav2vec and AffectDenseFace (768, 1,024 and 342 dimensions). A separate comparison substitutes 1,582-dimensional normalized IS10 audio while retaining the same text and visual feature types. These two configurations share all utterances.
-
-Available slots have feature norms above $10^{-6}$ on a valid turn. Each of the two mixer blocks uses width 256, eight attention heads and a feed-forward width of 1,024. We initialize distance penalties on a logarithmic grid from 0.005 to 0.5 across heads. We average the three teachers' softmax probabilities at unit temperature and train each student solely on this distribution. The modified targets in Section~\ref{sec:competitors} serve only as controls.
-We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
-
-\noindent\textit{Inputs for comparison models.}
-On IEMOCAP and MELD, we retain the input representations of each baseline implementation. On M3ED, all models use the same feature file, official movie splits and two speaker indicators. For ConFilMER, we reuse the same text vector in all four input positions and compute entropy weights from transcript characters.
-
-\noindent\textit{Training on M3ED.}
-We adapt CSS, SDT and CDCP to seven classes and retain their original training objectives. All three use a hidden size of 1,024, eight attention heads, dropout of 0.5 and Adam with a learning rate of $5\cdot10^{-6}$ and weight decay of $10^{-5}$. We train CSS for 100 epochs with 32 dialogues per batch, SDT for 50 epochs with eight and CDCP for 30 epochs with 16. For SDT, we exclude padded rows from the KL divergence computation to avoid nonfinite gradients.
 
 \begin{table*}[t]
 \centering\small
@@ -241,7 +231,7 @@ CDCP & $37.42{\pm}1.17$ & $64.31{\pm}0.52$ & $34.40{\pm}2.06$ & $11.24{\pm}1.70$
 \label{tab:m3ed}
 \end{table*}
 
-\subsection{Comparison with Existing Methods}
+\subsection{Main Results}
 \paragraph{IEMOCAP.}
 Table~\ref{tab:iemocap} reports 73.35 WF1 for \mm{} and 71.51 for CSS ($p=0.0065$).
 Compared with CSS, F1 rises from 77.23 to 80.93 for excitement but falls from 61.58 to 56.60 for happiness.
@@ -565,5 +555,15 @@ w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
 \noindent\textbf{MAGTKD} \citep{magtkd} combines knowledge distillation with an anchor-gated Transformer. We evaluate the fusion stage on IEMOCAP and MELD using the authors' released first-stage features.
 
 \noindent\textbf{ConFilMER} \citep{confilmer} filters contextual information before propagating it across multiple graph frequencies.
+
+\section{Implementation Details}\label{ap:impl}
+Available slots have feature norms above $10^{-6}$ on a valid turn. Each of the two mixer blocks uses width 256, eight attention heads and a feed-forward width of 1,024. We initialize distance penalties on a logarithmic grid from 0.005 to 0.5 across heads. We average the three teachers' softmax probabilities at unit temperature and train each student solely on this distribution. The modified targets in Section~\ref{sec:competitors} serve only as controls.
+We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
+
+\paragraph{Inputs for comparison models.}
+On IEMOCAP and MELD, we retain the input representations of each baseline implementation. On M3ED, all models use the same feature file, official movie splits and two speaker indicators. For ConFilMER, we reuse the same text vector in all four input positions and compute entropy weights from transcript characters.
+
+\paragraph{Training CSS, SDT and CDCP on M3ED.}
+We adapt CSS, SDT and CDCP to seven classes and retain their original training objectives. All three use a hidden size of 1,024, eight attention heads, dropout of 0.5 and Adam with a learning rate of $5\cdot10^{-6}$ and weight decay of $10^{-5}$. We train CSS for 100 epochs with 32 dialogues per batch, SDT for 50 epochs with eight and CDCP for 30 epochs with 16. For SDT, we exclude padded rows from the KL divergence computation to avoid nonfinite gradients.
 
 \end{document}

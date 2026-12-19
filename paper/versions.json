@@ -743,19 +743,32 @@
     {
       "version": "v054",
       "description": "统一章节标题，独立效率分析，明确竞争情绪对照",
-      "source": "Main.tex",
+      "source": "archive/v054/Main.tex",
       "source_sha256": "dccb843b298b146dcc3643fcd577364f3208b7bf3b69c8f28897c78820bf9d58",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v054/Main.pdf",
       "pdf_sha256": "e53d99da8073a4a7731cbb4f5bf2a3bcf652c61c1caf8f95732c8c8683f4b7e6",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v054",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v055",
+      "description": "实验六节并列，输入特征随数据集说明，训练细节移至附录 F",
+      "source": "Main.tex",
+      "source_sha256": "6db595c866aeea7e867c4ba9fba96b442e294582da572663d17c22ce989ccb69",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "8b655ef5da3ae0881c3d84a8b116c5088ca8092132a7bb658470628d7bd5c945",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v055",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v054",
+  "latest": "v055",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v054"
+  "active_manuscript": "v055"
 }
