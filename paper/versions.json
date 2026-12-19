@@ -795,19 +795,32 @@
     {
       "version": "v058",
       "description": "以等熵对照说明竞争情绪选择的价值，重写摘要、引言和图 1 图注",
-      "source": "Main.tex",
+      "source": "archive/v058/Main.tex",
       "source_sha256": "1735984d58874f6760e950e1f580ba855b749c16e7245a881f63c6aa7b0195a0",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v058/Main.pdf",
       "pdf_sha256": "21e601524ceed182ff269d48afcdfa5253f4e77968850adbd234a1de6d3be500",
       "pages": 13,
       "body_pages": 8,
       "git_tag": "paper-v058",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v059",
+      "description": "跨对话配对交换检验、移除历史的对照与五教师分组分析",
+      "source": "Main.tex",
+      "source_sha256": "4e3b1eec1e64f9824a69d67417bb8e574d6cb9602c7f07e58e8b35bde2bce709",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "ab6726273d3afa8d3bf4a352fa3b666e01381196220bfd145ef39b8421ee4db8",
+      "pages": 14,
+      "body_pages": 8,
+      "git_tag": "paper-v059",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v058",
+  "latest": "v059",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v058"
+  "active_manuscript": "v059"
 }

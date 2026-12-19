@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v058
+# MM-Mixer · ACL 方法稿 v059
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文至第 8 页，含文献和附录共 13 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v058 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 8 页，含文献和附录共 14 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v059 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -19,3 +19,5 @@ M3ED 固定 f4，按验证 WF1 选轮。见[图模型](../results/o2_m3ed/graphs
 英语两库与 CSS 做双侧 Welch 检验。M3ED 按种子配对，学生比 ConFilMER 高 0.47 点，双侧配对 p 为 0.1489。MAGTKD 缺少第一阶段蒸馏，融合网络适配结果 53.58 ± 0.85 保留在[实验记录](../results/o2_m3ed/reference.json)，不计入 M3ED 主表。仅限历史时学生比 Ada2I 高 0.51 点，配对 p 约 0.4135。种子相同不能保证有效配对，历史三次的选择依据未完全确认，各检验均未校正多重比较，仅供探索。
 附录 E 逐一介绍十个对比模型。M3ED 训练配置见附录 F Implementation Details 和[运行记录](../experiments/o2_m3ed/README.md)。
 第 8 页新增[跨对话历史对照](../experiments/o2_context_rival/cross/README.md)与[逐话语等幅干预](../experiments/o2_context_rival/matched/README.md)。
+
+配对检验见 [rival pairing](../experiments/o2_rival_pairing/README.md)，教师数量对照见 [pure KL](../experiments/o2_count_pure/README.md)。
