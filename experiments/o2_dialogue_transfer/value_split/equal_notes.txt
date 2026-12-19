@@ -1,0 +1,10 @@
+Frozen CE O2, same splits, teacher checkpoints and server as README.md. Run equal.py with value_hooks.py and ../records.py on PYTHONPATH in O2_CtxLearn1219, CPU only. Save stdout as equal.csv. Run python equal_check.py here. No retraining. The four unscaled WF1 endpoints match scores.csv for each seed.
+
+Question: Does the historical advantage survive matching temporal update size? Compare ZD and DZ against DD. Z includes all M edges, D keeps diagonal only, first position indicates current, second indicates past. For each incoming block state compute DD, ZD and DZ post-gate temporal outputs. Subtract DD from each alternative. Per valid query and modality, rescale both differences to the smaller L2 norm, set budgets below 1e-6 to zero, and add one difference back to DD before the FFN. No label enters the intervention. Test peak CE checkpoints were used in the original study. First block norms and fraction of active budgets are reported over available slots. The second block recalculates both alternatives at each incoming state. This matches local perturbation budgets, not the end-to-end logit displacement or the second-block norms across different trajectories.
+
+Past minus current WF1 (points), raw then matched: IEMOCAP +1.192 then +0.262, MELD +0.205 then +0.033. Matched NLL lower for past in 6/6 comparisons, WF1 higher in 5/6. Do not infer noise independence or superiority to full O2.
+
+Sources and scope:
+https://aclanthology.org/2020.emnlp-main.574/ Attention weight alone omits transformed vector magnitude. Motivates measuring post-gate changes.
+https://proceedings.mlr.press/v267/ma25w.html Conditional graph denoising analysis. No evidence O2 meets the graph model assumptions.
+https://web.mit.edu/kirtley/binlustuff/literature/control/Kalman%20filter.pdf Kalman innovation requires an observation model and covariance assumptions. The earlier W2/W3 trials changed architecture and supervision together.
