@@ -651,18 +651,31 @@
     {
       "version": "v047",
       "description": "对话历史与竞争情绪的人工标注及蒸馏干预",
-      "source": "Main.tex",
+      "source": "archive/v047/Main.tex",
       "source_sha256": "f209a501eb313e8032925b76e97a307d53a89f5415d5c9f5da5f39a6c10dd790",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v047/Main.pdf",
       "pdf_sha256": "1468a1fd0b588761f1203cca6843725a99cdedad7d5c36d98616b97f339dbdb2",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v047",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v048",
+      "description": "对话情绪蒸馏与等熵反例图",
+      "source": "Main.tex",
+      "source_sha256": "f031b2a62145857579b7d1e8c41e02f5909d47da09eefd93d33664581612e2a6",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "737e0e50737b3528bdd71df6a0c788925bf431a38470061709da885faf6c0bfc",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v048",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v047",
+  "latest": "v048",
   "current_pdf": "Main.pdf",
   "archive_root": "archive"
 }

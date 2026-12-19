@@ -1,9 +1,9 @@
 {
-  "version": "v047",
-  "date": "2026-12-17",
-  "command": "TEXINPUTS=.:../../mm_review_1214/texmf/tex/latex//: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v047 Main.tex",
+  "version": "v048",
+  "date": "2026-12-19",
+  "command": "TEXINPUTS=.:../../mm_review_1214/texmf/tex/latex//: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v048 Main.tex",
   "inputs": {
-    "Main.tex": "f209a501eb313e8032925b76e97a307d53a89f5415d5c9f5da5f39a6c10dd790",
+    "Main.tex": "f031b2a62145857579b7d1e8c41e02f5909d47da09eefd93d33664581612e2a6",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -13,7 +13,7 @@
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
   },
-  "pdf_sha256": "1468a1fd0b588761f1203cca6843725a99cdedad7d5c36d98616b97f339dbdb2",
+  "pdf_sha256": "737e0e50737b3528bdd71df6a0c788925bf431a38470061709da885faf6c0bfc",
   "body_pages": 8,
   "pages": 12
 }

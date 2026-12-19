@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v047 | 对话历史与竞争情绪的人工标注及蒸馏干预 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v047 |
+| v048 | 对话情绪蒸馏与等熵反例图 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v048 |
+| v047 | 对话历史与竞争情绪的人工标注及蒸馏干预 | [Main.tex](archive/v047/Main.tex) | [归档 PDF](archive/v047/Main.pdf) | paper-v047 |
 | v046 | 三教师完整分布蒸馏与竞争情绪对照 | [Main.tex](archive/v046/Main.tex) | [归档 PDF](archive/v046/Main.pdf) | paper-v046 |
 | v045 | 方法稿区分竞争情绪选择与逐句匹配 | [Main.tex](archive/v045/Main.tex) | [归档 PDF](archive/v045/Main.pdf) | paper-v045 |
 | v044 | 方法稿：说话人感知混合与三教师蒸馏 | [Main.tex](archive/v044/Main.tex) | [归档 PDF](archive/v044/Main.pdf) | paper-v044 |
