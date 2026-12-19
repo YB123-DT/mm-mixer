@@ -7,17 +7,19 @@
 \newcommand{\KL}{\operatorname{KL}}
 \newcommand{\soft}{\operatorname{softmax}}
 \newcommand{\mm}{MM-Mixer}
-\title{MM-Mixer: Learning Context-Dependent Competing Emotions\\for Multimodal Emotion Recognition in Conversation}
+\title{MM-Mixer: Learning Context-Dependent Competing Emotions for Multimodal Emotion Recognition in Conversation}
+
 \author{Anonymous ACL submission}
 \setcounter{dbltopnumber}{3}
 \begin{document}
 \maketitle
 \begin{abstract}
-Dialogue history can change which emotions are plausible alternatives even when the predicted emotion stays the same. A single label for each utterance leaves these alternatives unspecified. We present \mm{}, a model for multimodal emotion recognition in conversation that mixes language, voice and facial cues within each turn before attending separately to turns by the same speaker and by others. We train a single student on the mean predictions of three such models. To isolate what history contributes, we vary the teachers' context while holding their probability for the annotated emotion fixed in the student's targets. On IEMOCAP, access to history improves agreement with alternative human judgments by 7.62 percentage points on turns that teachers classify correctly in both conditions. Removing history from the teachers' choice of alternatives lowers student weighted F1 by 1.06 points. Keeping the strongest alternative's probability and spreading the rest uniformly nearly matches full distillation on IEMOCAP, but falls short on MELD.
+A conversation can change which emotions seem plausible even when the most likely emotion stays the same. One-hot labels leave these alternatives unspecified. We introduce \mm{} for multimodal emotion recognition in conversation. It mixes textual, acoustic and visual cues before attending separately to the speaker's own turns and those of other participants. A single student learns from the mean emotion distribution of three teachers. We isolate what dialogue history contributes to this supervision by holding the annotated emotion's probability fixed and changing how teachers distribute the remaining probability. On IEMOCAP, access to history raises the agreement of the teachers' leading alternative with secondary human annotations from 57.63\% to 67.26\%. Students trained with the original alternatives outperform those given alternatives from unrelated dialogue histories by 1.66 weighted F1 points. Across IEMOCAP, MELD and M3ED, gains over hard labels vary with the corpus and input features.
 \end{abstract}
 
 \section{Introduction}
-What does a conversation tell us about a reply that we can already recognize as excited? In Figure~\ref{fig:turns}, two listeners heard excitement and a third heard happiness. Our models predict excitement both with and without the preceding exchange. With the reply alone, their next choice is neutrality. After seeing the conversation, they rank happiness second. The primary prediction hides a change in how the models interpret the reply.
+
+Multimodal emotion recognition in conversation (MERC) draws on words, vocal delivery and facial expressions \citep{mmgcn,sdt} to interpret a reply in context \citep{dialoguernn,dialoguegcn}. In Figure~\ref{fig:turns}, two annotators heard excitement and one heard happiness. Our teachers predict excitement even when they see the reply alone. Reading the preceding exchange changes their closest alternative from neutrality to happiness.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{turns.pdf}
@@ -25,48 +27,23 @@ What does a conversation tell us about a reply that we can already recognize as 
 \label{fig:turns}
 \end{figure}
 
-Multimodal emotion recognition in conversation (MERC) combines words, vocal delivery and facial expressions with dialogue history \citep{mmgcn,sdt,dialoguernn}. Dialogue models use earlier turns to track a speaker's state and responses to others \citep{dialoguegcn,dagerc}. Yet every reply labeled as excited receives the same one-hot target. How can a model learn which other emotion a listener might hear in a particular exchange?
+Dialogue models use earlier turns to track a speaker's emotional state and reactions to others \citep{dialoguernn,dialoguegcn}. Multimodal models also learn how cues from one modality affect the interpretation of another \citep{sdt}. Yet even a model that reads the entire preceding conversation receives the same one-hot target for every excited reply. That target gives no indication of when excitement borders on happiness and when it is difficult to distinguish from a neutral response.
 
-\begin{figure}[t]
-\centering
-\begingroup
-\definecolor{exc}{HTML}{B9D9F4}
-\definecolor{neu}{HTML}{FFCEAC}
-\definecolor{hap}{HTML}{BCE2B1}
-\definecolor{blank}{HTML}{F2F4F5}
-\small
-\setlength{\tabcolsep}{2pt}
-\setlength{\fboxsep}{2pt}
-\newcommand{\probcell}[2]{\colorbox{#1}{\makebox[.185\columnwidth]{\strut #2}}}
-\begin{tabular}{@{}lccc@{}}
- & \textbf{Excited} & \textbf{Neutral} & \textbf{Happy}\\
-Target A & \probcell{exc}{70\%} & \probcell{neu}{\textbf{30\%} $\uparrow$} & \probcell{blank}{0\% $\downarrow$}\\[2pt]
-Target B & \probcell{exc}{70\%} & \probcell{blank}{0\% $\downarrow$} & \probcell{hap}{\textbf{30\%} $\uparrow$}\\[2pt]
-Student & \probcell{blank}{70\%} & \probcell{blank}{15\%} & \probcell{blank}{15\%}
-\end{tabular}
-\endgroup
-\caption{Same confidence, entropy and KL loss, opposite updates. Arrows show the descent directions for the student logits ($q-p$). This three-class example uses illustrative probabilities.}
-\label{fig:counterexample}
-\end{figure}
+Knowledge distillation \citep{kd} offers a way to express these distinctions. A teacher can assign probability to several emotions. But a teacher that routinely pairs excitement with happiness could do so without reading any history. This raises a question specific to dialogue supervision. \emph{When teachers agree on the primary emotion, what does the conversation tell a student about plausible alternatives?}
 
-We call the alternatives to the annotated label \emph{competing emotions}. Knowledge distillation \citep{kd} lets a teacher assign each one a probability. Figure~\ref{fig:counterexample} shows why the assignment matters. Two targets agree on excitement and give the student the same loss. One raises the student's logit for happiness and lowers it for neutrality. The other reverses both updates.
+We propose \textbf{\mm{}} to study this question. Within each turn, the model mixes textual, acoustic and visual evidence so that delivery can influence which earlier remarks it retrieves. It separately attends to the speaker's own turns and those of other participants. A learned gate combines the two sources, and a shared feed-forward network refines each modality slot. Three independently trained instances provide a mean distribution over emotions for each training turn. A single student learns the full distribution.
 
-To learn these distinctions, we introduce \textbf{\mm{}}. Each turn first combines evidence across modalities, so a change in delivery can affect which earlier remarks the model retrieves. The model separately attends to the speaker's own turns and those of other participants, then learns how much to draw from each.
-
-Three independently trained instances of \mm{} supply a mean probability distribution for each turn. A single student learns from these targets and recognizes emotions on its own at inference.
-
-A teacher could routinely pair excitement with happiness. To distinguish this tendency from the influence of a particular conversation, we change the history available to the teachers. We check their alternatives against human judgments, then change only the competing probabilities in the student's targets.
-
+We call the highest-probability alternative to the annotated emotion the \emph{leading competitor}. We first check it against the choices of human annotators. We then vary the history available to the teachers while keeping the student's dialogue intact. Fixing the probability assigned to the annotated emotion lets us trace the effect of history through the competing emotions alone.
 Our main contributions are summarized as follows.
 \begin{itemize}
-\item We introduce \mm{}, which combines multimodal evidence within turns and retrieves context along separate paths for the speaker and other participants.
-\item We isolate how dialogue history shapes supervision by varying the teachers' context while fixing their confidence in the annotated emotion. We then separate the ranking of alternatives from their probability values.
-\item We evaluate \mm{} on IEMOCAP, MELD and M3ED. On IEMOCAP, history improves agreement with alternative human judgments even when the primary prediction stays correct.
+\item We introduce \mm{}, which mixes modalities before retrieving context and learns how to combine the speaker's own turns with those of other participants.
+\item We isolate the role of conversational history in distillation by changing teacher context, competitor identities and probability values independently in controlled comparisons.
+\item We evaluate \mm{} on IEMOCAP, MELD and M3ED. On IEMOCAP, real histories improve agreement with secondary annotations and yield more useful supervision than unrelated histories.
 \end{itemize}
 \section{Related Work}
 
 \subsection{Context Modeling in Emotion Recognition in Conversation}
-DialogueRNN tracks each speaker's state \citep{dialoguernn}. DialogueGCN and DAG-ERC represent relations among turns with graphs \citep{dialoguegcn,dagerc}. These models address how earlier turns inform the current prediction. We also ask what history contributes when the primary prediction stays the same.
+DialogueRNN tracks the state of each participant as a conversation unfolds \citep{dialoguernn}. DialogueGCN represents speaker relations as edges between utterances \citep{dialoguegcn}, and DAG-ERC uses a directed acyclic graph to aggregate information from earlier turns \citep{dagerc}. These approaches highlight two sources of context for a reply. A speaker's earlier remarks reveal continuity in their own emotional state, while another participant's remarks can prompt a change. We normalize attention separately over these two histories so that a long exchange between other participants need not dilute attention to the speaker's last turn.
 
 \subsection{Multimodal Interaction and Fusion}
 MMGCN models relations among utterances and modalities through graph propagation \citep{mmgcn}. Cross-Space Synergy explores interactions between representations in different spaces \citep{css}. Another line of work uses relations among emotions to guide text and audio interaction \citep{wheel}.
@@ -74,8 +51,9 @@ MMGCN models relations among utterances and modalities through graph propagation
 Axis-wise mixing provides a way to specify when modalities exchange information. MLP-Mixer separates token mixing from channel transformations \citep{mlpmixer}, and CubeMLP extends this principle to sequence, modality and feature dimensions \citep{cube}. In conversation, the relevant turns depend on who speaks and how far apart the remarks occur. We therefore use speaker-aware attention \citep{vaswani2017attention} along a variable-length dialogue axis. Mixing modalities before this operation lets the joint evidence at an earlier turn influence its retrieval.
 
 \subsection{Knowledge Distillation for Multimodal Emotion Recognition}
-SDT uses self-distillation \citep{sdt}, while TelME transfers knowledge from text to other modalities \citep{tel}. Our teachers and student have access to the same modalities. Building on the distinction between target confidence and conditional probabilities over other classes \citep{dkd}, we ask whether the conversation helps teachers identify plausible alternatives and whether those choices help the student.
+Knowledge distillation transfers a teacher's predictive distribution to a student \citep{kd}. In multimodal emotion recognition, SDT uses self-distillation \citep{sdt}, while TelME transfers knowledge from a text teacher to other modalities \citep{tel}. In our setting all teachers and the student have access to the same modalities. We examine what the student learns from the probabilities assigned to competing emotions.
 
+Decoupled knowledge distillation separates confidence in the annotated class from the conditional distribution over other classes \citep{dkd}. We use this separation to ask where the alternatives come from. We intervene on the dialogue available to frozen teachers and measure how the resulting alternatives align with human judgments and affect a student trained on the original conversations.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.98\textwidth]{MM-Mixer.pdf}
@@ -86,7 +64,7 @@ SDT uses self-distillation \citep{sdt}, while TelME transfers knowledge from tex
 \section{Methodology}
 \label{sec:method}
 \subsection{Overview}
-Figure~\ref{fig:model} follows a turn through three operations. The modality axis (M) exchanges evidence within a turn. The dialogue axis (L) uses the resulting representations to retrieve turns from each speaker group. The feature axis (D) transforms the channels of each slot. We repeat this order in every block and keep the three slots separate until classification.
+Figure~\ref{fig:model} summarizes \mm{}. Each block mixes modalities (M), dialogue turns (L) and feature channels (D), in that order. Mixing modalities first allows acoustic and visual cues to influence which turns the text slot retrieves. Each turn retains three slots until classification. Teachers and student share this architecture and are trained separately.
 \subsection{Unimodal Feature Representation}
 For a dialogue of length $L$, let $x_{im}$ denote the frozen feature vector for turn $i$ and modality $m\in\{T,A,V\}$. Let $s_i$ identify its speaker. The dialogue network uses only features and speaker indicators up to and including turn $i$.
 
@@ -152,7 +130,7 @@ For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y
 \begin{equation}
  r_i(c)=q_{i,c}/(1-q_{i,y_i}).
 \end{equation}
-In Figure~\ref{fig:counterexample}, the two targets agree on $q_{i,y_i}$ and assign all remaining mass to different classes. This changes $r_i$ while preserving entropy. We use $r_i$ to construct controlled comparisons in Section~\ref{sec:competitors}. The full model learns from $q_i$ directly.
+Two teachers can assign identical mass to excitement while disagreeing on $r_i$. We use this conditional distribution to analyze the targets in Section~\ref{sec:competitors}. Training retains the original $q_i$.
 
 \subsection{Learning Objective}
 We initialize a new student and minimize
@@ -309,50 +287,20 @@ We retrain each variant with hard labels. Removing M bypasses intermediate modal
 Removing L lowers WF1 by 8.38 and 0.65 points on IEMOCAP and MELD, respectively. Removing M lowers the means by 0.33 and 0.37 points, although only one IEMOCAP seed favors the full backbone. Removing D changes WF1 by -0.14 and +0.03 points. Replacing the gate with equal weights lowers WF1 in all six paired runs, by 0.67 and 0.18 points on average across seeds for the two corpora, respectively.
 
 \section{Analysis}
-\subsection{What Does History Tell the Teachers?}
-We revisit the example in Figure~\ref{fig:turns} across IEMOCAP Session~5. We freeze the teachers and keep each current turn intact. We remove prior turns, reorder earlier turns within each speaker, or replace them with turns from another dialogue in the same session. Reordering and replacement preserve prefix length and speaker sequence. All three modalities move together.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{history.pdf}
-\caption{How often the teachers' leading competitor matches an alternative selected by at least one annotator on 1,121 IEMOCAP turns. Secondary annotations are used only for analysis.}
-\label{fig:history}
-\end{figure}
-
-\paragraph{Human judgments.}
-We include turns with a history, an original six-class label and at least one alternative annotation in the label set. The leading competitor matches an alternative on 67.26\% of turns with history and 57.63\% without it (Figure~\ref{fig:history}). Even on the 564 turns where both conditions predict the annotated emotion correctly, the advantage is 7.62 points (95\% dialogue-bootstrap interval $[2.86,12.59]$). Thus the change in agreement extends to turns where history leaves the primary decision intact.
-
-\subsection{How Does Teacher History Affect the Student?}
-We change only the competing probabilities in the training targets. For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})r_i^{(v)}(c)$, where $r_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{llr}
-\toprule
-Class order & Probability values & WF1 \\
-\midrule
-Original & Original & $73.35\pm0.05$ \\
-Reordered & Reordered & $73.39\pm0.11$ \\
-Current only & Current only & $72.29\pm0.23$ \\
-Other dialogue & Other dialogue & $71.69\pm0.23$ \\
-\midrule
-Current only & Original & $72.45\pm0.46$ \\
-Original & Current only & $73.21\pm0.29$ \\
-\bottomrule
-\end{tabular}
-\caption{Student WF1 on IEMOCAP across three seeds. Columns identify the teacher history used to rank competing classes and to supply their sorted probabilities.}
-\label{tab:context}
-\end{table}
-
-With the student's history unchanged, using alternatives from teachers that see only the current turn lowers WF1 from 73.35 to 72.29 (Table~\ref{tab:context}). An unrelated dialogue lowers it further to 71.69, but also reduces teacher WF1 from 72.82 to 40.18. Reordering turns within speakers leaves student WF1 nearly unchanged. For 90.67\% of noninitial turns, this reordering changes the target by less than 0.01 in total variation.
-
-\paragraph{Class order or probability values?}
-We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
-
 \subsection{Which Competing Emotions Help the Student?}\label{sec:competitors}
 On IEMOCAP, the teachers agree on the leading competitor for 80.33\% of turns. Independently reassigning their choices within each label gives an expected agreement of 36.34\% (Appendix~\ref{ap:agree}). To test whether the student benefits from this shared choice, we change its training targets while keeping the teachers and student architecture fixed.
 
-We fix the annotated class probability and vary the remaining mass. We spread it uniformly, preserve the leading competitor's probability and spread the rest, or assign it all to one class. The last comparison implements Figure~\ref{fig:counterexample} with the leading competitor or a random alternative at equal entropy (Appendix~\ref{ap:targets}).
+\paragraph{Controlling the competing probabilities.}
+For one training utterance, let $y$ denote the annotated class, $r=1-q_y$ and $j=\arg\max_{c\ne y} q_c$. The strongest alternative $j$ can be the teacher ensemble's overall prediction when it disagrees with the annotation. It is not necessarily ranked second. We keep $q_y$ fixed and construct the following targets.
+
+\paragraph{Uniform tail.}
+Assign $r/(C-1)$ to every alternative. The student retains the teacher's confidence in the label but loses the ordering of competing emotions.
+
+\paragraph{Retained competitors.}
+Keep each of the $k$ largest non-target probabilities at its original value. Divide the unassigned mass equally among the remaining $C-1-k$ classes. For $k=1$ this preserves the strongest rival and its probability. For $k=2,3$ it preserves progressively more of the tail.
+
+\paragraph{Matched entropy.}
+Concentrate all of $r$ on $j$, or on a uniformly sampled class $J\ne y$. We draw $J$ once per training turn and student seed, keeping it fixed across epochs. The random draw may coincide with $j$. Each pair has the same probability vector $(q_y,r,0,\ldots,0)$ up to permutation and hence the same entropy. The pair isolates the assignment of probability to a class. It does not compare two different degrees of teacher confidence.
 
 \begin{table}[t]
 \centering\small
@@ -377,11 +325,50 @@ On IEMOCAP, keeping the teachers' probability for the annotated emotion but spre
 At matched entropy (Appendix Figure~\ref{fig:paired}), the two targets differ only in the class receiving the residual mass. The leading competitor beats a random one for every seed. The differences average 2.53 points on IEMOCAP and 0.51 on MELD. Across 3,000 paired bootstrap samples of held-out dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can actively hurt training, so the contrast cannot explain the entire gain over hard labels.
 
 \paragraph{Does the competitor belong to this turn?}
-Shuffling competitors within label and confidence groups lowers mean WF1 by 0.61 on IEMOCAP and 0.39 on M3ED. Both intervals include zero (Appendix~\ref{ap:match}).
+We shuffle competitors within groups defined by the annotated emotion and teacher confidence. This preserves competitor counts within each group. On IEMOCAP the original assignment scores 73.11, compared with 72.50 after shuffling and 70.58 with random competitors. The original also leads after matching on M3ED by 0.39 points. Both matched differences favor the original in all three seeds, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}).
+
+\subsection{What Does History Tell the Teachers?}
+We revisit the example in Figure~\ref{fig:turns} across IEMOCAP Session~5. We freeze the teachers and keep each current turn intact. We remove prior turns, reorder earlier turns within each speaker, or replace them with turns from another dialogue in the same session. Reordering and replacement preserve prefix length and speaker sequence. All three modalities move together.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{history.pdf}
+\caption{How often the teachers' leading competitor matches an alternative selected by at least one annotator on 1,121 IEMOCAP turns. Secondary annotations are used only for analysis.}
+\label{fig:history}
+\end{figure}
+
+\paragraph{Human judgments.}
+We include turns with a history, an original six-class label and at least one alternative annotation in the label set. The leading competitor matches an alternative on 67.26\% of turns with history and 57.63\% without it (Figure~\ref{fig:history}). Even on the 564 turns where both conditions predict the annotated emotion correctly, the advantage is 7.62 points (95\% dialogue-bootstrap interval $[2.86,12.59]$). Thus the change in agreement extends to turns where history leaves the primary decision intact.
+
+\subsection{Do Students Benefit from These Alternatives?}
+For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})r_i^{(v)}(c)$, where $r_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llr}
+\toprule
+Class order & Probability values & WF1 \\
+\midrule
+Original & Original & $73.35\pm0.05$ \\
+Reordered & Reordered & $73.39\pm0.11$ \\
+Current only & Current only & $72.29\pm0.23$ \\
+Other dialogue & Other dialogue & $71.69\pm0.23$ \\
+\midrule
+Current only & Original & $72.45\pm0.46$ \\
+Original & Current only & $73.21\pm0.29$ \\
+\bottomrule
+\end{tabular}
+\caption{Student WF1 on IEMOCAP across three seeds. Columns identify the teacher history used to rank competing classes and to supply their sorted probabilities.}
+\label{tab:context}
+\end{table}
+
+Table~\ref{tab:context} shows a 1.66-point advantage for original over unrelated histories ($[0.08,3.46]$). Replacement also reduces raw teacher WF1 from 72.82 to 40.18, so this contrast includes the cost of an incoherent input. Reordering has little effect on student WF1. It changes the actual training targets by less than 0.01 in total variation on 90.67\% of noninitial turns.
+
+\paragraph{Class order or probability values?}
+We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
 
 \section{Conclusion}
-Dialogue history can help identify a plausible competing emotion even when the primary prediction stays correct. On IEMOCAP, these alternatives agree more often with human judgments and improve supervision for a single \mm{} student. Keeping the leading alternative nearly matches full distillation on IEMOCAP. On MELD, the remaining alternatives also matter.
-
+\mm{} uses multimodal cues to retrieve speaker-specific context and transfers the resulting emotion distributions to one student. On IEMOCAP, dialogue history helps teachers identify alternatives that other annotators also selected, even when the primary prediction stays correct. The student benefits from the identity of these alternatives. Retaining one competitor nearly recovers full distillation on IEMOCAP, whereas MELD benefits from a broader distribution.
 \section*{Limitations}
 The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. The history interventions use one fixed draw shared across seeds. The intervals condition on selected checkpoints and omit selection variability. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
 
@@ -430,19 +417,6 @@ A shared rival need not be a valid second annotation. On the 133 IEMOCAP trainin
 \caption{WF1 by seed for random and strongest competitors at matched entropy. Bars show gains on a common scale, computed before rounding.}
 \label{fig:paired}
 \end{figure}
-
-\section{Constructing Competing Targets}\label{ap:targets}
-\paragraph{Controlling the competing probabilities.}
-For one training utterance, let $y$ denote the annotated class, $r=1-q_y$ and $j=\arg\max_{c\ne y} q_c$. The strongest alternative $j$ can be the teacher ensemble's overall prediction when it disagrees with the annotation. It is not necessarily ranked second. We keep $q_y$ fixed and construct the following targets.
-
-\paragraph{Uniform tail.}
-Assign $r/(C-1)$ to every alternative. The student retains the teacher's confidence in the label but loses the ordering of competing emotions.
-
-\paragraph{Retained competitors.}
-Keep each of the $k$ largest non-target probabilities at its original value. Divide the unassigned mass equally among the remaining $C-1-k$ classes. For $k=1$ this preserves the strongest rival and its probability. For $k=2,3$ it preserves progressively more of the tail.
-
-\paragraph{Matched entropy.}
-Concentrate all of $r$ on $j$, or on a uniformly sampled class $J\ne y$. We draw $J$ once per training turn and student seed, keeping it fixed across epochs. The random draw may coincide with $j$. Each pair has the same probability vector $(q_y,r,0,\ldots,0)$ up to permutation and hence the same entropy. The pair isolates the assignment of probability to a class. It does not compare two different degrees of teacher confidence.
 
 \section{Matching Competitors to Turns}\label{ap:match}
 We first shuffle competitors within each annotated class. We then repeat the experiment with a tighter restriction. Turns can exchange competitors only if they share a label and fall in the same $q_y$ bin of width 0.02. Each turn retains its exact $q_y$ and entropy. The number of assignments to each competitor stays fixed within each group.

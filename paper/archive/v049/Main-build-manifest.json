@@ -1,0 +1,19 @@
+{
+  "version": "v049",
+  "date": "2026-12-19",
+  "command": "TEXINPUTS=.:../../mm_review_1214/texmf/tex/latex//: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v049 Main.tex",
+  "inputs": {
+    "Main.tex": "aaf0fddac3c8627ca04b09fb7dddb5e6964ebf182843a1e86328829a2376fe61",
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
+    "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
+    "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
+    "MM-Mixer.pdf": "80c93aeb800bc7bd8298fdcc02a0d4917a62c976644281b08fadcf0ee077d1f4",
+    "turns.pdf": "34a262c5ad6edad75b286f530d0359448f1d67e821701e4b7583faf8cbe9e40b",
+    "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
+    "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
+    "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
+  },
+  "pdf_sha256": "09676c2027df7a70ca228abbfb5373d7151a4c0b9c3a2d1bced9667b8dc32b2a",
+  "body_pages": 8,
+  "pages": 12
+}

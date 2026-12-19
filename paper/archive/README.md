@@ -63,5 +63,6 @@
 | v046 | 三教师蒸馏 | [源码](v046/Main.tex) | [完整 PDF](v046/Main.pdf) | paper-v046 |
 | v047 | 对话历史与竞争情绪的人工标注及蒸馏干预 | [源码](v047/Main.tex) | [完整 PDF](v047/Main.pdf) | paper-v047 |
 | v048 | 对话情绪蒸馏与等熵反例图 | [源码](v048/Main.tex) | [完整 PDF](v048/Main.pdf) | paper-v048 |
+| v049 | 对话历史如何改变竞争情绪监督与等熵反例 | [源码](v049/Main.tex) | [完整 PDF](v049/Main.pdf) | paper-v049 |
 
 每个版本目录包含编译所需的样式、参考文献和图文件。v003 还保留了原独立 Supplement、宽幅场景图及当时的图稿和导出记录。归档 PDF 保留原始字节；复跑或验证输出写入 `paper/build/`。

@@ -677,18 +677,33 @@
     {
       "version": "v049",
       "description": "对话历史如何改变竞争情绪监督与等熵反例",
-      "source": "Main.tex",
+      "source": "archive/v049/Main.tex",
       "source_sha256": "aaf0fddac3c8627ca04b09fb7dddb5e6964ebf182843a1e86328829a2376fe61",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v049/Main.pdf",
       "pdf_sha256": "09676c2027df7a70ca228abbfb5373d7151a4c0b9c3a2d1bced9667b8dc32b2a",
       "pages": 12,
       "body_pages": 8,
       "git_tag": "paper-v049",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v050",
+      "description": "恢复 v047 送评原稿，内容与 v047 完全相同",
+      "source": "Main.tex",
+      "source_sha256": "f209a501eb313e8032925b76e97a307d53a89f5415d5c9f5da5f39a6c10dd790",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "1468a1fd0b588761f1203cca6843725a99cdedad7d5c36d98616b97f339dbdb2",
+      "pages": 12,
+      "body_pages": 8,
+      "git_tag": "paper-v050",
+      "validation_status": "passed",
+      "single_tex_source": true,
+      "restored_from": "v047"
     }
   ],
-  "latest": "v049",
+  "latest": "v050",
   "current_pdf": "Main.pdf",
-  "archive_root": "archive"
+  "archive_root": "archive",
+  "active_manuscript": "v047"
 }
