@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v057 | 方法与结论聚焦竞争情绪，区分类别选择与逐句匹配 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v057 |
+| v058 | 以等熵对照说明竞争情绪选择的价值，重写摘要、引言和图 1 图注 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v058 |
+| v057 | 方法与结论聚焦竞争情绪，区分类别选择与逐句匹配 | [Main.tex](archive/v057/Main.tex) | [归档 PDF](archive/v057/Main.pdf) | paper-v057 |
 | v056 | 补充历史替换与等幅软标签干预对照 | [Main.tex](archive/v056/Main.tex) | [归档 PDF](archive/v056/Main.pdf) | paper-v056 |
 | v055 | 实验六节并列，输入特征随数据集说明，训练细节移至附录 F | [Main.tex](archive/v055/Main.tex) | [归档 PDF](archive/v055/Main.pdf) | paper-v055 |
 | v054 | 统一章节标题，独立效率分析，明确竞争情绪对照 | [Main.tex](archive/v054/Main.tex) | [归档 PDF](archive/v054/Main.pdf) | paper-v054 |

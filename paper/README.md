@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v057
+# MM-Mixer · ACL 方法稿 v058
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文至第 8 页，含文献和附录共 13 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v057 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 8 页，含文献和附录共 13 页。采用 ACL review 模式。使用含 lineno 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v058 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 

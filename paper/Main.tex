@@ -14,31 +14,31 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A conversation can change which emotions seem plausible even when the most likely emotion stays the same. One-hot labels leave these alternatives unspecified. We introduce \mm{} for multimodal emotion recognition in conversation. It mixes textual, acoustic and visual cues before attending separately to the speaker's own turns and those of other participants. A single student learns from the mean emotion distribution of three teachers. We isolate what dialogue history contributes to this supervision by holding the annotated emotion's probability fixed and changing how teachers distribute the remaining probability. On IEMOCAP, access to history raises the agreement of the teachers' leading alternative with secondary human annotations from 57.63\% to 67.26\%. Students trained with the original alternatives outperform those given alternatives from unrelated dialogue histories by 1.66 weighted F1 points. Across IEMOCAP, MELD and M3ED, gains over hard labels vary with the corpus and input features.
+Two soft labels can assign the same probability to excitement yet favor different alternatives, such as happiness or neutrality. Does that choice matter for learning to recognize emotions in conversation? We introduce \mm{}, which mixes text, audio and visual cues within each turn before attending separately to the current speaker and other participants. A single student learns from the mean predictive distribution of three teachers. We test what the competing emotions contribute by fixing both the probability of the annotated emotion and the entropy of the training target. Assigning the remaining probability to the teachers' leading alternative instead of a random alternative improves weighted F1 by 2.53 points on IEMOCAP and 0.51 on MELD. On IEMOCAP, dialogue history also improves agreement between the leading alternative and secondary human annotations from 57.63\% to 67.26\%. These results suggest that which emotion receives probability matters even at the same level of uncertainty.
 \end{abstract}
 
 \section{Introduction}
 
-Multimodal emotion recognition in conversation (MERC) draws on words, vocal delivery and facial expressions \citep{mmgcn,sdt} to interpret a reply in context \citep{dialoguernn,dialoguegcn}. In Figure~\ref{fig:turns}, two annotators heard excitement and one heard happiness. Our teachers predict excitement even when they see the reply alone. Reading the preceding exchange changes their closest alternative from neutrality to happiness.
+In Figure~\ref{fig:turns}, two annotators judged a reply to be excited and a third heard happiness. A model given only the reply almost ties excitement with neutrality. With the preceding conversation, happiness becomes the closest alternative. The primary prediction stays the same. What changes is which other emotion the model considers plausible.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{turns.pdf}
-\caption{One IEMOCAP reply with and without dialogue history. We show the last exchange and three of six ensemble probabilities. Bold marks the leading alternative. The history condition uses the entire prefix.}
+\caption{The same IEMOCAP reply in two contexts. Excitement leads in both. The closest alternative (bold) shifts from neutral to happy. We show three of six mean teacher probabilities and the last exchange of the full history used by the teachers.}
 \label{fig:turns}
 \end{figure}
 
-Dialogue models use earlier turns to track a speaker's emotional state and reactions to others \citep{dialoguernn,dialoguegcn}. Multimodal models also learn how cues from one modality affect the interpretation of another \citep{sdt}. Yet even a model that reads the entire preceding conversation receives the same one-hot target for every excited reply. That target gives no indication of when excitement borders on happiness and when it is difficult to distinguish from a neutral response.
+Multimodal emotion recognition in conversation (MERC) draws on words, vocal delivery and facial expressions \citep{mmgcn,sdt}. Dialogue models use earlier turns to track a speaker's emotional state and reactions to others \citep{dialoguernn,dialoguegcn}. Yet every reply labeled as excited receives the same one-hot training target. The label leaves open whether the closest alternative is happiness, neutrality or another emotion.
 
-Knowledge distillation \citep{kd} offers a way to express these distinctions. A teacher can assign probability to several emotions. But a teacher that routinely pairs excitement with happiness could do so without reading any history. This raises a question specific to dialogue supervision. \emph{When teachers agree on the primary emotion, what does the conversation tell a student about plausible alternatives?}
+Knowledge distillation \citep{kd} lets a teacher express these alternatives. In Figure~\ref{fig:turns}, however, history also raises the probability of excitement from 50.6\% to 67.3\%. A student could benefit simply because the teacher becomes more confident. \emph{If confidence and uncertainty are held fixed, does it matter which competing emotion the teacher selects?}
 
 We propose \textbf{\mm{}} to study this question. Within each turn, the model mixes textual, acoustic and visual evidence so that delivery can influence which earlier remarks it retrieves. It separately attends to the speaker's own turns and those of other participants. A learned gate combines the two sources, and a shared feed-forward network refines each modality slot. Three independently trained instances provide a mean distribution over emotions for each training turn. A single student learns the full distribution.
 
-We call the highest-probability alternative to the annotated emotion the \emph{leading competitor}. We first check it against the choices of human annotators. We then vary the history available to the teachers while keeping the student's dialogue intact. Fixing the probability assigned to the annotated emotion lets us trace the effect of history through the competing emotions alone.
+We call the most probable emotion other than the annotated one the \emph{leading competitor}. To isolate its identity, we assign all probability outside the annotated class to either the leading competitor or a randomly chosen alternative. The two targets have identical entropy and assign identical probability to the annotated emotion. We separately test how dialogue history shapes the teachers' choices by comparing them with secondary human annotations.
 Our main contributions are summarized as follows.
 \begin{itemize}
-\item We introduce \mm{}, which mixes modalities before retrieving context and learns how to combine the speaker's own turns with those of other participants.
-\item We isolate the role of conversational history in distillation by changing teacher context, competitor identities and probability values independently in controlled comparisons.
-\item We evaluate \mm{} on IEMOCAP, MELD and M3ED. On IEMOCAP, real histories improve agreement with secondary annotations and yield more useful supervision than unrelated histories.
+\item We introduce \mm{}, a three-axis mixer that combines modalities within each turn before retrieving speaker-specific dialogue context and refining feature channels.
+\item We use three teachers to transfer competing emotion predictions to a single student and develop a matched comparison that isolates the identity of the competing emotion.
+\item We evaluate \mm{} on IEMOCAP, MELD and M3ED. On IEMOCAP, preserving just the leading competitor's probability and spreading the rest of the alternative mass uniformly recovers nearly the full distillation gain. On MELD, this recovers less than half of the loss from uniform alternatives.
 \end{itemize}
 \section{Related Work}
 

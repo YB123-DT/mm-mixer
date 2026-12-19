@@ -782,19 +782,32 @@
     {
       "version": "v057",
       "description": "方法与结论聚焦竞争情绪，区分类别选择与逐句匹配",
-      "source": "Main.tex",
+      "source": "archive/v057/Main.tex",
       "source_sha256": "89362f1d37bfc77066f8bf15bb18bb023b2526171fbc26ea97183707c2d7a9c8",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v057/Main.pdf",
       "pdf_sha256": "a301b13a922751ee0a9fd7135247d849ae36f8a127381e09bde13be2f28f7acb",
       "pages": 13,
       "body_pages": 8,
       "git_tag": "paper-v057",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v058",
+      "description": "以等熵对照说明竞争情绪选择的价值，重写摘要、引言和图 1 图注",
+      "source": "Main.tex",
+      "source_sha256": "1735984d58874f6760e950e1f580ba855b749c16e7245a881f63c6aa7b0195a0",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "21e601524ceed182ff269d48afcdfa5253f4e77968850adbd234a1de6d3be500",
+      "pages": 13,
+      "body_pages": 8,
+      "git_tag": "paper-v058",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v057",
+  "latest": "v058",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v057"
+  "active_manuscript": "v058"
 }
