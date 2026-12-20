@@ -1159,19 +1159,32 @@
     {
       "version": "v086",
       "description": "明确 3.3 两个说话人集合的可用槽位条件与空集合注意力权重",
-      "source": "Main.tex",
+      "source": "archive/v086/Main.tex",
       "source_sha256": "2fecd7b621c2ffddfbc37f0427eea8a3da55a6e1f26365fc95298418e7969172",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v086/Main.pdf",
       "pdf_sha256": "67a89b83cb01e91b84e33c397007f41def388a38d2d8a0f7a73caf1c50474676",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v086",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v087",
+      "description": "在 3.3 注意力公式前补一句话语距离衰减的设计动机",
+      "source": "Main.tex",
+      "source_sha256": "2396c69261e654a5efbe94f0e436067bcda62dbb41052f028e02ab51f9b19027",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "bdb14f5c9319d57e576e5423e96faf65f285bf7ad2c8d87dff5c4cfd6468d23c",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v087",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v086",
+  "latest": "v087",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v086"
+  "active_manuscript": "v087"
 }

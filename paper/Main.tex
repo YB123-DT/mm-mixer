@@ -111,7 +111,7 @@ To distinguish a speaker's own emotional history from interactions with other pa
 \end{align}
 Among turns where slot $m$ is available, $S_i$ contains the current speaker's turns through turn $i$, while $O_i$ contains earlier turns by other speakers. We omit $m$ from both set names for clarity. If either set is empty, its attention weights are all zero.
 
-For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
+Because emotional cues may remain relevant for different numbers of turns, we let the attention penalty for distance vary across modality slots, speaker relations, and heads. For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
 \begin{equation}
  b_{ij}^{Rmh}=\frac{Q_{im h}^{\top}K_{jm h}}{\sqrt{d}}
  -\mathrm{softplus}(\theta_{Rmh})(i-j).
