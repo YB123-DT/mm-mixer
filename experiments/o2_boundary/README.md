@@ -10,13 +10,23 @@ On turns labeled either i or j, measure AUC for log p(i) minus log p(j). A fixed
 
 ## Equal entropy and seed spread
 
-Run entropy_replay.py iemocap meld f4 in the same CPU directory and environment as replay.py. Transfer only the private *_entropy.npz to ../mm_boundary_private relative to the repo root. Run python experiments/o2_boundary/entropy_audit.py from the repository root. All 24 replays checked against archived WF1. IEMOCAP and MELD use historical test-selected peaks. M3ED f4 uses validation-selected weights.
+Run entropy_replay.py iemocap meld f4 in the same CPU directory and environment as replay.py. Transfer only the private *_entropy.npz to ../mm_boundary_private relative to the repo root. Run python experiments/o2_boundary/entropy_audit.py from the repository root. All 27 replays checked against archived WF1. IEMOCAP and MELD use historical test-selected peaks. M3ED f4 uses validation-selected weights.
 
-K4 assigns the entire residual mass to the teacher's strongest alternative. K5 draws uniformly among non-targets. K7 permutes K4 rivals within primary label and 0.02 confidence bin. They preserve each turn's entropy and primary mass. K5 also changes class frequencies. No MELD K7 archive was found. The full-grouped comparison is not entropy controlled.
+K4 assigns the entire residual mass to the teacher's strongest alternative. K5 draws uniformly among non-targets. K7 permutes K4 rivals within primary label and 0.02 confidence bin. They preserve each turn's entropy and primary mass. K5 also changes class frequencies. MELD K7 was added in the follow-up below. The full-grouped comparison is not entropy controlled.
 
 |Contrast in macro pair AUROC points|IEMOCAP|MELD|M3ED f4|
 |---|---:|---:|---:|
 |K4 minus K5|1.593|3.873|1.706|
-|K4 minus K7|0.741|unavailable|1.227|
+|K4 minus K7|0.741|2.159|1.227|
 
 entropy.txt reports equal-pair averages for seeds 0,1,42. Every pair score is checked against rank sums. Approximate 95% intervals use a paired leave-one-dialogue-out jackknife on the average across fixed seeds with a normal approximation. They exclude checkpoint selection, random initialization, permutation sampling, and dependence across dialogues. Cross-seed minima compare the lowest arm mean over pairs to the highest control mean over pairs. These are descriptive ranges, not nine independent trials. Seed spread includes control randomization. Evidence concerns ranking on annotated class pairs, not necessarily argmax accuracy, WF1 gains, or dependence on history.
+
+## Matched MELD follow-up and decision audit
+
+On biggpu place meld_match.py and meld.sh in a fresh sibling of O2_Candidate_20261214 and O2_KDHigh_20261213, then run bash meld.sh. This run used /data2/yb/multimodalERC/O2_BoundaryK7_1220, tmux BoundaryK71220, GPU 0, shell PIDs 1327051, 1327062, 1327073. The first launch missed the code import path and exited before training. Only the corrected run was used. See jobs, hashes, environment.txt and meld_K7_{seed}/log on the host. The permutation seed is 20261214 + student seed (the inherited metadata field draw_seed is specific to K5). Reconstruct K4 exactly, permute within class and floor(50*q_y) bins, verify identical sorted probabilities, train and reload. Run entropy_replay.py meld from this directory with CUDA hidden, then update the local private meld_entropy.npz. Run entropy_audit.py and decisions.py from repo root.
+
+The paired training pilot in ../o2_rival_pairing matched two turns with the SAME annotated class and compared two non-targets. The current diagnostic compares two DIFFERENT annotated classes. Neither diagnostic trains a ranking loss. For classes i,j the pair AUC ranks i-labeled against j-labeled examples by log(p_i/p_j). Pair balanced accuracy uses a fixed threshold of zero on the same log odds. Averaging the latter over all unordered pairs equals mean class-balanced recall@k over k=1,...,C-1 (each true label ranked r beats C-r alternatives). The code checks this identity. Macro recall is recall@1. These measures weight classes differently from WF1.
+
+Paired percentile intervals resample whole dialogues 3,000 times with a common draw across seeds, conditional on the chosen checkpoints. A separate check fixes each turn's most probable non-target under the three-CE-model probability mean. This checks whether students beat that particular rival. It uses true labels retrospectively. The teacher pool is shared with student training, so this contrast does not validate rival correctness independently.
+
+All nine matched seed contrasts favor K4 on WF1 and pair AUC. All three conditional dialogue intervals for WF1 include zero. K4 versus K7 changes the chance of beating the fixed teacher rival by +0.41, -0.63 and -0.41 points (IEMOCAP, MELD, M3ED f4). On MELD macro recall rises 3.33 points while accuracy falls 0.19. Thus better pair ranking need not translate into more top-1 hits. No new ranking training was initiated.

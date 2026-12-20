@@ -27,11 +27,13 @@ def replay(ds):
         y=torch.cat([b['labels'][b['umask']] for b in batches]).numpy()
     np.testing.assert_array_equal(y,ref['y'])
     out={}
-    for mode in (['K4','K5'] if ds=='meld' else ['K4','K7','K5']):
-        folder=matched if mode=='K7' else root/('O2_Candidate_20261214' if ds=='meld' else 'O2_Shuffle_20261214')
+    for mode in ['K4','K7','K5']:
+        folder=matched if mode=='K7' else root/'O2_Shuffle_20261214'
+        if ds=='meld': folder=root/('O2_BoundaryK7_1220' if mode=='K7' else 'O2_Candidate_20261214')
         group=[]
         for seed in [0,1,42]:
             d=folder/f'{ds}_{mode}_{seed}'
+            if ds=='meld' and mode=='K7': assert (d/'verified').is_file()
             if ds=='f4':
                 net=m.O2('m3ed')
                 net.load_state_dict(torch.load(d/'best.pt',weights_only=True,map_location='cpu'))

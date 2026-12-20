@@ -10,6 +10,9 @@ arm means, seed SD, minimum across 9 cross-seed contrasts [9.6828e+01 9.5235e+01
 meld full-grouped delta [2.639 2.373 2.183] positive pairs [21 21 21] of 21
 mean, approx 95% dialogue jackknife [2.398 1.805 2.992]
 arm means, seed SD, minimum across 9 cross-seed contrasts [9.0204e+01 8.7806e+01 1.9000e-02 2.3300e-01 2.1460e+00]
+meld K4-K7 delta [1.947 1.887 2.643] positive pairs [20 21 21] of 21
+mean, approx 95% dialogue jackknife [2.159 1.516 2.802]
+arm means, seed SD, minimum across 9 cross-seed contrasts [9.0134e+01 8.7975e+01 4.8000e-02 3.9800e-01 1.8090e+00]
 meld K4-K5 delta [3.861 3.704 4.054] positive pairs [21 21 21] of 21
 mean, approx 95% dialogue jackknife [3.873 3.058 4.688]
 arm means, seed SD, minimum across 9 cross-seed contrasts [9.0134e+01 8.6261e+01 4.8000e-02 1.7500e-01 3.6260e+00]
