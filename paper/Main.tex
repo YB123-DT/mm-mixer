@@ -151,11 +151,11 @@ For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y
 Section~\ref{sec:competitors} varies $u_i$ while holding $q_{i,y_i}$ fixed to isolate the effect of assigning probability to different competitors.
 
 \subsection{Learning Objective}
-We initialize a new student and minimize
+To match both the teachers' confidence in the annotated emotion and their distribution over competing emotions, we train the student solely on the mean soft targets. For the valid turns $\mathcal B$ in a minibatch, we minimize the forward KL divergence
 \begin{equation}
- \mathcal L_{\mathrm{KD}}=\frac{1}{|\mathcal B|}\sum_{i\in\mathcal B}\KL(q_i\Vert p_i),
+ \mathcal L_{\mathrm{KD}}=\frac{1}{|\mathcal B|}\sum_{i\in\mathcal B}\KL(q_i\Vert p_i).
 \end{equation}
-where $\mathcal B$ contains only valid turns. This objective gives the same student gradients as averaging the forward KL losses from all teachers. For each turn, the difference between that average and the student loss is $N_T^{-1}\sum_k\KL(p_i^{(k)}\Vert q_i)$, which is independent of the student. We can thus cache a single target per training turn. At inference, one student processes the dialogue without consulting the teachers.
+For turn $i$, the mean KL divergence from the individual teachers to the student equals $\KL(q_i\Vert p_i)$ plus $N_T^{-1}\sum_k\KL(p_i^{(k)}\Vert q_i)$. This term depends only on the frozen teachers. We can therefore cache one target per turn and obtain the same student gradients as averaging the individual losses. Only the student runs at inference.
 
 \section{Experiments}
 Appendix~\ref{ap:impl} details the model configuration and training schedules.
