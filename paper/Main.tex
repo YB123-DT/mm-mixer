@@ -1,9 +1,14 @@
+% ACL template d5adc823ff0f80f98c80405ca0ab66c68e684409
 \documentclass[11pt]{article}
 \usepackage[review]{acl}
-\usepackage{times,latexsym}
+\usepackage{times}
+\usepackage{latexsym}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{graphicx,booktabs,amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs,amsmath,amssymb}
 \newcommand{\KL}{\operatorname{KL}}
 \newcommand{\soft}{\operatorname{softmax}}
 \newcommand{\mm}{MM-Mixer}
@@ -14,7 +19,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A student can learn that excitement often resembles happiness without learning which replies sound happy in context. We introduce a paired exchange test to distinguish these behaviors in multimodal emotion recognition. We exchange alternative emotions across dialogues while matching the annotated label and the predictions made from each reply alone. A model that relies only on the matched categories has exactly zero expected preference for the original pairing. On IEMOCAP and M3ED, secondary human annotations favor the original pairing by over four percentage points. We then compare hard-label and distilled versions of \mm{}, a speaker-aware multimodal mixer. Distillation increases preference for the original pairing on IEMOCAP, MELD and M3ED. This advantage disappears when we remove dialogue history from the judging models while holding the pairs fixed. The distinction matters for evaluation. On IEMOCAP, replacing a random alternative with the teacher's choice improves weighted F1 by 2.53 points, but the estimated benefit shrinks to 0.61 when the control preserves common confusions.
+In multimodal emotion recognition in conversation, knowledge distillation can teach a student that excitement often resembles happiness without teaching it which specific replies sound happy in context.
+To separate turn-specific contextual learning from class-level confusion priors, we introduce a paired exchange test that swaps teachers' alternative emotions across dialogues while matching the annotated label and isolated-turn predictions, ensuring zero expected preference for any model relying solely on the matched categories.
+Validating this test on IEMOCAP and M3ED, secondary human annotations favor the original pairings by over four percentage points.
+Applying it to \mm{}, a speaker-aware multimodal mixer, we find that distillation increases preference for the original pairings across IEMOCAP, MELD, and M3ED---an advantage that disappears when dialogue history is removed from the judging models on the same pairs.
+Finally, conflating these two effects distorts standard evaluation: on IEMOCAP, replacing a random alternative with the teacher's choice improves weighted F1 by 2.53 points, yet this estimated benefit shrinks to 0.61 points once the control preserves common class confusions.
 \end{abstract}
 
 \section{Introduction}

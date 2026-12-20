@@ -426,3 +426,9 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 
 - 仅将标题改为 Beyond the Ground Truth: Distilling Context-Dependent Competing Emotions in Multimodal Conversations。归档 v059。
 - 重新编译并核对首页标题，正文 8 页，共 14 页。无溢出和未定义引用。
+
+## v061 · 2026-12-20
+
+- 按作者原文替换摘要，保留正文及图表尺寸。
+- 按 [ACL 官方示例](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409) 配置匿名审稿模式、字体和微排版，更新 acl_natbib.bst。acl.sty 与官方文件一致。
+- 重新编译共 14 页，结论位于第 8 页。旧稿归档至 archive/v060。

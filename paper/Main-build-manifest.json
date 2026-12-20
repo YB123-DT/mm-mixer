@@ -1,11 +1,11 @@
 {
-  "version": "v060",
+  "version": "v061",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:../../mm_review_1214/texmf/tex/latex//: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v060 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v061 Main.tex",
   "inputs": {
-    "Main.tex": "c32a739b2817c60f38e33e1b49539ea57d11996e107d234d6e4eb12973495c35",
+    "Main.tex": "da99b02dd9b29d41d39a55dadd42c396fb0e973a1c3de58878b0641f92eff4d0",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
-    "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
+    "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
     "MM-Mixer.pdf": "80c93aeb800bc7bd8298fdcc02a0d4917a62c976644281b08fadcf0ee077d1f4",
     "turns.pdf": "34a262c5ad6edad75b286f530d0359448f1d67e821701e4b7583faf8cbe9e40b",
@@ -13,8 +13,8 @@
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
   },
-  "pdf_sha256": "546686f14c0cc63910cf9f3ec454cc651cb449e02d60aa18a0a6b6c2990ecaf8",
+  "pdf_sha256": "83f9fdeb1f05ddcc189efd484c78be7a2c6674283100adc7bf23a9308af35ef3",
   "body_pages": 8,
   "pages": 14,
-  "note": "Title only. Verified plural Conversations on page 1 and Limitations on page 9."
+  "note": "Author abstract and official ACL template d5adc823ff0f80f98c80405ca0ab66c68e684409"
 }
