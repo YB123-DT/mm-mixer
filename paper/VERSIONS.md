@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v092 | 三张主表暂去掉全对话脚注及符号，保留 4.2 指引及附录的对话范围说明 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v092 |
+| v093 | 4.3 引用 SDT 和 CSS，说明 WF1 与逐类 F1 的用途 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v093 |
+| v092 | 三张主表暂去掉全对话脚注及符号，保留 4.2 指引及附录的对话范围说明 | [Main.tex](archive/v092/Main.tex) | [归档 PDF](archive/v092/Main.pdf) | paper-v092 |
 | v091 | 4.2 保留十个模型名，对话范围与适配说明移至基线附录，保留主表脚注 | [Main.tex](archive/v091/Main.tex) | [归档 PDF](archive/v091/Main.pdf) | paper-v091 |
 | v090 | 精修 4.1 数据划分与特征说明，注明次要标注只用于分析 | [Main.tex](archive/v090/Main.tex) | [归档 PDF](archive/v090/Main.pdf) | paper-v090 |
 | v089 | 明确 3.6 纯软标签监督、正向 KL 与逐教师损失平均的梯度等价性 | [Main.tex](archive/v089/Main.tex) | [归档 PDF](archive/v089/Main.pdf) | paper-v089 |

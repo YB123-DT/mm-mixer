@@ -168,7 +168,7 @@ On IEMOCAP and MELD, we follow the CSS loader \citep{css} and use the first 1,02
 Our baselines include DialogueRNN, MMGCN, MM-DFN, M3Net, Ada2I, SDT, CSS, CDCP, MAGTKD, and ConFilMER. They cover recurrent, graph-based, and attention-based approaches. Appendix~\ref{ap:baselines} describes each model and its access to dialogue context.
 
 \subsection{Evaluation Metrics}
-We report per-class F1, accuracy (ACC) and support-weighted F1 (WF1) as percentages. WF1 weights each class by its share of the evaluation utterances.
+Following SDT and CSS \citep{sdt,css}, we report accuracy (ACC) and weighted F1 (WF1). We use WF1 as our primary metric to reflect the observed class frequencies. We also report per-class F1 to show performance on rare emotions. All scores are percentages.
 We follow the evaluation protocol in the released CSS implementation \citep{css} for IEMOCAP and MELD.\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}}
 For M3ED we select checkpoints by validation WF1. We report means and sample standard deviations over three runs. We use seeds 0, 1 and 42 for \mm{} teachers and students, CDCP and all M3ED models. Students share one teacher pool per feature configuration. We compute differences before rounding.
 
