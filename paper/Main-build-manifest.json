@@ -1,9 +1,9 @@
 {
-  "version": "v096",
+  "version": "v097",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v096 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v097 Main.tex",
   "inputs": {
-    "Main.tex": "f83769c7bd36a2279dadf5bee75892f0da8a7ef55b7d8d859a957ba09a51623e",
+    "Main.tex": "99fae5acf5dfb241af7eb9a1e28d3369eb1525dfc10d6c46501ad768c00b1e37",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -15,8 +15,8 @@
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe"
   },
-  "pdf_sha256": "cb095bc7d6431a9d9461a14f4482fcf62a1abba3bdd8bda856a52dddf6811a97",
+  "pdf_sha256": "a65bba632cede24d2c60e94f9045fbe7a4c226f9791cd4c30d3a2dbf5bf4e570",
   "body_pages": 8,
   "pages": 15,
-  "note": "Use percent for scores and pp for absolute differences."
+  "note": "Section 4.4 only: class-level patterns and statistical interpretation."
 }

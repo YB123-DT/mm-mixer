@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v096 | 主结果用 % 标示分数，绝对差值用 pp，保留首次定义 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v096 |
+| v097 | 精修 4.4，补充双向误判、Fear 对 WF1 增幅的贡献及 M3ED 检验解读 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v097 |
+| v096 | 主结果用 % 标示分数，绝对差值用 pp，保留首次定义 | [Main.tex](archive/v096/Main.tex) | [归档 PDF](archive/v096/Main.pdf) | paper-v096 |
 | v095 | 增加 IEMOCAP 三种子学生混淆矩阵及双向错误率分析 | [Main.tex](archive/v095/Main.tex) | [归档 PDF](archive/v095/Main.pdf) | paper-v095 |
 | v094 | 4.3 保留随机种子与检验方法，附录说明共享教师池、运行选择、配对单位及未校正的 p 值 | [Main.tex](archive/v094/Main.tex) | [归档 PDF](archive/v094/Main.pdf) | paper-v094 |
 | v093 | 4.3 引用 SDT 和 CSS，说明 WF1 与逐类 F1 的用途 | [Main.tex](archive/v093/Main.tex) | [归档 PDF](archive/v093/Main.pdf) | paper-v093 |

@@ -251,16 +251,13 @@ CDCP & $37.42{\pm}1.17$ & $64.31{\pm}0.52$ & $34.40{\pm}2.06$ & $11.24{\pm}1.70$
 
 \subsection{Main Results}
 \paragraph{IEMOCAP.}
-Table~\ref{tab:iemocap} reports 73.35\% WF1 for \mm{} and 71.51\% for CSS ($p=0.0065$).
-Compared with CSS, F1 rises from 77.23\% to 80.93\% for excitement but falls from 61.58\% to 56.60\% for happiness (see Appendix Figure~\ref{fig:iemconf}).
+\mm{} achieves 73.35\% WF1, exceeding CSS by 1.84~pp (Table~\ref{tab:iemocap}, $p=0.0065$). F1 is higher for five of six emotions, with the largest gain for excitement (3.70~pp). Happiness is the exception (56.60\% vs. 61.58\%). The student misclassifies 28.7\% of happy turns as excited and 13.2\% of excited turns as happy (Appendix Figure~\ref{fig:iemconf}).
 
 \paragraph{MELD.}
-Table~\ref{tab:meld} reports 66.66\% WF1 for \mm{} and 66.28\% for CSS ($p=0.0295$).
-Compared with CSS, \mm{} improves fear F1 from 19.28\% to 23.14\%. Fear accounts for only 50 of the 2,610 utterances, so this gain contributes little to WF1. CSS achieves 67.25\% accuracy compared with 67.13\% for the student.
+\mm{} leads CSS in WF1 (66.66\% vs. 66.28\%, $p=0.0295$) but trails slightly in accuracy (67.13\% vs. 67.25\%, Table~\ref{tab:meld}). Fear shows the largest F1 gain (19.28\% to 23.14\%) but accounts for only 50 of 2,610 turns, contributing about 0.07~pp to the WF1 gain.
 
 \paragraph{M3ED.}
-Table~\ref{tab:m3ed} reports 51.30\% WF1 for \mm{} and 50.83\% for ConFilMER ($p=0.1489$). Ada2I achieves 50.80\% WF1, the highest score among the other history-restricted models.
-The student never predicts fear, assigning 52--54 of 65 fear utterances to neutral or sad in each run. The teachers rank fear first on only 12 of 280 training turns labeled as fear.
+\mm{} achieves the highest mean WF1 (51.30\%), but the difference from ConFilMER (50.83\%) is not statistically significant ($p=0.1489$, Table~\ref{tab:m3ed}). Ada2I leads the remaining history-restricted baselines at 50.80\%. The student never predicts fear and labels 52--54 of 65 fear turns as neutral or sad per run. The teachers rank fear first on only 12 of 280 training turns labeled as fear.
 
 \subsection{Ablation Study}
 \begin{table}[t]
