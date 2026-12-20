@@ -873,19 +873,32 @@
     {
       "version": "v064",
       "description": "重写引言，区分对话情境下的竞争情绪与类别混淆",
-      "source": "Main.tex",
+      "source": "archive/v064/Main.tex",
       "source_sha256": "f5be0a76ace2eaf8fc4fece78f3f1d9d331e4cdb158733ba861579e5d218ef84",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v064/Main.pdf",
       "pdf_sha256": "294b70a5369d332cd326dcdd09e075a48cf306e1ba005989d74be91c48b1b2dc",
       "pages": 14,
       "body_pages": 8,
       "git_tag": "paper-v064",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v065",
+      "description": "首页上下排列双子图，保留完整贡献段，结论暂在第 9 页",
+      "source": "Main.tex",
+      "source_sha256": "6f1c5133f15f6e3622a0f35d74f58ec181e97360231ae7e0e9f21f71b9a31045",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "2f9e82e45645cd3449abd29ea934a446da6e91b8a1cb35731c932661eff33e8d",
+      "pages": 14,
+      "body_pages": 9,
+      "git_tag": "paper-v065",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v064",
+  "latest": "v065",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v064"
+  "active_manuscript": "v065"
 }

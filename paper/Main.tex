@@ -31,11 +31,16 @@ Finally, conflating these two effects distorts standard evaluation: on IEMOCAP, 
 Multimodal emotion recognition in conversation (MERC) integrates textual, acoustic, and visual cues \citep{mmgcn,sdt,css} with preceding dialogue turns to track each speaker's emotional state and responses to interlocutors \citep{dialoguernn,dialoguegcn,dagerc}.
 Yet one-hot supervision gives every reply labeled \emph{excited} the same target. Which other emotion is plausible in a particular exchange?
 
-In Figure~\ref{fig:turns}, two IEMOCAP annotators heard excitement and a third heard happiness \citep{iemocap}. Given only the reply, our teachers nearly tie excitement with neutrality. With dialogue history, excitement still leads, but happiness replaces neutrality as the closest alternative, matching the third annotator.
+In Figure~\ref{fig:turns}(a), two IEMOCAP annotators heard excitement and a third heard happiness \citep{iemocap}. Given only the reply, our teachers nearly tie excitement with neutrality. With dialogue history, excitement still leads, but happiness replaces neutrality as the closest alternative, matching the third annotator.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{turns.pdf}
-\caption{The same IEMOCAP reply in two contexts. Excitement leads in both. The closest alternative (bold) shifts from neutral to happy. We show three of six mean teacher probabilities and the last exchange of the full history used by the teachers.}
+\caption{Context-dependent competing emotions in IEMOCAP.
+  (a) Dialogue history changes the leading competitor while
+  preserving the primary prediction.
+  (b) The paired exchange test swaps leading competitors
+  between replies matched on the annotated label and
+  isolated-turn predictions.}
 \label{fig:turns}
 \end{figure}
 
@@ -44,7 +49,7 @@ Knowledge distillation \citep{kd,dkd} can convey such alternatives through soft 
 
 We study this question with \textbf{\mm{}}, a three-axis dialogue mixer inspired by axis-wise factorization \citep{mlpmixer,cube}. Each block mixes modalities within a turn to guide context retrieval, gates attention to the speaker's own turns and those of others, then refines feature channels. Three teachers supply their mean probability distribution to a single student of the same architecture.
 
-We call the highest-probability alternative to the annotated label the \emph{leading competitor}. Our \emph{paired exchange test} swaps teachers' leading competitors across dialogues, matching replies on the label and isolated-turn competitor while keeping isolated-turn distributions close. Scoring both directions cancels any preference based solely on the two matched categories. We check the original pairings against secondary human annotations on IEMOCAP and M3ED \citep{m3ed}.
+We call the highest-probability alternative to the annotated label the \emph{leading competitor}. Our \emph{paired exchange test} (Figure~\ref{fig:turns}(b)) swaps teachers' leading competitors across dialogues, matching replies on the label and isolated-turn competitor while keeping isolated-turn distributions close. Scoring both directions cancels any preference based solely on the two matched categories. We check the original pairings against secondary human annotations on IEMOCAP and M3ED \citep{m3ed}.
 Our main contributions are summarized as follows.
 \begin{itemize}
 \item We introduce \mm{}, a causal dialogue mixer with 2.61M downstream parameters and a CPU inference time of 0.824\,ms per IEMOCAP utterance.
@@ -133,7 +138,7 @@ We concatenate the final slots so that the classifier can assign a different wei
 where $W_c\in\mathbb R^{C\times 3D}$. A slot can contain information from all available modalities after mixing.
 
 \subsection{Distillation with Competing Emotions}
-In Figure~\ref{fig:turns}, the teachers predict excitement with or without the preceding exchange. Context changes the leading alternative from neutrality to happiness. We distill the full distribution. We train $N_T$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
+In Figure~\ref{fig:turns}(a), the teachers predict excitement with or without the preceding exchange. Context changes the leading alternative from neutrality to happiness. We distill the full distribution. We train $N_T$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
 \begin{equation}
  q_i=\frac{1}{N_T}\sum_{k=1}^{N_T}p_i^{(k)}.
 \end{equation}
@@ -356,7 +361,7 @@ At matched entropy (Appendix Figure~\ref{fig:paired}), the two targets differ on
 A teacher may identify a common confusion for an entire class. To test whether its choice also matters for a particular turn, we shuffle competitors among turns matched by label and teacher confidence. This preserves competitor counts within each group. On IEMOCAP the original assignment scores 73.11, compared with 72.50 after shuffling and 70.58 with random competitors. The original also leads after matching on M3ED by 0.39 points. Both matched differences favor the original in all three seeds, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}).
 
 \subsection{Influence of Dialogue Context on Teacher Predictions}
-We revisit the example in Figure~\ref{fig:turns} across IEMOCAP Session~5. We freeze the teachers and keep each current turn intact. We remove prior turns, reorder earlier turns within each speaker, or replace them with turns from another dialogue in the same session. Reordering and replacement preserve prefix length and speaker sequence. All three modalities move together.
+We revisit the example in Figure~\ref{fig:turns}(a) across IEMOCAP Session~5. We freeze the teachers and keep each current turn intact. We remove prior turns, reorder earlier turns within each speaker, or replace them with turns from another dialogue in the same session. Reordering and replacement preserve prefix length and speaker sequence. All three modalities move together.
 
 \begin{figure}[t]
 \centering

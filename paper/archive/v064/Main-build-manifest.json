@@ -1,0 +1,20 @@
+{
+  "version": "v064",
+  "date": "2026-12-20",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v064 Main.tex",
+  "inputs": {
+    "Main.tex": "f5be0a76ace2eaf8fc4fece78f3f1d9d331e4cdb158733ba861579e5d218ef84",
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
+    "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
+    "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
+    "MM-Mixer_KD.pdf": "8cf573ce90ea77ec005c854a0284d5ba3d4690d93de038c9f50d1d02a8c04e36",
+    "turns.pdf": "34a262c5ad6edad75b286f530d0359448f1d67e821701e4b7583faf8cbe9e40b",
+    "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
+    "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
+    "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
+  },
+  "pdf_sha256": "294b70a5369d332cd326dcdd09e075a48cf306e1ba005989d74be91c48b1b2dc",
+  "body_pages": 8,
+  "pages": 14,
+  "note": "Introduction revision only. Figure 1 on page 1, conclusion on page 8."
+}

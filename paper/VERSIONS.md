@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v064 | 重写引言，区分对话情境下的竞争情绪与类别混淆 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v064 |
+| v065 | 首页上下排列双子图，保留完整贡献段，结论暂在第 9 页 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v065 |
+| v064 | 重写引言，区分对话情境下的竞争情绪与类别混淆 | [Main.tex](archive/v064/Main.tex) | [归档 PDF](archive/v064/Main.pdf) | paper-v064 |
 | v063 | 替换 Figure 2 为作者新版 MM-Mixer_KD.pdf，使用相对路径 | [Main.tex](archive/v063/Main.tex) | [归档 PDF](archive/v063/Main.pdf) | paper-v063 |
 | v062 | 统一方法、消融和附录的符号，补全门控公式 | [Main.tex](archive/v062/Main.tex) | [归档 PDF](archive/v062/Main.pdf) | paper-v062 |
 | v061 | 替换作者提供的摘要，采用 ACL 官方匿名审稿模板及参考文献样式 | [Main.tex](archive/v061/Main.tex) | [归档 PDF](archive/v061/Main.pdf) | paper-v061 |
