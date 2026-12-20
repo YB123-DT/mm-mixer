@@ -1211,19 +1211,32 @@
     {
       "version": "v090",
       "description": "精修 4.1 数据划分与特征说明，注明次要标注只用于分析",
-      "source": "Main.tex",
+      "source": "archive/v090/Main.tex",
       "source_sha256": "4ca1ecebede6a46407168f31df0cf8be282efb27806f017cf8be8d7b13cb2080",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v090/Main.pdf",
       "pdf_sha256": "bddf90654f6df7c9eadfc3c66315222e94eecfc6fa76785cdecf14abaf316b32",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v090",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v091",
+      "description": "4.2 保留十个模型名，对话范围与适配说明移至基线附录，保留主表脚注",
+      "source": "Main.tex",
+      "source_sha256": "eec01bd7aa45a7cf81793e23b6ee8628b9c812b8a34588f7e44f38272837b889",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "e0a947b66d4da32d893455ff22816901c95319d0110b5d756cf115a93254546d",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v091",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v090",
+  "latest": "v091",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v090"
+  "active_manuscript": "v091"
 }

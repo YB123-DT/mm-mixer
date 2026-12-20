@@ -165,7 +165,7 @@ IEMOCAP \citep{iemocap} has six classes in our setup, including separate happine
 On IEMOCAP and MELD, we follow the CSS loader \citep{css} and use the first 1,024-dimensional text field and 342-dimensional visual features. Audio features have 1,582 and 300 dimensions, respectively. For M3ED, we use the released features from fine-tuned Chinese RoBERTa (768), wav2vec (1,024), and AffectDenseFace (342). A separate comparison replaces only the audio features with 1,582-dimensional normalized IS10 features on the same utterances.
 
 \subsection{Baselines}
-We compare \mm{} with DialogueRNN, MMGCN, MM-DFN, M3Net, Ada2I, SDT, CSS and CDCP under the same downstream history restriction. We also report MAGTKD and ConFilMER as full-dialogue references. Appendix~\ref{ap:baselines} describes each model.
+Our baselines include DialogueRNN, MMGCN, MM-DFN, M3Net, Ada2I, SDT, CSS, CDCP, MAGTKD, and ConFilMER. They cover recurrent, graph-based, and attention-based approaches. Appendix~\ref{ap:baselines} describes each model and its access to dialogue context.
 
 \subsection{Evaluation Metrics}
 We report per-class F1, accuracy (ACC) and support-weighted F1 (WF1) as percentages. WF1 weights each class by its share of the evaluation utterances.
@@ -550,6 +550,8 @@ w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
 \end{table}
 
 \section{Baseline Models}\label{ap:baselines}
+To model prediction as a dialogue unfolds, we restrict the downstream networks of the first eight models below to the current and preceding turns, adapting the original implementations where necessary. MAGTKD and ConFilMER use the full dialogue and appear as references marked $^{\dagger}$ in the results tables.
+
 
 \noindent\textbf{DialogueRNN} \citep{dialoguernn} maintains a recurrent state for each speaker and updates it with the current utterance and dialogue context.
 
