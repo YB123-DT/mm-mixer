@@ -4,9 +4,10 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v069 | 突出配对交换检验，区分历史交互效应与单竞争类 WF1 对照 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v069 |
-| v068 | 新版框架图、单栏历史交互图，历史扰动细节移至附录，结论在第 8 页 | [Main.tex](archive/v068/Main.tex) | [当前完整 PDF](archive/v068/Main.pdf) | paper-v068 |
-| v067 | 增加 Figure 4，展示三个数据集的历史交互效应及置信区间 | [Main.tex](archive/v067/Main.tex) | [当前完整 PDF](archive/v067/Main.pdf) | paper-v067 |
+| v070 | 图 3、4 与三个小标题改用描述式表达，引言仅保留核心研究问题 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v070 |
+| v069 | 突出配对交换检验，区分历史交互效应与单竞争类 WF1 对照 | [Main.tex](archive/v069/Main.tex) | [归档 PDF](archive/v069/Main.pdf) | paper-v069 |
+| v068 | 新版框架图、单栏历史交互图，历史扰动细节移至附录，结论在第 8 页 | [Main.tex](archive/v068/Main.tex) | [归档 PDF](archive/v068/Main.pdf) | paper-v068 |
+| v067 | 增加 Figure 4，展示三个数据集的历史交互效应及置信区间 | [Main.tex](archive/v067/Main.tex) | [归档 PDF](archive/v067/Main.pdf) | paper-v067 |
 | v066 | 更新 Figure 2，注明五柱概率分布为示例 | [Main.tex](archive/v066/Main.tex) | [归档 PDF](archive/v066/Main.pdf) | paper-v066 |
 | v065 | 首页上下排列双子图，保留完整贡献段，结论暂在第 9 页 | [Main.tex](archive/v065/Main.tex) | [归档 PDF](archive/v065/Main.pdf) | paper-v065 |
 | v064 | 重写引言，区分对话情境下的竞争情绪与类别混淆 | [Main.tex](archive/v064/Main.tex) | [归档 PDF](archive/v064/Main.pdf) | paper-v064 |

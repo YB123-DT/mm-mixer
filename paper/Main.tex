@@ -29,7 +29,7 @@ We separately measure weighted F1 when teachers assign all non-target probabilit
 \section{Introduction}
 
 Multimodal emotion recognition in conversation (MERC) integrates textual, acoustic, and visual cues \citep{mmgcn,sdt,css} with preceding dialogue turns to track each speaker's emotional state and responses to interlocutors \citep{dialoguernn,dialoguegcn,dagerc}.
-Yet one-hot supervision gives every reply labeled \emph{excited} the same target. Which other emotion is plausible in a particular exchange?
+Yet one-hot supervision gives every reply labeled \emph{excited} the same target, leaving the most plausible alternative in each exchange unspecified.
 
 In Figure~\ref{fig:turns}(a), two IEMOCAP annotators heard excitement and a third heard happiness \citep{iemocap}. Given only the reply, our teachers nearly tie excitement with neutrality. With dialogue history, excitement still leads, but happiness replaces neutrality as the closest alternative, matching the third annotator.
 \begin{figure}[t]
@@ -366,7 +366,7 @@ We revisit the example in Figure~\ref{fig:turns}(a) across IEMOCAP Session~5. We
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{history.pdf}
-\caption{How often the teachers' leading competitor matches an alternative selected by at least one annotator on 1,121 IEMOCAP turns. Secondary annotations are used only for analysis.}
+\caption{Agreement between teachers and human annotators on 1,121 IEMOCAP turns. A match occurs when at least one annotator selects the teachers' leading competitor. Secondary annotations are used only for analysis.}
 \label{fig:history}
 \end{figure}
 
@@ -378,13 +378,13 @@ Replacing the history with another dialogue lowers agreement even when both prim
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{history_effect.pdf}
-\caption{Does the student need dialogue history to recover the teachers' pairings?
+\caption{Effect of dialogue history on competitor matching (percentage points).
 (a) Gain in pairing advantage over the hard-label model on the same pairs.
 (b) Difference between the two gains, computed before rounding. Bars around the points show 95\% confidence intervals from 3,000 paired dialogue bootstrap samples.}
 \label{fig:history_effect}
 \end{figure}
 
-\subsection{Can Competing Emotions Be Exchanged?}
+\subsection{Paired Exchange Analysis}
 We pair turns from different dialogues with the same label, the same current-only competitor and current-only distributions within 0.05 total variation. For a judge $J$, let $J_i(c)$ indicate support for emotion $c$ at turn $i$. With full-history competitors $c_i^\ast,c_j^\ast$, the pairing advantage is
 \begin{equation}
  A_J=\mathbb E_{(i,j)}[J_i(c_i^\ast)-J_i(c_j^\ast)].
@@ -639,7 +639,7 @@ We keep $q$ for initial turns and whenever $b<10^{-7}$. This fixes the mass redi
 The gap between reordering and replacement shrinks from 1.70 points to 0.02 ($73.39\pm0.16$ versus $73.37\pm0.18$ WF1). Moving the same mass toward the current-turn distribution gives $73.46\pm0.33$ WF1. Moving it toward a randomly chosen feasible alternative gives $73.23\pm0.13$. The common change is small, averaging 0.0047 across 5,690 noninitial turns and exceeding 0.01 on only 482. At this scale, the four directions yield similar results. Table~\ref{tab:context} alone cannot separate the effect of which emotions receive probability from the effect of how much probability moves.
 
 
-\subsection{Does the judge need history?}
+\subsection{Effect of History Removal}
 Fix both the reference competitors and all eligible pairs. For each judge, score the same turns a second time as one-turn dialogues. Let $D(h)=A_{\mathrm{KD}}(h)-A_{\mathrm{CE}}(h)$ with $h=1$ for original history and $h=0$ for the reply alone. A useful falsification test is $D(1)-D(0)$. It removes any gain in the assignment score that survives without dialogue context. We use paired dialogue draws for all four terms.
 \begin{center}\small
 \begin{tabular}{lrrr}
@@ -653,7 +653,7 @@ M3ED &2.06&$-0.64$&2.70 [1.49,3.90]\\
 \end{tabular}\end{center}
 Giving each eligible recipient turn equal weight within a rotation yields interactions of 3.19, 2.96 and 2.26 points. The direction holds in each of the nine rotations across corpora. Removing context also changes the input distribution. The contrast measures dependence on downstream history and cannot establish that the teacher's alternatives are correct.
 
-\subsection{Do different seeds identify the same alternatives?}
+\subsection{Cross-Seed Agreement on Competing Emotions}
 We use five frozen models trained on hard labels with seeds 0, 1, 42, 43 and 44. For each of the ten ways to split them into two and three, we compare their mean predictions on training turns. Even when the first two models agree on the primary prediction, they can disagree on the leading competitor. This occurs on 13.40\% of all IEMOCAP turns and 13.78\% of MELD turns.
 
 Within primary agreement, we match groups with and without competitor disagreement by annotated class and maximum two-model mean probability in bins of width 0.05. Each stratum receives the smaller group count as weight. On IEMOCAP, the two-model competitor differs from the independent three-model pool on 45.15\% of the disagreement group and 8.09\% of the agreement group. MELD gives 37.68\% and 6.31\%. The ten splits overlap and measure reproducibility across initializations on shared data. The disagreement group accounts for only 3.75\% and 4.71\% of total probability outside the annotated class. Frequent changes in the competitor therefore need not imply large changes in the training distribution.
