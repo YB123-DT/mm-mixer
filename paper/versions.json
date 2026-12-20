@@ -808,19 +808,32 @@
     {
       "version": "v059",
       "description": "跨对话配对交换检验、移除历史的对照与五教师分组分析",
-      "source": "Main.tex",
+      "source": "archive/v059/Main.tex",
       "source_sha256": "4e3b1eec1e64f9824a69d67417bb8e574d6cb9602c7f07e58e8b35bde2bce709",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v059/Main.pdf",
       "pdf_sha256": "ab6726273d3afa8d3bf4a352fa3b666e01381196220bfd145ef39b8421ee4db8",
       "pages": 14,
       "body_pages": 8,
       "git_tag": "paper-v059",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v060",
+      "description": "仅修改标题，采用 Beyond the Ground Truth 和复数 Conversations",
+      "source": "Main.tex",
+      "source_sha256": "c32a739b2817c60f38e33e1b49539ea57d11996e107d234d6e4eb12973495c35",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "546686f14c0cc63910cf9f3ec454cc651cb449e02d60aa18a0a6b6c2990ecaf8",
+      "pages": 14,
+      "body_pages": 8,
+      "git_tag": "paper-v060",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v059",
+  "latest": "v060",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v059"
+  "active_manuscript": "v060"
 }

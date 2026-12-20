@@ -421,3 +421,8 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 
 - Main.tex 更新标题、摘要、引言、5.4、结论与附录 G，加入跨对话配对交换检验、移除历史的对照与五教师分组分析，将等幅干预说明移至附录。区分教师判断复现与主类分类收益。Pair1 为中间候选稿，Pair2 为本次保存稿。归档 v058。
 - Related Work 至主实验内容未改。送评 PDF 与独立编译稿逐页文本一致，正文 8 页，共 14 页。
+
+## v060 · 2026-12-20
+
+- 仅将标题改为 Beyond the Ground Truth: Distilling Context-Dependent Competing Emotions in Multimodal Conversations。归档 v059。
+- 重新编译并核对首页标题，正文 8 页，共 14 页。无溢出和未定义引用。

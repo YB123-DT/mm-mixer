@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v059 | 跨对话配对交换检验、移除历史的对照与五教师分组分析 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v059 |
+| v060 | 仅修改标题，采用 Beyond the Ground Truth 和复数 Conversations | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v060 |
+| v059 | 跨对话配对交换检验、移除历史的对照与五教师分组分析 | [Main.tex](archive/v059/Main.tex) | [归档 PDF](archive/v059/Main.pdf) | paper-v059 |
 | v058 | 以等熵对照说明竞争情绪选择的价值，重写摘要、引言和图 1 图注 | [Main.tex](archive/v058/Main.tex) | [归档 PDF](archive/v058/Main.pdf) | paper-v058 |
 | v057 | 方法与结论聚焦竞争情绪，区分类别选择与逐句匹配 | [Main.tex](archive/v057/Main.tex) | [归档 PDF](archive/v057/Main.pdf) | paper-v057 |
 | v056 | 补充历史替换与等幅软标签干预对照 | [Main.tex](archive/v056/Main.tex) | [归档 PDF](archive/v056/Main.pdf) | paper-v056 |

@@ -1,9 +1,9 @@
 {
-  "version": "v059",
-  "date": "2026-12-19",
-  "command": "TEXINPUTS=.:../../mm_review_1214/texmf/tex/latex//: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v059 Main.tex",
+  "version": "v060",
+  "date": "2026-12-20",
+  "command": "TEXINPUTS=.:../../mm_review_1214/texmf/tex/latex//: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v060 Main.tex",
   "inputs": {
-    "Main.tex": "4e3b1eec1e64f9824a69d67417bb8e574d6cb9602c7f07e58e8b35bde2bce709",
+    "Main.tex": "c32a739b2817c60f38e33e1b49539ea57d11996e107d234d6e4eb12973495c35",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "e332fd51dcea48e2a8a89754892c3cb99674a1cd70b527b661e9aaffc235e83c",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -13,8 +13,8 @@
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
   },
-  "pdf_sha256": "ab6726273d3afa8d3bf4a352fa3b666e01381196220bfd145ef39b8421ee4db8",
+  "pdf_sha256": "546686f14c0cc63910cf9f3ec454cc651cb449e02d60aa18a0a6b6c2990ecaf8",
   "body_pages": 8,
   "pages": 14,
-  "note": "Reviewed PDF preserved byte-for-byte. Independent rebuild verified equal text on all 14 pages."
+  "note": "Title only. Verified plural Conversations on page 1 and Limitations on page 9."
 }
