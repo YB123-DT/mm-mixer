@@ -1042,19 +1042,32 @@
     {
       "version": "v077",
       "description": "仅修改 3.2 首句，用 pre-extracted 描述输入特征",
-      "source": "Main.tex",
+      "source": "archive/v077/Main.tex",
       "source_sha256": "2fd01bcaa7b8c57c654a38fe32ca5e723b5b508562e3ef6b15248b655d2ea98e",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v077/Main.pdf",
       "pdf_sha256": "2422ddf1ecfa526aec0f0fdebdb5df51eaf0d8be373767d2b41da9032404d07e",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v077",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v078",
+      "description": "明确 3.2 中说话人符号和下游网络可见的话语范围",
+      "source": "Main.tex",
+      "source_sha256": "dab6f4cbe88ada1ad834650a1b122197de742caa6e62b31055fbb500653df189",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "4b3f7a8704ce2dc5753bc8c66478763b5fb72020dd1730ee550e9895a5650b6d",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v078",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v077",
+  "latest": "v078",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v077"
+  "active_manuscript": "v078"
 }
