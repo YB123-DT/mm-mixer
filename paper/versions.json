@@ -1263,19 +1263,32 @@
     {
       "version": "v094",
       "description": "4.3 保留随机种子与检验方法，附录说明共享教师池、运行选择、配对单位及未校正的 p 值",
-      "source": "Main.tex",
+      "source": "archive/v094/Main.tex",
       "source_sha256": "471aeac62b74dcf90fab68d4ed5154f98bc03cd623cb4904b0ffa0afd7fa1b4a",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v094/Main.pdf",
       "pdf_sha256": "e2de4fb0bd80cbbebb83575b5b00f624325e5c0a2b9a41d53c0cbb92a99dee69",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v094",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v095",
+      "description": "增加 IEMOCAP 三种子学生混淆矩阵及双向错误率分析",
+      "source": "Main.tex",
+      "source_sha256": "a0a1719a211d4a2b5faa3bb9eedeca0cd723fb01572124a5387fb64e7ce6b9eb",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "91b5e898161d1a105cf54fd2225110b3539d604b84a99b9e858c78483210ab4a",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v095",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v094",
+  "latest": "v095",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v094"
+  "active_manuscript": "v095"
 }

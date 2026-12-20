@@ -252,7 +252,7 @@ CDCP & $37.42{\pm}1.17$ & $64.31{\pm}0.52$ & $34.40{\pm}2.06$ & $11.24{\pm}1.70$
 \subsection{Main Results}
 \paragraph{IEMOCAP.}
 Table~\ref{tab:iemocap} reports 73.35 WF1 for \mm{} and 71.51 for CSS ($p=0.0065$).
-Compared with CSS, F1 rises from 77.23 to 80.93 for excitement but falls from 61.58 to 56.60 for happiness.
+Compared with CSS, F1 rises from 77.23 to 80.93 for excitement but falls from 61.58 to 56.60 for happiness (see Appendix Figure~\ref{fig:iemconf}).
 
 \paragraph{MELD.}
 Table~\ref{tab:meld} reports 66.66 WF1 for \mm{} and 66.28 for CSS ($p=0.0295$).
@@ -664,5 +664,15 @@ Giving each eligible recipient turn equal weight within a rotation yields intera
 We use five frozen models trained on hard labels with seeds 0, 1, 42, 43 and 44. For each of the ten ways to split them into two and three, we compare their mean predictions on training turns. Even when the first two models agree on the primary prediction, they can disagree on the leading competitor. This occurs on 13.40\% of all IEMOCAP turns and 13.78\% of MELD turns.
 
 Within primary agreement, we match groups with and without competitor disagreement by annotated class and maximum two-model mean probability in bins of width 0.05. Each stratum receives the smaller group count as weight. On IEMOCAP, the two-model competitor differs from the independent three-model pool on 45.15\% of the disagreement group and 8.09\% of the agreement group. MELD gives 37.68\% and 6.31\%. The ten splits overlap and measure reproducibility across initializations on shared data. The disagreement group accounts for only 3.75\% and 4.71\% of total probability outside the annotated class. Frequent changes in the competitor therefore need not imply large changes in the training distribution.
+
+\section{IEMOCAP Classification Errors}
+\label{ap:iemconf}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{confusion.pdf}
+\caption{\mm{} predictions on 1,623 IEMOCAP Session~5 utterances. Each row shows the percentage of utterances with the annotated emotion (left) assigned to each predicted emotion (top), averaged over three student seeds.}
+\label{fig:iemconf}
+\end{figure}
+The most common error for happy turns is a prediction of excitement, and vice versa (Figure~\ref{fig:iemconf}). Across the three runs, the student predicts excitement for 28.7\% of the 144 happy turns and happiness for 13.2\% of the 299 excited turns. The corresponding error counts are similar despite the difference in rates (41.3 and 39.3 per run, respectively).
 
 \end{document}

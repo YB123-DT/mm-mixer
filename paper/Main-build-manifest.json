@@ -1,9 +1,9 @@
 {
-  "version": "v094",
+  "version": "v095",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v094 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v095 Main.tex",
   "inputs": {
-    "Main.tex": "471aeac62b74dcf90fab68d4ed5154f98bc03cd623cb4904b0ffa0afd7fa1b4a",
+    "Main.tex": "a0a1719a211d4a2b5faa3bb9eedeca0cd723fb01572124a5387fb64e7ce6b9eb",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -12,10 +12,11 @@
     "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
-    "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
+    "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
+    "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe"
   },
-  "pdf_sha256": "e2de4fb0bd80cbbebb83575b5b00f624325e5c0a2b9a41d53c0cbb92a99dee69",
+  "pdf_sha256": "91b5e898161d1a105cf54fd2225110b3539d604b84a99b9e858c78483210ab4a",
   "body_pages": 8,
   "pages": 15,
-  "note": "Keep seeds in Section 4.3 and document statistical comparisons in the appendix."
+  "note": "Figure 7 from results/o2_confusion/iemocap.csv, three student seeds."
 }

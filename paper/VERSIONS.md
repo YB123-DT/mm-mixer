@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v094 | 4.3 保留随机种子与检验方法，附录说明共享教师池、运行选择、配对单位及未校正的 p 值 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v094 |
+| v095 | 增加 IEMOCAP 三种子学生混淆矩阵及双向错误率分析 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v095 |
+| v094 | 4.3 保留随机种子与检验方法，附录说明共享教师池、运行选择、配对单位及未校正的 p 值 | [Main.tex](archive/v094/Main.tex) | [归档 PDF](archive/v094/Main.pdf) | paper-v094 |
 | v093 | 4.3 引用 SDT 和 CSS，说明 WF1 与逐类 F1 的用途 | [Main.tex](archive/v093/Main.tex) | [归档 PDF](archive/v093/Main.pdf) | paper-v093 |
 | v092 | 三张主表暂去掉全对话脚注及符号，保留 4.2 指引及附录的对话范围说明 | [Main.tex](archive/v092/Main.tex) | [归档 PDF](archive/v092/Main.pdf) | paper-v092 |
 | v091 | 4.2 保留十个模型名，对话范围与适配说明移至基线附录，保留主表脚注 | [Main.tex](archive/v091/Main.tex) | [归档 PDF](archive/v091/Main.pdf) | paper-v091 |
