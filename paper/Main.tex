@@ -19,11 +19,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-In multimodal emotion recognition in conversation, knowledge distillation can teach a student that excitement often resembles happiness without teaching it which specific replies sound happy in context.
-We introduce a paired exchange test that swaps teachers' leading alternative emotions between replies from different dialogues. We match the annotated label and the leading alternative predicted in isolation, and require similar isolated-turn distributions. Scoring both directions cancels any preference based solely on the two matched categories.
-On selected pairs from IEMOCAP and M3ED, secondary human annotations favor the original pairings by over four percentage points.
-Across IEMOCAP, MELD, and M3ED, distilled students of \mm{}, a speaker-aware multimodal mixer, favor the original pairings more than hard-label models do when both see dialogue history. Removing history on the same pairs eliminates this observed advantage.
-We separately measure weighted F1 when teachers assign all non-target probability to one emotion. On IEMOCAP, the teacher's choice gains 2.53 points over random assignment but only 0.61 over reassignment within label and confidence groups.
+In multimodal emotion recognition in conversation, a student may learn to associate excitement with happiness yet miss when happiness fits a particular reply.
+Our paired exchange test for knowledge distillation matches replies from different dialogues that share an annotated label and have similar predictions in isolation. We require the same leading alternative in isolation, then swap the teachers' leading alternatives predicted with dialogue history. Scoring both directions cancels preferences based solely on the two matched categories.
+On selected IEMOCAP and M3ED pairs, secondary human annotations favor the original pairings by over four percentage points.
+We compare distilled and hard-label versions of \mm{}, a speaker-aware multimodal mixer. Across IEMOCAP, MELD, and M3ED, distilled models show a stronger preference for the original pairings only when given dialogue history.
+In a separate IEMOCAP experiment, we assign all non-target probability to one emotion. The teachers' choice improves weighted F1 by 2.53 points over random assignment but only 0.61 points over shuffling within label and confidence groups.
 \end{abstract}
 
 \section{Introduction}

@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v070 | 图 3、4 与三个小标题改用描述式表达，引言仅保留核心研究问题 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v070 |
+| v071 | 精修摘要，保留 excitement 和 happiness 的例子，区分配对检验与单竞争类实验 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v071 |
+| v070 | 图 3、4 与三个小标题改用描述式表达，引言仅保留核心研究问题 | [Main.tex](archive/v070/Main.tex) | [归档 PDF](archive/v070/Main.pdf) | paper-v070 |
 | v069 | 突出配对交换检验，区分历史交互效应与单竞争类 WF1 对照 | [Main.tex](archive/v069/Main.tex) | [归档 PDF](archive/v069/Main.pdf) | paper-v069 |
 | v068 | 新版框架图、单栏历史交互图，历史扰动细节移至附录，结论在第 8 页 | [Main.tex](archive/v068/Main.tex) | [归档 PDF](archive/v068/Main.pdf) | paper-v068 |
 | v067 | 增加 Figure 4，展示三个数据集的历史交互效应及置信区间 | [Main.tex](archive/v067/Main.tex) | [归档 PDF](archive/v067/Main.pdf) | paper-v067 |

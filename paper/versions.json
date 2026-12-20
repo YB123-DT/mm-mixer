@@ -951,19 +951,32 @@
     {
       "version": "v070",
       "description": "图 3、4 与三个小标题改用描述式表达，引言仅保留核心研究问题",
-      "source": "Main.tex",
+      "source": "archive/v070/Main.tex",
       "source_sha256": "b8c32e0ffb65cd3e34a00c46da8ef63ad9c9fe256565e968c1bfd356077a9dd9",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v070/Main.pdf",
       "pdf_sha256": "2fc452e9ce603b74653453d02a21e667890d9edcf96bf70bee65a185d0c83147",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v070",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v071",
+      "description": "精修摘要，保留 excitement 和 happiness 的例子，区分配对检验与单竞争类实验",
+      "source": "Main.tex",
+      "source_sha256": "5f1527f12d4d4fae55b331c9d24e509229e70dfd9627a0c1d5771ef441a08d61",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "2a724061b72b2f92d152560847b76687fc268d6a76f48a5c3397e57d516b3315",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v071",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v070",
+  "latest": "v071",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v070"
+  "active_manuscript": "v071"
 }
