@@ -387,17 +387,27 @@ Agreement changes little after reordering (66.99\%) but falls to 45.41\% after r
 \end{figure}
 
 \subsection{Paired Exchange Analysis}
-We pair turns from different dialogues with the same label, the same current-only competitor and current-only distributions within 0.05 total variation. For a judge $J$, let $J_i(c)$ indicate support for emotion $c$ at turn $i$. With full-history competitors $c_i^\ast,c_j^\ast$, the pairing advantage is
+A student that often pairs excitement with happiness may agree with the teachers even if it ignores the dialogue. We therefore ask whether the student prefers the competitor the teachers chose for a particular reply over one they chose for a similar reply in another conversation (Figure~\ref{fig:turns}b).
+
+\paragraph{Matching and scoring.}
+We pair noninitial turns from different dialogues that share the same annotated emotion and the same leading competitor when the teachers see only the current turn. To further match the replies on cues available without history, we require the teachers' current-only class distributions to be within 0.05 in total variation distance.
+
+Let $c_i^\ast$ and $c_j^\ast$ denote the teachers' leading competitors with history. For each turn $i$, a judge assigns $J_i(c)=1$ if it supports emotion $c$ and zero otherwise. We define the \emph{pairing advantage} as the difference in support for the original and exchanged competitors:
 \begin{equation}
  A_J=\mathbb E_{(i,j)}[J_i(c_i^\ast)-J_i(c_j^\ast)].
 \end{equation}
-Both orders of each pair enter the average. Any judge that depends only on the shared label and current-only competitor scores exactly zero, since swapping the turns reverses the difference.
+We include both orders of every eligible pair. A judge that uses only the shared label and current-only competitor gives the same scores to both replies, so the two differences cancel exactly. A judge that uses finer cues in the reply can still score above zero.
 
-\paragraph{Human support.}
-We require a secondary annotation and correct primary predictions with and without history for both turns. The original competitor beats the exchanged one by 4.39~pp on IEMOCAP and 4.17~pp on M3ED. Gains over simply keeping the current-only competitor are smaller (1.21 and 1.72). A poor exchange can hurt even when history adds little.
+\paragraph{Agreement with human annotations.}
+Do annotators also favor the original pairing? We use the three teachers' mean predictions and require both turns to have a secondary annotation and a correct primary prediction with and without history. An emotion receives support if at least one annotator selected it. The original competitor matches these judgments more often than the exchanged competitor by 4.39~pp on IEMOCAP and 4.17~pp on M3ED. Compared with keeping the current-only competitor, the gains are smaller (1.21 and 1.72~pp, respectively). Exchanging competitors can therefore hurt even when adding history helps little.
 
-\paragraph{Student transfer.}
-Two teachers define the pairs. The third hard-label model and its corresponding student vote for their own leading competitors. We rotate the held-out teacher and keep the pairs fixed when removing history from both judges. Distillation improves pairing advantage only with history (Figure~\ref{fig:history_effect}a). The gain with history exceeds the gain without it by 2.34, 4.72 and 2.70~pp on IEMOCAP, MELD and M3ED, respectively. All three interaction intervals exclude zero (Figure~\ref{fig:history_effect}b and Appendix~\ref{ap:pair}).
+\paragraph{Transfer to the student.}
+We now drop the secondary annotation and correctness requirements. Two teachers define the pairs and competitors from their mean predictions. To avoid scoring a teacher against its own choices, we compare the third hard-label model with the distilled student trained under the same seed. Each model supports its own leading competitor. We rotate the third model across seeds and pool the pairs. All students learned from all three teachers during training.
+
+\paragraph{Dependence on dialogue history.}
+To check whether the student gains an advantage from the reply alone, we remove history from both scoring models while keeping the pairs and reference competitors fixed. With history, distillation increases pairing advantage by 2.23, 3.60 and 2.06~pp on IEMOCAP, MELD and M3ED, respectively. With only the reply, the corresponding differences are $-0.10$, $-1.12$ and $-0.64$~pp (Figure~\ref{fig:history_effect}a).
+
+Subtracting the reply-only difference from the difference with history gives 2.34, 4.72 and 2.70~pp, respectively. All three 95\% dialogue-bootstrap intervals exclude zero (Figure~\ref{fig:history_effect}b and Appendix~\ref{ap:pair}). Across all three datasets, the student's additional agreement with the teachers depends on access to the preceding dialogue.
 
 \section{Conclusion}
 Across three datasets, distilled students reproduce teachers' competing emotions more closely than hard-label models do when given dialogue history. To assess this transfer, compare the same matched pairs with and without history. Report primary-label performance separately. Preserving common confusions narrows the WF1 gap on IEMOCAP but widens it on M3ED.
