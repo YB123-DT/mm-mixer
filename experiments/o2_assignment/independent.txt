@@ -1,0 +1,7 @@
+original teacher mean 71.837 students 73.381 73.384 73.291 mean, SD 73.352 0.053
+0 teacher mean 71.434 students 73.572 72.251 73.049 mean, SD 72.957 0.665
+1 teacher mean 71.744 students 73.493 73.499 73.505 mean, SD 73.499 0.006
+2 teacher mean 71.952 students 73.523 73.18 73.48 mean, SD 73.395 0.187
+real minus original 0.112 0.115 0.214
+real minus 0 -0.079 1.248 0.456
+real minus 2 -0.03 0.318 0.025
