@@ -104,7 +104,7 @@ Here, $W_v\in\mathbb{R}^{D\times D}$ projects feature channels, and $W_M\in\math
 
 Cross-modal mixing allows each slot to incorporate cues from other modalities before computing queries, keys, and values for temporal attention.
 \paragraph{Speaker-aware context modeling.}
-For slot $m$, we normalize $U_{im}$ and compute queries, keys and values with projections shared across modalities. With $n_h$ heads, each head has width $d=D/n_h$. Two sets of available keys determine which turns can influence a query at $i$:
+To distinguish a speaker's own emotional history from interactions with other participants, we model same-speaker and cross-speaker dependencies separately. For each slot $m$, we apply LayerNorm to $U_{im}$ and compute queries, keys, and values using projections shared across modalities. Each of the $n_h$ attention heads has dimension $d=D/n_h$. We define two sets of accessible turns for utterance $i$:
 \begin{align}
  S_i &= \{j\leq i : s_j=s_i,\ a_{jm}=1\},\\
  O_i &= \{j<i : s_j\ne s_i,\ a_{jm}=1\}.
