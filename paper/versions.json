@@ -977,19 +977,32 @@
     {
       "version": "v072",
       "description": "精修引言，先说明配对交换检验，再介绍模型与蒸馏设置",
-      "source": "Main.tex",
+      "source": "archive/v072/Main.tex",
       "source_sha256": "fcdfb1d64a202aedd3e25cb821a0e542c09182719307c5cfa8af96c608e0556b",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v072/Main.pdf",
       "pdf_sha256": "63340177473b1fd6188c938118806ede3fc526440c482d32fbd96521e7c54c19",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v072",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v073",
+      "description": "精修相关工作，区分 DKD 的训练目标与逐话语配对检验",
+      "source": "Main.tex",
+      "source_sha256": "eec83234457941445d1941b083a47f58b2d84d574734f57ab2d610c275c0e824",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "98fb0075d7e185c3e423a7afe2603879f4ef59c8f318c02854ffe66a8b629c4d",
+      "pages": 14,
+      "body_pages": 8,
+      "git_tag": "paper-v073",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v072",
+  "latest": "v073",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v072"
+  "active_manuscript": "v073"
 }
