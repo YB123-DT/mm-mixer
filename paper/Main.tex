@@ -92,7 +92,7 @@ We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. 
 Stacking the projected features yields $H^{(0)}\in\mathbb R^{L\times3\times D}$, where the three dimensions correspond to dialogue turns, modalities, and feature channels, respectively.
 
 \subsection{Axis-wise Multimodal Mixer}
-We stack $N$ blocks with independent parameters. Block $\ell$ maps $H=H^{(\ell-1)}$ to $H'=H^{(\ell)}$ without changing the tensor shape.
+We stack $N$ blocks with independent parameters. Each block sequentially performs cross-modal mixing, speaker-aware context modeling, and channel mixing. Block $\ell$ maps $H=H^{(\ell-1)}$ to $H'=H^{(\ell)}$ without changing the tensor shape.
 
 \paragraph{Cross-modal mixing.}
 Each block begins by forming a value for every available slot. For a fixed turn, write $H_i$ as a matrix of three rows, and let $A_i$ be the diagonal matrix of availability indicators. The update is

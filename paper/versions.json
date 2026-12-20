@@ -1081,19 +1081,32 @@
     {
       "version": "v080",
       "description": "精简 3.2 末段，明确话语、模态与特征通道三轴，附录保留模态丢弃设置",
-      "source": "Main.tex",
+      "source": "archive/v080/Main.tex",
       "source_sha256": "441454c3874a98c30a697b6336ee428bd6b3ea7c70d419bd0813fe77199819bb",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v080/Main.pdf",
       "pdf_sha256": "0b64880091d5b807c4f7a3661ac577e58e583c734b1385aa2e63da4c83deae2a",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v080",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v081",
+      "description": "在 3.3 开头补一句，按顺序引出三个混合操作",
+      "source": "Main.tex",
+      "source_sha256": "63436c051d93f6332694f4b16fccf15bde068379a2b9817169b17cca02b5fe3e",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "7d7a04e153fc4d1b9732b53ae4f6188b29af05eb30ee67d1c6a2186cde198d6d",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v081",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v080",
+  "latest": "v081",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v080"
+  "active_manuscript": "v081"
 }
