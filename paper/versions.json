@@ -1003,19 +1003,32 @@
     {
       "version": "v074",
       "description": "仅修改 3.1 第三句，说明可用模态如何影响各槽位对历史话语的注意力",
-      "source": "Main.tex",
+      "source": "archive/v074/Main.tex",
       "source_sha256": "c7c5534f9b50857f99e1ce38a11eb8ac5c97b1b07d6e7f948c754702c886ce13",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v074/Main.pdf",
       "pdf_sha256": "33905c1ebfeca50e52f1ddca9578ff1ad867bd19c187a264033234a7a2bf0f55",
       "pages": 14,
       "body_pages": 8,
       "git_tag": "paper-v074",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v075",
+      "description": "仅修改 3.1 第四句，明确每个话语的三个输出槽位先拼接再线性分类",
+      "source": "Main.tex",
+      "source_sha256": "4ba8e2fec712d61b9debf2c8a8168d2eb4c78b3dc62107a3537803963c50c4b6",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "cd33d8fb5fadf968d03325ceba3bff2c4ecb94def493340f01d77c2041ae939a",
+      "pages": 14,
+      "body_pages": 8,
+      "git_tag": "paper-v075",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v074",
+  "latest": "v075",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v074"
+  "active_manuscript": "v075"
 }
