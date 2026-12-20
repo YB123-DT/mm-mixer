@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v085 | 补充 3.3 说话人关系分开建模的动机，明确 LayerNorm 与共享投影 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v085 |
+| v086 | 明确 3.3 两个说话人集合的可用槽位条件与空集合注意力权重 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v086 |
+| v085 | 补充 3.3 说话人关系分开建模的动机，明确 LayerNorm 与共享投影 | [Main.tex](archive/v085/Main.tex) | [归档 PDF](archive/v085/Main.pdf) | paper-v085 |
 | v084 | 精简 3.3 跨模态混合末段，说明先混合再计算时序注意力的 Q、K、V | [Main.tex](archive/v084/Main.tex) | [归档 PDF](archive/v084/Main.pdf) | paper-v084 |
 | v083 | 精简 3.3 有符号混合系数说明，明确通道共享与行和约束 | [Main.tex](archive/v083/Main.tex) | [归档 PDF](archive/v083/Main.pdf) | paper-v083 |
 | v082 | 明确 3.3 跨模态混合的输入维度、对角掩码及投影顺序 | [Main.tex](archive/v082/Main.tex) | [归档 PDF](archive/v082/Main.pdf) | paper-v082 |

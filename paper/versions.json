@@ -1146,19 +1146,32 @@
     {
       "version": "v085",
       "description": "补充 3.3 说话人关系分开建模的动机，明确 LayerNorm 与共享投影",
-      "source": "Main.tex",
+      "source": "archive/v085/Main.tex",
       "source_sha256": "56af21d411be31b4131eaea591414cf6238f1fa9e8c400c6350c2d1a46614001",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v085/Main.pdf",
       "pdf_sha256": "fba3ed4fc6ea9b88364245c236dc49fdd00d53c5f0f5a5c27883dee83ae3f80d",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v085",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v086",
+      "description": "明确 3.3 两个说话人集合的可用槽位条件与空集合注意力权重",
+      "source": "Main.tex",
+      "source_sha256": "2fecd7b621c2ffddfbc37f0427eea8a3da55a6e1f26365fc95298418e7969172",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "67a89b83cb01e91b84e33c397007f41def388a38d2d8a0f7a73caf1c50474676",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v086",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v085",
+  "latest": "v086",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v085"
+  "active_manuscript": "v086"
 }

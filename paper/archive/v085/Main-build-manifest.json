@@ -1,0 +1,21 @@
+{
+  "version": "v085",
+  "date": "2026-12-20",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v085 Main.tex",
+  "inputs": {
+    "Main.tex": "56af21d411be31b4131eaea591414cf6238f1fa9e8c400c6350c2d1a46614001",
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
+    "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
+    "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
+    "MM-Mixer_KD.pdf": "b98508c0c6292c29a1f966ba52ca8dbcad02402e6c0b7fc757b416b339b22fbd",
+    "turns.pdf": "eaa01f5e5a55d26e23e9874d65ec18706467235b63a30ca41b9541546b990d6b",
+    "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
+    "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
+    "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
+    "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
+  },
+  "pdf_sha256": "fba3ed4fc6ea9b88364245c236dc49fdd00d53c5f0f5a5c27883dee83ae3f80d",
+  "body_pages": 8,
+  "pages": 15,
+  "note": "Introduce the motivation for separate speaker relations and describe shared projections."
+}

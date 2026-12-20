@@ -109,7 +109,7 @@ To distinguish a speaker's own emotional history from interactions with other pa
  S_i &= \{j\leq i : s_j=s_i,\ a_{jm}=1\},\\
  O_i &= \{j<i : s_j\ne s_i,\ a_{jm}=1\}.
 \end{align}
-The first set includes the current turn. The second contains earlier turns by other speakers. We omit the slot index on both sets. An empty set receives zero attention weights.
+Among turns where slot $m$ is available, $S_i$ contains the current speaker's turns through turn $i$, while $O_i$ contains earlier turns by other speakers. We omit $m$ from both set names for clarity. If either set is empty, its attention weights are all zero.
 
 For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
 \begin{equation}
