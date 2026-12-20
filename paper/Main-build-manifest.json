@@ -1,9 +1,9 @@
 {
-  "version": "v076",
+  "version": "v077",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v076 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v077 Main.tex",
   "inputs": {
-    "Main.tex": "40d23001fe0979ada299b6b21fdf8e823fedab3cf76a2d018468571ba5322df5",
+    "Main.tex": "2fd01bcaa7b8c57c654a38fe32ca5e723b5b508562e3ef6b15248b655d2ea98e",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -14,8 +14,8 @@
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
   },
-  "pdf_sha256": "4827ee3d5715521d89c71231ec18c63a44a5920052e8b792916706ae738894ab",
+  "pdf_sha256": "2422ddf1ecfa526aec0f0fdebdb5df51eaf0d8be373767d2b41da9032404d07e",
   "body_pages": 8,
   "pages": 15,
-  "note": "Section 3.1 only. Clarify teacher training, freezing and probability averaging."
+  "note": "Section 3.2 only. Identify pre-extracted inputs."
 }

@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v076 | 仅改 3.1 末句，说明三教师独立训练、冻结与概率平均蒸馏 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v076 |
+| v077 | 仅修改 3.2 首句，用 pre-extracted 描述输入特征 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v077 |
+| v076 | 仅改 3.1 末句，说明三教师独立训练、冻结与概率平均蒸馏 | [Main.tex](archive/v076/Main.tex) | [归档 PDF](archive/v076/Main.pdf) | paper-v076 |
 | v075 | 仅修改 3.1 第四句，明确每个话语的三个输出槽位先拼接再线性分类 | [Main.tex](archive/v075/Main.tex) | [归档 PDF](archive/v075/Main.pdf) | paper-v075 |
 | v074 | 仅修改 3.1 第三句，说明可用模态如何影响各槽位对历史话语的注意力 | [Main.tex](archive/v074/Main.tex) | [归档 PDF](archive/v074/Main.pdf) | paper-v074 |
 | v073 | 精修相关工作，区分 DKD 的训练目标与逐话语配对检验 | [Main.tex](archive/v073/Main.tex) | [归档 PDF](archive/v073/Main.pdf) | paper-v073 |

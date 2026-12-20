@@ -1029,19 +1029,32 @@
     {
       "version": "v076",
       "description": "仅改 3.1 末句，说明三教师独立训练、冻结与概率平均蒸馏",
-      "source": "Main.tex",
+      "source": "archive/v076/Main.tex",
       "source_sha256": "40d23001fe0979ada299b6b21fdf8e823fedab3cf76a2d018468571ba5322df5",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v076/Main.pdf",
       "pdf_sha256": "4827ee3d5715521d89c71231ec18c63a44a5920052e8b792916706ae738894ab",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v076",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v077",
+      "description": "仅修改 3.2 首句，用 pre-extracted 描述输入特征",
+      "source": "Main.tex",
+      "source_sha256": "2fd01bcaa7b8c57c654a38fe32ca5e723b5b508562e3ef6b15248b655d2ea98e",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "2422ddf1ecfa526aec0f0fdebdb5df51eaf0d8be373767d2b41da9032404d07e",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v077",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v076",
+  "latest": "v077",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v076"
+  "active_manuscript": "v077"
 }
