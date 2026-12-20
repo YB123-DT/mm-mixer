@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v082 | 明确 3.3 跨模态混合的输入维度、对角掩码及投影顺序 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v082 |
+| v083 | 精简 3.3 有符号混合系数说明，明确通道共享与行和约束 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v083 |
+| v082 | 明确 3.3 跨模态混合的输入维度、对角掩码及投影顺序 | [Main.tex](archive/v082/Main.tex) | [归档 PDF](archive/v082/Main.pdf) | paper-v082 |
 | v081 | 在 3.3 开头补一句，按顺序引出三个混合操作 | [Main.tex](archive/v081/Main.tex) | [归档 PDF](archive/v081/Main.pdf) | paper-v081 |
 | v080 | 精简 3.2 末段，明确话语、模态与特征通道三轴，附录保留模态丢弃设置 | [Main.tex](archive/v080/Main.tex) | [归档 PDF](archive/v080/Main.pdf) | paper-v080 |
 | v079 | 仅修改 3.2 模态独立投影层的描述，保留掩码定义 | [Main.tex](archive/v079/Main.tex) | [归档 PDF](archive/v079/Main.pdf) | paper-v079 |

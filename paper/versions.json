@@ -1107,19 +1107,32 @@
     {
       "version": "v082",
       "description": "明确 3.3 跨模态混合的输入维度、对角掩码及投影顺序",
-      "source": "Main.tex",
+      "source": "archive/v082/Main.tex",
       "source_sha256": "efcbfc411e121064c5cdb4e4dd4dcb81d21d1788aec740f5c6943a24e39e42c8",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v082/Main.pdf",
       "pdf_sha256": "99d4cf2190e2c6b930a7a9159623fc6d68f54b64a099f9797ea70988176111f0",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v082",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v083",
+      "description": "精简 3.3 有符号混合系数说明，明确通道共享与行和约束",
+      "source": "Main.tex",
+      "source_sha256": "38bb214ead7ecc8e29137ddae6646923bf174a57776c0fff41c398f9b5750848",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "58e6d7ab1e06da64b366cef7742de098716bc07349aa9e826ed9ec2a248d11ec",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v083",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v082",
+  "latest": "v083",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v082"
+  "active_manuscript": "v083"
 }

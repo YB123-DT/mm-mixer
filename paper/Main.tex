@@ -100,7 +100,7 @@ For each turn $i$, let $H_i\in\mathbb{R}^{3\times D}$ contain the three modality
  V_i &= A_i\,\mathrm{LN}(H_i) W_v,\\
  U_i &= A_i\big[H_i+\mathrm{Drop}(W_M V_i)\big].
 \end{align}
-Here $W_v\in\mathbb{R}^{D\times D}$ acts on channels and $W_M\in\mathbb{R}^{3\times3}$ acts on slots. Both are specific to the block. Each entry of $W_M$ can be positive or negative, and its rows are unconstrained. The same coefficient therefore multiplies every channel of a source value. A negative coefficient alone has no fixed emotional meaning because the value projection is also learned.
+Here, $W_v\in\mathbb{R}^{D\times D}$ projects feature channels, and $W_M\in\mathbb{R}^{3\times3}$ is a learnable modality mixing matrix. Each entry of $W_M$ specifies a signed mixing coefficient shared across all feature channels. Unlike softmax attention weights, these coefficients can be positive or negative, and the coefficients in each row need not sum to one.
 
 Mixing before temporal attention means that a past acoustic cue can affect the key and value later retrieved from a text slot. We use the word \emph{slot} throughout to avoid attributing its entire content to its original input after the first exchange.
 \paragraph{Speaker-aware context modeling.}
