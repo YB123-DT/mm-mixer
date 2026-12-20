@@ -1055,19 +1055,32 @@
     {
       "version": "v078",
       "description": "明确 3.2 中说话人符号和下游网络可见的话语范围",
-      "source": "Main.tex",
+      "source": "archive/v078/Main.tex",
       "source_sha256": "dab6f4cbe88ada1ad834650a1b122197de742caa6e62b31055fbb500653df189",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v078/Main.pdf",
       "pdf_sha256": "4b3f7a8704ce2dc5753bc8c66478763b5fb72020dd1730ee550e9895a5650b6d",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v078",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v079",
+      "description": "仅修改 3.2 模态独立投影层的描述，保留掩码定义",
+      "source": "Main.tex",
+      "source_sha256": "e4aa737d973427958dc15a3566db343d73c6c58e4316312b2a65b5eeb311bc8e",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "d55d53192fefd00bfa477517f3ffb507e6aa37ed3a40f6a32a425e40a45130c3",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v079",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v078",
+  "latest": "v079",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v078"
+  "active_manuscript": "v079"
 }

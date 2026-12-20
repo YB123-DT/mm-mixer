@@ -85,7 +85,7 @@ Figure~\ref{fig:model} summarizes \mm{}. Each block mixes modalities (M), dialog
 \subsection{Unimodal Feature Projection}
 For a dialogue of length $L$, let $x_{im}$ denote the pre-extracted feature vector for turn $i$ and modality $m\in\{T,A,V\}$. Let $s_i$ denote the speaker of turn $i$. To predict the emotion at turn $i$, the downstream dialogue network uses only features and speaker identities from turns $1$ through $i$.
 
-We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. Each modality has a projection $P_m$ consisting of layer normalization, a linear transformation to width $D$, GELU and dropout. We compute
+We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. Each modality-specific projection $P_m$ consists of LayerNorm, a linear layer mapping features to dimension $D$, GELU, and dropout. We compute
 \begin{equation}
  H^{(0)}_{im}=a_{im}P_m(x_{im}).
 \end{equation}
