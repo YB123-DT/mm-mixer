@@ -1016,19 +1016,32 @@
     {
       "version": "v075",
       "description": "仅修改 3.1 第四句，明确每个话语的三个输出槽位先拼接再线性分类",
-      "source": "Main.tex",
+      "source": "archive/v075/Main.tex",
       "source_sha256": "4ba8e2fec712d61b9debf2c8a8168d2eb4c78b3dc62107a3537803963c50c4b6",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v075/Main.pdf",
       "pdf_sha256": "cd33d8fb5fadf968d03325ceba3bff2c4ecb94def493340f01d77c2041ae939a",
       "pages": 14,
       "body_pages": 8,
       "git_tag": "paper-v075",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v076",
+      "description": "仅改 3.1 末句，说明三教师独立训练、冻结与概率平均蒸馏",
+      "source": "Main.tex",
+      "source_sha256": "40d23001fe0979ada299b6b21fdf8e823fedab3cf76a2d018468571ba5322df5",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "4827ee3d5715521d89c71231ec18c63a44a5920052e8b792916706ae738894ab",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v076",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v075",
+  "latest": "v076",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v075"
+  "active_manuscript": "v076"
 }

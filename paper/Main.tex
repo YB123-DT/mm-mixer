@@ -81,7 +81,7 @@ Decoupled knowledge distillation uses separate losses for the target probability
 \section{Methodology}
 \label{sec:method}
 \subsection{Overall Architecture}
-Figure~\ref{fig:model} summarizes \mm{}. Each block mixes modalities (M), dialogue turns (L) and feature channels (D), in that order. Mixing modalities first lets cues from all available modalities influence how each slot attends to earlier turns. For each turn, we concatenate the three output slots and apply a linear classifier. Teachers and student share this architecture and are trained separately.
+Figure~\ref{fig:model} summarizes \mm{}. Each block mixes modalities (M), dialogue turns (L) and feature channels (D), in that order. Mixing modalities first lets cues from all available modalities influence how each slot attends to earlier turns. For each turn, we concatenate the three output slots and apply a linear classifier. We train three teachers independently and freeze their parameters. A student with the same architecture learns to match their mean predicted probabilities.
 \subsection{Unimodal Feature Projection}
 For a dialogue of length $L$, let $x_{im}$ denote the frozen feature vector for turn $i$ and modality $m\in\{T,A,V\}$. Let $s_i$ identify its speaker. The dialogue network uses only features and speaker indicators up to and including turn $i$.
 
