@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v066
+# MM-Mixer · ACL 方法稿 v067
 
 [完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer_KD.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文暂至第 9 页，含文献和附录共 14 页。采用 ACL review 模式。使用含 lineno、microtype、inconsolata 和 upquote 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v066 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文暂至第 9 页，含文献和附录共 14 页。采用 ACL review 模式。使用含 lineno、microtype、inconsolata 和 upquote 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v067 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
@@ -21,3 +21,5 @@ M3ED 固定 f4，按验证 WF1 选轮。见[图模型](../results/o2_m3ed/graphs
 第 8 页新增[跨对话历史对照](../experiments/o2_context_rival/cross/README.md)与[逐话语等幅干预](../experiments/o2_context_rival/matched/README.md)。
 
 配对检验见 [rival pairing](../experiments/o2_rival_pairing/README.md)，教师数量对照见 [pure KL](../experiments/o2_count_pure/README.md)。
+
+- Figure 4 [图源](history_effect.py) 读取[配对实验记录](../experiments/o2_rival_pairing/transfer.txt)中阈值 0.05 的行。运行 python history_effect.py 生成 PDF、SVG 和 PNG。

@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v066 | 更新 Figure 2，注明五柱概率分布为示例 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v066 |
+| v067 | 增加 Figure 4，展示三个数据集的历史交互效应及置信区间 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v067 |
+| v066 | 更新 Figure 2，注明五柱概率分布为示例 | [Main.tex](archive/v066/Main.tex) | [归档 PDF](archive/v066/Main.pdf) | paper-v066 |
 | v065 | 首页上下排列双子图，保留完整贡献段，结论暂在第 9 页 | [Main.tex](archive/v065/Main.tex) | [归档 PDF](archive/v065/Main.pdf) | paper-v065 |
 | v064 | 重写引言，区分对话情境下的竞争情绪与类别混淆 | [Main.tex](archive/v064/Main.tex) | [归档 PDF](archive/v064/Main.pdf) | paper-v064 |
 | v063 | 替换 Figure 2 为作者新版 MM-Mixer_KD.pdf，使用相对路径 | [Main.tex](archive/v063/Main.tex) | [归档 PDF](archive/v063/Main.pdf) | paper-v063 |

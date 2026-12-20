@@ -899,19 +899,32 @@
     {
       "version": "v066",
       "description": "更新 Figure 2，注明五柱概率分布为示例",
-      "source": "Main.tex",
+      "source": "archive/v066/Main.tex",
       "source_sha256": "27f713ce0dddd8b0d757545742e2478e46b88f68c7ef082d421fc5e0b96f2b34",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v066/Main.pdf",
       "pdf_sha256": "63385614b745e3ccfc54bd5471ec875e53c8ec0df6c85ba6557b1ab9568fc1f6",
       "pages": 14,
       "body_pages": 9,
       "git_tag": "paper-v066",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v067",
+      "description": "增加 Figure 4，展示三个数据集的历史交互效应及置信区间",
+      "source": "Main.tex",
+      "source_sha256": "d341f81b753a421306adfa95ffadcfbcb58c8ee128da67ff0d6aa10a3a84c28c",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "b4f4230fc52927e7f078c959bdb50f1708ff143c5d889188f6ba9fa55e2b5144",
+      "pages": 14,
+      "body_pages": 9,
+      "git_tag": "paper-v067",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v066",
+  "latest": "v067",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v066"
+  "active_manuscript": "v067"
 }

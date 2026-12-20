@@ -379,6 +379,15 @@ We next replace the history with turns from another dialogue while preserving th
 \subsection{Effect of Contextual Knowledge Distillation}
 For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})u_i^{(v)}(c)$, where $u_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{history_effect.pdf}
+\caption{Does the student need dialogue history to recover the teachers' pairings?
+(a) Gain in pairing advantage over the hard-label model on the same pairs.
+(b) Difference between the two gains, computed before rounding. Bars around the points show 95\% confidence intervals from 3,000 paired dialogue bootstrap samples.}
+\label{fig:history_effect}
+\end{figure*}
+
 \begin{table}[t]
 \centering\small
 \begin{tabular}{llr}
@@ -414,7 +423,7 @@ Both orders of each pair enter the average. Any judge that depends only on the s
 We require a secondary annotation and correct primary predictions with and without history for both turns. The original competitor beats the exchanged one by 4.39 points on IEMOCAP and 4.17 on M3ED. Gains over simply keeping the current-only competitor are smaller (1.21 and 1.72). A poor exchange can hurt even when history adds little.
 
 \paragraph{Student transfer.}
-Two teachers define the pairs. The third hard-label model and its corresponding student vote for their own leading competitors. Rotating the excluded teacher, distillation increases $A_J$ by 2.23, 3.60 and 2.06 points on IEMOCAP, MELD and M3ED. With the same pairs but no history for either judge, the differences fall to $-0.10$, $-1.12$ and $-0.64$. All three bootstrap intervals exclude zero (Appendix~\ref{ap:pair}).
+Two teachers define the pairs. The third hard-label model and its corresponding student vote for their own leading competitors. We rotate the held-out teacher and keep the pairs fixed when removing history from both judges. Distillation improves pairing advantage only with history (Figure~\ref{fig:history_effect}a). The gain with history exceeds the gain without it by 2.34, 4.72 and 2.70 percentage points on IEMOCAP, MELD and M3ED, respectively. All three interaction intervals exclude zero (Figure~\ref{fig:history_effect}b and Appendix~\ref{ap:pair}).
 
 \section{Conclusion}
 Distilled students recover more of the teachers' original pairings only with dialogue history. This behavioral advantage does not establish a gain in primary classification. Preserving common confusions sharply reduces the estimated WF1 benefit.

@@ -1,9 +1,9 @@
 {
-  "version": "v066",
+  "version": "v067",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v066 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v067 Main.tex",
   "inputs": {
-    "Main.tex": "27f713ce0dddd8b0d757545742e2478e46b88f68c7ef082d421fc5e0b96f2b34",
+    "Main.tex": "d341f81b753a421306adfa95ffadcfbcb58c8ee128da67ff0d6aa10a3a84c28c",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -11,10 +11,11 @@
     "turns.pdf": "eaa01f5e5a55d26e23e9874d65ec18706467235b63a30ca41b9541546b990d6b",
     "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
-    "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
+    "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
+    "history_effect.pdf": "cbcdec4b92f7edf5cf21a6fe125e8764cf7e7128d02d50628776221d1a19d5a9"
   },
-  "pdf_sha256": "63385614b745e3ccfc54bd5471ec875e53c8ec0df6c85ba6557b1ab9568fc1f6",
+  "pdf_sha256": "b4f4230fc52927e7f078c959bdb50f1708ff143c5d889188f6ba9fa55e2b5144",
   "body_pages": 9,
   "pages": 14,
-  "note": "Updated Figure 2 on page 3. Five bars illustrate a hypothetical distribution. Conclusion on page 9."
+  "note": "Figure 4 and conclusion on page 9. Source data: experiments/o2_rival_pairing/transfer.txt at 0.05."
 }
