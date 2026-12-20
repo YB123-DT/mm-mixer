@@ -102,7 +102,7 @@ For each turn $i$, let $H_i\in\mathbb{R}^{3\times D}$ contain the three modality
 \end{align}
 Here, $W_v\in\mathbb{R}^{D\times D}$ projects feature channels, and $W_M\in\mathbb{R}^{3\times3}$ is a learnable modality mixing matrix. Each entry of $W_M$ specifies a signed mixing coefficient shared across all feature channels. Unlike softmax attention weights, these coefficients can be positive or negative, and the coefficients in each row need not sum to one.
 
-Mixing before temporal attention means that a past acoustic cue can affect the key and value later retrieved from a text slot. We use the word \emph{slot} throughout to avoid attributing its entire content to its original input after the first exchange.
+Cross-modal mixing allows each slot to incorporate cues from other modalities before computing queries, keys, and values for temporal attention.
 \paragraph{Speaker-aware context modeling.}
 For slot $m$, we normalize $U_{im}$ and compute queries, keys and values with projections shared across modalities. With $n_h$ heads, each head has width $d=D/n_h$. Two sets of available keys determine which turns can influence a query at $i$:
 \begin{align}

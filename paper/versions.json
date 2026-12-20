@@ -1120,19 +1120,32 @@
     {
       "version": "v083",
       "description": "精简 3.3 有符号混合系数说明，明确通道共享与行和约束",
-      "source": "Main.tex",
+      "source": "archive/v083/Main.tex",
       "source_sha256": "38bb214ead7ecc8e29137ddae6646923bf174a57776c0fff41c398f9b5750848",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v083/Main.pdf",
       "pdf_sha256": "58e6d7ab1e06da64b366cef7742de098716bc07349aa9e826ed9ec2a248d11ec",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v083",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v084",
+      "description": "精简 3.3 跨模态混合末段，说明先混合再计算时序注意力的 Q、K、V",
+      "source": "Main.tex",
+      "source_sha256": "441242b0f77cf46018900ee34734b678abe46da08ceeccea6a674ecf8ddb4cb9",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "daa4787dc4264f7dba68f3e7966c5fadb04d88b0cdd56c8d5e5631a5c13f2a41",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v084",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v083",
+  "latest": "v084",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v083"
+  "active_manuscript": "v084"
 }

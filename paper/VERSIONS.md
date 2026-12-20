@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v083 | 精简 3.3 有符号混合系数说明，明确通道共享与行和约束 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v083 |
+| v084 | 精简 3.3 跨模态混合末段，说明先混合再计算时序注意力的 Q、K、V | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v084 |
+| v083 | 精简 3.3 有符号混合系数说明，明确通道共享与行和约束 | [Main.tex](archive/v083/Main.tex) | [归档 PDF](archive/v083/Main.pdf) | paper-v083 |
 | v082 | 明确 3.3 跨模态混合的输入维度、对角掩码及投影顺序 | [Main.tex](archive/v082/Main.tex) | [归档 PDF](archive/v082/Main.pdf) | paper-v082 |
 | v081 | 在 3.3 开头补一句，按顺序引出三个混合操作 | [Main.tex](archive/v081/Main.tex) | [归档 PDF](archive/v081/Main.pdf) | paper-v081 |
 | v080 | 精简 3.2 末段，明确话语、模态与特征通道三轴，附录保留模态丢弃设置 | [Main.tex](archive/v080/Main.tex) | [归档 PDF](archive/v080/Main.pdf) | paper-v080 |
