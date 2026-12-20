@@ -925,19 +925,32 @@
     {
       "version": "v068",
       "description": "新版框架图、单栏历史交互图，历史扰动细节移至附录，结论在第 8 页",
-      "source": "Main.tex",
+      "source": "archive/v068/Main.tex",
       "source_sha256": "aba275e2df03eb983172631f481496c669ce340855200930eceb87d91f0a9d7c",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v068/Main.pdf",
       "pdf_sha256": "4322a214e3275b2d4ac51a5196a79d658c67aa013c2e31c60157efa8305c8c04",
       "pages": 14,
       "body_pages": 8,
       "git_tag": "paper-v068",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v069",
+      "description": "突出配对交换检验，区分历史交互效应与单竞争类 WF1 对照",
+      "source": "Main.tex",
+      "source_sha256": "6b4732b2547651d994f3ffe2a7a16739a0c142f477c6d22acd4dcc1a4fc801ca",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "2e7f7521372a56353cf6430dc810b527a223007501b3fba94f12e6e3e9ec13d9",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v069",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v068",
+  "latest": "v069",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v068"
+  "active_manuscript": "v069"
 }

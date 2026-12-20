@@ -1,9 +1,9 @@
 {
-  "version": "v068",
+  "version": "v069",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v068 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v069 Main.tex",
   "inputs": {
-    "Main.tex": "aba275e2df03eb983172631f481496c669ce340855200930eceb87d91f0a9d7c",
+    "Main.tex": "6b4732b2547651d994f3ffe2a7a16739a0c142f477c6d22acd4dcc1a4fc801ca",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -14,8 +14,8 @@
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
   },
-  "pdf_sha256": "4322a214e3275b2d4ac51a5196a79d658c67aa013c2e31c60157efa8305c8c04",
+  "pdf_sha256": "2e7f7521372a56353cf6430dc810b527a223007501b3fba94f12e6e3e9ec13d9",
   "body_pages": 8,
-  "pages": 14,
-  "note": "Updated Figure 2, single-column Figure 4. Teacher history controls in appendix."
+  "pages": 15,
+  "note": "Paired exchange and history removal. Classification contrasts reported separately."
 }
