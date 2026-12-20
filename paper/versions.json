@@ -1276,19 +1276,32 @@
     {
       "version": "v095",
       "description": "增加 IEMOCAP 三种子学生混淆矩阵及双向错误率分析",
-      "source": "Main.tex",
+      "source": "archive/v095/Main.tex",
       "source_sha256": "a0a1719a211d4a2b5faa3bb9eedeca0cd723fb01572124a5387fb64e7ce6b9eb",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v095/Main.pdf",
       "pdf_sha256": "91b5e898161d1a105cf54fd2225110b3539d604b84a99b9e858c78483210ab4a",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v095",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v096",
+      "description": "主结果用 % 标示分数，绝对差值用 pp，保留首次定义",
+      "source": "Main.tex",
+      "source_sha256": "f83769c7bd36a2279dadf5bee75892f0da8a7ef55b7d8d859a957ba09a51623e",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "cb095bc7d6431a9d9461a14f4482fcf62a1abba3bdd8bda856a52dddf6811a97",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v096",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v095",
+  "latest": "v096",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v095"
+  "active_manuscript": "v096"
 }

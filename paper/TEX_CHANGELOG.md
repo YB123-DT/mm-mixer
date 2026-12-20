@@ -570,3 +570,7 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 ## v095
 
 增加 IEMOCAP 三种子学生混淆矩阵及双向错误率分析。主表段落引用附录 I，数据与绘图代码在 results/o2_confusion。
+
+## v096
+
+主结果用 % 标示分数，绝对差值用 pp，保留首次定义。
