@@ -1,9 +1,9 @@
 {
-  "version": "v093",
+  "version": "v094",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v093 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v094 Main.tex",
   "inputs": {
-    "Main.tex": "4ce0471435db4cabe43fcde10cf05ba34d86232984deedc93473581191a93c78",
+    "Main.tex": "471aeac62b74dcf90fab68d4ed5154f98bc03cd623cb4904b0ffa0afd7fa1b4a",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -14,8 +14,8 @@
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
   },
-  "pdf_sha256": "c3849fd43c82c292a998736f21ef62190c4d5a61523c25d23a5bcbb7531eb72e",
+  "pdf_sha256": "e2de4fb0bd80cbbebb83575b5b00f624325e5c0a2b9a41d53c0cbb92a99dee69",
   "body_pages": 8,
   "pages": 15,
-  "note": "Clarify weighted and per-class F1 in Section 4.3."
+  "note": "Keep seeds in Section 4.3 and document statistical comparisons in the appendix."
 }

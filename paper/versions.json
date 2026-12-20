@@ -1250,19 +1250,32 @@
     {
       "version": "v093",
       "description": "4.3 引用 SDT 和 CSS，说明 WF1 与逐类 F1 的用途",
-      "source": "Main.tex",
+      "source": "archive/v093/Main.tex",
       "source_sha256": "4ce0471435db4cabe43fcde10cf05ba34d86232984deedc93473581191a93c78",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v093/Main.pdf",
       "pdf_sha256": "c3849fd43c82c292a998736f21ef62190c4d5a61523c25d23a5bcbb7531eb72e",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v093",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v094",
+      "description": "4.3 保留随机种子与检验方法，附录说明共享教师池、运行选择、配对单位及未校正的 p 值",
+      "source": "Main.tex",
+      "source_sha256": "471aeac62b74dcf90fab68d4ed5154f98bc03cd623cb4904b0ffa0afd7fa1b4a",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "e2de4fb0bd80cbbebb83575b5b00f624325e5c0a2b9a41d53c0cbb92a99dee69",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v094",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v093",
+  "latest": "v094",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v093"
+  "active_manuscript": "v094"
 }
