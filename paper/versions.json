@@ -1094,19 +1094,32 @@
     {
       "version": "v081",
       "description": "在 3.3 开头补一句，按顺序引出三个混合操作",
-      "source": "Main.tex",
+      "source": "archive/v081/Main.tex",
       "source_sha256": "63436c051d93f6332694f4b16fccf15bde068379a2b9817169b17cca02b5fe3e",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v081/Main.pdf",
       "pdf_sha256": "7d7a04e153fc4d1b9732b53ae4f6188b29af05eb30ee67d1c6a2186cde198d6d",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v081",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v082",
+      "description": "明确 3.3 跨模态混合的输入维度、对角掩码及投影顺序",
+      "source": "Main.tex",
+      "source_sha256": "efcbfc411e121064c5cdb4e4dd4dcb81d21d1788aec740f5c6943a24e39e42c8",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "99d4cf2190e2c6b930a7a9159623fc6d68f54b64a099f9797ea70988176111f0",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v082",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v081",
+  "latest": "v082",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v081"
+  "active_manuscript": "v082"
 }

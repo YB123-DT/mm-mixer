@@ -1,9 +1,9 @@
 {
-  "version": "v081",
+  "version": "v082",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v081 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v082 Main.tex",
   "inputs": {
-    "Main.tex": "63436c051d93f6332694f4b16fccf15bde068379a2b9817169b17cca02b5fe3e",
+    "Main.tex": "efcbfc411e121064c5cdb4e4dd4dcb81d21d1788aec740f5c6943a24e39e42c8",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -14,8 +14,8 @@
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
   },
-  "pdf_sha256": "7d7a04e153fc4d1b9732b53ae4f6188b29af05eb30ee67d1c6a2186cde198d6d",
+  "pdf_sha256": "99d4cf2190e2c6b930a7a9159623fc6d68f54b64a099f9797ea70988176111f0",
   "body_pages": 8,
   "pages": 15,
-  "note": "Add one sentence introducing the three operations in Section 3.3."
+  "note": "Define the slot matrix and diagonal mask before cross-modal mixing."
 }
