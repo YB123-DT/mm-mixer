@@ -288,7 +288,9 @@ Table~\ref{tab:main} compares the same architecture trained with hard labels and
 \paragraph{Effect of individual components.}
 For each structural ablation, we fix the teachers and retrain the student. We remove one axis at a time from both blocks. All students retain the final concatenation. The fixed gate averages available speaker contexts.
 
-Removing L reduces WF1 by 8.16~pp on IEMOCAP and 0.69~pp on MELD, the largest drops. Fixing the gate costs 0.96 and 0.10~pp. Removing M or D lowers both means, though each variant wins on one IEMOCAP seed. See Appendix~\ref{ap:hard} for hard-label controls.
+Removing the L-axis leads to the largest WF1 drops on both IEMOCAP (8.16~pp) and MELD (0.69~pp). To examine whether the contribution of dialogue modeling varies with dialogue length, we split the test dialogues in each dataset at the median length (52 turns for IEMOCAP and 9 for MELD). In all three runs on each dataset, removing the L-axis hurts performance more in dialogues above the median than in those at or below it. The mean WF1 drops are 9.58 vs.\ 5.92~pp on IEMOCAP and 0.91 vs.\ 0.17~pp on MELD.
+
+Fixing the gate costs 0.96 and 0.10~pp. Removing M or D lowers both means, though each variant wins on one IEMOCAP seed. See Appendix~\ref{ap:hard} for hard-label controls.
 
 \subsection{Efficiency Analysis}
 Table~\ref{tab:efficiency} compares downstream inference on IEMOCAP. We count two FLOPs per matrix or convolution multiply-add. On one Xeon Gold 6148 thread, we time seven passes over preloaded features after two warm-ups (16 dialogues per batch). We divide the median by 1,623 turns. The student uses 94.8\% fewer parameters and 88.4\% fewer counted FLOPs than CSS.
