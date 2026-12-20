@@ -1,0 +1,10 @@
+iemocap 0 relative reduction vs raw, slot and temperature 0.202 0.1462
+iemocap 1 relative reduction vs raw, slot and temperature 0.0343 0.0317
+iemocap 42 relative reduction vs raw, slot and temperature 0.0178 0.0093
+iemocap 43 relative reduction vs raw, slot and temperature 0.1535 0.1243
+iemocap 44 relative reduction vs raw, slot and temperature 0.0345 0.1177
+meld 0 relative reduction vs raw, slot and temperature -0.2904 -0.3073
+meld 1 relative reduction vs raw, slot and temperature 0.0609 0.0808
+meld 42 relative reduction vs raw, slot and temperature -0.1033 -0.1351
+meld 43 relative reduction vs raw, slot and temperature -0.2094 -0.2141
+meld 44 relative reduction vs raw, slot and temperature 0.0172 0.0312
