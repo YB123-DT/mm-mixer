@@ -89,7 +89,7 @@ We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. 
 \begin{equation}
  H^{(0)}_{im}=a_{im}P_m(x_{im}).
 \end{equation}
-Masking after projection prevents a learned bias from filling a missing slot. Stacking the projected features yields $H^{(0)}\in\mathbb R^{L\times3\times D}$, omitting the batch dimension. During training, the mask also excludes any randomly dropped modality.
+Stacking the projected features yields $H^{(0)}\in\mathbb R^{L\times3\times D}$, where the three dimensions correspond to dialogue turns, modalities, and feature channels, respectively.
 
 \subsection{Axis-wise Multimodal Mixer}
 We stack $N$ blocks with independent parameters. Block $\ell$ maps $H=H^{(\ell-1)}$ to $H'=H^{(\ell)}$ without changing the tensor shape.

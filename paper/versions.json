@@ -1068,19 +1068,32 @@
     {
       "version": "v079",
       "description": "仅修改 3.2 模态独立投影层的描述，保留掩码定义",
-      "source": "Main.tex",
+      "source": "archive/v079/Main.tex",
       "source_sha256": "e4aa737d973427958dc15a3566db343d73c6c58e4316312b2a65b5eeb311bc8e",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v079/Main.pdf",
       "pdf_sha256": "d55d53192fefd00bfa477517f3ffb507e6aa37ed3a40f6a32a425e40a45130c3",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v079",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v080",
+      "description": "精简 3.2 末段，明确话语、模态与特征通道三轴，附录保留模态丢弃设置",
+      "source": "Main.tex",
+      "source_sha256": "441454c3874a98c30a697b6336ee428bd6b3ea7c70d419bd0813fe77199819bb",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "0b64880091d5b807c4f7a3661ac577e58e583c734b1385aa2e63da4c83deae2a",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v080",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v079",
+  "latest": "v080",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v079"
+  "active_manuscript": "v080"
 }

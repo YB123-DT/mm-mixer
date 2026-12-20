@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v079 | 仅修改 3.2 模态独立投影层的描述，保留掩码定义 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v079 |
+| v080 | 精简 3.2 末段，明确话语、模态与特征通道三轴，附录保留模态丢弃设置 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v080 |
+| v079 | 仅修改 3.2 模态独立投影层的描述，保留掩码定义 | [Main.tex](archive/v079/Main.tex) | [归档 PDF](archive/v079/Main.pdf) | paper-v079 |
 | v078 | 明确 3.2 中说话人符号和下游网络可见的话语范围 | [Main.tex](archive/v078/Main.tex) | [归档 PDF](archive/v078/Main.pdf) | paper-v078 |
 | v077 | 仅修改 3.2 首句，用 pre-extracted 描述输入特征 | [Main.tex](archive/v077/Main.tex) | [归档 PDF](archive/v077/Main.pdf) | paper-v077 |
 | v076 | 仅改 3.1 末句，说明三教师独立训练、冻结与概率平均蒸馏 | [Main.tex](archive/v076/Main.tex) | [归档 PDF](archive/v076/Main.pdf) | paper-v076 |

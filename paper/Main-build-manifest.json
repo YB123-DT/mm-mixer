@@ -1,9 +1,9 @@
 {
-  "version": "v079",
+  "version": "v080",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v079 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v080 Main.tex",
   "inputs": {
-    "Main.tex": "e4aa737d973427958dc15a3566db343d73c6c58e4316312b2a65b5eeb311bc8e",
+    "Main.tex": "441454c3874a98c30a697b6336ee428bd6b3ea7c70d419bd0813fe77199819bb",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -14,8 +14,8 @@
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
   },
-  "pdf_sha256": "d55d53192fefd00bfa477517f3ffb507e6aa37ed3a40f6a32a425e40a45130c3",
+  "pdf_sha256": "0b64880091d5b807c4f7a3661ac577e58e583c734b1385aa2e63da4c83deae2a",
   "body_pages": 8,
   "pages": 15,
-  "note": "Section 3.2 only. Clarify modality-specific projection layers."
+  "note": "Define tensor axes at the end of Section 3.2. Modality dropout remains in the appendix."
 }
