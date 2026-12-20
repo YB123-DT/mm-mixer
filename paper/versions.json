@@ -1341,19 +1341,32 @@
     {
       "version": "v100",
       "description": "5.1 按竞争情绪概率、等熵对照和匹配打乱组织分析",
-      "source": "Main.tex",
+      "source": "archive/v100/Main.tex",
       "source_sha256": "8c0de3bc95de2ec0be6eaa6caffc2f38084ccf79ba0ae2e9643e6d38611cd5b1",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v100/Main.pdf",
       "pdf_sha256": "3928a0be5871adc004434d847e21897c17d337206fdbee0d1ed32ced06d8b9a7",
       "pages": 15,
       "body_pages": 9,
       "git_tag": "paper-v100",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v101",
+      "description": "5.2 解释移除、重排和替换历史的目的及结果",
+      "source": "Main.tex",
+      "source_sha256": "aa234834bd1c2ef61c0ec71877f49accd421cc8704e66103077497ff3d9ee58e",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "71b289fe973ceb99d640d3729bac7157652d016eb900dd845afc5a6edb8e1928",
+      "pages": 15,
+      "body_pages": 9,
+      "git_tag": "paper-v101",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v100",
+  "latest": "v101",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v100"
+  "active_manuscript": "v101"
 }

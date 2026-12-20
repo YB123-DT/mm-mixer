@@ -360,7 +360,7 @@ Random assignment also breaks familiar associations such as excitement with happ
 On IEMOCAP, the advantage of the original assignment shrinks from 2.53~pp against random assignment to 0.61~pp against matched shuffling (73.11\% vs.\ 72.50\%). On M3ED, it grows from 0.13 to 0.39~pp. The original assignment beats matched shuffling in all three runs on both datasets, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}). Even a preference for the original assignment could reflect cues in the current reply alone. We therefore examine what changes when we intervene on the preceding dialogue.
 
 \subsection{Influence of Dialogue Context on Teacher Predictions}
-We revisit the example in Figure~\ref{fig:turns}(a) across IEMOCAP Session~5. We freeze the teachers and keep each current turn intact. We remove prior turns, reorder earlier turns within each speaker, or replace them with turns from another dialogue in the same session. Reordering and replacement preserve prefix length and speaker sequence. All three modalities move together.
+In Figure~\ref{fig:turns}(a), dialogue history helps the teachers identify happiness as a plausible alternative to excitement. To see how often history helps, we compare the teachers' leading competitor with secondary human annotations on 1,121 turns from IEMOCAP Session~5. Each turn has a preceding history, a primary label in our six-class set and at least one alternative annotation in that set. We freeze the teachers and keep the current turn unchanged throughout.
 
 \begin{figure}[t]
 \centering
@@ -369,10 +369,13 @@ We revisit the example in Figure~\ref{fig:turns}(a) across IEMOCAP Session~5. We
 \label{fig:history}
 \end{figure}
 
-\paragraph{Agreement with human annotations.}
-We include turns with a history, an original six-class label and at least one alternative annotation in the label set. The leading competitor matches an alternative on 67.26\% of turns with history and 57.63\% without it (Figure~\ref{fig:history}). Even on the 564 turns where both conditions predict the annotated emotion correctly, the advantage is 7.62~pp (95\% dialogue-bootstrap interval $[2.86,12.59]$). Thus the change in agreement extends to turns where history leaves the primary decision intact.
+\paragraph{Contribution of dialogue history.}
+Removing all preceding turns lowers agreement with secondary annotations from 67.26\% to 57.63\% (Figure~\ref{fig:history}). Could this drop simply reflect changes in the primary prediction? On the 564 turns where the teachers predict the annotated emotion correctly with and without history, history still improves agreement by 7.62~pp (95\% dialogue-bootstrap interval $[2.86,12.59]$).
 
-Replacing the history with another dialogue lowers agreement even when both primary predictions remain correct. Reordering turns within speakers changes little. When students retain the original history and only the teachers' non-target distributions change, reordering also leaves WF1 nearly unchanged (Appendix~\ref{ap:teacherhistory}).
+\paragraph{History content and turn order.}
+To test whether the teachers need the original sequence, we reorder each speaker's earlier turns within the dialogue. To test whether they need content from the same conversation, we replace those turns with turns from another dialogue in the same session, excluding the same script. Both interventions preserve history length and speaker sequence and move each turn's three modalities together.
+
+Agreement changes little after reordering (66.99\%) but falls to 45.41\% after replacement. The drop after replacement persists when both primary predictions are correct (Appendix~\ref{ap:teacherhistory}). In this comparison, agreement depends more on which conversation the history comes from than on the exact order of each speaker's turns. Reordering also leaves student WF1 nearly unchanged when we modify only the teachers' distribution over alternatives and keep the student's history intact (Appendix~\ref{ap:teacherhistory}). We next ask whether students learn to associate these competitors with the corresponding replies.
 
 \begin{figure}[t]
 \centering
