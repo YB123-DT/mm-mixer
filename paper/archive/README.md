@@ -78,3 +78,4 @@
 | v059 | 跨对话配对交换检验、移除历史的对照与五教师分组分析 | [源码](v059/Main.tex) | [完整 PDF](v059/Main.pdf) | paper-v059 |
 | v060 | 仅修改标题，采用 Beyond the Ground Truth 和复数 Conversations | [源码](v060/Main.tex) | [完整 PDF](v060/Main.pdf) | paper-v060 |
 | v061 | 替换作者提供的摘要，采用 ACL 官方匿名审稿模板及参考文献样式 | [源码](v061/Main.tex) | [完整 PDF](v061/Main.pdf) | paper-v061 |
+| v062 | 统一方法、消融和附录的符号，补全门控公式 | [源码](v062/Main.tex) | [完整 PDF](v062/Main.pdf) | paper-v062 |

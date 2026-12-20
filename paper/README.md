@@ -1,12 +1,12 @@
-# MM-Mixer · ACL 方法稿 v062
+# MM-Mixer · ACL 方法稿 v063
 
-[完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
+[完整 PDF](Main.pdf) · [单一 TeX 入口](Main.tex) · [作者模型图](MM-Mixer_KD.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-正文至第 8 页，含文献和附录共 14 页。采用 ACL review 模式。使用含 lineno、microtype、inconsolata 和 upquote 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v062 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+正文至第 8 页，含文献和附录共 14 页。采用 ACL review 模式。使用含 lineno、microtype、inconsolata 和 upquote 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v063 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
-- [下游 O2 架构](../experiments/o2_architecture/model.py) · [教师缓存与训练](../experiments/o2_seedkd/kd.py)。图取自作者 12 月 14 日提供的 PDF 第 4 页，图中音频为 IEMOCAP 示例。
+- [下游 O2 架构](../experiments/o2_architecture/model.py) · [教师缓存与训练](../experiments/o2_seedkd/kd.py)。模型图采用作者提供的 MM-Mixer_KD.pdf，图中音频为 IEMOCAP 示例。
 - 表 5 见[推理效率](../results/o2_efficiency/summary.csv)和[测量协议](../experiments/o2_efficiency/README.md)。
 - 表 4 和附录表 11 见[学生与硬标签逐种子消融](../results/o2_component_kd/scores.csv)。表 6 见 [逐种子](../results/o2_candidate/peaks.csv)、[对话重抽样](../results/o2_candidate/paired.csv)和 [骨干消融](../results/o2_component/summary.csv)。
 - 表 3 见 [M3ED 验证选轮](../results/o2_m3ed/README.md) 及 [基线适配](../experiments/o2_m3ed/README.md)。
