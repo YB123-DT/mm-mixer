@@ -1,0 +1,27 @@
+iemocap
+train mismatch on errors % [2.52 3.3  4.13]
+test mismatch on errors % [7.62 3.94 5.29]
+KD errors, T-only, S-only 1299 26.0 46.0 hit T/S, gap pp and conditional CI [94.149 95.689 -1.54  -2.906 -0.388] seed net [-10.   1. -11.]
+KD-single errors, T-only, S-only 1299 33.5 43.0 hit T/S, gap pp and conditional CI [94.149 94.881 -0.731 -1.889  0.243] seed net [-4.   1.  -6.5]
+net on teacher correct / wrong -3.0 -5.0
+net on teacher correct / wrong -1.5 6.5
+net on teacher correct / wrong 2.0 -5.5
+KD-all-vs-single errors, T-only, S-only 1299 32.5 39.0 hit T/S, gap pp and conditional CI [94.38  94.881 -0.5   -1.893  0.688] seed net [-8.   5.  -3.5]
+meld
+train mismatch on errors % [2.48 3.64 2.68]
+test mismatch on errors % [3.02 2.8  2.8 ]
+KD errors, T-only, S-only 2574 16.0 59.0 hit T/S, gap pp and conditional CI [96.193 97.863 -1.671 -2.538 -0.826] seed net [-12. -12. -19.]
+KD-single errors, T-only, S-only 2574 19.5 59.5 hit T/S, gap pp and conditional CI [96.193 97.747 -1.554 -2.328 -0.872] seed net [-10.  -11.5 -18.5]
+net on teacher correct / wrong -0.5 -6.5
+net on teacher correct / wrong 1.0 -2.5
+net on teacher correct / wrong 0.0 -7.5
+KD-all-vs-single errors, T-only, S-only 2574 30.5 46.5 hit T/S, gap pp and conditional CI [97.125 97.747 -0.622 -1.524  0.154] seed net [-7.  -1.5 -7.5]
+f4
+train mismatch on errors % [2.01 4.62 2.95]
+test mismatch on errors % [3.32 4.73 2.43]
+KD errors, T-only, S-only 5853 72.0 95.0 hit T/S, gap pp and conditional CI [94.874 95.267 -0.393 -0.903  0.098] seed net [ -6. -13.  -4.]
+KD-single errors, T-only, S-only 5853 107.0 103.0 hit T/S, gap pp and conditional CI [ 9.4874e+01  9.4806e+01  6.8000e-02 -4.1000e-01  5.3600e-01] seed net [ 3.  -6.5  7.5]
+net on teacher correct / wrong 0.5 31.5
+net on teacher correct / wrong 4.0 15.5
+net on teacher correct / wrong 6.0 42.5
+KD-all-vs-single errors, T-only, S-only 5853 153.5 53.5 hit T/S, gap pp and conditional CI [96.515 94.806  1.709  1.239  2.164] seed net [32.  19.5 48.5]
