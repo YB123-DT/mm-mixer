@@ -912,19 +912,32 @@
     {
       "version": "v067",
       "description": "增加 Figure 4，展示三个数据集的历史交互效应及置信区间",
-      "source": "Main.tex",
+      "source": "archive/v067/Main.tex",
       "source_sha256": "d341f81b753a421306adfa95ffadcfbcb58c8ee128da67ff0d6aa10a3a84c28c",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v067/Main.pdf",
       "pdf_sha256": "b4f4230fc52927e7f078c959bdb50f1708ff143c5d889188f6ba9fa55e2b5144",
       "pages": 14,
       "body_pages": 9,
       "git_tag": "paper-v067",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v068",
+      "description": "新版框架图、单栏历史交互图，历史扰动细节移至附录，结论在第 8 页",
+      "source": "Main.tex",
+      "source_sha256": "aba275e2df03eb983172631f481496c669ce340855200930eceb87d91f0a9d7c",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "4322a214e3275b2d4ac51a5196a79d658c67aa013c2e31c60157efa8305c8c04",
+      "pages": 14,
+      "body_pages": 8,
+      "git_tag": "paper-v068",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v067",
+  "latest": "v068",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v067"
+  "active_manuscript": "v068"
 }

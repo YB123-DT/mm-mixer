@@ -373,44 +373,16 @@ We revisit the example in Figure~\ref{fig:turns}(a) across IEMOCAP Session~5. We
 \paragraph{Agreement with human annotations.}
 We include turns with a history, an original six-class label and at least one alternative annotation in the label set. The leading competitor matches an alternative on 67.26\% of turns with history and 57.63\% without it (Figure~\ref{fig:history}). Even on the 564 turns where both conditions predict the annotated emotion correctly, the advantage is 7.62 points (95\% dialogue-bootstrap interval $[2.86,12.59]$). Thus the change in agreement extends to turns where history leaves the primary decision intact.
 
-\paragraph{History from a different conversation.}
-We next replace the history with turns from another dialogue while preserving the speaker sequence and excluding the same script. On 365 turns where the teachers predict the annotated emotion correctly under both conditions, agreement with a secondary annotation falls from 66.30\% to 50.68\% (95\% interval for the drop $[8.40,22.25]$ points). By comparison, reordering each speaker's turns barely changes agreement across all 1,121 turns (67.26\% versus 66.99\%).
+Replacing the history with another dialogue lowers agreement even when both primary predictions remain correct. Reordering turns within speakers changes little. When students retain the original history and only the teachers' non-target distributions change, reordering also leaves WF1 nearly unchanged (Appendix~\ref{ap:teacherhistory}).
 
-\subsection{Effect of Contextual Knowledge Distillation}
-For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})u_i^{(v)}(c)$, where $u_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
-
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{history_effect.pdf}
+\includegraphics[width=\columnwidth]{history_effect.pdf}
 \caption{Does the student need dialogue history to recover the teachers' pairings?
 (a) Gain in pairing advantage over the hard-label model on the same pairs.
 (b) Difference between the two gains, computed before rounding. Bars around the points show 95\% confidence intervals from 3,000 paired dialogue bootstrap samples.}
 \label{fig:history_effect}
-\end{figure*}
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{llr}
-\toprule
-Class order & Probability values & WF1 \\
-\midrule
-Original & Original & $73.35\pm0.05$ \\
-Reordered & Reordered & $73.39\pm0.11$ \\
-Current only & Current only & $72.29\pm0.23$ \\
-Other dialogue & Other dialogue & $71.69\pm0.23$ \\
-\midrule
-Current only & Original & $72.45\pm0.46$ \\
-Original & Current only & $73.21\pm0.29$ \\
-\bottomrule
-\end{tabular}
-\caption{Student WF1 on IEMOCAP. Columns identify the teacher history used to rank competing classes and to supply their sorted probabilities.}
-\label{tab:context}
-\end{table}
-
-Table~\ref{tab:context} shows a 1.66-point advantage for original over unrelated histories ($[0.08,3.46]$). Replacement also reduces raw teacher WF1 from 72.82 to 40.18, so this contrast includes the cost of an incoherent input. Reordering has little effect on student WF1. It changes the actual training targets by less than 0.01 in total variation on 90.67\% of noninitial turns.
-
-\paragraph{Emotion rankings and probability values.}
-We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
+\end{figure}
 
 \subsection{Can Competing Emotions Be Exchanged?}
 We pair turns from different dialogues with the same label, the same current-only competitor and current-only distributions within 0.05 total variation. For a judge $J$, let $J_i(c)$ indicate support for emotion $c$ at turn $i$. With full-history competitors $c_i^\ast,c_j^\ast$, the pairing advantage is
@@ -607,6 +579,37 @@ On IEMOCAP and MELD, we retain the input representations of each baseline implem
 \paragraph{Training CSS, SDT and CDCP on M3ED.}
 We adapt CSS, SDT and CDCP to seven classes and retain their original training objectives. All three use a hidden size of 1,024, eight attention heads, dropout of 0.5 and Adam with a learning rate of $5\cdot10^{-6}$ and weight decay of $10^{-5}$. We train CSS for 100 epochs with 32 dialogues per batch, SDT for 50 epochs with eight and CDCP for 30 epochs with 16. For SDT, we exclude padded rows from the KL divergence computation to avoid nonfinite gradients.
 
+
+\section{Teacher History Controls}\label{ap:teacherhistory}
+\paragraph{History from a different conversation.}
+We next replace the history with turns from another dialogue while preserving the speaker sequence and excluding the same script. On 365 turns where the teachers predict the annotated emotion correctly under both conditions, agreement with a secondary annotation falls from 66.30\% to 50.68\% (95\% interval for the drop $[8.40,22.25]$ points). By comparison, reordering each speaker's turns barely changes agreement across all 1,121 turns (67.26\% versus 66.99\%).
+
+\subsection{Effect of Contextual Knowledge Distillation}
+For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})u_i^{(v)}(c)$, where $u_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llr}
+\toprule
+Class order & Probability values & WF1 \\
+\midrule
+Original & Original & $73.35\pm0.05$ \\
+Reordered & Reordered & $73.39\pm0.11$ \\
+Current only & Current only & $72.29\pm0.23$ \\
+Other dialogue & Other dialogue & $71.69\pm0.23$ \\
+\midrule
+Current only & Original & $72.45\pm0.46$ \\
+Original & Current only & $73.21\pm0.29$ \\
+\bottomrule
+\end{tabular}
+\caption{Student WF1 on IEMOCAP. Columns identify the teacher history used to rank competing classes and to supply their sorted probabilities.}
+\label{tab:context}
+\end{table}
+
+Table~\ref{tab:context} shows a 1.66-point advantage for original over unrelated histories ($[0.08,3.46]$). Replacement also reduces raw teacher WF1 from 72.82 to 40.18, so this contrast includes the cost of an incoherent input. Reordering has little effect on student WF1. It changes the actual training targets by less than 0.01 in total variation on 90.67\% of noninitial turns.
+
+\paragraph{Emotion rankings and probability values.}
+We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
 
 \section{Paired Exchange Controls}\label{ap:pair}
 We enumerate all eligible ordered pairs of noninitial turns. The estimand weights pairs equally, so a turn with more partners contributes more. Current-only predictions use frozen features with the downstream context removed. In the human comparison, at least one annotator must have selected an alternative in the label set. A hit requires any annotator to choose the proposed competitor. We use three-teacher mean probabilities and exclude ambiguous IEMOCAP labels without a six-class primary annotation. IEMOCAP contributes 495 turns and 11,224 ordered pairs. M3ED contributes 707 turns and 37,088 pairs. Human annotations play no role in training. The 95\% intervals for the original minus exchanged advantage are $[0.33,10.03]$ and $[2.00,6.93]$ points.

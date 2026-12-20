@@ -1,21 +1,21 @@
 {
-  "version": "v067",
+  "version": "v068",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v067 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v068 Main.tex",
   "inputs": {
-    "Main.tex": "d341f81b753a421306adfa95ffadcfbcb58c8ee128da67ff0d6aa10a3a84c28c",
+    "Main.tex": "aba275e2df03eb983172631f481496c669ce340855200930eceb87d91f0a9d7c",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
-    "MM-Mixer_KD.pdf": "bf889def9cd000c0c604e57e20eda9ad8d57b92e9e149a94f81f07b23d64129b",
+    "MM-Mixer_KD.pdf": "b98508c0c6292c29a1f966ba52ca8dbcad02402e6c0b7fc757b416b339b22fbd",
     "turns.pdf": "eaa01f5e5a55d26e23e9874d65ec18706467235b63a30ca41b9541546b990d6b",
     "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
-    "history_effect.pdf": "cbcdec4b92f7edf5cf21a6fe125e8764cf7e7128d02d50628776221d1a19d5a9"
+    "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
   },
-  "pdf_sha256": "b4f4230fc52927e7f078c959bdb50f1708ff143c5d889188f6ba9fa55e2b5144",
-  "body_pages": 9,
+  "pdf_sha256": "4322a214e3275b2d4ac51a5196a79d658c67aa013c2e31c60157efa8305c8c04",
+  "body_pages": 8,
   "pages": 14,
-  "note": "Figure 4 and conclusion on page 9. Source data: experiments/o2_rival_pairing/transfer.txt at 0.05."
+  "note": "Updated Figure 2, single-column Figure 4. Teacher history controls in appendix."
 }

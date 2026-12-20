@@ -16,34 +16,31 @@ for i, line in enumerate(lines):
         assert lines[i+1].startswith("current only, interaction and CI")
         data[line.split()[0]] = (values(line)[2], *values(lines[i+1]))
 assert data.keys() == names.keys()
-ink = "#19364a"
-plt.rcParams.update({"font.size": 8.5, "pdf.fonttype": 42, "svg.fonttype": "none",
-                     "text.color": ink, "xtick.color": ink, "ytick.color": ink})
-fig, (a, b) = plt.subplots(1, 2, figsize=(6.35, 1.94))
-fig.subplots_adjust(left=.116, right=.985, bottom=.25, top=.75, wspace=.19)
-for ax, title, limits, ticks in [
-    (a, "(a)  Gain in pairing advantage", (-2.5, 5), [-2, 0, 2, 4]),
-    (b, "(b)  History interaction", (-.4, 7.4), [0, 2, 4, 6])]:
-    ax.set_title(title, fontsize=9.5, weight="bold", pad=18)
-    ax.set(xlim=limits, ylim=(-.5, 2.5), xticks=ticks, yticks=[])
-    ax.set_xlabel("Percentage points", color=ink, labelpad=2)
-    ax.spines[:].set_visible(False)
-    ax.tick_params(length=0, pad=3)
-    ax.set_axisbelow(True)
-    ax.grid(axis="x", color="#d9e2e9", linewidth=.6)
-    ax.axvline(0, color="#5d7080", lw=.9, zorder=0)
-a.set_yticks([2,1,0], names.values())
-for y, key in zip([2,1,0], names):
-    hist, alone, diff, lo, hi = data[key]
-    assert lo < diff < hi and abs(hist-alone-diff) < .016
-    for offset, v, color, label in [(.17,hist,"#73add2","With history"),(-.17,alone,"#efa868","Reply only")]:
-        a.barh(y+offset, v, height=.27, color=color, label=label if y==2 else None)
-        a.text(v+(.1 if v>=0 else -.1),y+offset,f"{v:+.2f}".replace("-","−"),
-               va="center", ha="left" if v>=0 else "right", fontsize=8)
-    b.errorbar(diff,y,xerr=[[diff-lo],[hi-diff]],fmt="o",color="#187566",lw=1.6,capsize=3,ms=5)
-    b.text(diff,y+.16,f"+{diff:.2f}",ha="center",fontsize=8,weight="bold")
-a.legend(loc="lower center",bbox_to_anchor=(.5,1),ncol=2,frameon=False,fontsize=8,
-         handlelength=1.1,handletextpad=.4,columnspacing=1,borderaxespad=0)
-b.text(.5,1.065,"With history − reply only  (95% CI)",transform=b.transAxes,ha="center",fontsize=8)
-for ext in ["pdf","svg","png"]:
-    fig.savefig(root / ("history_effect."+ext),dpi=165)
+import matplotlib.font_manager as fm
+font=next(Path.home().glob('.TinyTeX/**/texgyreheros-regular.otf'))
+fm.fontManager.addfont(font)
+ink='#20242c'
+blue,orange,purple='#1b76d2','#dc8969','#483e8c'
+plt.rcParams.update({'font.family':fm.FontProperties(fname=font).get_name(),'pdf.fonttype':42,'svg.fonttype':'none','font.size':9,'text.color':ink,'xtick.color':ink,'ytick.color':ink})
+fig,(a,b)=plt.subplots(2,1,figsize=(3.04,3.65))
+fig.subplots_adjust(left=.232,right=.97,top=.85,bottom=.07,hspace=.69)
+for ax,title,lim,ticks in [(a,'(a)  Gain in pairing advantage',(-2.5,5),[-2,0,2,4]),(b,'(b)  History interaction',(-.2,7.1),[0,2,4,6])]:
+ ax.set(xlim=lim,ylim=(-.5,2.5),xticks=ticks,yticks=[])
+ ax.spines[:].set_visible(False)
+ ax.tick_params(length=0,pad=5,labelsize=8.5)
+ ax.set_axisbelow(True)
+ ax.grid(axis='x',linestyle=(0,(2,3)),color='#c7cdd4',linewidth=.55)
+ ax.axvline(0,color='#58616c',lw=.8,zorder=1)
+ ax.text(.36,1.32,title,ha='center',va='center',transform=ax.transAxes,fontsize=9.5)
+ ax.set_yticks([2,1,0],names.values(),fontsize=8.3)
+for y,key in zip([2,1,0],names):
+ h,s,d,l,u=data[key]
+ assert l<d<u and abs(h-s-d)<.016
+ for dy,x,c,lab in [(.165,h,blue,'With history'),(-.165,s,orange,'Reply only')]:
+  a.barh(y+dy,x,height=.245,color=c,label=lab if y==2 else None)
+  a.text(x+(.15 if x>0 else -.15),y+dy,f'{x:+.2f}'.replace('-','−'),ha='left' if x>0 else 'right',va='center',fontsize=8.5,bbox=dict(fc='white',ec='none',pad=.2))
+ b.errorbar(d,y-.10,xerr=[[d-l],[u-d]],fmt='o',color=purple,lw=1.5,capsize=3.5,ms=5)
+ b.text(d,y+.11,f'+{d:.2f}',ha='center',va='bottom',fontsize=8.5,bbox=dict(fc='white',ec='none',pad=.2))
+a.legend(loc='center',bbox_to_anchor=(.36,1.125),ncol=2,frameon=False,fontsize=8.5,handlelength=1.15,handletextpad=.5,columnspacing=1.25)
+b.text(.36,1.125,'With history − reply only (95% CI)',ha='center',va='center',transform=b.transAxes,fontsize=8.5)
+for ext in ('png','pdf','svg'):fig.savefig(root/('history_effect.'+ext),dpi=170)
