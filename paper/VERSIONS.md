@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v073 | 精修相关工作，区分 DKD 的训练目标与逐话语配对检验 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v073 |
+| v074 | 仅修改 3.1 第三句，说明可用模态如何影响各槽位对历史话语的注意力 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v074 |
+| v073 | 精修相关工作，区分 DKD 的训练目标与逐话语配对检验 | [Main.tex](archive/v073/Main.tex) | [归档 PDF](archive/v073/Main.pdf) | paper-v073 |
 | v072 | 精修引言，先说明配对交换检验，再介绍模型与蒸馏设置 | [Main.tex](archive/v072/Main.tex) | [归档 PDF](archive/v072/Main.pdf) | paper-v072 |
 | v071 | 精修摘要，保留 excitement 和 happiness 的例子，区分配对检验与单竞争类实验 | [Main.tex](archive/v071/Main.tex) | [归档 PDF](archive/v071/Main.pdf) | paper-v071 |
 | v070 | 图 3、4 与三个小标题改用描述式表达，引言仅保留核心研究问题 | [Main.tex](archive/v070/Main.tex) | [归档 PDF](archive/v070/Main.pdf) | paper-v070 |

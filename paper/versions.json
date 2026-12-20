@@ -990,19 +990,32 @@
     {
       "version": "v073",
       "description": "精修相关工作，区分 DKD 的训练目标与逐话语配对检验",
-      "source": "Main.tex",
+      "source": "archive/v073/Main.tex",
       "source_sha256": "eec83234457941445d1941b083a47f58b2d84d574734f57ab2d610c275c0e824",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v073/Main.pdf",
       "pdf_sha256": "98fb0075d7e185c3e423a7afe2603879f4ef59c8f318c02854ffe66a8b629c4d",
       "pages": 14,
       "body_pages": 8,
       "git_tag": "paper-v073",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v074",
+      "description": "仅修改 3.1 第三句，说明可用模态如何影响各槽位对历史话语的注意力",
+      "source": "Main.tex",
+      "source_sha256": "c7c5534f9b50857f99e1ce38a11eb8ac5c97b1b07d6e7f948c754702c886ce13",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "33905c1ebfeca50e52f1ddca9578ff1ad867bd19c187a264033234a7a2bf0f55",
+      "pages": 14,
+      "body_pages": 8,
+      "git_tag": "paper-v074",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v073",
+  "latest": "v074",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v073"
+  "active_manuscript": "v074"
 }
