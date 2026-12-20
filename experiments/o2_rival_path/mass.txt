@@ -1,0 +1,15 @@
+iemocap reference residual mass 0.047126219283755155
+A0 TV from anchor 0.0
+A2 TV from anchor 0.002704675801992098
+A3 TV from anchor 0.002385327911343324
+final residual mass 0.000619288345417357
+meld reference residual mass 0.3118122260960644
+A0 TV from anchor 0.0
+A2 TV from anchor 0.021805977965425122
+A3 TV from anchor 0.07554179539767256
+final residual mass 0.26627113075205777
+f4 reference residual mass 0.12909189202315297
+A0 TV from anchor 0.0
+A2 TV from anchor 0.028923926027520173
+A3 TV from anchor 0.03674803420309498
+final residual mass 0.014370687096295853
