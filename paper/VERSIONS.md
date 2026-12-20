@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v102 | 5.3 说明配对动机、零分条件、人工判断及学生历史干预 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v102 |
+| v103 | 重写结论，正文收至八页，调整 CDCP 引用 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v103 |
+| v102 | 5.3 说明配对动机、零分条件、人工判断及学生历史干预 | [Main.tex](archive/v102/Main.tex) | [归档 PDF](archive/v102/Main.pdf) | paper-v102 |
 | v101 | 5.2 解释移除、重排和替换历史的目的及结果 | [Main.tex](archive/v101/Main.tex) | [归档 PDF](archive/v101/Main.pdf) | paper-v101 |
 | v100 | 5.1 按竞争情绪概率、等熵对照和匹配打乱组织分析 | [Main.tex](archive/v100/Main.tex) | [归档 PDF](archive/v100/Main.pdf) | paper-v100 |
 | v099 | 4.6 突出推理效率、参数共享与单学生部署，测量方法移至附录 | [Main.tex](archive/v099/Main.tex) | [归档 PDF](archive/v099/Main.pdf) | paper-v099 |

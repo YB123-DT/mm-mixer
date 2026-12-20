@@ -1367,19 +1367,32 @@
     {
       "version": "v102",
       "description": "5.3 说明配对动机、零分条件、人工判断及学生历史干预",
-      "source": "Main.tex",
+      "source": "archive/v102/Main.tex",
       "source_sha256": "5cadba6a64418d061a34a34dd1cde79b86d57f30991088d373e875ce71114011",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v102/Main.pdf",
       "pdf_sha256": "70a16537280143194dfde4e13116c7dbfd5669cd399a8c9674be75d79c7ccb9a",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v102",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v103",
+      "description": "重写结论，正文收至八页，调整 CDCP 引用",
+      "source": "Main.tex",
+      "source_sha256": "21ef1e2f5b5a0c1bfa9f37ad24e20d2fea68ed7d47ef3e8c601e7f61beb6c946",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "6b1f1be4f3d487e9dbf5a67d49730669eb56e9af68c2f4161d93a577852f37e0",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v103",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v102",
+  "latest": "v103",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v102"
+  "active_manuscript": "v103"
 }

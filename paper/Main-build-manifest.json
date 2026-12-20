@@ -1,12 +1,12 @@
 {
-  "version": "v102",
+  "version": "v103",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v102 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v103 Main.tex",
   "inputs": {
-    "Main.tex": "5cadba6a64418d061a34a34dd1cde79b86d57f30991088d373e875ce71114011",
+    "Main.tex": "21ef1e2f5b5a0c1bfa9f37ad24e20d2fea68ed7d47ef3e8c601e7f61beb6c946",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
-    "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
+    "references.bib": "2b29c9a1af00903b35f4153344a17cee6d5e2e8ee124ac9c51fdab5d0cfe82b6",
     "MM-Mixer_KD.pdf": "b98508c0c6292c29a1f966ba52ca8dbcad02402e6c0b7fc757b416b339b22fbd",
     "turns.pdf": "eaa01f5e5a55d26e23e9874d65ec18706467235b63a30ca41b9541546b990d6b",
     "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
@@ -15,8 +15,8 @@
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe"
   },
-  "pdf_sha256": "70a16537280143194dfde4e13116c7dbfd5669cd399a8c9674be75d79c7ccb9a",
-  "body_pages": 9,
-  "pages": 16,
-  "note": "Section 5.3: exchange scoring and history dependence."
+  "pdf_sha256": "6b1f1be4f3d487e9dbf5a67d49730669eb56e9af68c2f4161d93a577852f37e0",
+  "body_pages": 8,
+  "pages": 15,
+  "note": "Conclusion and eight-page revision."
 }
