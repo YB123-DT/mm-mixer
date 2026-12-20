@@ -28,10 +28,10 @@ In a separate IEMOCAP experiment, we assign all non-target probability to one em
 
 \section{Introduction}
 
-Multimodal emotion recognition in conversation (MERC) integrates textual, acoustic, and visual cues \citep{mmgcn,sdt,css} with preceding dialogue turns to track each speaker's emotional state and responses to interlocutors \citep{dialoguernn,dialoguegcn,dagerc}.
-Yet one-hot supervision gives every reply labeled \emph{excited} the same target, leaving the most plausible alternative in each exchange unspecified.
+Multimodal emotion recognition in conversation (MERC) uses text, audio, and video \citep{mmgcn,sdt,css} together with dialogue history \citep{dialoguernn,dialoguegcn,dagerc} to identify the emotion expressed in each turn.
+Every reply labeled \emph{excited} receives the same one-hot target, even when different alternatives fit different replies.
 
-In Figure~\ref{fig:turns}(a), two IEMOCAP annotators heard excitement and a third heard happiness \citep{iemocap}. Given only the reply, our teachers nearly tie excitement with neutrality. With dialogue history, excitement still leads, but happiness replaces neutrality as the closest alternative, matching the third annotator.
+Consider the IEMOCAP reply in Figure~\ref{fig:turns}(a) \citep{iemocap}. Two annotators chose excitement and a third chose happiness. Given the reply alone, our teachers rank excitement just above neutrality. With dialogue history, excitement still leads, but happiness moves into second place, matching the third annotator.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{turns.pdf}
@@ -44,17 +44,18 @@ In Figure~\ref{fig:turns}(a), two IEMOCAP annotators heard excitement and a thir
 \label{fig:turns}
 \end{figure}
 
-Knowledge distillation \citep{kd,dkd} can convey such alternatives through soft targets in MERC \citep{sdt,tel,magtkd}. Yet a student that routinely pairs excitement with happiness would also match the third annotator without reading the dialogue.
-\emph{Do distilled students learn which competing emotion fits a specific reply in context, or merely absorb stronger class-level confusion priors?}
+Knowledge distillation \citep{kd,dkd} can convey these alternatives through soft targets \citep{sdt,tel,magtkd}. A student that always pairs excitement with happiness, however, would agree with the third annotator even without the dialogue.
+\emph{Do distilled students learn which competing emotion fits a reply in context, or do they simply learn which emotions are often confused?}
 
-We study this question with \textbf{\mm{}}, a three-axis dialogue mixer inspired by axis-wise factorization \citep{mlpmixer,cube}. Each block mixes modalities within a turn to guide context retrieval, gates attention to the speaker's own turns and those of others, then refines feature channels. Three teachers supply their mean probability distribution to a single student of the same architecture.
+We call the most probable alternative to the annotated emotion the \emph{leading competitor}. Our \emph{paired exchange test} matches replies from different dialogues with the same label, the same leading competitor in isolation, and similar isolated-turn distributions. We then swap the competitors that teachers select with dialogue history (Figure~\ref{fig:turns}(b)). Scoring both directions cancels any preference based solely on the two matched categories. We compare the original and swapped pairings against secondary human annotations on IEMOCAP and M3ED \citep{m3ed}.
 
-We call the highest-probability alternative to the annotated label the \emph{leading competitor}. Our \emph{paired exchange test} (Figure~\ref{fig:turns}(b)) swaps teachers' leading competitors across dialogues, matching replies on the label and isolated-turn competitor while keeping isolated-turn distributions close. Scoring both directions cancels any preference based solely on the two matched categories. We check the original pairings against secondary human annotations on IEMOCAP and M3ED \citep{m3ed}.
-Our main contributions are summarized as follows.
+We conduct the test with \textbf{\mm{}}, a three-axis dialogue mixer inspired by MLP-Mixer and CubeMLP \citep{mlpmixer,cube}. Each block mixes modalities within a turn, combines separate attention outputs for the current speaker and other participants through a learned gate, then refines feature channels. Three independently trained teachers of the same architecture provide their mean predicted probabilities as student targets.
+
+Our main contributions are as follows.
 \begin{itemize}
-\item We introduce a paired exchange test for competing emotions. Removing history while keeping the same pairs lets us measure how much the student's preference for the original pairing depends on dialogue context.
-\item We develop \mm{}, a lightweight dialogue mixer that combines multimodal cues before retrieving turns from the current speaker and other participants.
-\item On IEMOCAP, MELD \citep{meld}, and M3ED, distillation increases the preference for original pairings more with history than without it. We also show how the choice of control affects estimates of the classification benefit.
+\item We introduce a paired exchange test and repeat it without history on the same pairs to measure context dependence.
+\item We develop \mm{}, a lightweight dialogue model that integrates multimodal cues before attending to prior turns.
+\item Across IEMOCAP, MELD \citep{meld}, and M3ED, distillation increases the preference for original pairings more with history than without it. We quantify how the control affects estimated weighted F1 gains.
 \end{itemize}
 \section{Related Work}
 

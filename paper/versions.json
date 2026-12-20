@@ -964,19 +964,32 @@
     {
       "version": "v071",
       "description": "精修摘要，保留 excitement 和 happiness 的例子，区分配对检验与单竞争类实验",
-      "source": "Main.tex",
+      "source": "archive/v071/Main.tex",
       "source_sha256": "5f1527f12d4d4fae55b331c9d24e509229e70dfd9627a0c1d5771ef441a08d61",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v071/Main.pdf",
       "pdf_sha256": "2a724061b72b2f92d152560847b76687fc268d6a76f48a5c3397e57d516b3315",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v071",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v072",
+      "description": "精修引言，先说明配对交换检验，再介绍模型与蒸馏设置",
+      "source": "Main.tex",
+      "source_sha256": "fcdfb1d64a202aedd3e25cb821a0e542c09182719307c5cfa8af96c608e0556b",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "63340177473b1fd6188c938118806ede3fc526440c482d32fbd96521e7c54c19",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v072",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v071",
+  "latest": "v072",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v071"
+  "active_manuscript": "v072"
 }
