@@ -1172,19 +1172,32 @@
     {
       "version": "v087",
       "description": "在 3.3 注意力公式前补一句话语距离衰减的设计动机",
-      "source": "Main.tex",
+      "source": "archive/v087/Main.tex",
       "source_sha256": "2396c69261e654a5efbe94f0e436067bcda62dbb41052f028e02ab51f9b19027",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v087/Main.pdf",
       "pdf_sha256": "bdb14f5c9319d57e576e5423e96faf65f285bf7ad2c8d87dff5c4cfd6468d23c",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v087",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v088",
+      "description": "补充 3.2–3.5 统一投影、有符号混合、分开归一化、门控、共享 FFN 和完整概率蒸馏的理由",
+      "source": "Main.tex",
+      "source_sha256": "d78aa16d59967fe0770e9e729f2cb92f24888a27cd4e16613752e6d4a7aea12b",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "beb71793cc119315a29e65a4db63bf7a78dd16bc8e039818e8f57d52e44f5ae3",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v088",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v087",
+  "latest": "v088",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v087"
+  "active_manuscript": "v088"
 }

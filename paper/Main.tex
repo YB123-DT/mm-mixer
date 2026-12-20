@@ -85,7 +85,7 @@ Figure~\ref{fig:model} summarizes \mm{}. Each block mixes modalities (M), dialog
 \subsection{Unimodal Feature Projection}
 For a dialogue of length $L$, let $x_{im}$ denote the pre-extracted feature vector for turn $i$ and modality $m\in\{T,A,V\}$. Let $s_i$ denote the speaker of turn $i$. To predict the emotion at turn $i$, the downstream dialogue network uses only features and speaker identities from turns $1$ through $i$.
 
-We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. Each modality-specific projection $P_m$ consists of LayerNorm, a linear layer mapping features to dimension $D$, GELU, and dropout. We compute
+We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. To mix features of different widths across modalities, we project each to a common width $D$. Each projection $P_m$ applies LayerNorm, a linear layer, GELU, and dropout. We compute
 \begin{equation}
  H^{(0)}_{im}=a_{im}P_m(x_{im}).
 \end{equation}
@@ -100,9 +100,9 @@ For each turn $i$, let $H_i\in\mathbb{R}^{3\times D}$ contain the three modality
  V_i &= A_i\,\mathrm{LN}(H_i) W_v,\\
  U_i &= A_i\big[H_i+\mathrm{Drop}(W_M V_i)\big].
 \end{align}
-Here, $W_v\in\mathbb{R}^{D\times D}$ projects feature channels, and $W_M\in\mathbb{R}^{3\times3}$ is a learnable modality mixing matrix. Each entry of $W_M$ specifies a signed mixing coefficient shared across all feature channels. Unlike softmax attention weights, these coefficients can be positive or negative, and the coefficients in each row need not sum to one.
+Here, $W_v\in\mathbb{R}^{D\times D}$ transforms channels and $W_M\in\mathbb{R}^{3\times3}$ mixes slots. We allow signed coefficients so that a slot can encode both sums and differences of projected cues. Each coefficient applies across channels, and rows need not sum to one.
 
-Cross-modal mixing allows each slot to incorporate cues from other modalities before computing queries, keys, and values for temporal attention.
+Cues from multiple modalities can then influence the queries, keys, and values used for temporal attention.
 \paragraph{Speaker-aware context modeling.}
 To distinguish a speaker's own emotional history from interactions with other participants, we model same-speaker and cross-speaker dependencies separately. For each slot $m$, we apply LayerNorm to $U_{im}$ and compute queries, keys, and values using projections shared across modalities. Each of the $n_h$ attention heads has dimension $d=D/n_h$. We define two sets of accessible turns for utterance $i$:
 \begin{align}
@@ -111,21 +111,20 @@ To distinguish a speaker's own emotional history from interactions with other pa
 \end{align}
 Among turns where slot $m$ is available, $S_i$ contains the current speaker's turns through turn $i$, while $O_i$ contains earlier turns by other speakers. We omit $m$ from both set names for clarity. If either set is empty, its attention weights are all zero.
 
-Because emotional cues may remain relevant for different numbers of turns, we let the attention penalty for distance vary across modality slots, speaker relations, and heads. For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
+Because some emotional cues persist longer than others, we learn a distance penalty for each slot, speaker relation, and head. For relation $R\in\{S,O\}$ and head $h$, the attention logit is
 \begin{equation}
  b_{ij}^{Rmh}=\frac{Q_{im h}^{\top}K_{jm h}}{\sqrt{d}}
  -\mathrm{softplus}(\theta_{Rmh})(i-j).
 \end{equation}
-We normalize over $j\in R_i$ only, use attention dropout, and sum the corresponding values. The two relations have separate output projections following head concatenation, producing $c^S$ and $c^O$. Distance penalties are learned for each slot, relation and head.
+We apply softmax separately over each $R_i$ so that turns by other speakers do not compete with the current speaker's turns for attention. After attention dropout, we sum the values using these weights, concatenate the heads, and apply separate output projections to obtain $c^S$ and $c^O$.
 
-For each turn and slot, a scalar gate $g=\sigma(w_g^\top \mathbf{f}_{im}+b_g)$ combines the two outputs, where $\sigma$ is the sigmoid and $\mathbf{f}_{im}=[\mathrm{LN}(U_{im});c^S;c^O]$. With no other speaker available, we set $g=1$ so the other-speaker term vanishes. The residual update is
+A reply may reflect a lingering emotion, a reaction to another speaker, or both. To balance these sources for each turn and slot, we compute a scalar gate $g=\sigma(w_g^\top \mathbf{f}_{im}+b_g)$, where $\sigma$ is the sigmoid and $\mathbf{f}_{im}=[\mathrm{LN}(U_{im});c^S;c^O]$. If $O_i$ is empty, we set $g=1$ to retain the full same-speaker context. The residual update is
 \begin{equation}
  B_{im}=a_{im}[U_{im}+\mathrm{Drop}(gc^S+(1-g)c^O)].
 \end{equation}
-The gate can select a different balance for each slot and turn. It uses no emotion labels at inference.
 
 \paragraph{Channel mixing.}
-A shared feed-forward network transforms each slot independently. It expands the feature width from $D$ to $D_{\mathrm{ff}}$ and projects it back to $D$, using GELU and dropout. The block output is
+To limit parameter growth, we share one feed-forward network across the three slots within each block. It mixes channels independently in each slot, expanding the width from $D$ to $D_{\mathrm{ff}}$ and projecting back to $D$ with GELU and dropout. The block output is
 \begin{equation}
  H'_{im}=a_{im}\big[B_{im}+\mathrm{FFN}(\mathrm{LN}(B_{im}))\big].
 \end{equation}
@@ -139,7 +138,9 @@ We concatenate the final slots so that the classifier can assign a different wei
 where $W_c\in\mathbb R^{C\times 3D}$. A slot can contain information from all available modalities after mixing.
 
 \subsection{Distillation with Competing Emotions}
-In Figure~\ref{fig:turns}(a), the teachers predict excitement with or without the preceding exchange. Context changes the leading alternative from neutrality to happiness. We distill the full distribution. We train $N_T$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
+In Figure~\ref{fig:turns}(a), the teachers predict excitement in both settings. The primary label alone would hide the shift from neutrality to happiness as the leading alternative. We therefore distill the full distribution.
+
+Teachers can agree on the primary emotion yet disagree on its closest alternative (Appendix~\ref{ap:pair}). To avoid relying on a single initialization, we train $N_T$ teachers independently with cross-entropy on the annotated labels. We freeze them and average their softmax probabilities $p_i^{(k)}$ for each training turn $i$,
 \begin{equation}
  q_i=\frac{1}{N_T}\sum_{k=1}^{N_T}p_i^{(k)}.
 \end{equation}
@@ -147,7 +148,7 @@ For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y
 \begin{equation}
  u_i(c)=q_{i,c}/r_i.
 \end{equation}
-Section~\ref{sec:competitors} varies $u_i$ while holding $q_{i,y_i}$ fixed to isolate what students learn from competing emotions. For the full model we distill $q_i$ directly.
+Section~\ref{sec:competitors} varies $u_i$ while holding $q_{i,y_i}$ fixed to isolate the effect of assigning probability to different competitors.
 
 \subsection{Learning Objective}
 We initialize a new student and minimize

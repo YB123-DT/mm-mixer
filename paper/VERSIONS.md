@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v087 | 在 3.3 注意力公式前补一句话语距离衰减的设计动机 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v087 |
+| v088 | 补充 3.2–3.5 统一投影、有符号混合、分开归一化、门控、共享 FFN 和完整概率蒸馏的理由 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v088 |
+| v087 | 在 3.3 注意力公式前补一句话语距离衰减的设计动机 | [Main.tex](archive/v087/Main.tex) | [归档 PDF](archive/v087/Main.pdf) | paper-v087 |
 | v086 | 明确 3.3 两个说话人集合的可用槽位条件与空集合注意力权重 | [Main.tex](archive/v086/Main.tex) | [归档 PDF](archive/v086/Main.pdf) | paper-v086 |
 | v085 | 补充 3.3 说话人关系分开建模的动机，明确 LayerNorm 与共享投影 | [Main.tex](archive/v085/Main.tex) | [归档 PDF](archive/v085/Main.pdf) | paper-v085 |
 | v084 | 精简 3.3 跨模态混合末段，说明先混合再计算时序注意力的 Q、K、V | [Main.tex](archive/v084/Main.tex) | [归档 PDF](archive/v084/Main.pdf) | paper-v084 |
