@@ -1315,19 +1315,32 @@
     {
       "version": "v098",
       "description": "4.5 补充 L 轴消融的对话长度分组分析",
-      "source": "Main.tex",
+      "source": "archive/v098/Main.tex",
       "source_sha256": "6ebdaa256e764d3990ef0c99438dcdad4d7d095763347fd3b3d5510682a13190",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v098/Main.pdf",
       "pdf_sha256": "12bb2fdc174d32f9f7dbdbe61c47de2fde42dd57374380b44916ecbd7920b419",
       "pages": 15,
       "body_pages": 9,
       "git_tag": "paper-v098",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v099",
+      "description": "4.6 突出推理效率、参数共享与单学生部署，测量方法移至附录",
+      "source": "Main.tex",
+      "source_sha256": "24b8eb870a2f55918b3381b22e54e83055c76537bfcaf19b5de730e16acdc869",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "67e25c99ba9246fb3d1785d3fdec27a5eb7c111a3da3aebf333ab681c5dd2c5d",
+      "pages": 15,
+      "body_pages": 9,
+      "git_tag": "paper-v099",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v098",
+  "latest": "v099",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v098"
+  "active_manuscript": "v099"
 }

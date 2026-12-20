@@ -1,9 +1,9 @@
 {
-  "version": "v098",
+  "version": "v099",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v098 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v099 Main.tex",
   "inputs": {
-    "Main.tex": "6ebdaa256e764d3990ef0c99438dcdad4d7d095763347fd3b3d5510682a13190",
+    "Main.tex": "24b8eb870a2f55918b3381b22e54e83055c76537bfcaf19b5de730e16acdc869",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -15,8 +15,8 @@
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe"
   },
-  "pdf_sha256": "12bb2fdc174d32f9f7dbdbe61c47de2fde42dd57374380b44916ecbd7920b419",
+  "pdf_sha256": "67e25c99ba9246fb3d1785d3fdec27a5eb7c111a3da3aebf333ab681c5dd2c5d",
   "body_pages": 9,
   "pages": 15,
-  "note": "Section 4.5: L-axis ablation by dialogue length."
+  "note": "Section 4.6 and appendix inference measurements."
 }

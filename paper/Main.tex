@@ -293,7 +293,9 @@ Removing the L-axis leads to the largest WF1 drops on both IEMOCAP (8.16~pp) and
 Fixing the gate costs 0.96 and 0.10~pp. Removing M or D lowers both means, though each variant wins on one IEMOCAP seed. See Appendix~\ref{ap:hard} for hard-label controls.
 
 \subsection{Efficiency Analysis}
-Table~\ref{tab:efficiency} compares downstream inference on IEMOCAP. We count two FLOPs per matrix or convolution multiply-add. On one Xeon Gold 6148 thread, we time seven passes over preloaded features after two warm-ups (16 dialogues per batch). We divide the median by 1,623 turns. The student uses 94.8\% fewer parameters and 88.4\% fewer counted FLOPs than CSS.
+On IEMOCAP, \mm{} achieves the highest mean WF1 and the lowest CPU time per utterance among the models in Table~\ref{tab:efficiency} (0.824\,ms in batches). The student uses 2.61M parameters and 22.22 MFLOPs per utterance, respectively 94.8\% and 88.4\% below CSS.
+
+Two design choices keep the parameter count low. Each block shares its attention projections and feed-forward network across modalities, and a single $3\times3$ matrix mixes modalities across all channels. The three teachers provide supervision only during training, so distillation adds no computation at inference. Appendix~\ref{ap:impl} details the measurements.
 
 \begin{table}[t]
 \centering\small
@@ -578,6 +580,9 @@ We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogu
 
 \paragraph{Statistical comparisons.}
 On IEMOCAP and MELD, the CSS and SDT results use three previously selected runs out of ten per model and dataset. We use Welch's test to compare \mm{} with CSS on both datasets. On M3ED, we pair each \mm{} run with the ConFilMER run using the same seed. These comparisons are exploratory. We report $p$-values without adjustment for multiple comparisons.
+
+\paragraph{Inference measurements.}
+We measure downstream inference on preloaded IEMOCAP features in batches of up to 16 dialogues. Each model runs on one logical core of a shared Xeon Gold 6148 with one PyTorch thread. After two warm-up passes, we divide the median time of seven full passes by 1,623 valid utterances. This measures batched processing time per utterance, not the latency of a single streaming prediction. Timing includes padding and graph construction within the forward pass but excludes feature extraction, loading, collation and scoring. We count two FLOPs per matrix or convolution multiply-add and exclude other operations. For MAGTKD, we measure only the second stage.
 
 \paragraph{Inputs for comparison models.}
 On IEMOCAP and MELD, we retain the input representations of each baseline implementation. On M3ED, all models use the same feature file, official movie splits and two speaker indicators. For ConFilMER, we reuse the same text vector in all four input positions and compute entropy weights from transcript characters.
