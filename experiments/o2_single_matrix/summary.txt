@@ -1,0 +1,4 @@
+iemocap single grand mean, teacher SD, student SD of column means, mean3 advantage [72.4585  0.3086  0.4131  0.8935]
+3-teacher minus matched three singles [0.868  1.5851 0.6676]
+meld single grand mean, teacher SD, student SD of column means, mean3 advantage [66.4026  0.0724  0.0871  0.2617]
+3-teacher minus matched three singles [0.0354 0.2703 0.3689]

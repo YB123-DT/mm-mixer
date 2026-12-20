@@ -1,0 +1,8 @@
+iemocap base [0.160686 0.014508]
+0.25 dialogue KL residualKL tempKL tempResidualKL [0.151739 0.014383 0.150309 0.013684] wins vs raw, temp, iid [5 4] [3 2] [5 3]
+0.5 dialogue KL residualKL tempKL tempResidualKL [0.135163 0.014276 0.130827 0.012216] wins vs raw, temp, iid [5 3] [3 2] [4 2]
+1.0 dialogue KL residualKL tempKL tempResidualKL [0.114268 0.014705 0.104312 0.010739] wins vs raw, temp, iid [4 2] [2 2] [1 1]
+meld base [0.019904 0.009161]
+0.25 dialogue KL residualKL tempKL tempResidualKL [0.019325 0.008993 0.019363 0.008923] wins vs raw, temp, iid [3 4] [3 2] [2 1]
+0.5 dialogue KL residualKL tempKL tempResidualKL [0.021659 0.009486 0.020105 0.008976] wins vs raw, temp, iid [1 1] [0 2] [0 1]
+1.0 dialogue KL residualKL tempKL tempResidualKL [0.04933  0.015514 0.035774 0.013142] wins vs raw, temp, iid [0 0] [0 0] [0 0]
