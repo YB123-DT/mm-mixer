@@ -181,8 +181,8 @@ For each dataset we compare WF1 with the highest-scoring external model in the t
 \toprule
 Model & Happy & Sad & Neutral & Angry & Excited & Frustrated & ACC & WF1\\
 \midrule
-MAGTKD$^{\dagger}$ & $57.42{\pm}1.79$ & $80.06{\pm}0.50$ & $66.92{\pm}0.31$ & $68.10{\pm}0.93$ & $69.78{\pm}0.29$ & $\underline{68.41}{\pm}0.46$ & $68.82{\pm}0.50$ & $69.06{\pm}0.47$\\
-ConFilMER$^{\dagger}$ & $48.83{\pm}4.61$ & $\mathbf{80.67}{\pm}2.13$ & $69.44{\pm}1.38$ & $\underline{68.98}{\pm}0.08$ & $75.53{\pm}0.85$ & $65.66{\pm}1.49$ & $69.52{\pm}0.82$ & $69.49{\pm}0.50$\\
+MAGTKD & $57.42{\pm}1.79$ & $80.06{\pm}0.50$ & $66.92{\pm}0.31$ & $68.10{\pm}0.93$ & $69.78{\pm}0.29$ & $\underline{68.41}{\pm}0.46$ & $68.82{\pm}0.50$ & $69.06{\pm}0.47$\\
+ConFilMER & $48.83{\pm}4.61$ & $\mathbf{80.67}{\pm}2.13$ & $69.44{\pm}1.38$ & $\underline{68.98}{\pm}0.08$ & $75.53{\pm}0.85$ & $65.66{\pm}1.49$ & $69.52{\pm}0.82$ & $69.49{\pm}0.50$\\
 \midrule
 DialogueRNN & $37.25{\pm}5.55$ & $70.94{\pm}0.98$ & $53.94{\pm}1.37$ & $60.40{\pm}1.17$ & $64.05{\pm}1.76$ & $59.05{\pm}0.58$ & $58.68{\pm}0.28$ & $58.77{\pm}0.14$\\
 MMGCN & $36.07{\pm}3.70$ & $68.65{\pm}0.48$ & $50.63{\pm}2.19$ & $62.65{\pm}0.68$ & $65.48{\pm}4.75$ & $60.70{\pm}1.36$ & $58.84{\pm}1.28$ & $58.42{\pm}1.18$\\
@@ -196,7 +196,7 @@ CDCP & $56.82{\pm}3.32$ & $78.30{\pm}2.00$ & $\underline{72.52}{\pm}1.89$ & $66.
 \mm{} & $56.60{\pm}0.51$ & $\underline{80.24}{\pm}0.90$ & $\mathbf{75.42}{\pm}0.30$ & $\mathbf{70.01}{\pm}2.01$ & $\mathbf{80.93}{\pm}0.34$ & $\mathbf{68.71}{\pm}0.51$ & $\mathbf{73.32}{\pm}0.12$ & $\mathbf{73.35}{\pm}0.05$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on IEMOCAP (\%). Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
+\caption{Per-class F1, ACC and WF1 on IEMOCAP (\%). Bold and underline mark the best and second-best values.}
 \label{tab:iemocap}
 \end{table*}
 \begin{table*}[t]
@@ -206,8 +206,8 @@ CDCP & $56.82{\pm}3.32$ & $78.30{\pm}2.00$ & $\underline{72.52}{\pm}1.89$ & $66.
 \toprule
 Model & Neutral & Surprise & Fear & Sadness & Joy & Disgust & Anger & ACC & WF1\\
 \midrule
-MAGTKD$^{\dagger}$ & $78.94{\pm}0.08$ & $56.54{\pm}0.21$ & $18.01{\pm}2.46$ & $39.91{\pm}0.66$ & $61.01{\pm}0.77$ & $\mathbf{32.97}{\pm}0.62$ & $51.85{\pm}0.37$ & $65.72{\pm}0.02$ & $64.71{\pm}0.18$\\
-ConFilMER$^{\dagger}$ & $79.75{\pm}0.19$ & $\mathbf{59.38}{\pm}0.56$ & $\underline{23.03}{\pm}6.29$ & $39.82{\pm}0.82$ & $63.85{\pm}0.60$ & $25.39{\pm}4.20$ & $52.76{\pm}1.06$ & $67.01{\pm}0.18$ & $65.86{\pm}0.19$\\
+MAGTKD & $78.94{\pm}0.08$ & $56.54{\pm}0.21$ & $18.01{\pm}2.46$ & $39.91{\pm}0.66$ & $61.01{\pm}0.77$ & $\mathbf{32.97}{\pm}0.62$ & $51.85{\pm}0.37$ & $65.72{\pm}0.02$ & $64.71{\pm}0.18$\\
+ConFilMER & $79.75{\pm}0.19$ & $\mathbf{59.38}{\pm}0.56$ & $\underline{23.03}{\pm}6.29$ & $39.82{\pm}0.82$ & $63.85{\pm}0.60$ & $25.39{\pm}4.20$ & $52.76{\pm}1.06$ & $67.01{\pm}0.18$ & $65.86{\pm}0.19$\\
 \midrule
 DialogueRNN & $76.00{\pm}0.99$ & $48.49{\pm}1.08$ & $0.00{\pm}0.00$ & $24.02{\pm}2.95$ & $51.51{\pm}0.86$ & $0.00{\pm}0.00$ & $45.12{\pm}1.54$ & $59.63{\pm}0.92$ & $57.60{\pm}0.26$\\
 MMGCN & $76.52{\pm}0.33$ & $44.64{\pm}2.16$ & $0.00{\pm}0.00$ & $17.32{\pm}7.83$ & $53.53{\pm}1.11$ & $0.00{\pm}0.00$ & $44.44{\pm}0.84$ & $60.03{\pm}0.75$ & $57.13{\pm}0.78$\\
@@ -221,7 +221,7 @@ CDCP & $79.70{\pm}0.61$ & $57.58{\pm}0.54$ & $20.28{\pm}3.56$ & $40.96{\pm}0.96$
 \mm{} & $79.80{\pm}0.20$ & $\underline{59.19}{\pm}0.67$ & $\mathbf{23.14}{\pm}1.76$ & $\mathbf{43.11}{\pm}0.22$ & $\mathbf{64.88}{\pm}0.14$ & $\underline{31.10}{\pm}1.70$ & $\mathbf{54.52}{\pm}0.24$ & $\underline{67.13}{\pm}0.10$ & $\mathbf{66.66}{\pm}0.11$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on MELD (\%). Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
+\caption{Per-class F1, ACC and WF1 on MELD (\%). Bold and underline mark the best and second-best values.}
 \label{tab:meld}
 \end{table*}
 \begin{table*}[t]
@@ -231,7 +231,7 @@ CDCP & $79.70{\pm}0.61$ & $57.58{\pm}0.54$ & $20.28{\pm}3.56$ & $40.96{\pm}0.96$
 \toprule
 Model & Happy & Neutral & Sad & Disgust & Anger & Fear & Surprise & ACC & WF1\\
 \midrule
-ConFilMER$^{\dagger}$ & $37.22{\pm}0.20$ & $65.28{\pm}0.21$ & $\underline{34.84}{\pm}1.19$ & $\underline{15.83}{\pm}2.38$ & $55.53{\pm}1.43$ & $2.56{\pm}4.44$ & $38.66{\pm}1.14$ & $52.24{\pm}0.24$ & $\underline{50.83}{\pm}0.03$\\
+ConFilMER & $37.22{\pm}0.20$ & $65.28{\pm}0.21$ & $\underline{34.84}{\pm}1.19$ & $\underline{15.83}{\pm}2.38$ & $55.53{\pm}1.43$ & $2.56{\pm}4.44$ & $38.66{\pm}1.14$ & $52.24{\pm}0.24$ & $\underline{50.83}{\pm}0.03$\\
 \midrule
 DialogueRNN & $36.12{\pm}1.89$ & $64.10{\pm}0.62$ & $34.45{\pm}0.43$ & $13.33{\pm}1.93$ & $54.89{\pm}1.09$ & $1.39{\pm}2.41$ & $37.85{\pm}1.65$ & $50.80{\pm}0.82$ & $49.85{\pm}0.57$\\
 MMGCN & $34.74{\pm}1.22$ & $64.68{\pm}0.79$ & $32.97{\pm}2.16$ & $\mathbf{17.44}{\pm}0.90$ & $54.58{\pm}0.52$ & $0.77{\pm}1.33$ & $38.16{\pm}5.73$ & $51.89{\pm}0.29$ & $49.90{\pm}0.16$\\
@@ -245,7 +245,7 @@ CDCP & $37.42{\pm}1.17$ & $64.31{\pm}0.52$ & $34.40{\pm}2.06$ & $11.24{\pm}1.70$
 \mm{} & $\mathbf{42.04}{\pm}1.67$ & $\underline{65.79}{\pm}0.63$ & $33.17{\pm}0.87$ & $12.87{\pm}0.24$ & $\mathbf{58.44}{\pm}0.45$ & $0.00{\pm}0.00$ & $35.18{\pm}1.26$ & $\mathbf{53.56}{\pm}0.57$ & $\mathbf{51.30}{\pm}0.34$\\
 \bottomrule
 \end{tabular}}
-\caption{Per-class F1, ACC and WF1 on M3ED (\%). Bold and underline mark the best and second-best values. $^{\dagger}$Full-dialogue references.}
+\caption{Per-class F1, ACC and WF1 on M3ED (\%). Bold and underline mark the best and second-best values.}
 \label{tab:m3ed}
 \end{table*}
 
@@ -550,7 +550,7 @@ w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
 \end{table}
 
 \section{Baseline Models}\label{ap:baselines}
-To model prediction as a dialogue unfolds, we restrict the downstream networks of the first eight models below to the current and preceding turns, adapting the original implementations where necessary. MAGTKD and ConFilMER use the full dialogue and appear as references marked $^{\dagger}$ in the results tables.
+To model prediction as a dialogue unfolds, we restrict the downstream networks of the first eight models below to the current and preceding turns, adapting the original implementations where necessary. MAGTKD and ConFilMER use the full dialogue.
 
 
 \noindent\textbf{DialogueRNN} \citep{dialoguernn} maintains a recurrent state for each speaker and updates it with the current utterance and dialogue context.
