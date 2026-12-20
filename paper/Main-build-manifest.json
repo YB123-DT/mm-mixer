@@ -1,9 +1,9 @@
 {
-  "version": "v089",
+  "version": "v090",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v089 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v090 Main.tex",
   "inputs": {
-    "Main.tex": "dc6a2cefcde8654de3b90744a958b1e69d97fdde8d35c12bbd45c11d18bc5aea",
+    "Main.tex": "4ca1ecebede6a46407168f31df0cf8be282efb27806f017cf8be8d7b13cb2080",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -14,8 +14,8 @@
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0"
   },
-  "pdf_sha256": "0aff559c674c9e67eb04d72aab886279d3fc57d7382bbaae4cb0fc89ced4e131",
+  "pdf_sha256": "bddf90654f6df7c9eadfc3c66315222e94eecfc6fa76785cdecf14abaf316b32",
   "body_pages": 8,
   "pages": 15,
-  "note": "Clarify pure forward KL and the gradient equivalence in Section 3.6."
+  "note": "Clarify splits, feature inputs and secondary annotations in Section 4.1."
 }

@@ -1198,19 +1198,32 @@
     {
       "version": "v089",
       "description": "明确 3.6 纯软标签监督、正向 KL 与逐教师损失平均的梯度等价性",
-      "source": "Main.tex",
+      "source": "archive/v089/Main.tex",
       "source_sha256": "dc6a2cefcde8654de3b90744a958b1e69d97fdde8d35c12bbd45c11d18bc5aea",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v089/Main.pdf",
       "pdf_sha256": "0aff559c674c9e67eb04d72aab886279d3fc57d7382bbaae4cb0fc89ced4e131",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v089",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v090",
+      "description": "精修 4.1 数据划分与特征说明，注明次要标注只用于分析",
+      "source": "Main.tex",
+      "source_sha256": "4ca1ecebede6a46407168f31df0cf8be282efb27806f017cf8be8d7b13cb2080",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "bddf90654f6df7c9eadfc3c66315222e94eecfc6fa76785cdecf14abaf316b32",
+      "pages": 15,
+      "body_pages": 8,
+      "git_tag": "paper-v090",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v089",
+  "latest": "v090",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v089"
+  "active_manuscript": "v090"
 }
