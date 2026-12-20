@@ -1,0 +1,6 @@
+iemocap teacher shift pairs 410 current loses to previous class 472 sum positive 303 sum > 2.2 173 all shift errors 546
+iemocap student shift pairs 410 current loses to previous class 505 sum positive 343 sum > 2.2 200 all shift errors 562
+meld teacher shift pairs 1003 current loses to previous class 704 sum positive 505 sum > 2.2 288 all shift errors 1185
+meld student shift pairs 1003 current loses to previous class 717 sum positive 522 sum > 2.2 318 all shift errors 1171
+f4 teacher shift pairs 871 current loses to previous class 991 sum positive 556 sum > 2.2 352 all shift errors 1508
+f4 student shift pairs 871 current loses to previous class 1002 sum positive 586 sum > 2.2 410 all shift errors 1493
