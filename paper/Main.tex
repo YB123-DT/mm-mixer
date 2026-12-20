@@ -73,7 +73,7 @@ Decoupled knowledge distillation separates confidence in the annotated class fro
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.98\textwidth]{MM-Mixer_KD.pdf}
-\caption{\mm{} with the IEMOCAP input configuration. (a) Each turn retains a text, audio and visual slot. Two blocks mix modalities (M), dialogue turns (L) and features (D) in that order. (b) A signed matrix exchanges values across slots. Attention separates the current speaker from other speakers and masks future turns. (c) Three frozen teachers average their probabilities over all classes, including competing emotions. Only the student in (a) runs at inference. The audio features vary by corpus.}
+\caption{\mm{} with the IEMOCAP input configuration. (a) Each turn retains a text, audio and visual slot. Two blocks mix modalities (M), dialogue turns (L) and features (D) in that order. (b) A signed matrix exchanges values across slots. Attention separates the current speaker from other speakers and masks future turns. (c) The student learns from the mean of three frozen teachers' probability distributions. The five bars illustrate a hypothetical example. Only the student in (a) runs at inference. The audio features vary by corpus.}
 \label{fig:model}
 \end{figure*}
 

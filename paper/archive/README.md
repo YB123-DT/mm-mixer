@@ -81,3 +81,4 @@
 | v062 | 统一方法、消融和附录的符号，补全门控公式 | [源码](v062/Main.tex) | [完整 PDF](v062/Main.pdf) | paper-v062 |
 | v063 | 替换 Figure 2 为作者新版 MM-Mixer_KD.pdf，使用相对路径 | [源码](v063/Main.tex) | [完整 PDF](v063/Main.pdf) | paper-v063 |
 | v064 | 重写引言，区分对话情境下的竞争情绪与类别混淆 | [源码](v064/Main.tex) | [完整 PDF](v064/Main.pdf) | paper-v064 |
+| v065 | 首页上下排列双子图，保留完整贡献段，结论暂在第 9 页 | [源码](v065/Main.tex) | [完整 PDF](v065/Main.pdf) | paper-v065 |

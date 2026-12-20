@@ -886,19 +886,32 @@
     {
       "version": "v065",
       "description": "首页上下排列双子图，保留完整贡献段，结论暂在第 9 页",
-      "source": "Main.tex",
+      "source": "archive/v065/Main.tex",
       "source_sha256": "6f1c5133f15f6e3622a0f35d74f58ec181e97360231ae7e0e9f21f71b9a31045",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v065/Main.pdf",
       "pdf_sha256": "2f9e82e45645cd3449abd29ea934a446da6e91b8a1cb35731c932661eff33e8d",
       "pages": 14,
       "body_pages": 9,
       "git_tag": "paper-v065",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v066",
+      "description": "更新 Figure 2，注明五柱概率分布为示例",
+      "source": "Main.tex",
+      "source_sha256": "27f713ce0dddd8b0d757545742e2478e46b88f68c7ef082d421fc5e0b96f2b34",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "63385614b745e3ccfc54bd5471ec875e53c8ec0df6c85ba6557b1ab9568fc1f6",
+      "pages": 14,
+      "body_pages": 9,
+      "git_tag": "paper-v066",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v065",
+  "latest": "v066",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v065"
+  "active_manuscript": "v066"
 }

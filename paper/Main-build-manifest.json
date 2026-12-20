@@ -1,20 +1,20 @@
 {
-  "version": "v065",
+  "version": "v066",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v065 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v066 Main.tex",
   "inputs": {
-    "Main.tex": "6f1c5133f15f6e3622a0f35d74f58ec181e97360231ae7e0e9f21f71b9a31045",
+    "Main.tex": "27f713ce0dddd8b0d757545742e2478e46b88f68c7ef082d421fc5e0b96f2b34",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
-    "MM-Mixer_KD.pdf": "8cf573ce90ea77ec005c854a0284d5ba3d4690d93de038c9f50d1d02a8c04e36",
+    "MM-Mixer_KD.pdf": "bf889def9cd000c0c604e57e20eda9ad8d57b92e9e149a94f81f07b23d64129b",
     "turns.pdf": "eaa01f5e5a55d26e23e9874d65ec18706467235b63a30ca41b9541546b990d6b",
     "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
   },
-  "pdf_sha256": "2f9e82e45645cd3449abd29ea934a446da6e91b8a1cb35731c932661eff33e8d",
+  "pdf_sha256": "63385614b745e3ccfc54bd5471ec875e53c8ec0df6c85ba6557b1ab9568fc1f6",
   "body_pages": 9,
   "pages": 14,
-  "note": "Stacked Figure 1 on page 1. Original contributions retained. Conclusion on page 9."
+  "note": "Updated Figure 2 on page 3. Five bars illustrate a hypothetical distribution. Conclusion on page 9."
 }
