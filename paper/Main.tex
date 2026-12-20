@@ -79,24 +79,24 @@ For a dialogue of length $L$, let $x_{im}$ denote the frozen feature vector for 
 
 We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. Each modality has a projection $P_m$ consisting of layer normalization, a linear transformation to width $D$, GELU and dropout. We compute
 \begin{equation}
- H^0_{im}=a_{im}P_m(x_{im}).
+ H^{(0)}_{im}=a_{im}P_m(x_{im}).
 \end{equation}
-Masking after projection prevents a learned bias from filling a missing slot. Stacking the projected features yields $H^0\in\mathbb R^{L\times3\times D}$, omitting the batch dimension. During training, the mask also excludes any randomly dropped modality.
+Masking after projection prevents a learned bias from filling a missing slot. Stacking the projected features yields $H^{(0)}\in\mathbb R^{L\times3\times D}$, omitting the batch dimension. During training, the mask also excludes any randomly dropped modality.
 
 \subsection{Axis-wise Multimodal Mixer}
-We stack $N$ blocks with independent parameters. Each block maps $H$ to a tensor of the same shape through the following operations.
+We stack $N$ blocks with independent parameters. Block $\ell$ maps $H=H^{(\ell-1)}$ to $H'=H^{(\ell)}$ without changing the tensor shape.
 
 \paragraph{Cross-modal mixing.}
 Each block begins by forming a value for every available slot. For a fixed turn, write $H_i$ as a matrix of three rows, and let $A_i$ be the diagonal matrix of availability indicators. The update is
 \begin{align}
  V_i &= A_i\,\mathrm{LN}(H_i) W_v,\\
- U_i &= A_i\big[H_i+\mathrm{Drop}(W_m V_i)\big].
+ U_i &= A_i\big[H_i+\mathrm{Drop}(W_M V_i)\big].
 \end{align}
-Here $W_v\in\mathbb{R}^{D\times D}$ acts on channels and $W_m\in\mathbb{R}^{3\times3}$ acts on slots. Both are specific to the block. Each entry of $W_m$ can be positive or negative, and its rows are unconstrained. The same coefficient therefore multiplies every channel of a source value. A negative coefficient alone has no fixed emotional meaning because the value projection is also learned.
+Here $W_v\in\mathbb{R}^{D\times D}$ acts on channels and $W_M\in\mathbb{R}^{3\times3}$ acts on slots. Both are specific to the block. Each entry of $W_M$ can be positive or negative, and its rows are unconstrained. The same coefficient therefore multiplies every channel of a source value. A negative coefficient alone has no fixed emotional meaning because the value projection is also learned.
 
 Mixing before temporal attention means that a past acoustic cue can affect the key and value later retrieved from a text slot. We use the word \emph{slot} throughout to avoid attributing its entire content to its original input after the first exchange.
 \paragraph{Speaker-aware context modeling.}
-For slot $m$, we normalize $U_{im}$ and compute queries, keys and values with projections shared across modalities. With $H_a$ heads, each head has width $d=D/H_a$. Two sets of available keys determine which turns can influence a query at $i$:
+For slot $m$, we normalize $U_{im}$ and compute queries, keys and values with projections shared across modalities. With $n_h$ heads, each head has width $d=D/n_h$. Two sets of available keys determine which turns can influence a query at $i$:
 \begin{align}
  S_i &= \{j\leq i : s_j=s_i,\ a_{jm}=1\},\\
  O_i &= \{j<i : s_j\ne s_i,\ a_{jm}=1\}.
@@ -110,7 +110,7 @@ For relation $R\in\{S,O\}$ and head $h$, we compute attention logits
 \end{equation}
 We normalize over $j\in R_i$ only, use attention dropout, and sum the corresponding values. The two relations have separate output projections following head concatenation, producing $c^S$ and $c^O$. Distance penalties are learned for each slot, relation and head.
 
-A scalar gate $g$ is the sigmoid of an affine map of $[\mathrm{LN}(U_{im});c^S;c^O]$. With no other speaker available, we set $g=1$ so the other-speaker term vanishes. The residual update is
+For each turn and slot, a scalar gate $g=\sigma(w_g^\top \mathbf{f}_{im}+b_g)$ combines the two outputs, where $\sigma$ is the sigmoid and $\mathbf{f}_{im}=[\mathrm{LN}(U_{im});c^S;c^O]$. With no other speaker available, we set $g=1$ so the other-speaker term vanishes. The residual update is
 \begin{equation}
  B_{im}=a_{im}[U_{im}+\mathrm{Drop}(gc^S+(1-g)c^O)].
 \end{equation}
@@ -125,28 +125,28 @@ A shared feed-forward network transforms each slot independently. It expands the
 \subsection{Multimodal Fusion and Emotion Prediction}
 We concatenate the final slots so that the classifier can assign a different weight to each slot for each emotion. For $C$ classes, we obtain
 \begin{align}
- h_i&=[H^N_{iT};H^N_{iA};H^N_{iV}],\\
+ h_i&=[H^{(N)}_{iT};H^{(N)}_{iA};H^{(N)}_{iV}],\\
  z_i&=W_c h_i+b_c,\quad p_i=\soft(z_i),
 \end{align}
 where $W_c\in\mathbb R^{C\times 3D}$. A slot can contain information from all available modalities after mixing.
 
 \subsection{Distillation with Competing Emotions}
-In Figure~\ref{fig:turns}, the teachers predict excitement with or without the preceding exchange. Context changes the leading alternative from neutrality to happiness. We distill the full distribution. We train $K$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
+In Figure~\ref{fig:turns}, the teachers predict excitement with or without the preceding exchange. Context changes the leading alternative from neutrality to happiness. We distill the full distribution. We train $N_T$ teachers from different random initializations using cross-entropy with the annotated labels. Each frozen teacher sees the same multimodal inputs and supplies a probability vector $p_i^{(k)}$ for training turn $i$. We average these probabilities after softmax,
 \begin{equation}
- q_i=\frac{1}{K}\sum_{k=1}^{K}p_i^{(k)}.
+ q_i=\frac{1}{N_T}\sum_{k=1}^{N_T}p_i^{(k)}.
 \end{equation}
-For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y_i}$ and how the remaining mass is distributed among competing emotions. The leading competitor $j_i=\arg\max_{c\ne y_i}q_{i,c}$ can be the ensemble's highest-scoring class when it disagrees with the annotation. For $c\ne y_i$, write
+For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y_i}$ and how the remaining mass is distributed among competing emotions. The leading competitor $c_i^\ast=\arg\max_{c\ne y_i}q_{i,c}$ can be the ensemble's highest-scoring class when it disagrees with the annotation. Let $r_i=1-q_{i,y_i}$. For $r_i>0$ and $c\ne y_i$, the conditional probability is
 \begin{equation}
- r_i(c)=q_{i,c}/(1-q_{i,y_i}).
+ u_i(c)=q_{i,c}/r_i.
 \end{equation}
-Section~\ref{sec:competitors} varies $r_i$ while holding $q_{i,y_i}$ fixed to isolate what students learn from competing emotions. For the full model we distill $q_i$ directly.
+Section~\ref{sec:competitors} varies $u_i$ while holding $q_{i,y_i}$ fixed to isolate what students learn from competing emotions. For the full model we distill $q_i$ directly.
 
 \subsection{Learning Objective}
 We initialize a new student and minimize
 \begin{equation}
- \mathcal L=\frac{1}{|\mathcal B|}\sum_{i\in\mathcal B}\KL(q_i\Vert p_i),
+ \mathcal L_{\mathrm{KD}}=\frac{1}{|\mathcal B|}\sum_{i\in\mathcal B}\KL(q_i\Vert p_i),
 \end{equation}
-where $\mathcal B$ contains only valid turns. This objective gives the same student gradients as averaging the forward KL losses from all teachers. For each turn, the difference between that average and the student loss is $K^{-1}\sum_k\KL(p_i^{(k)}\Vert q_i)$, which is independent of the student. We can thus cache a single target per training turn. At inference, one student processes the dialogue without consulting the teachers.
+where $\mathcal B$ contains only valid turns. This objective gives the same student gradients as averaging the forward KL losses from all teachers. For each turn, the difference between that average and the student loss is $N_T^{-1}\sum_k\KL(p_i^{(k)}\Vert q_i)$, which is independent of the student. We can thus cache a single target per training turn. At inference, one student processes the dialogue without consulting the teachers.
 
 \section{Experiments}
 Appendix~\ref{ap:impl} details the model configuration and training schedules.
@@ -317,7 +317,7 @@ CDCP & 165.28 & 1006.34 & 24.803\\
 On IEMOCAP, the teachers agree on the leading competitor for 80.33\% of turns. Independently reassigning their choices within each label gives an expected agreement of 36.34\% (Appendix~\ref{ap:agree}). To test whether the student benefits from this shared choice, we change its training targets while keeping the teachers and student architecture fixed.
 
 \paragraph{Constructing the soft labels.}
-For one training utterance, let $y$ denote the annotated class, $r=1-q_y$ and $j=\arg\max_{c\ne y} q_c$. The strongest alternative $j$ can be the teacher ensemble's overall prediction when it disagrees with the annotation. It is not necessarily ranked second. We keep $q_y$ fixed and construct the following targets.
+We omit the turn index $i$ and write $r=1-q_y$ for the total probability of competing emotions. We keep $q_y$ fixed and vary how $r$ is distributed.
 
 \paragraph{Uniform distribution over alternatives.}
 Assign $r/(C-1)$ to every alternative. The student retains the teacher's confidence in the label but loses the ordering of competing emotions.
@@ -326,7 +326,7 @@ Assign $r/(C-1)$ to every alternative. The student retains the teacher's confide
 Keep each of the $k$ largest non-target probabilities at its original value. Divide the unassigned mass equally among the remaining $C-1-k$ classes. For $k=1$ this preserves the strongest rival and its probability. For $k=2,3$ it preserves progressively more of the tail.
 
 \paragraph{Entropy-controlled comparison.}
-Concentrate all of $r$ on $j$, or on a uniformly sampled class $J\ne y$. We draw $J$ once per training turn and student seed, keeping it fixed across epochs. The random draw may coincide with $j$. Each pair has the same probability vector $(q_y,r,0,\ldots,0)$ up to permutation and hence the same entropy. The pair isolates the assignment of probability to a class. It does not compare two different degrees of teacher confidence.
+Concentrate all of $r$ on $c^\ast$, or on a uniformly sampled class $c_{\mathrm{rand}}\ne y$. We draw $c_{\mathrm{rand}}$ once per training turn and student seed, keeping it fixed across epochs. The random draw may coincide with $c^\ast$. Each pair has the same probability vector $(q_y,r,0,\ldots,0)$ up to permutation and hence the same entropy. The pair isolates the assignment of probability to a class. It does not compare two different degrees of teacher confidence.
 
 \begin{table}[t]
 \centering\small
@@ -370,7 +370,7 @@ We include turns with a history, an original six-class label and at least one al
 We next replace the history with turns from another dialogue while preserving the speaker sequence and excluding the same script. On 365 turns where the teachers predict the annotated emotion correctly under both conditions, agreement with a secondary annotation falls from 66.30\% to 50.68\% (95\% interval for the drop $[8.40,22.25]$ points). By comparison, reordering each speaker's turns barely changes agreement across all 1,121 turns (67.26\% versus 66.99\%).
 
 \subsection{Effect of Contextual Knowledge Distillation}
-For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})r_i^{(v)}(c)$, where $r_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
+For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})u_i^{(v)}(c)$, where $u_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
 
 \begin{table}[t]
 \centering\small
@@ -397,9 +397,9 @@ Table~\ref{tab:context} shows a 1.66-point advantage for original over unrelated
 We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90 points. Keeping the original ranking and changing the values costs 0.14. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
 
 \subsection{Can Competing Emotions Be Exchanged?}
-We pair turns from different dialogues with the same label, the same current-only competitor and current-only distributions within 0.05 total variation. For a judge $J$, let $J_i(c)$ indicate support for emotion $c$ at turn $i$. With full-history competitors $r_i^*,r_j^*$, the pairing advantage is
+We pair turns from different dialogues with the same label, the same current-only competitor and current-only distributions within 0.05 total variation. For a judge $J$, let $J_i(c)$ indicate support for emotion $c$ at turn $i$. With full-history competitors $c_i^\ast,c_j^\ast$, the pairing advantage is
 \begin{equation}
- A_J=\mathbb E_{(i,j)}[J_i(r_i^*)-J_i(r_j^*)].
+ A_J=\mathbb E_{(i,j)}[J_i(c_i^\ast)-J_i(c_j^\ast)].
 \end{equation}
 Both orders of each pair enter the average. Any judge that depends only on the shared label and current-only competitor scores exactly zero, since swapping the turns reverses the difference.
 
@@ -420,7 +420,7 @@ The labels describe perceived emotion in a recording. Predictions cannot establi
 \bibliography{references}
 \appendix
 \section{Teacher Agreement}\label{ap:agree}
-For teacher $k$, let $j_i^{(k)}$ be its strongest alternative. We count utterances on which all three alternatives coincide. As a reference, let $f_{ky}(c)$ be the empirical fraction of examples labeled $y$ for which teacher $k$ selects $c$. Independent permutations of utterances within each class yield expected agreement
+For teacher $k$, let $c_{i,k}^{\ast}$ be its strongest alternative. We count utterances on which all three alternatives coincide. As a reference, let $f_{ky}(c)$ be the empirical fraction of examples labeled $y$ for which teacher $k$ selects $c$. Independent permutations of utterances within each class yield expected agreement
 \begin{equation}
  A_0=\sum_y\frac{n_y}{N}\sum_{c\ne y}\prod_{k=1}^3 f_{ky}(c).
 \end{equation}
@@ -491,7 +491,7 @@ Retaining two competitors at their original probabilities gives 73.31 and 51.35 
 
 \subsection{Weighting Competing Emotions}
 \label{sec:decomp}
-Let $r_k=1-p_y^{(k)}$ and $u_k$ be the distribution of teacher $k$ conditioned on a class other than $y$. With $u$ defined analogously for $q$, probability averaging implies
+For a fixed turn, omit $i$ and write $r=1-q_y$. Let $r_k=1-p_y^{(k)}$ and $u_k$ be the distribution of teacher $k$ conditioned on a class other than $y$. With $u$ defined analogously for $q$, probability averaging implies
 \begin{equation}
  u=\frac{\sum_k r_k u_k}{\sum_k r_k}.
 \end{equation}

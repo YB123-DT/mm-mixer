@@ -834,19 +834,32 @@
     {
       "version": "v061",
       "description": "替换作者提供的摘要，采用 ACL 官方匿名审稿模板及参考文献样式",
-      "source": "Main.tex",
+      "source": "archive/v061/Main.tex",
       "source_sha256": "da99b02dd9b29d41d39a55dadd42c396fb0e973a1c3de58878b0641f92eff4d0",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v061/Main.pdf",
       "pdf_sha256": "83f9fdeb1f05ddcc189efd484c78be7a2c6674283100adc7bf23a9308af35ef3",
       "pages": 14,
       "body_pages": 8,
       "git_tag": "paper-v061",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v062",
+      "description": "统一方法、消融和附录的符号，补全门控公式",
+      "source": "Main.tex",
+      "source_sha256": "1bd542d42d4e93e1da980b9dd109f554245be9fc0a526b4af49949b79e44baf4",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "94495b8eee0775cb8f8ebda25e17a3d01293923fa4332e117de1d68a7ea3210a",
+      "pages": 14,
+      "body_pages": 8,
+      "git_tag": "paper-v062",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v061",
+  "latest": "v062",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v061"
+  "active_manuscript": "v062"
 }

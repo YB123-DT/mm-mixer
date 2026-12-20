@@ -1,9 +1,9 @@
 {
-  "version": "v061",
+  "version": "v062",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v061 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v062 Main.tex",
   "inputs": {
-    "Main.tex": "da99b02dd9b29d41d39a55dadd42c396fb0e973a1c3de58878b0641f92eff4d0",
+    "Main.tex": "1bd542d42d4e93e1da980b9dd109f554245be9fc0a526b4af49949b79e44baf4",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -13,8 +13,8 @@
     "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d"
   },
-  "pdf_sha256": "83f9fdeb1f05ddcc189efd484c78be7a2c6674283100adc7bf23a9308af35ef3",
+  "pdf_sha256": "94495b8eee0775cb8f8ebda25e17a3d01293923fa4332e117de1d68a7ea3210a",
   "body_pages": 8,
   "pages": 14,
-  "note": "Author abstract and official ACL template d5adc823ff0f80f98c80405ca0ab66c68e684409"
+  "note": "Unified notation in method, diagnostics and appendix. Figure 2 unchanged."
 }
