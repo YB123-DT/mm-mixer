@@ -1,9 +1,9 @@
 {
-  "version": "v099",
+  "version": "v100",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v099 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v100 Main.tex",
   "inputs": {
-    "Main.tex": "24b8eb870a2f55918b3381b22e54e83055c76537bfcaf19b5de730e16acdc869",
+    "Main.tex": "8c0de3bc95de2ec0be6eaa6caffc2f38084ccf79ba0ae2e9643e6d38611cd5b1",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "7ca1aa71d1328e0ceea9f0fc332816b1d26f05c1247c12fd2c873a53a901a70f",
@@ -15,8 +15,8 @@
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe"
   },
-  "pdf_sha256": "67e25c99ba9246fb3d1785d3fdec27a5eb7c111a3da3aebf333ab681c5dd2c5d",
+  "pdf_sha256": "3928a0be5871adc004434d847e21897c17d337206fdbee0d1ed32ced06d8b9a7",
   "body_pages": 9,
   "pages": 15,
-  "note": "Section 4.6 and appendix inference measurements."
+  "note": "Section 5.1: distinguish competitor probability, identity and assignment."
 }

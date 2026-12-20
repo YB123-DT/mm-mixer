@@ -1328,19 +1328,32 @@
     {
       "version": "v099",
       "description": "4.6 突出推理效率、参数共享与单学生部署，测量方法移至附录",
-      "source": "Main.tex",
+      "source": "archive/v099/Main.tex",
       "source_sha256": "24b8eb870a2f55918b3381b22e54e83055c76537bfcaf19b5de730e16acdc869",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v099/Main.pdf",
       "pdf_sha256": "67e25c99ba9246fb3d1785d3fdec27a5eb7c111a3da3aebf333ab681c5dd2c5d",
       "pages": 15,
       "body_pages": 9,
       "git_tag": "paper-v099",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v100",
+      "description": "5.1 按竞争情绪概率、等熵对照和匹配打乱组织分析",
+      "source": "Main.tex",
+      "source_sha256": "8c0de3bc95de2ec0be6eaa6caffc2f38084ccf79ba0ae2e9643e6d38611cd5b1",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "3928a0be5871adc004434d847e21897c17d337206fdbee0d1ed32ced06d8b9a7",
+      "pages": 15,
+      "body_pages": 9,
+      "git_tag": "paper-v100",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v099",
+  "latest": "v100",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v099"
+  "active_manuscript": "v100"
 }

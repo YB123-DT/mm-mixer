@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v099 | 4.6 突出推理效率、参数共享与单学生部署，测量方法移至附录 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v099 |
+| v100 | 5.1 按竞争情绪概率、等熵对照和匹配打乱组织分析 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v100 |
+| v099 | 4.6 突出推理效率、参数共享与单学生部署，测量方法移至附录 | [Main.tex](archive/v099/Main.tex) | [归档 PDF](archive/v099/Main.pdf) | paper-v099 |
 | v098 | 4.5 补充 L 轴消融的对话长度分组分析 | [Main.tex](archive/v098/Main.tex) | [归档 PDF](archive/v098/Main.pdf) | paper-v098 |
 | v097 | 精修 4.4，补充双向误判、Fear 对 WF1 增幅的贡献及 M3ED 检验解读 | [Main.tex](archive/v097/Main.tex) | [归档 PDF](archive/v097/Main.pdf) | paper-v097 |
 | v096 | 主结果用 % 标示分数，绝对差值用 pp，保留首次定义 | [Main.tex](archive/v096/Main.tex) | [归档 PDF](archive/v096/Main.pdf) | paper-v096 |

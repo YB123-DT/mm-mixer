@@ -324,19 +324,9 @@ CDCP & 165.28 & 1006.34 & 24.803\\
 
 \section{Further Analysis}
 \subsection{Effect of Competing Emotion Distributions}\label{sec:competitors}
-On IEMOCAP, the teachers agree on the leading competitor for 80.33\% of turns. Independently reassigning their choices within each label gives an expected agreement of 36.34\% (Appendix~\ref{ap:agree}). To test whether the student benefits from this shared choice, we change its training targets while keeping the teachers and student architecture fixed.
+The three teachers select the same leading competitor on 80.33\% of IEMOCAP training turns. If we independently shuffle each teacher's choices within each annotated class, expected agreement falls to 36.34\% (Appendix~\ref{ap:agree}). Does the student benefit from knowing which emotions the teachers consider plausible for a given turn?
 
-\paragraph{Constructing the soft labels.}
-We omit the turn index $i$ and write $r=1-q_y$ for the total probability of competing emotions. We keep $q_y$ fixed and vary how $r$ is distributed.
-
-\paragraph{Uniform distribution over alternatives.}
-Assign $r/(C-1)$ to every alternative. The student retains the teacher's confidence in the label but loses the ordering of competing emotions.
-
-\paragraph{Top-$k$ emotion selection.}
-Keep each of the $k$ largest non-target probabilities at its original value. Divide the unassigned mass equally among the remaining $C-1-k$ classes. For $k=1$ this preserves the strongest rival and its probability. For $k=2,3$ it preserves progressively more of the tail.
-
-\paragraph{Entropy-controlled comparison.}
-Concentrate all of $r$ on $c^\ast$, or on a uniformly sampled class $c_{\mathrm{rand}}\ne y$. We draw $c_{\mathrm{rand}}$ once per training turn and student seed, keeping it fixed across epochs. The random draw may coincide with $c^\ast$. Each pair has the same probability vector $(q_y,r,0,\ldots,0)$ up to permutation and hence the same entropy. The pair isolates the assignment of probability to a class. It does not compare two different degrees of teacher confidence.
+To isolate this information from teacher confidence, we keep the probability $q_y$ of the annotated emotion fixed for each training turn. We vary only how the remaining probability $r=1-q_y$ is distributed among the other $C-1$ emotions. We use the same teachers and retrain students with the same architecture for each comparison.
 
 \begin{table}[t]
 \centering\small
@@ -356,12 +346,18 @@ Random alternative only & $70.58\pm0.36$ & $65.90\pm0.06$\\
 \label{tab:identity}
 \end{table}
 
-\paragraph{Effect of emotion selection.}
-On IEMOCAP, keeping the teachers' probability for the annotated emotion but spreading the rest uniformly lowers WF1 from 73.35\% to 71.59\% (Table~\ref{tab:identity}). Restoring the leading competitor at its original probability brings WF1 back to 73.34\%. On MELD the same intervention recovers only 0.27~pp of the 0.64~pp lost. Restoring one competitor changes both its identity and the concentration of the distribution. We next hold concentration fixed.
-At matched entropy (Appendix Figure~\ref{fig:paired}), the two targets differ only in the class receiving the residual mass. The leading competitor beats a random one for every seed. The differences average 2.53~pp on IEMOCAP and 0.51~pp on MELD. Across 3,000 paired bootstrap samples of held-out dialogues, the central 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$. These intervals condition on the fitted checkpoints. A random rival can actively hurt training, so the contrast cannot explain the entire gain over hard labels.
+\paragraph{Contribution of the leading competitor.}
+Distributing $r$ uniformly lowers WF1 by 1.76~pp on IEMOCAP and 0.64~pp on MELD relative to the full teacher distribution (Table~\ref{tab:identity}). We then restore the original probability of the leading competitor $c^\ast$ and divide the rest equally among the other $C-2$ alternatives. On IEMOCAP, this recovers nearly the entire loss (73.34\% vs.\ 73.35\%). On MELD, it recovers only 0.27~pp, suggesting that the distribution over other competitors also matters. Appendix~\ref{ap:match} reports results for two and three competitors.
 
-\paragraph{Utterance-specific emotion distributions.}
-A teacher may identify a common confusion for an entire class. To test whether its choice also matters for a particular turn, we shuffle competitors among turns matched by label and teacher confidence. This preserves competitor counts within each group. On IEMOCAP the original assignment scores 73.11\%, compared with 72.50\% after shuffling and 70.58\% with random competitors. Thus the same model leads by 2.53~pp over random assignment and 0.61~pp over matched shuffling. On M3ED the gap instead grows from 0.13 to 0.39~pp. Both matched differences favor the original in all three seeds, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}).
+\paragraph{Competitor identity at fixed entropy.}
+Restoring one probability also makes the distribution more concentrated. To isolate the effect of competitor identity, we assign all of $r$ to either $c^\ast$ or a uniformly sampled alternative. We sample once per training turn and student seed, allowing the draw to match $c^\ast$, and keep it fixed across epochs. Both targets have identical entropy for each turn.
+
+The teacher's choice outperforms random assignment in every run, by 2.53~pp on average on IEMOCAP and 0.51~pp on MELD. The respective 95\% intervals from 3,000 paired bootstrap samples of held-out dialogues are $[0.43,4.94]$ and $[-0.27,1.27]$, conditional on the fitted checkpoints (Appendix Figure~\ref{fig:paired}). These gaps measure the advantage over a random competitor, which can itself hurt training.
+
+\paragraph{Controlling for common class confusions.}
+Random assignment also breaks familiar associations such as excitement with happiness. To preserve these associations while changing which turn receives each competitor, we shuffle competitors among turns with the same annotated label and similar $q_y$ (bins of width 0.02). Each group retains its competitor counts.
+
+On IEMOCAP, the advantage of the original assignment shrinks from 2.53~pp against random assignment to 0.61~pp against matched shuffling (73.11\% vs.\ 72.50\%). On M3ED, it grows from 0.13 to 0.39~pp. The original assignment beats matched shuffling in all three runs on both datasets, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}). Even a preference for the original assignment could reflect cues in the current reply alone. We therefore examine what changes when we intervene on the preceding dialogue.
 
 \subsection{Influence of Dialogue Context on Teacher Predictions}
 We revisit the example in Figure~\ref{fig:turns}(a) across IEMOCAP Session~5. We freeze the teachers and keep each current turn intact. We remove prior turns, reorder earlier turns within each speaker, or replace them with turns from another dialogue in the same session. Reordering and replacement preserve prefix length and speaker sequence. All three modalities move together.
