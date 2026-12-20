@@ -1,0 +1,6 @@
+iemocap wide 1567 same direction, teacher target inside, midpoint closer [0.7307 0.656  0.3082]
+iemocap lower 1080 same direction, teacher target inside, midpoint closer [0.9426 0.837  0.388 ]
+iemocap higher 487 same direction, teacher target inside, midpoint closer [0.2608 0.2546 0.1314]
+meld wide 2693 same direction, teacher target inside, midpoint closer [0.4096 0.3728 0.2384]
+meld lower 1341 same direction, teacher target inside, midpoint closer [0.3043 0.2759 0.1536]
+meld higher 1352 same direction, teacher target inside, midpoint closer [0.5141 0.4689 0.3225]
