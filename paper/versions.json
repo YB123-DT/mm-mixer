@@ -1406,19 +1406,32 @@
     {
       "version": "v105",
       "description": "新增 2.4 评估情境知识迁移，补充三篇相关工作",
-      "source": "Main.tex",
+      "source": "archive/v105/Main.tex",
       "source_sha256": "de354ffb8fb57cb28a60c70e7dfbceea552cfc557f90e551791918e05cc80d45",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v105/Main.pdf",
       "pdf_sha256": "7232f35a8f20367d97a3114f4ef832f42d16084d82011bb0e8637485b7fb4f95",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v105",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v106",
+      "description": "按作者核对结果删除附录 F 中 CSS 和 SDT 十次选三次的说明",
+      "source": "Main.tex",
+      "source_sha256": "3767cc699fdf1d6d9ecb49e05daf82db79e8704f18422d9a2c43bd54e596fe58",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "3bf034f06f800000da6520b667283c92c5bb67e6c73277e5583bd7efcd69bfe2",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v106",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v105",
+  "latest": "v106",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v105"
+  "active_manuscript": "v106"
 }
