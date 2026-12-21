@@ -1393,19 +1393,32 @@
     {
       "version": "v104",
       "description": "5.3 与附录 H.2 补充学生与人工次要标注的一致率",
-      "source": "Main.tex",
+      "source": "archive/v104/Main.tex",
       "source_sha256": "042b62e8b31958f4ef28fd3f0e7219b90355547233263aafa75b755f2be6d052",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v104/Main.pdf",
       "pdf_sha256": "466778b48f9863753cfe103da7ab92e093e297dc380f02551e890d4a9bffcf9d",
       "pages": 16,
       "body_pages": 8,
       "git_tag": "paper-v104",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v105",
+      "description": "新增 2.4 评估情境知识迁移，补充三篇相关工作",
+      "source": "Main.tex",
+      "source_sha256": "de354ffb8fb57cb28a60c70e7dfbceea552cfc557f90e551791918e05cc80d45",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "7232f35a8f20367d97a3114f4ef832f42d16084d82011bb0e8637485b7fb4f95",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v105",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v104",
+  "latest": "v105",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v104"
+  "active_manuscript": "v105"
 }

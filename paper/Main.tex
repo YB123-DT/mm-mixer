@@ -66,7 +66,10 @@ DialogueRNN tracks each speaker's state over time \citep{dialoguernn}. Graph mod
 MMGCN links turns and modalities \citep{mmgcn}, CSS connects feature spaces \citep{css}, and emotion wheels can guide acoustic refinement of text \citep{wheel}. Building on MLP-Mixer's separation of token and channel mixing \citep{mlpmixer}, CubeMLP mixes sequences, modalities and features \citep{cube}. We mix modalities first so that multimodal cues guide speaker-aware attention \citep{vaswani2017attention}.
 
 \subsection{Knowledge Distillation for Emotion Recognition}
-SDT uses self-distillation \citep{sdt}, while TelME uses a text teacher to guide other modalities \citep{tel}. Decoupled distillation separates target confidence from the distribution over other classes \citep{dkd}. We examine how students assign these alternatives to replies. Two models may select happiness equally often for excited turns yet disagree on which turns sound happy.
+SDT uses self-distillation \citep{sdt}, while TelME uses a text teacher to guide other modalities \citep{tel}. Decoupled distillation separates target confidence from the distribution over other classes \citep{dkd}. We retain the full teacher distribution and examine which alternatives the student learns to associate with individual replies.
+
+\subsection{Evaluating Contextual Knowledge Transfer}
+\citet{stanton2021fidelity} measure how closely students reproduce teacher predictions, while \citet{ghosal2021context} perturb dialogue context to probe utterance classification. In our setting, a teacher and a student may select happiness equally often for excited turns yet disagree on which replies sound happy. Winoground \citep{thrush2022winoground} probes a related matching problem by asking which of two captions fits each image. Our paired exchange test asks which competing emotion fits each of two replies matched on the annotated label and isolated predictions. We repeat the test on the same pairs without history to assess how much the student relies on the dialogue.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.98\textwidth]{MM-Mixer_KD.pdf}
