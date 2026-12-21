@@ -1473,20 +1473,34 @@
     {
       "version": "v110",
       "description": "简化效率表表注，将测量口径放入附录 F",
-      "source": "Main.tex",
+      "source": "archive/v110/Main.tex",
       "source_sha256": "594c5bebee30207d953e33e1d30030f5b4ae7ec57c253e98aa88821cf64f17d6",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v110/Main.pdf",
       "pdf_sha256": "6f2f57d49ed1673551219e7838eb7b09daffead0a97348114915d06d59337c44",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v110",
       "validation_status": "passed",
       "single_tex_source": false,
+      "appendix": "archive/v110/Appendix.tex"
+    },
+    {
+      "version": "v111",
+      "description": "将第 5 节两处问句改为陈述句，仅保留引言研究问题",
+      "source": "Main.tex",
+      "source_sha256": "4a662afc88dad118b9982400de53ae35439aea54e8ff4fc2192b7d7776fc8830",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "9ed6da11aa61b293ddcccfd584c0b1ce38c6dc5aa332f508b93290b94ec66fd0",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v111",
+      "validation_status": "passed",
+      "single_tex_source": false,
       "appendix": "Appendix.tex"
     }
   ],
-  "latest": "v110",
+  "latest": "v111",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v110"
+  "active_manuscript": "v111"
 }

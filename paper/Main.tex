@@ -361,7 +361,7 @@ In Figure~\ref{fig:turns}(a), dialogue history helps the teachers identify happi
 \end{figure}
 
 \paragraph{Contribution of dialogue history.}
-Removing all preceding turns lowers agreement with secondary annotations from 67.26\% to 57.63\% (Figure~\ref{fig:history}). Could this drop simply reflect changes in the primary prediction? On the 564 turns where the teachers predict the annotated emotion correctly with and without history, history still improves agreement by 7.62~pp (95\% dialogue-bootstrap interval $[2.86,12.59]$).
+Removing all preceding turns lowers agreement with secondary annotations from 67.26\% to 57.63\% (Figure~\ref{fig:history}). To control for changes in the primary prediction, we restrict the analysis to the 564 turns where the teachers predict the annotated emotion correctly both with and without history. On these turns, history improves agreement by 7.62~pp (95\% dialogue-bootstrap interval $[2.86,12.59]$).
 
 \paragraph{History content and turn order.}
 To test whether the teachers need the original sequence, we reorder each speaker's earlier turns within the dialogue. To test whether they need content from the same conversation, we replace those turns with turns from another dialogue in the same session, excluding the same script. Both interventions preserve history length and speaker sequence and move each turn's three modalities together.
@@ -390,7 +390,7 @@ Let $c_i^\ast$ and $c_j^\ast$ denote the teachers' leading competitors with hist
 Here $\mathcal P$ contains both orders of every eligible pair, each with equal weight. A judge that uses only the shared label and current-only competitor gives the same scores to both replies, so the two differences cancel exactly. A judge that uses finer cues in the reply can still score above zero.
 
 \paragraph{Agreement with human annotations.}
-Do annotators also favor the original pairing? We use the three teachers' mean predictions and require both turns to have a secondary annotation and a correct primary prediction with and without history. An emotion receives support if at least one annotator selected it. The original competitor matches these judgments more often than the exchanged competitor by 4.39~pp on IEMOCAP and 4.17~pp on M3ED. Compared with keeping the current-only competitor, the gains are smaller (1.21 and 1.72~pp, respectively). Exchanging competitors can therefore hurt even when adding history helps little.
+To test whether annotators favor the original pairing, we use the three teachers' mean predictions. We require both turns to have a secondary annotation and a correct primary prediction with and without history. An emotion receives support if at least one annotator selected it. The original competitor matches these judgments more often than the exchanged competitor by 4.39~pp on IEMOCAP and 4.17~pp on M3ED. Compared with keeping the current-only competitor, the gains are smaller (1.21 and 1.72~pp, respectively). Exchanging competitors can therefore hurt even when adding history helps little.
 
 \paragraph{Transfer to the student.}
 We now drop the secondary annotation and correctness requirements. Two teachers define the pairs and competitors from their mean predictions. To avoid scoring a teacher against its own choices, we compare the third hard-label model with the distilled student trained under the same seed. Each model supports its own leading competitor. We rotate the third model across seeds and pool the pairs. All students learned from all three teachers during training.
