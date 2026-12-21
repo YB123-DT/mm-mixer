@@ -1,9 +1,9 @@
 {
-  "version": "v112",
+  "version": "v115",
   "date": "2026-12-21",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v112 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v115 Main.tex",
   "inputs": {
-    "Main.tex": "cc7559e15528129b2831f33d8db53d519ab71becb7f658f8622bbd2e6752d9e1",
+    "Main.tex": "96f991934bcfee3f0817f10b0f317a91a0bac62e7b3efce4688fcbb91fb02db2",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "a72e7199f96796eff6bbf3065c719496c2a1cd13679cb776ce85201c7a6219cf",
@@ -14,10 +14,10 @@
     "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe",
-    "Appendix.tex": "2bacfd13f8a28b6052867937b5c792551b25ac3fc24347642feb77594260ebea"
+    "Appendix.tex": "399b8235f509f4102061ec13d605241306d980f95121a6f08bda10782b4f1b6e"
   },
-  "pdf_sha256": "84715ada21cb19902babb7a7344f112ef1c6b4ef51cf28e0fcd1f64bf6d59e4a",
+  "pdf_sha256": "498cc676f1f404b1274324bc9a070b228579b9998b87661ddd23886829e1d8f9",
   "body_pages": 9,
   "pages": 16,
-  "note": "Clarify the secondary emotion annotation heading."
+  "note": "Lead with the dialogue example and finding. Define leading competitor earlier."
 }

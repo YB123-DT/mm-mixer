@@ -19,17 +19,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-In multimodal emotion recognition in conversation, a student may learn to associate excitement with happiness yet miss when happiness fits a particular reply.
-Our paired exchange test for knowledge distillation matches replies from different dialogues that share an annotated label and have similar predictions in isolation. We require the same leading alternative in isolation, then swap the teachers' leading alternatives predicted with dialogue history. Scoring both directions cancels preferences based solely on the two matched categories.
-On selected IEMOCAP and M3ED pairs, secondary human annotations favor the original pairings by over 4 percentage points (pp).
-We compare distilled and hard-label versions of \mm{}, a speaker-aware multimodal mixer. Across IEMOCAP, MELD, and M3ED, the advantage of distillation in matching the original pairings is greater with history than without it.
-In a separate IEMOCAP experiment, we assign all non-target probability to one emotion. The teachers' choice improves weighted F1 by 2.53~pp over random assignment but only 0.61~pp over shuffling within label and confidence groups.
+Two replies can both express excitement, yet happiness may be a plausible alternative for only one of them.
+In multimodal emotion recognition, knowledge distillation gives students access to these alternatives through teachers' predictions.
+Do students learn when happiness fits a particular conversation, or simply that happiness often resembles excitement?
+Across IEMOCAP, MELD, and M3ED, we find that dialogue history helps distilled students recover their teachers' choice of alternative emotion more than it helps models trained on hard labels.
+Using \mm{}, a speaker-aware multimodal mixer, we measure this effect with a paired exchange test that asks whether each alternative fits its own reply better than a similar reply from another conversation.
+Secondary human annotations favor the original pairings on IEMOCAP and M3ED.
+In a separate experiment on IEMOCAP, accounting for common emotion confusions substantially reduces the estimated benefit of teacher-selected alternatives for classification.
 \end{abstract}
 
 \section{Introduction}
 
 Multimodal emotion recognition in conversation (MERC) uses text, audio, and video \citep{mmgcn,sdt,css} together with dialogue history \citep{dialoguernn,dialoguegcn,dagerc} to identify the emotion expressed in each turn.
 Every reply labeled \emph{excited} receives the same one-hot target, even when different alternatives fit different replies.
+
+We call the most probable alternative to the annotated emotion the \emph{leading competitor}.
 
 Consider the IEMOCAP reply in Figure~\ref{fig:turns}(a) \citep{iemocap}. Two annotators chose excitement and a third chose happiness. Given the reply alone, our teachers rank excitement just above neutrality. With dialogue history, excitement still leads, but happiness moves into second place, matching the third annotator.
 \begin{figure}[t]
@@ -47,7 +51,7 @@ Consider the IEMOCAP reply in Figure~\ref{fig:turns}(a) \citep{iemocap}. Two ann
 Knowledge distillation \citep{kd,dkd} can convey these alternatives through soft targets \citep{sdt,tel,magtkd}. A student that always pairs excitement with happiness, however, would agree with the third annotator even without the dialogue.
 \emph{Do distilled students learn which competing emotion fits a reply in context, or do they simply learn which emotions are often confused?}
 
-We call the most probable alternative to the annotated emotion the \emph{leading competitor}. Our \emph{paired exchange test} matches replies from different dialogues with the same label, the same leading competitor in isolation, and similar isolated-turn distributions. We then swap the competitors that teachers select with dialogue history (Figure~\ref{fig:turns}(b)). Scoring both directions cancels any preference based solely on the two matched categories. We compare the original and swapped pairings against secondary human annotations on IEMOCAP and M3ED \citep{m3ed}.
+To distinguish these explanations, we introduce a \emph{paired exchange test}. We match replies from different dialogues with the same label, the same leading competitor in isolation, and similar isolated-turn distributions. We then swap the competitors that teachers select with dialogue history (Figure~\ref{fig:turns}(b)). If a model assigns the same scores to happiness and neutrality across replies, swapping these alternatives leaves its total score unchanged. We compare the original and swapped pairings against secondary human annotations on IEMOCAP and M3ED \citep{m3ed}.
 
 We conduct the test with \textbf{\mm{}}, a three-axis dialogue mixer inspired by MLP-Mixer and CubeMLP \citep{mlpmixer,cube}. Each block mixes modalities within a turn, combines separate attention outputs for the current speaker and other participants through a learned gate, then refines feature channels. Three independently trained teachers of the same architecture provide their mean predicted probabilities as student targets.
 
@@ -167,7 +171,7 @@ We report accuracy (ACC), per-class F1 and frequency-weighted F1 (WF1) as percen
 For IEMOCAP and MELD, we follow the evaluation protocol of the released CSS implementation \citep{css}.\footnote{\href{https://github.com/m1iz/CSS/tree/8f98859747446d5a4cde542d49d043037e1f1deb}{CSS training code, revision 8f98859.}}
 For M3ED, we select checkpoints by validation WF1. The main tables report means and sample standard deviations over three runs. We use seeds 0, 1, and 42 for \mm{} teachers and students, CDCP, and all models on M3ED.
 
-We compare WF1 with the strongest baseline using two-sided $t$-tests (Appendix~\ref{ap:impl}).
+We compare WF1 with the strongest baseline using two-sided $t$-tests (Appendix~\ref{ap:impl}). We estimate 95\% confidence intervals by resampling whole dialogues 3,000 times, using the same draws across conditions.
 
 \begin{table*}[t]
 \centering\small
@@ -278,7 +282,7 @@ w/o distillation & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
 \end{table}
 
 \paragraph{Effect of knowledge distillation.}
-Table~\ref{tab:main} compares the same architecture trained with hard labels and with the mean distribution of three teachers. Distillation improves WF1 by 1.52~pp on IEMOCAP and 0.31~pp on MELD, with gains in all six paired runs. On M3ED, distillation improves WF1 by 0.48~pp with wav2vec audio features. Appendix~\ref{ap:audio} examines sensitivity to the choice of audio features.
+Table~\ref{tab:main} compares the same architecture trained with hard labels and with the mean distribution of three teachers. Distillation improves WF1 by 1.52~pp on IEMOCAP and 0.31~pp on MELD, with gains in all six paired runs. On M3ED, distillation improves WF1 by 0.49~pp with wav2vec audio features. Appendix~\ref{ap:audio} examines sensitivity to the choice of audio features.
 
 \paragraph{Effect of individual components.}
 For each structural ablation, we fix the teachers and retrain the student. We remove one axis at a time from both blocks. All students retain the final concatenation. The fixed gate averages available speaker contexts.
@@ -343,12 +347,12 @@ Distributing $r$ uniformly lowers WF1 by 1.76~pp on IEMOCAP and 0.64~pp on MELD 
 \paragraph{Competitor identity at fixed entropy.}
 Restoring one probability also makes the distribution more concentrated. To isolate the effect of competitor identity, we assign all of $r$ to either $c^\ast$ or a uniformly sampled alternative. We sample once per training turn and student seed, allowing the draw to match $c^\ast$, and keep it fixed across epochs. Both targets have identical entropy for each turn.
 
-The teacher's choice outperforms random assignment in every run, by 2.53~pp on average on IEMOCAP and 0.51~pp on MELD. The respective 95\% intervals from 3,000 paired bootstrap samples of held-out dialogues are $[0.43,4.94]$ and $[-0.27,1.27]$, conditional on the fitted checkpoints (Appendix Figure~\ref{fig:paired}). These gaps measure the advantage over a random competitor, which can itself hurt training.
+The teacher's choice outperforms random assignment in every run, by 2.53~pp on average on IEMOCAP and 0.51~pp on MELD. The respective 95\% intervals are $[0.43,4.94]$ and $[-0.27,1.27]$ (Appendix Figure~\ref{fig:paired}).
 
 \paragraph{Controlling for common class confusions.}
 Random assignment also breaks familiar associations such as excitement with happiness. To preserve these associations while changing which turn receives each competitor, we shuffle competitors among turns with the same annotated label and similar $q_y$ (bins of width 0.02). Each group retains its competitor counts.
 
-On IEMOCAP, the advantage of the original assignment shrinks from 2.53~pp against random assignment to 0.61~pp against matched shuffling (73.11\% vs.\ 72.50\%). On M3ED, it grows from 0.13 to 0.39~pp. The original assignment beats matched shuffling in all three runs on both datasets, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}). Even a preference for the original assignment could reflect cues in the current reply alone. We therefore examine what changes when we intervene on the preceding dialogue.
+On IEMOCAP, the advantage of the original assignment shrinks from 2.53~pp against random assignment to 0.61~pp against matched shuffling (73.11\% vs.\ 72.50\%). On M3ED, it grows from 0.13 to 0.39~pp. The original assignment beats matched shuffling in all three runs on both datasets, but both dialogue-bootstrap intervals include zero (Appendix~\ref{ap:match}). To distinguish cues in the reply from those in the preceding dialogue, we next vary the history.
 
 \subsection{Influence of Dialogue Context on Teacher Predictions}
 In Figure~\ref{fig:turns}(a), dialogue history helps the teachers identify happiness as a plausible alternative to excitement. To see how often history helps, we compare the teachers' leading competitor with secondary human annotations on 1,121 turns from IEMOCAP Session~5. Each turn has a preceding history, a primary label in our six-class set and at least one alternative annotation in that set. We freeze the teachers and keep the current turn unchanged throughout.
@@ -373,7 +377,7 @@ Agreement changes little after reordering (66.99\%) but falls to 45.41\% after r
 \includegraphics[width=\columnwidth]{history_effect.pdf}
 \caption{Effect of dialogue history on competitor matching (pp).
 (a) Gain in pairing advantage over the hard-label model on the same pairs.
-(b) Difference between the two gains, computed before rounding. Error bars show 95\% confidence intervals from 3,000 paired dialogue bootstrap samples.}
+(b) Difference between the two gains, computed before rounding. Error bars show 95\% confidence intervals.}
 \label{fig:history_effect}
 \end{figure}
 
@@ -405,7 +409,7 @@ With history, distilled students match secondary human annotations 0.62~pp more 
 Knowing that excitement and happiness often go together does not tell us which excited replies also sound happy. Our paired exchange test probes this distinction. Across three datasets, distilled \mm{} students show a larger advantage over hard-label models in matching teachers' choices with history than without it. The WF1 comparison depends on the control: preserving common confusions narrows the estimated benefit of teacher-selected alternatives on IEMOCAP but widens it on M3ED. Reporting both comparisons distinguishes what students learn about competing emotions from how accurately they predict the primary label.
 
 \section*{Limitations}
-The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. The history interventions use one fixed draw shared across seeds. The intervals condition on selected checkpoints and omit selection variability. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Teacher agreement alone cannot validate a second emotion label or identify the modalities responsible.
+The history restriction applies to the downstream dialogue network. We cannot verify the context used by all upstream feature extractors. We evaluate one IEMOCAP session and three student seeds sharing a teacher pool. The history interventions use one fixed draw shared across seeds. Bootstrap intervals reflect dialogue sampling with checkpoints held fixed. Single-competitor controls cannot establish how much of the full distillation gain comes from turn-specific evidence. Matching predictions can leave differences between replies, and removing history changes the input distribution. Teacher agreement alone does not establish human agreement.
 
 \section*{Ethical Considerations}
 The labels describe perceived emotion in a recording. Predictions cannot establish internal states or justify decisions about individuals in clinical, educational or workplace settings.
