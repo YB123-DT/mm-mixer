@@ -1419,19 +1419,32 @@
     {
       "version": "v106",
       "description": "按作者核对结果删除附录 F 中 CSS 和 SDT 十次选三次的说明",
-      "source": "Main.tex",
+      "source": "archive/v106/Main.tex",
       "source_sha256": "3767cc699fdf1d6d9ecb49e05daf82db79e8704f18422d9a2c43bd54e596fe58",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v106/Main.pdf",
       "pdf_sha256": "3bf034f06f800000da6520b667283c92c5bb67e6c73277e5583bd7efcd69bfe2",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v106",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v107",
+      "description": "核对公式和模型图，统一竞争分布记号，明确有序配对平均",
+      "source": "Main.tex",
+      "source_sha256": "4d88b62759ba24c4c55280af8d01122abd25c74d63ff2663f5870705d1662e6f",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "bf4366c61bb02526a6a58b54ac6c98d1e89244996a8dfdd6f9b508b3cf00c0c5",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v107",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v106",
+  "latest": "v107",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v106"
+  "active_manuscript": "v107"
 }

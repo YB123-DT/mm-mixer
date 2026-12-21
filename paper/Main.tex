@@ -84,7 +84,7 @@ Each \mm{} block mixes modalities (M), dialogue turns (L) and channels (D), in t
 \subsection{Unimodal Feature Projection}
 For a dialogue of length $L$, let $x_{im}$ denote the pre-extracted feature vector for turn $i$ and modality $m\in\{T,A,V\}$. Let $s_i$ denote the speaker of turn $i$. To predict the emotion at turn $i$, the downstream dialogue network uses only features and speaker identities from turns $1$ through $i$.
 
-We set $a_{im}=1$ for an available modality in a valid turn and zero otherwise. To mix features of different widths across modalities, we project each to a common width $D$. Each projection $P_m$ applies LayerNorm, a linear layer, GELU, and dropout. We compute
+We set $a_{im}=1$ for a valid turn with $\lVert x_{im}\rVert_2>10^{-6}$ and zero otherwise. When a modality is dropped during training, we also set its mask entry to zero. To mix features of different widths across modalities, we project each to a common width $D$. Each projection $P_m$ applies LayerNorm, a linear layer, GELU, and dropout. We compute
 \begin{equation}
  H^{(0)}_{im}=a_{im}P_m(x_{im}).
 \end{equation}
@@ -98,23 +98,23 @@ For each turn $i$, let $H_i\in\mathbb{R}^{3\times D}$ contain the three modality
  V_i &= A_i\,\mathrm{LN}(H_i) W_v,\\
  U_i &= A_i\big[H_i+\mathrm{Drop}(W_M V_i)\big].
 \end{align}
-Here, $W_v\in\mathbb{R}^{D\times D}$ transforms channels and $W_M\in\mathbb{R}^{3\times3}$ mixes slots. We allow signed coefficients so that a slot can encode both sums and differences of projected cues. Each coefficient applies across channels, and rows need not sum to one.
+Here, $W_v\in\mathbb{R}^{D\times D}$ transforms channels and $W_M\in\mathbb{R}^{3\times3}$ mixes slots. We allow signed coefficients so that a slot can encode both sums and differences of projected cues. Entry $(m,n)$ of $W_M$ weights the contribution from slot $n$ to slot $m$ across all channels. Rows need not sum to one. The two masks prevent unavailable slots from sending or receiving information.
 
 
 \paragraph{Speaker-aware context modeling.}
-To distinguish a speaker's own emotional history from interactions with other participants, we model same-speaker and cross-speaker dependencies separately. For each slot $m$, we apply LayerNorm to $U_{im}$ and compute queries, keys, and values using projections shared across modalities. Each of the $n_h$ attention heads has dimension $d=D/n_h$. We define two sets of accessible turns for utterance $i$:
+To distinguish a speaker's own emotional history from interactions with other participants, we model same-speaker and cross-speaker dependencies separately. For each available slot $m$, we apply LayerNorm to $U_{im}$ and compute queries, keys, and values using projections shared across modalities. Each of the $n_h$ attention heads has dimension $d=D/n_h$. We define two sets of accessible turns for utterance $i$:
 \begin{align}
  S_i &= \{j\leq i : s_j=s_i,\ a_{jm}=1\},\\
  O_i &= \{j<i : s_j\ne s_i,\ a_{jm}=1\}.
 \end{align}
-We omit $m$ from the set indices. An empty set receives zero attention.
+We suppress $m$ in the indices. The current turn belongs to $S_i$, so only $O_i$ can be empty.
 
 Because some emotional cues persist longer than others, we learn a distance penalty for each slot, speaker relation, and head. For relation $R\in\{S,O\}$ and head $h$, the attention logit is
 \begin{equation}
  b_{ij}^{Rmh}=\frac{Q_{im h}^{\top}K_{jm h}}{\sqrt{d}}
  -\mathrm{softplus}(\theta_{Rmh})(i-j).
 \end{equation}
-We apply softmax separately over each $R_i$ so that turns by other speakers do not compete with the current speaker's turns for attention. After attention dropout, we sum the values using these weights, concatenate the heads, and apply separate output projections to obtain $c^S$ and $c^O$.
+We apply softmax separately over each $R_i$ so that turns by other speakers do not compete with the current speaker's turns for attention. For each relation, we apply dropout to the attention weights, sum the projected values with these weights, and concatenate the heads. Separate linear maps give $c^S,c^O\in\mathbb R^D$ for turn $i$ and slot $m$. We set $c^O=0$ if $O_i$ is empty.
 
 A reply may reflect a lingering emotion, a reaction to another speaker, or both. To balance these sources for each turn and slot, we compute a scalar gate $g=\sigma(w_g^\top \mathbf{f}_{im}+b_g)$, where $\sigma$ is the sigmoid and $\mathbf{f}_{im}=[\mathrm{LN}(U_{im});c^S;c^O]$. If $O_i$ is empty, we set $g=1$ to retain the full same-speaker context. The residual update is
 \begin{equation}
@@ -122,7 +122,7 @@ A reply may reflect a lingering emotion, a reaction to another speaker, or both.
 \end{equation}
 
 \paragraph{Channel mixing.}
-To limit parameter growth, we share one feed-forward network across the three slots within each block. It mixes channels independently in each slot, expanding the width from $D$ to $D_{\mathrm{ff}}$ and projecting back to $D$ with GELU and dropout. The block output is
+To limit parameter growth, we share one feed-forward network across the three slots within each block. It mixes channels independently in each slot, expanding the width from $D$ to $D_{\mathrm{ff}}$ and projecting back to $D$ with GELU after the first linear layer and dropout after GELU and the second linear layer. The block output is
 \begin{equation}
  H'_{im}=a_{im}\big[B_{im}+\mathrm{FFN}(\mathrm{LN}(B_{im}))\big].
 \end{equation}
@@ -133,26 +133,26 @@ We concatenate the final slots so that the classifier can assign a different wei
  h_i&=[H^{(N)}_{iT};H^{(N)}_{iA};H^{(N)}_{iV}],\\
  z_i&=W_c h_i+b_c,\quad p_i=\soft(z_i),
 \end{align}
-where $W_c\in\mathbb R^{C\times 3D}$. A slot can contain information from all available modalities after mixing.
+where $W_c\in\mathbb R^{C\times 3D}$ and $b_c\in\mathbb R^C$. The predicted label is $\hat y_i=\arg\max_c p_{i,c}$. A slot can contain information from all available modalities after mixing.
 
 \subsection{Distillation with Competing Emotions}
 
-Teachers can agree on the primary emotion yet disagree on its closest alternative (Appendix~\ref{ap:pair}). To avoid relying on a single initialization, we train $N_T$ teachers independently with cross-entropy on the annotated labels. We freeze them and average their softmax probabilities $p_i^{(k)}$ for each training turn $i$,
+Teachers can agree on the primary emotion yet disagree on its closest alternative (Appendix~\ref{ap:agree}). To avoid relying on a single initialization, we train $N_T$ teachers independently with cross-entropy on the annotated labels. We freeze them and average their softmax probabilities $p_i^{(k)}$ for each training turn $i$,
 \begin{equation}
  q_i=\frac{1}{N_T}\sum_{k=1}^{N_T}p_i^{(k)}.
 \end{equation}
 For an annotated emotion $y_i$, the target specifies both the confidence $q_{i,y_i}$ and how the remaining mass is distributed among competing emotions. The leading competitor $c_i^\ast=\arg\max_{c\ne y_i}q_{i,c}$ can be the ensemble's highest-scoring class when it disagrees with the annotation. Let $r_i=1-q_{i,y_i}$. For $r_i>0$ and $c\ne y_i$, the conditional probability is
 \begin{equation}
- u_i(c)=q_{i,c}/r_i.
+ \pi_i(c)=q_{i,c}/r_i.
 \end{equation}
-Section~\ref{sec:competitors} varies $u_i$ while holding $q_{i,y_i}$ fixed to isolate the effect of assigning probability to different competitors.
+Section~\ref{sec:competitors} varies $\pi_i$ while holding $q_{i,y_i}$ fixed to isolate the effect of assigning probability to different competitors.
 
 \subsection{Learning Objective}
-To match both the teachers' confidence in the annotated emotion and their distribution over competing emotions, we train the student solely on the mean soft targets. For the valid turns $\mathcal B$ in a minibatch, we minimize the forward KL divergence
+The student learns from $q_i$ alone, with no additional hard-label loss. For the valid turns $\mathcal B$ in a minibatch, we minimize the forward KL divergence
 \begin{equation}
  \mathcal L_{\mathrm{KD}}=\frac{1}{|\mathcal B|}\sum_{i\in\mathcal B}\KL(q_i\Vert p_i).
 \end{equation}
-For turn $i$, the mean KL divergence from the individual teachers to the student equals $\KL(q_i\Vert p_i)$ plus $N_T^{-1}\sum_k\KL(p_i^{(k)}\Vert q_i)$. This term depends only on the frozen teachers. We can therefore cache one target per turn and obtain the same student gradients as averaging the individual losses. Only the student runs at inference.
+For turn $i$, the mean KL divergence from the individual teachers to the student equals $\KL(q_i\Vert p_i)$ plus $N_T^{-1}\sum_k\KL(p_i^{(k)}\Vert q_i)$. The second term is independent of the student. We can therefore cache one target per turn and obtain the same student gradients as averaging the individual losses.
 
 \section{Experiments}
 Appendix~\ref{ap:impl} details the model configuration and training schedules.
@@ -317,7 +317,7 @@ CDCP & 165.28 & 1006.34 & 24.803\\
 
 \section{Further Analysis}
 \subsection{Effect of Competing Emotion Distributions}\label{sec:competitors}
-On IEMOCAP, all three teachers agree on the leading competitor for 80.33\% of training turns, versus 36.34\% expected after independent shuffling within labels (Appendix~\ref{ap:agree}). To test the value of their choices, we retrain students varying only how the residual probability $r=1-q_y$ is distributed.
+On IEMOCAP, all three teachers agree on the leading competitor for 80.33\% of training turns, versus 36.34\% expected after independent shuffling within labels (Appendix~\ref{ap:agree}). To test the value of their choices, we retrain students varying only how the residual probability $r$ (omitting the turn index $i$) is distributed.
 
 \begin{table}[t]
 \centering\small
@@ -385,9 +385,9 @@ We pair noninitial turns from different dialogues that share the same annotated 
 
 Let $c_i^\ast$ and $c_j^\ast$ denote the teachers' leading competitors with history. For each turn $i$, a judge assigns $J_i(c)=1$ if it supports emotion $c$ and zero otherwise. We define the \emph{pairing advantage} as the difference in support for the original and exchanged competitors:
 \begin{equation}
- A_J=\mathbb E_{(i,j)}[J_i(c_i^\ast)-J_i(c_j^\ast)].
+ A_J=\frac{1}{|\mathcal P|}\sum_{(i,j)\in\mathcal P}\big[J_i(c_i^\ast)-J_i(c_j^\ast)\big].
 \end{equation}
-We include both orders of every eligible pair. A judge that uses only the shared label and current-only competitor gives the same scores to both replies, so the two differences cancel exactly. A judge that uses finer cues in the reply can still score above zero.
+Here $\mathcal P$ contains both orders of every eligible pair, each with equal weight. A judge that uses only the shared label and current-only competitor gives the same scores to both replies, so the two differences cancel exactly. A judge that uses finer cues in the reply can still score above zero.
 
 \paragraph{Agreement with human annotations.}
 Do annotators also favor the original pairing? We use the three teachers' mean predictions and require both turns to have a secondary annotation and a correct primary prediction with and without history. An emotion receives support if at least one annotator selected it. The original competitor matches these judgments more often than the exchanged competitor by 4.39~pp on IEMOCAP and 4.17~pp on M3ED. Compared with keeping the current-only competitor, the gains are smaller (1.21 and 1.72~pp, respectively). Exchanging competitors can therefore hurt even when adding history helps little.
@@ -414,9 +414,9 @@ The labels describe perceived emotion in a recording. Predictions cannot establi
 \section{Teacher Agreement}\label{ap:agree}
 For teacher $k$, let $c_{i,k}^{\ast}$ be its strongest alternative. We count utterances on which all three alternatives coincide. As a reference, let $f_{ky}(c)$ be the empirical fraction of examples labeled $y$ for which teacher $k$ selects $c$. Independent permutations of utterances within each class yield expected agreement
 \begin{equation}
- A_0=\sum_y\frac{n_y}{N}\sum_{c\ne y}\prod_{k=1}^3 f_{ky}(c).
+ A_0=\sum_y\frac{n_y}{\sum_{y'}n_{y'}}\sum_{c\ne y}\prod_{k=1}^3 f_{ky}(c).
 \end{equation}
-Here $n_y$ counts training examples of class $y$ and $N$ is their sum. The expectation preserves the confusion preferences of each teacher. Any excess measures agreement associated with pairing predictions on the same examples. Shared training data, speakers or upstream features can all contribute to this excess.
+Here $n_y$ counts training examples of class $y$. The expectation preserves the confusion preferences of each teacher. Any excess measures agreement associated with pairing predictions on the same examples. Shared training data, speakers or upstream features can all contribute to this excess.
 
 \begin{table}[t]
 \centering\small
@@ -483,15 +483,15 @@ Retaining two competitors at their original probabilities gives 73.31 and 51.35 
 
 \subsection{Weighting Competing Emotions}
 \label{sec:decomp}
-For a fixed turn, omit $i$ and write $r=1-q_y$. Let $r_k=1-p_y^{(k)}$ and $u_k$ be the distribution of teacher $k$ conditioned on a class other than $y$. With $u$ defined analogously for $q$, probability averaging implies
+For a fixed turn, omit $i$ and write $r=1-q_y$. Let $r_k=1-p_y^{(k)}$ and $\pi^{(k)}$ be the distribution of teacher $k$ conditioned on a class other than $y$. With $\pi$ defined analogously for $q$, probability averaging implies
 \begin{equation}
- u=\frac{\sum_k r_k u_k}{\sum_k r_k}.
+ \pi=\frac{\sum_k r_k \pi^{(k)}}{\sum_k r_k}.
 \end{equation}
-A teacher that is less confident in the label contributes more to the conditional distribution. To assess the importance of this coupling, we substitute $\bar u=\frac13\sum_k u_k$ while preserving $r$. For each non-target class the original mass minus its replacement is the empirical covariance of $r_k$ and $u_k(c)$ across teachers, using divisor three. This identifies exactly when the two constructions agree.
+A teacher that is less confident in the label contributes more to the conditional distribution. To assess the importance of this coupling, we substitute $\bar\pi=\frac13\sum_k \pi^{(k)}$ while preserving $r$. For each non-target class the original mass minus its replacement is the empirical covariance of $r_k$ and $\pi^{(k)}(c)$ across teachers, using divisor three. This identifies exactly when the two constructions agree.
 
-A separate intervention leaves $q$ intact. For the student's conditional distribution $v$, the KL chain rule gives \citep{dkd}
+A separate intervention leaves $q$ intact. Let $\pi_S(c)=p_c/(1-p_y)$ for $c\ne y$. The KL chain rule gives \citep{dkd}
 \begin{align}
- \KL(q\Vert p)&=\KL_{\mathrm{bin}}+r\KL(u\Vert v),\\
+ \KL(q\Vert p)&=\KL_{\mathrm{bin}}+r\KL(\pi\Vert\pi_S),\\
  \KL_{\mathrm{bin}}&=\KL((q_y,r)\Vert(p_y,1-p_y)).
 \end{align}
 We replace the coefficient $r$ by $0.5r$, $2r$, $4r$ or $1$. Scaling by a constant retains the ordering of examples by residual mass. Setting the coefficient to one also removes the attenuation on highly confident examples. The class identities in the teacher target are identical in all four comparisons.
@@ -600,7 +600,7 @@ We adapt CSS, SDT and CDCP to seven classes and retain their original training o
 We next replace the history with turns from another dialogue while preserving the speaker sequence and excluding the same script. On 365 turns where the teachers predict the annotated emotion correctly under both conditions, agreement with a secondary annotation falls from 66.30\% to 50.68\% (95\% interval for the drop $[8.40,22.25]$~pp). By comparison, reordering each speaker's turns barely changes agreement across all 1,121 turns (67.26\% versus 66.99\%).
 
 \subsection{Effect of Contextual Knowledge Distillation}
-For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})u_i^{(v)}(c)$, where $u_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
+For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})\pi_i^{(v)}(c)$, where $\pi_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
 
 \begin{table}[t]
 \centering\small
@@ -629,7 +629,7 @@ We assign the sorted probabilities from one condition to the classes ranked by a
 \section{Paired Exchange Controls}\label{ap:pair}
 We enumerate all eligible ordered pairs of noninitial turns. The estimand weights pairs equally, so a turn with more partners contributes more. Current-only predictions use frozen features with the downstream context removed. In the human comparison, at least one annotator must have selected an alternative in the label set. A hit requires any annotator to choose the proposed competitor. We use three-teacher mean probabilities and exclude ambiguous IEMOCAP labels without a six-class primary annotation. IEMOCAP contributes 495 turns and 11,224 ordered pairs. M3ED contributes 707 turns and 37,088 pairs. Human annotations play no role in training. The 95\% intervals for the original minus exchanged advantage are $[0.33,10.03]$ and $[2.00,6.93]$~pp.
 
-For student transfer we drop the annotation and correctness filters, retaining the benchmark primary label for matching and excluding it from competitor selection. Each reference pair of models averages probabilities before matching. The held-out hard-label model never contributes to its reference. Students learned from all three teachers. Thus the test probes reproduction of teacher structure rather than generalization to an unseen teacher. We pool ordered pairs across rotations. Each of 3,000 bootstrap draws resamples dialogues with replacement and weights each pair by the product of its two dialogue multiplicities, using the same draw for both judges and all rotations. Intervals condition on checkpoints. Matching outputs does not equate raw inputs or establish causal effects of dialogue history.
+For student transfer we drop the annotation and correctness filters, retaining the benchmark primary label for matching and excluding it from competitor selection. Each reference pair of models averages probabilities before matching. The held-out hard-label model never contributes to its reference. Students learned from all three teachers. Thus the test probes reproduction of teacher structure rather than generalization to an unseen teacher. We pool ordered pairs across rotations, counting a pair once per rotation in which it qualifies. Each of 3,000 bootstrap draws resamples dialogues with replacement and weights each pair by the product of its two dialogue multiplicities, using the same draw for both judges and all rotations. Intervals condition on checkpoints. Matching outputs does not equate raw inputs or establish causal effects of dialogue history.
 
 \begin{center}\small
 \begin{tabular}{lrrr}
@@ -645,11 +645,11 @@ At a matching radius of 0.10 the gains are 2.58, 3.53 and 2.06~pp. Without a dis
 \paragraph{Controlling the size of the change.}
 Replacing the conversation can alter the soft label more than reordering the same turns. We control for this difference separately on each training turn.
 
-For each training turn, let $q$ be the original distribution and $q^{(v)}$ the target under intervention $v$. We measure the change by total variation, $d_v=\tfrac12\lVert q^{(v)}-q\rVert_1$. We take the smallest distance $b$ across reordering, removing history and replacing history. We then train separate students with
+For each training turn, let $q$ be the original distribution and $q^{(v)}$ the target under intervention $v$. We measure the change by total variation, $d_v=\tfrac12\lVert q^{(v)}-q\rVert_1$. We take the smallest distance $b$ across reordering, removing history and replacing history. For initial turns or $b<10^{-7}$, we retain $q$ to avoid division by zero. Otherwise, we train separate students with
 \begin{equation}
   \tilde q^{(v)}=q+\frac{b}{d_v}\bigl(q^{(v)}-q\bigr).
 \end{equation}
-We keep $q$ for initial turns and whenever $b<10^{-7}$. This fixes the mass redistributed among alternatives.
+For these turns, each adjusted target is at total variation distance $b$ from $q$, so the interventions move the same probability mass.
 
 The gap between reordering and replacement shrinks from 1.70~pp to 0.02~pp ($73.39\pm0.16$ versus $73.37\pm0.18$ WF1). Moving the same mass toward the current-turn distribution gives $73.46\pm0.33$ WF1. Moving it toward a randomly chosen feasible alternative gives $73.23\pm0.13$. The common change is small, averaging 0.0047 across 5,690 noninitial turns and exceeding 0.01 on only 482. At this scale, the four directions yield similar results. Table~\ref{tab:context} alone cannot separate the effect of which emotions receive probability from the effect of how much probability moves.
 

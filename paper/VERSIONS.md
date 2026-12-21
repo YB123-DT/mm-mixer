@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v106 | 按作者核对结果删除附录 F 中 CSS 和 SDT 十次选三次的说明 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v106 |
+| v107 | 核对公式和模型图，统一竞争分布记号，明确有序配对平均 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v107 |
+| v106 | 按作者核对结果删除附录 F 中 CSS 和 SDT 十次选三次的说明 | [Main.tex](archive/v106/Main.tex) | [归档 PDF](archive/v106/Main.pdf) | paper-v106 |
 | v105 | 新增 2.4 评估情境知识迁移，补充三篇相关工作 | [Main.tex](archive/v105/Main.tex) | [归档 PDF](archive/v105/Main.pdf) | paper-v105 |
 | v104 | 5.3 与附录 H.2 补充学生与人工次要标注的一致率 | [Main.tex](archive/v104/Main.tex) | [归档 PDF](archive/v104/Main.pdf) | paper-v104 |
 | v103 | 重写结论，正文收至八页，调整 CDCP 引用 | [Main.tex](archive/v103/Main.tex) | [归档 PDF](archive/v103/Main.pdf) | paper-v103 |

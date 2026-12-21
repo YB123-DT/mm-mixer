@@ -1,9 +1,9 @@
 {
-  "version": "v106",
+  "version": "v107",
   "date": "2026-12-21",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v106 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v107 Main.tex",
   "inputs": {
-    "Main.tex": "3767cc699fdf1d6d9ecb49e05daf82db79e8704f18422d9a2c43bd54e596fe58",
+    "Main.tex": "4d88b62759ba24c4c55280af8d01122abd25c74d63ff2663f5870705d1662e6f",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "a72e7199f96796eff6bbf3065c719496c2a1cd13679cb776ce85201c7a6219cf",
@@ -15,8 +15,8 @@
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe"
   },
-  "pdf_sha256": "3bf034f06f800000da6520b667283c92c5bb67e6c73277e5583bd7efcd69bfe2",
+  "pdf_sha256": "bf4366c61bb02526a6a58b54ac6c98d1e89244996a8dfdd6f9b508b3cf00c0c5",
   "body_pages": 9,
   "pages": 16,
-  "note": "Appendix F wording only."
+  "note": "Equation audit and notation alignment."
 }
