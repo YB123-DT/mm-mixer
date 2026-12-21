@@ -1,0 +1,46 @@
+iemocap WF1 check
+72.057
+71.765
+71.688
+73.381
+73.384
+73.291
+iemocap all 1121 turns 31 dialogues
+history CE [66.102 66.28  67.707] mean 66.696
+history KD [67.886 67.261 66.815] mean 67.321
+reply CE [55.843 56.557 59.322] mean 57.241
+reply KD [57.627 56.913 57.27 ] mean 57.27
+history KD-CE pp [ 1.784  0.981 -0.892] mean 0.624 CI [-0.654  1.796]
+reply KD-CE pp [ 1.784  0.357 -2.052] mean 0.03 CI [-0.872  0.977]
+interaction KD-CE pp [0.    0.624 1.16 ] mean 0.595 CI [-1.009  2.011]
+iemocap all six correct with history 588 turns 31 dialogues
+history CE [63.605 64.796 64.116] mean 64.172
+history KD [65.816 66.156 64.966] mean 65.646
+reply CE [51.531 53.912 54.932] mean 53.458
+reply KD [53.912 53.401 53.571] mean 53.628
+history KD-CE pp [2.211 1.361 0.85 ] mean 1.474 CI [-0.1   3.04]
+reply KD-CE pp [ 2.381 -0.51  -1.361] mean 0.17 CI [-1.21   1.648]
+interaction KD-CE pp [-0.17   1.871  2.211] mean 1.304 CI [-0.904  3.383]
+f4 WF1 check
+50.782
+50.713
+50.952
+51.24
+51.673
+50.998
+f4 all 2197 turns 178 dialogues
+history CE [49.112 47.292 50.523] mean 48.976
+history KD [49.795 49.932 49.294] mean 49.674
+reply CE [47.883 45.38  48.43 ] mean 47.231
+reply KD [47.292 48.703 47.428] mean 47.808
+history KD-CE pp [ 0.683  2.64  -1.229] mean 0.698 CI [0.131 1.285]
+reply KD-CE pp [-0.592  3.323 -1.001] mean 0.577 CI [0.043 1.126]
+interaction KD-CE pp [ 1.274 -0.683 -0.228] mean 0.121 CI [-0.613  0.879]
+f4 all six correct with history 813 turns 162 dialogues
+history CE [44.895 43.419 49.323] mean 45.879
+history KD [47.109 47.847 46.371] mean 47.109
+reply CE [42.066 38.745 45.879] mean 42.23
+reply KD [42.189 45.387 42.927] mean 43.501
+history KD-CE pp [ 2.214  4.428 -2.952] mean 1.23 CI [0.121 2.37 ]
+reply KD-CE pp [ 0.123  6.642 -2.952] mean 1.271 CI [0.074 2.536]
+interaction KD-CE pp [ 2.091 -2.214  0.   ] mean -0.041 CI [-1.583  1.389]
