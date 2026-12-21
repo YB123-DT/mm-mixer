@@ -1,0 +1,9 @@
+# Does exchange scoring help choose supervision?
+
+Retrospective O2 comparisons. CPU replays on biggpu under O2_MethodChoice1221 with run.sh and replay.py. weights.txt contains dataset, arm, seed, reproduced WF1, SHA256 for 42 reloaded checkpoints. IEMOCAP uses test peaks, M3ED feature 4 uses validation selection. Reuse CE/KD and four independent matching references from o2_cross_pair. From repo root run compare.py with private exports in ../mm_methods1221 and existing cross-pair caches, then report.py. No new training.
+
+CE is hard supervision, KD is the full three-teacher mean. K4/K5 assign residual mass to the leading/random rival. K6/K7 shuffle within label or label plus confidence bin. Z1/Z2/Z3 standardize teacher/student/both logits for KD. Scores average individual checkpoints (0,1,42). Four references (CDCP 42/0/1, SDT) are averaged equally for paired scores. Hit counts any secondary vote among eligible noninitial turns; JS is in nats times 100. Full and single are human exchange advantages on the same ordered pairs. Gain subtracts single from full. intervals.csv instead contrasts direct hit rates with 3000 paired dialogue bootstrap draws, conditional on checkpoints. Exploratory, unadjusted.
+
+For each of 100 overlapping random dialogue half splits, select a method on one half and measure it on the other. Width .005 restricts to within 0.5 WF1 points of the best method. Width 1 allows all. No pair spans the two halves. These splits do not undo prior test selection. The exercise tests decisions among supervision variants within one backbone, not independent architectures.
+
+Exchange scores can change rankings but did not consistently improve held-half human hit over WF1. On IEMOCAP, the K4 vs K5 hit advantage is 10.20 points with history and 10.23 without downstream history. On M3ED both gaps are small. Neither interaction excludes zero. Do not infer that all contextual information was removed upstream.
