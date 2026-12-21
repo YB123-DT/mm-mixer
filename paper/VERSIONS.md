@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v111 | 将第 5 节两处问句改为陈述句，仅保留引言研究问题 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v111 |
+| v112 | 将正文第 401 行小标题改为 Agreement with Secondary Emotion Annotations | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v112 |
+| v111 | 将第 5 节两处问句改为陈述句，仅保留引言研究问题 | [Main.tex](archive/v111/Main.tex) | [归档 PDF](archive/v111/Main.pdf) | paper-v111 |
 | v110 | 简化效率表表注，将测量口径放入附录 F | [Main.tex](archive/v110/Main.tex) | [归档 PDF](archive/v110/Main.pdf) | paper-v110 |
 | v109 | 正文报告 M3ED 的 wav2vec 增益，IS10 对照保留在附录 C | [Main.tex](archive/v109/Main.tex) | [归档 PDF](archive/v109/Main.pdf) | paper-v109 |
 | v108 | 拆分 Appendix.tex 并在参考文献后另起页 | [Main.tex](archive/v108/Main.tex) | [归档 PDF](archive/v108/Main.pdf) | paper-v108 |

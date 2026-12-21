@@ -1,9 +1,9 @@
 {
-  "version": "v111",
+  "version": "v112",
   "date": "2026-12-21",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v111 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v112 Main.tex",
   "inputs": {
-    "Main.tex": "4a662afc88dad118b9982400de53ae35439aea54e8ff4fc2192b7d7776fc8830",
+    "Main.tex": "cc7559e15528129b2831f33d8db53d519ab71becb7f658f8622bbd2e6752d9e1",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "a72e7199f96796eff6bbf3065c719496c2a1cd13679cb776ce85201c7a6219cf",
@@ -16,8 +16,8 @@
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe",
     "Appendix.tex": "2bacfd13f8a28b6052867937b5c792551b25ac3fc24347642feb77594260ebea"
   },
-  "pdf_sha256": "9ed6da11aa61b293ddcccfd584c0b1ce38c6dc5aa332f508b93290b94ec66fd0",
+  "pdf_sha256": "84715ada21cb19902babb7a7344f112ef1c6b4ef51cf28e0fcd1f64bf6d59e4a",
   "body_pages": 9,
   "pages": 16,
-  "note": "Revise two analysis transitions and shorten Appendix F."
+  "note": "Clarify the secondary emotion annotation heading."
 }

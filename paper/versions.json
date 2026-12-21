@@ -1487,20 +1487,34 @@
     {
       "version": "v111",
       "description": "将第 5 节两处问句改为陈述句，仅保留引言研究问题",
-      "source": "Main.tex",
+      "source": "archive/v111/Main.tex",
       "source_sha256": "4a662afc88dad118b9982400de53ae35439aea54e8ff4fc2192b7d7776fc8830",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v111/Main.pdf",
       "pdf_sha256": "9ed6da11aa61b293ddcccfd584c0b1ce38c6dc5aa332f508b93290b94ec66fd0",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v111",
       "validation_status": "passed",
       "single_tex_source": false,
+      "appendix": "archive/v111/Appendix.tex"
+    },
+    {
+      "version": "v112",
+      "description": "将正文第 401 行小标题改为 Agreement with Secondary Emotion Annotations",
+      "source": "Main.tex",
+      "source_sha256": "cc7559e15528129b2831f33d8db53d519ab71becb7f658f8622bbd2e6752d9e1",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "84715ada21cb19902babb7a7344f112ef1c6b4ef51cf28e0fcd1f64bf6d59e4a",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v112",
+      "validation_status": "passed",
+      "single_tex_source": false,
       "appendix": "Appendix.tex"
     }
   ],
-  "latest": "v111",
+  "latest": "v112",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v111"
+  "active_manuscript": "v112"
 }

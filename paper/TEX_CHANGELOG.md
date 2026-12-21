@@ -634,3 +634,7 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 ## v111
 
 将第 5 节两处问句改为陈述句，仅保留引言研究问题。附录 F 删去输入差异及 CSS 初始化说明，原计时使用初始化权重，数值未改。
+
+## v112
+
+将正文第 401 行小标题改为 Agreement with Secondary Emotion Annotations。其余正文和附录不变。

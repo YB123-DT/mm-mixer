@@ -1,8 +1,8 @@
-# MM-Mixer · ACL 方法稿 v111
+# MM-Mixer · ACL 方法稿 v112
 
 [完整 PDF](Main.pdf) · [正文及编译入口](Main.tex) · [附录](Appendix.tex) · [作者模型图](MM-Mixer_KD.pdf) · [版本](VERSIONS.md) · [操作日志](TEX_CHANGELOG.md)
 
-结论跨第 8–9 页，含文献和附录共 16 页。采用 ACL review 模式。使用含 lineno、microtype、inconsolata 和 upquote 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v111 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
+结论跨第 8–9 页，含文献和附录共 16 页。采用 ACL review 模式。使用含 lineno、microtype、inconsolata 和 upquote 的 TeX Live，在本目录运行 `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v112 Main.tex`。原 AAAI 稿的审稿任务和附件见 [v022](archive/v022/README.md)。
 
 ## 核对入口
 
