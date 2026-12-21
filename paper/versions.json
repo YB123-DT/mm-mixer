@@ -1432,19 +1432,33 @@
     {
       "version": "v107",
       "description": "核对公式和模型图，统一竞争分布记号，明确有序配对平均",
-      "source": "Main.tex",
+      "source": "archive/v107/Main.tex",
       "source_sha256": "4d88b62759ba24c4c55280af8d01122abd25c74d63ff2663f5870705d1662e6f",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v107/Main.pdf",
       "pdf_sha256": "bf4366c61bb02526a6a58b54ac6c98d1e89244996a8dfdd6f9b508b3cf00c0c5",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v107",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v108",
+      "description": "拆分 Appendix.tex 并在参考文献后另起页",
+      "source": "Main.tex",
+      "source_sha256": "a185c049e92f0f9a6bc9c24ca268c7eceeac89884d64fbb4ab31ac91480491e6",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "cd94aa4ffd565c87cc02d25448c7952b3896792152ef6a4bd74cb47897b7490e",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v108",
+      "validation_status": "passed",
+      "single_tex_source": false,
+      "appendix": "Appendix.tex"
     }
   ],
-  "latest": "v107",
+  "latest": "v108",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v107"
+  "active_manuscript": "v108"
 }

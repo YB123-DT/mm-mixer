@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244pt" height="225pt" viewBox="0 0 488 450">
+<style>text{font-family:DejaVu Sans;font-size:15px;fill:#192f43}.title{font-size:17px;font-weight:bold}.b{font-weight:bold}.sm{font-size:14px}.quote{font-family:DejaVu Serif;font-size:17px}.mid{text-anchor:middle}.small{font-size:13px}</style>
+<rect width="488" height="450" fill="white"/>
+<g transform="translate(0 -36)">
+<rect x="12" y="44" width="465" height="75" rx="9" fill="#eff4fa"/>
+<text x="23" y="71" class="b">(a)  Previous</text><text x="154" y="71" class="quote">“Behave exquisitely.”</text>
+<text x="56" y="102" class="b">Reply</text><text x="115" y="102" class="quote" style="font-size:15px">“With the worst- with the most perfect poise?”</text>
+<g class="mid"><text x="181" y="148">Excited</text><text x="301" y="148">Neutral</text><text x="421" y="148">Happy</text></g><text x="15" y="184">Reply only</text><rect x="126" y="160" width="110" height="37" rx="4" fill="#f2f5f7"/><rect x="126" y="160" width="55.660000000000004" height="37" fill="#bdd9f0"/><text x="181" y="184" class="mid" font-weight="normal">50.6%</text><rect x="246" y="160" width="110" height="37" rx="4" fill="#f2f5f7"/><rect x="246" y="160" width="53.02000000000001" height="37" fill="#ffca85"/><text x="301" y="184" class="mid" font-weight="bold">48.2%</text><rect x="366" y="160" width="110" height="37" rx="4" fill="#f2f5f7"/><rect x="366" y="160" width="0.9900000000000001" height="37" fill="#bdd9f0"/><text x="421" y="184" class="mid" font-weight="normal">0.9%</text><text x="15" y="229">With history</text><rect x="126" y="205" width="110" height="37" rx="4" fill="#f2f5f7"/><rect x="126" y="205" width="74.03" height="37" fill="#bdd9f0"/><text x="181" y="229" class="mid" font-weight="normal">67.3%</text><rect x="246" y="205" width="110" height="37" rx="4" fill="#f2f5f7"/><rect x="246" y="205" width="0.8800000000000001" height="37" fill="#bdd9f0"/><text x="301" y="229" class="mid" font-weight="normal">0.8%</text><rect x="366" y="205" width="110" height="37" rx="4" fill="#f2f5f7"/><rect x="366" y="205" width="34.54" height="37" fill="#ffca85"/><text x="421" y="229" class="mid" font-weight="bold">31.4%</text><path d="M12 258H477" stroke="#bfcbd3"/></g><g transform="translate(-520 200)">
+<g transform="translate(520 -284)"><text x="14" y="345"><tspan class="b">(b)</tspan>  Same label: <tspan class="b">Neutral</tspan>   ·   Same isolated rival: <tspan class="b">Happy</tspan></text><g transform="translate(0 33)"><g fill="#e5effb" stroke="#809fbf" stroke-width="1.3">
+<path d="M43 330H189Q202 330 202 343V357Q202 370 189 370H74L59 379V370H43Q30 370 30 357V343Q30 330 43 330Z"/>
+<path d="M291 330H437Q450 330 450 343V357Q450 370 437 370H421V379L406 370H291Q278 370 278 357V343Q278 330 291 330Z"/>
+</g>
+<g class="mid"><text x="116" y="355" class="b">Dialogue A</text><text x="364" y="355" class="b">Dialogue B</text></g>
+<path d="M116 373V422M364 373V422" stroke="#217962" stroke-width="3"/>
+<path d="M110 418L116 429L122 418M358 418L364 429L370 418" fill="#217962"/>
+<path d="M158 373L323 424M322 373L157 424" stroke="#b55c29" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M316 416L330 426L313 426M164 416L150 426L167 426" fill="#b55c29"/>
+<g stroke="#553f2a" stroke-width="1.6" stroke-linecap="round">
+<circle cx="116" cy="450" r="17" fill="#ffca87"/><circle cx="364" cy="450" r="17" fill="#ffe183"/>
+<path d="M106 443L113 446M126 443L119 446M109 458Q116 451 123 458M354 447Q357 441 360 447M368 447Q371 441 374 447" fill="none" stroke-width="2.3"/>
+<circle cx="110" cy="449" r="1.2"/><circle cx="122" cy="449" r="1.2"/>
+<path d="M355 451H373Q364 470 355 451Z" fill="#673f32"/>
+</g>
+<g class="mid"><text x="116" y="486" class="b">Frustrated</text><text x="364" y="486" class="b">Excited</text></g>
+</g></g></g></svg>

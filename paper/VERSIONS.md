@@ -1,10 +1,11 @@
 # 论文版本
 
-当前完整稿为 [Main.pdf](Main.pdf)，全部正文与补充材料均在 [Main.tex](Main.tex) 中。`paper/` 顶层只放当前版本，旧版本全部在 [archive/](archive/README.md) 中按版号分目录保存。
+当前完整稿为 [Main.pdf](Main.pdf)，正文在 [Main.tex](Main.tex)，附录在 [Appendix.tex](Appendix.tex)。`paper/` 顶层只放当前版本，旧版本全部在 [archive/](archive/README.md) 中按版号分目录保存。
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v107 | 核对公式和模型图，统一竞争分布记号，明确有序配对平均 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v107 |
+| v108 | 拆分 Appendix.tex 并在参考文献后另起页 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v108 |
+| v107 | 核对公式和模型图，统一竞争分布记号，明确有序配对平均 | [Main.tex](archive/v107/Main.tex) | [归档 PDF](archive/v107/Main.pdf) | paper-v107 |
 | v106 | 按作者核对结果删除附录 F 中 CSS 和 SDT 十次选三次的说明 | [Main.tex](archive/v106/Main.tex) | [归档 PDF](archive/v106/Main.pdf) | paper-v106 |
 | v105 | 新增 2.4 评估情境知识迁移，补充三篇相关工作 | [Main.tex](archive/v105/Main.tex) | [归档 PDF](archive/v105/Main.pdf) | paper-v105 |
 | v104 | 5.3 与附录 H.2 补充学生与人工次要标注的一致率 | [Main.tex](archive/v104/Main.tex) | [归档 PDF](archive/v104/Main.pdf) | paper-v104 |

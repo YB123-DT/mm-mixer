@@ -618,3 +618,7 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 ## v107
 
 核对公式和模型图，统一竞争分布记号，明确有序配对平均。修正教师一致性引用，补充掩码、注意力、预测、KL 分解与零距离处理，消除 N 重用。实验结果未改。
+
+## v108
+
+拆分 Appendix.tex 并在参考文献后另起页。Main.tex 为编译入口，沿用 references.bib 和 acl_natbib.bst。
