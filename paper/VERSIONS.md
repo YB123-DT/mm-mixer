@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v108 | 拆分 Appendix.tex 并在参考文献后另起页 | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v108 |
+| v109 | 正文报告 M3ED 的 wav2vec 增益，IS10 对照保留在附录 C | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v109 |
+| v108 | 拆分 Appendix.tex 并在参考文献后另起页 | [Main.tex](archive/v108/Main.tex) | [归档 PDF](archive/v108/Main.pdf) | paper-v108 |
 | v107 | 核对公式和模型图，统一竞争分布记号，明确有序配对平均 | [Main.tex](archive/v107/Main.tex) | [归档 PDF](archive/v107/Main.pdf) | paper-v107 |
 | v106 | 按作者核对结果删除附录 F 中 CSS 和 SDT 十次选三次的说明 | [Main.tex](archive/v106/Main.tex) | [归档 PDF](archive/v106/Main.pdf) | paper-v106 |
 | v105 | 新增 2.4 评估情境知识迁移，补充三篇相关工作 | [Main.tex](archive/v105/Main.tex) | [归档 PDF](archive/v105/Main.pdf) | paper-v105 |

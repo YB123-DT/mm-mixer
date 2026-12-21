@@ -622,3 +622,7 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 ## v108
 
 拆分 Appendix.tex 并在参考文献后另起页。Main.tex 为编译入口，沿用 references.bib 和 acl_natbib.bst。
+
+## v109
+
+正文报告 M3ED 的 wav2vec 增益，IS10 对照保留在附录 C。保留音频特征敏感性分析引用。

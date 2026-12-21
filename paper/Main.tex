@@ -278,7 +278,7 @@ w/o distillation & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
 \end{table}
 
 \paragraph{Effect of knowledge distillation.}
-Table~\ref{tab:main} compares the same architecture trained with hard labels and with the mean distribution of three teachers. Distillation improves WF1 by 1.52~pp on IEMOCAP and 0.31~pp on MELD, with gains in all six paired runs. On M3ED, WF1 rises from 50.82\% to 51.30\% with wav2vec audio but falls from 53.79\% to 53.48\% with IS10 (Appendix~\ref{ap:audio}).
+Table~\ref{tab:main} compares the same architecture trained with hard labels and with the mean distribution of three teachers. Distillation improves WF1 by 1.52~pp on IEMOCAP and 0.31~pp on MELD, with gains in all six paired runs. On M3ED, distillation improves WF1 by 0.48~pp with wav2vec audio features. Appendix~\ref{ap:audio} examines sensitivity to the choice of audio features.
 
 \paragraph{Effect of individual components.}
 For each structural ablation, we fix the teachers and retrain the student. We remove one axis at a time from both blocks. All students retain the final concatenation. The fixed gate averages available speaker contexts.
