@@ -1,0 +1,14 @@
+f4 cdcp 0 49.434140101811366 1.6093254e-06 /data2/yb/multimodalERC/O2_M3ED_20261213/cdcp_0/best.pt 7424979e93ce6e187cca68123e71307702445cef143b3ad3b79a41107dce75c9
+f4 cdcp 1 50.11657569307815 1.4305115e-06 /data2/yb/multimodalERC/O2_M3ED_20261213/cdcp_1/best.pt 091a5603ab7ff0325fdc5e7965337ea249d657f4f7ef835d75278a1cd49c4172
+f4 cdcp 42 49.82075160079175 1.5497208e-06 /data2/yb/multimodalERC/O2_M3ED_20261213/cdcp_42/best.pt 2c0154fb7387756b50b3f72d3d366366c487c32cfd6952b1423d78eaef0296e4
+f4 css 0 50.215498001807504 4.61936e-07 /data2/yb/multimodalERC/O2_M3ED_20261213/css_0/best.pt 86bcfea871a235d9ee4d4303175d6989f695f6cd0dd2154055fe9aad4d091710
+f4 css 1 50.58937994588207 5.9604645e-07 /data2/yb/multimodalERC/O2_M3ED_20261213/css_1/best.pt 7242a4ff5a1c28734c5446f94d029620539d5e1d118ccae3ca050d9018ed988d
+f4 css 42 50.86469879255585 6.556511e-07 /data2/yb/multimodalERC/O2_M3ED_20261213/css_42/best.pt 1f581efff1fd705c5be682d62254e7b7ab0117855cbcb7edb9c57aa5ddeae01b
+f4 sdt 0 50.001054749500554 2.9802322e-07 /data2/yb/multimodalERC/O2_M3ED_20261213/sdt_0/best.pt c2dcb45f024bb07b66ebc2b4bc939ea0f86210ba3b3fc60d8804704c5e97cd74
+f4 sdt 1 50.08857067756393 3.2782555e-07 /data2/yb/multimodalERC/O2_M3ED_20261213/sdt_1/best.pt 75eb4bfe2724cbf3b222b7c0703250e18177baffaa1957d064aaf82a16ac7389
+f4 sdt 42 50.39713309342964 3.5762787e-07 /data2/yb/multimodalERC/O2_M3ED_20261213/sdt_42/best.pt e056fae32035b3f4c0b1c489f624bcbda9aa4e4634e8174cab3af0d00b4e5e19
+iemocap cdcp 0 70.7431061404597 4.172325e-07 /data2/yb/paper/CDCP/runs/triples_20261216/seed0/runs/causal/IEMOCAP/checkpoints/IEMOCAP/best_seed_0.pt 32510e555516af9be916aea4297ce52eb675c9a589806d14b23636bb57abbf12
+iemocap cdcp 1 69.28191660258952 3.5762787e-07 /data2/yb/paper/CDCP/runs/triples_20261216/seed1/runs/causal/IEMOCAP/checkpoints/IEMOCAP/best_seed_1.pt ab741d51bd8e4c7b5b89f2ef5b04a9909c9b3b3834817e76977db66cc5cc3654
+iemocap cdcp 42 70.00228537311133 2.682209e-07 /data2/yb/paper/CDCP/runs/triples_20261216/seed42/runs/causal/IEMOCAP/checkpoints/IEMOCAP/best_seed_42.pt 5a1857da3e8e7d4a09e152fbdc18edd4f7d9684f96deafc8c67b162e897c8311
+iemocap dialoguernn archive 58.4591122104853 8.940697e-08 /data2/yb/paper/tsne_baselines_20260728/results/dialoguernn/iemocap/model.pt b23acb1e1553034a2752a521347e159772ede2024bc3b3582dc47bb7a0781c5d
+iemocap sdt archive 71.60804727813523 3.5762787e-07 /data2/yb/paper/tsne_baselines_20260728/results/sdt/iemocap/model.pt d7d8bf26c0238ecf4c65c485613ca7be2fcd5326d8707296b8c5edca8e41c5da

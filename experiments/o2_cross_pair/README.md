@@ -1,0 +1,13 @@
+# Cross-model paired exchange, v112 follow-up
+
+No training. On biggpu the 14 baseline checkpoints in weights.txt were evaluated in CrossPair1221 with bash run.sh (GPU 2, PID 3565200; GPU 6 failed initialization before inference). The columns record dataset, model, seed, full WF1, max first-turn probability discrepancy, source and SHA256. M3ED uses official feature set 4 and the validation-selected checkpoints. For IEMOCAP, SDT and text-only DialogueRNN use one available archived checkpoint each. No initialized CSS surrogate. Comparisons describe the specific checkpoints, not paper-wide baseline averages.
+
+Run OPENBLAS_NUM_THREADS=1 python experiments/o2_cross_pair/score.py from the repository root with the private baseline exports in ../mm_cross1221 and the existing O2 caches used by o2_rival_pairing/human_student.py. Each full/single probability pair preserves upstream features. Single means length-one downstream input. Align dialogues and verify label sequences, lengths and first-turn probabilities. Only aggregate results are shared.
+
+All pairs are ordered, cross-dialogue, same primary annotation, matched on the single-turn top alternative and TV <= .05. Use noninitial turns with a human alternative. Full and single scores are original minus swapped support, in pp. Gain is the paired difference before rounding. WF1 uses all test turns. direct_hit is full rival human hit rate on all annotated noninitial eligible turns before pairing.
+- own uses the evaluated model for matching, requires correct primary prediction in both conditions and uses human votes. Single is algebraically zero. Never rank these rows across models.
+- shared_42 uses CDCP seed 42 for matching only. There is no model-dependent correctness filter. The evaluated model supplies rivals and human votes judge. Other reference suffixes use CDCP seeds 0/1 or SDT (archive or seed 42). Exclude the reference checkpoint from scoring. CDCP rows can retain same-family bias.
+- judge_42 and related rows fix the reference full rivals and evaluate model support using its own top alternative, following Eq. 14. These measure reference fidelity. They cannot establish human agreement.
+- own_seed and shared_seed give individual runs (shared_seed uses reference 42). Each pooled estimate averages checkpoint scores. Use 3000 paired dialogue bootstrap samples with product multiplicities, RNG seed 42. Intervals condition on the checkpoints, unadjusted. interaction.csv reports shared human gain KD minus CE. All eight intervals include zero.
+
+Human advantage is detectable without distillation, but gain depends on reference choice. Large gains need not imply high absolute accuracy. No test of prospective checkpoint selection or non-ERC generality.
