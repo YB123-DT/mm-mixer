@@ -1459,20 +1459,34 @@
     {
       "version": "v109",
       "description": "正文报告 M3ED 的 wav2vec 增益，IS10 对照保留在附录 C",
-      "source": "Main.tex",
+      "source": "archive/v109/Main.tex",
       "source_sha256": "0b9bc0b89e1e827e087c3fe6fcb26de2dfe8e69416868c1fc88e95939ac7f792",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v109/Main.pdf",
       "pdf_sha256": "82b093482751cb68af3b28bb6848f083e011797920933445893c2a543bc543da",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v109",
       "validation_status": "passed",
       "single_tex_source": false,
+      "appendix": "archive/v109/Appendix.tex"
+    },
+    {
+      "version": "v110",
+      "description": "简化效率表表注，将测量口径放入附录 F",
+      "source": "Main.tex",
+      "source_sha256": "594c5bebee30207d953e33e1d30030f5b4ae7ec57c253e98aa88821cf64f17d6",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "6f2f57d49ed1673551219e7838eb7b09daffead0a97348114915d06d59337c44",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v110",
+      "validation_status": "passed",
+      "single_tex_source": false,
       "appendix": "Appendix.tex"
     }
   ],
-  "latest": "v109",
+  "latest": "v110",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v109"
+  "active_manuscript": "v110"
 }

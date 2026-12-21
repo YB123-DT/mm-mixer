@@ -1,0 +1,23 @@
+{
+  "version": "v109",
+  "date": "2026-12-21",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v109 Main.tex",
+  "inputs": {
+    "Main.tex": "0b9bc0b89e1e827e087c3fe6fcb26de2dfe8e69416868c1fc88e95939ac7f792",
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
+    "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
+    "references.bib": "a72e7199f96796eff6bbf3065c719496c2a1cd13679cb776ce85201c7a6219cf",
+    "MM-Mixer_KD.pdf": "b98508c0c6292c29a1f966ba52ca8dbcad02402e6c0b7fc757b416b339b22fbd",
+    "turns.pdf": "eaa01f5e5a55d26e23e9874d65ec18706467235b63a30ca41b9541546b990d6b",
+    "agreement.pdf": "123dbf88607175fb655a9aafd544497d6d3411f4ebf4ceef9652f014d9bf900c",
+    "paired.pdf": "6c99e5a13b8c68a2f1184c4fddd37c177955cc25fcb5b475a427883450d6843b",
+    "history.pdf": "4025fb447e0bb70be1afc104e85ef74c073b4a53b385189c3abc04492800d70d",
+    "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
+    "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe",
+    "Appendix.tex": "67e09c703230d28e4cba1a173e2f1be587f2c44f7cd3fcbc394cda9de630b8ea"
+  },
+  "pdf_sha256": "82b093482751cb68af3b28bb6848f083e011797920933445893c2a543bc543da",
+  "body_pages": 9,
+  "pages": 16,
+  "note": "Report the wav2vec gain in the main text and keep the IS10 comparison in Appendix C."
+}
