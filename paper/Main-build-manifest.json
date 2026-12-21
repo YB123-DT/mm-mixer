@@ -1,9 +1,9 @@
 {
-  "version": "v103",
+  "version": "v104",
   "date": "2026-12-20",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v103 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v104 Main.tex",
   "inputs": {
-    "Main.tex": "21ef1e2f5b5a0c1bfa9f37ad24e20d2fea68ed7d47ef3e8c601e7f61beb6c946",
+    "Main.tex": "042b62e8b31958f4ef28fd3f0e7219b90355547233263aafa75b755f2be6d052",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "2b29c9a1af00903b35f4153344a17cee6d5e2e8ee124ac9c51fdab5d0cfe82b6",
@@ -15,8 +15,8 @@
     "history_effect.pdf": "eb46037d0b56db5a37084a377cbe47e80026ebb5728674605bc0fae19f2211d0",
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe"
   },
-  "pdf_sha256": "6b1f1be4f3d487e9dbf5a67d49730669eb56e9af68c2f4161d93a577852f37e0",
+  "pdf_sha256": "466778b48f9863753cfe103da7ab92e093e297dc380f02551e890d4a9bffcf9d",
   "body_pages": 8,
-  "pages": 15,
-  "note": "Conclusion and eight-page revision."
+  "pages": 16,
+  "note": "Section 5.3 and Appendix H.2, direct human agreement."
 }

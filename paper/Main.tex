@@ -395,6 +395,9 @@ We now drop the secondary annotation and correctness requirements. Two teachers 
 \paragraph{Dependence on dialogue history.}
 We keep pairs and competitors fixed and remove history only from the two judges. Distillation increases pairing advantage by 2.23, 3.60 and 2.06~pp on IEMOCAP, MELD and M3ED with history, versus $-0.10$, $-1.12$ and $-0.64$~pp without it (Figure~\ref{fig:history_effect}a). The differences between conditions are 2.34, 4.72 and 2.70~pp. All three 95\% dialogue-bootstrap intervals exclude zero (Figure~\ref{fig:history_effect}b and Appendix~\ref{ap:pair}).
 
+\paragraph{Direct agreement with annotators.}
+With history, distilled students match secondary human annotations 0.62~pp more often on IEMOCAP and 0.70~pp more often on M3ED than hard-label models do. For both datasets, the confidence interval for the difference between gains with and without history includes zero (Appendix~\ref{ap:humanstudent}).
+
 \section{Conclusion}
 Knowing that excitement and happiness often go together does not tell us which excited replies also sound happy. Our paired exchange test probes this distinction. Across three datasets, distilled \mm{} students show a larger advantage over hard-label models in matching teachers' choices with history than without it. The WF1 comparison depends on the control: preserving common confusions narrows the estimated benefit of teacher-selected alternatives on IEMOCAP but widens it on M3ED. Reporting both comparisons distinguishes what students learn about competing emotions from how accurately they predict the primary label.
 
@@ -661,6 +664,31 @@ M3ED &2.06&$-0.64$&2.70 [1.49,3.90]\\
 \bottomrule
 \end{tabular}\end{center}
 Giving each eligible recipient turn equal weight within a rotation yields interactions of 3.19, 2.96 and 2.26~pp. The direction holds in each of the nine rotations across corpora. Removing context also changes the input distribution. The contrast measures dependence on downstream history and cannot establish that the teacher's alternatives are correct.
+
+\subsection{Student Agreement with Human Annotations}\label{ap:humanstudent}
+A student can reproduce a teacher's choice even when no annotator supports it. We therefore score each model's leading competitor directly against human annotations. A hit occurs when at least one annotator selects that competitor. We include every noninitial turn with a primary label and at least one alternative annotation in the label set, regardless of primary prediction accuracy. Each turn counts once, without matching or exchanging competitors. This yields 1,121 turns from 31 IEMOCAP dialogues and 2,197 turns from 178 M3ED dialogues.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & Hard & KD & Gain [95\% CI]\\
+\midrule
+\multicolumn{4}{@{}l}{IEMOCAP}\\
+With history & 66.70 & 67.32 & $0.62\;[-0.65,1.80]$\\
+Reply only & 57.24 & 57.27 & $0.03\;[-0.87,0.98]$\\
+\midrule
+\multicolumn{4}{@{}l}{M3ED}\\
+With history & 48.98 & 49.67 & $0.70\;[0.13,1.29]$\\
+Reply only & 47.23 & 47.81 & $0.58\;[0.04,1.13]$\\
+\bottomrule
+\end{tabular}
+\caption{Secondary annotation hit rates (\%) for hard-label and distilled models. Gains in pp use unrounded values averaged over three seeds.}
+\label{tab:humanstudent}
+\end{table}
+
+With history, distillation improves agreement for seeds 0 and 1 but lowers it for seed 42 on both datasets (Table~\ref{tab:humanstudent}). On M3ED, most of the mean gain remains when the models see only the reply. Subtracting the reply-only gain from the gain with history gives 0.59~pp on IEMOCAP ($95\%$ CI $[-1.01,2.01]$) and 0.12~pp on M3ED ($[-0.61,0.88]$). We average paired differences across seeds for each turn and resample whole dialogues 3,000 times, using the same draws across conditions. These intervals reflect dialogue sampling at fixed checkpoints.
 
 \subsection{Cross-Seed Agreement on Competing Emotions}
 We use five frozen models trained on hard labels with seeds 0, 1, 42, 43 and 44. For each of the ten ways to split them into two and three, we compare their mean predictions on training turns. Even when the first two models agree on the primary prediction, they can disagree on the leading competitor. This occurs on 13.40\% of all IEMOCAP turns and 13.78\% of MELD turns.

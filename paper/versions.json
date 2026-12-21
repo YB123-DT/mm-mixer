@@ -1380,19 +1380,32 @@
     {
       "version": "v103",
       "description": "重写结论，正文收至八页，调整 CDCP 引用",
-      "source": "Main.tex",
+      "source": "archive/v103/Main.tex",
       "source_sha256": "21ef1e2f5b5a0c1bfa9f37ad24e20d2fea68ed7d47ef3e8c601e7f61beb6c946",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v103/Main.pdf",
       "pdf_sha256": "6b1f1be4f3d487e9dbf5a67d49730669eb56e9af68c2f4161d93a577852f37e0",
       "pages": 15,
       "body_pages": 8,
       "git_tag": "paper-v103",
       "validation_status": "passed",
       "single_tex_source": true
+    },
+    {
+      "version": "v104",
+      "description": "5.3 与附录 H.2 补充学生与人工次要标注的一致率",
+      "source": "Main.tex",
+      "source_sha256": "042b62e8b31958f4ef28fd3f0e7219b90355547233263aafa75b755f2be6d052",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "466778b48f9863753cfe103da7ab92e093e297dc380f02551e890d4a9bffcf9d",
+      "pages": 16,
+      "body_pages": 8,
+      "git_tag": "paper-v104",
+      "validation_status": "passed",
+      "single_tex_source": true
     }
   ],
-  "latest": "v103",
+  "latest": "v104",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v103"
+  "active_manuscript": "v104"
 }
