@@ -1585,20 +1585,34 @@
     {
       "version": "v118",
       "description": "逐句精修正文和附录，新增对称加权敏感性检验",
-      "source": "Main.tex",
+      "source": "archive/v118/Main.tex",
       "source_sha256": "c96ee2690d979f1da487cab3112f5b50073c20225bfbb45fa6dc82cc238e0245",
-      "pdf": "Main.pdf",
+      "pdf": "archive/v118/Main.pdf",
       "pdf_sha256": "765faaf9a7a420302f2e630dbaffc73e5d2df739e7130f9032137775d1933cd5",
       "pages": 16,
       "body_pages": 9,
       "git_tag": "paper-v118",
       "validation_status": "passed",
       "single_tex_source": false,
+      "appendix": "archive/v118/Appendix.tex"
+    },
+    {
+      "version": "v119",
+      "description": "删除独立的 Ethical Considerations 章节，保留 Limitations",
+      "source": "Main.tex",
+      "source_sha256": "3eb394f863a0a12fb884333f77cf63dbd5a15c940fc34c9179e34c9fc786a277",
+      "pdf": "Main.pdf",
+      "pdf_sha256": "076e9c476befb1b3ca4a811619f3b0b6761566ff1aa8a46618d5aeb917e99602",
+      "pages": 16,
+      "body_pages": 9,
+      "git_tag": "paper-v119",
+      "validation_status": "passed",
+      "single_tex_source": false,
       "appendix": "Appendix.tex"
     }
   ],
-  "latest": "v118",
+  "latest": "v119",
   "current_pdf": "Main.pdf",
   "archive_root": "archive",
-  "active_manuscript": "v118"
+  "active_manuscript": "v119"
 }

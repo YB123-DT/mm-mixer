@@ -4,7 +4,8 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v118 | 逐句精修正文和附录，新增对称加权敏感性检验 | [Main.tex](Main.tex) | [PDF](Main.pdf) | paper-v118 |
+| v119 | 删除独立的 Ethical Considerations 章节，保留 Limitations | [Main.tex](Main.tex) | [PDF](Main.pdf) | paper-v119 |
+| v118 | 逐句精修正文和附录，新增对称加权敏感性检验 | [Main.tex](archive/v118/Main.tex) | [PDF](archive/v118/Main.pdf) | paper-v118 |
 | v117 | 跨模型配对检验与教师选择复现 | [Main.tex](archive/v117/Main.tex) | [PDF](archive/v117/Main.pdf) | paper-v118 |
 | v116 | 配对检验与蒸馏案例 | [Main.tex](archive/v116/Main.tex) | [PDF](archive/v116/Main.pdf) | paper-v118 |
 | v115 | 简化摘要并提前定义竞争情绪 | [Main.tex](archive/v115/Main.tex) | [PDF](archive/v115/Main.pdf) | paper-v118 |

@@ -1,9 +1,9 @@
 {
-  "version": "v118",
+  "version": "v119",
   "date": "2026-12-22",
-  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v118 Main.tex",
+  "command": "TEXINPUTS=.:$PWD/build/texmf/tex//:../../mm_review_1214/texmf/tex/latex//: latexmk -gg -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/v119 Main.tex",
   "inputs": {
-    "Main.tex": "c96ee2690d979f1da487cab3112f5b50073c20225bfbb45fa6dc82cc238e0245",
+    "Main.tex": "3eb394f863a0a12fb884333f77cf63dbd5a15c940fc34c9179e34c9fc786a277",
     "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
     "acl_natbib.bst": "6fbb306202290f4b68e74ac1460a8b27398500cb6dfeb4492e74c457eae7cd1e",
     "references.bib": "a72e7199f96796eff6bbf3065c719496c2a1cd13679cb776ce85201c7a6219cf",
@@ -16,8 +16,8 @@
     "confusion.pdf": "35fcf255cd98893c2935f09c36ce5454b85cf267af4ef9d15ca0415136f047fe",
     "Appendix.tex": "ca7f38bac82c96bdbdbe084ce7dfdfc6bd7329066f591d8288daed1c01fa2ae7"
   },
-  "pdf_sha256": "765faaf9a7a420302f2e630dbaffc73e5d2df739e7130f9032137775d1933cd5",
+  "pdf_sha256": "076e9c476befb1b3ca4a811619f3b0b6761566ff1aa8a46618d5aeb917e99602",
   "body_pages": 9,
   "pages": 16,
-  "note": "Paired exchange, teacher transfer and secondary judgments. Symmetric weighting sensitivity in Appendix H."
+  "note": "删除独立的 Ethical Considerations 章节，保留 Limitations"
 }

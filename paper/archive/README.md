@@ -89,3 +89,4 @@
 | v115 | 简化摘要并提前定义竞争情绪 | [Main.tex](v115/Main.tex) | [PDF](v115/Main.pdf) | paper-v118 |
 | v116 | 配对检验与蒸馏案例 | [Main.tex](v116/Main.tex) | [PDF](v116/Main.pdf) | paper-v118 |
 | v117 | 跨模型配对检验与教师选择复现 | [Main.tex](v117/Main.tex) | [PDF](v117/Main.pdf) | paper-v118 |
+| v118 | 逐句精修正文和附录，新增对称加权敏感性检验 | [Main.tex](v118/Main.tex) | [PDF](v118/Main.pdf) | paper-v118 |
