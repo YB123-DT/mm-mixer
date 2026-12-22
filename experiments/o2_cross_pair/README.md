@@ -21,3 +21,7 @@ Human advantage is detectable without distillation, but gain depends on referenc
 On the shared Table 4 pairs, full history improved Qwen's IEMOCAP human pairing advantage by 5.47 points over recent history (95% interval 1.48 to 10.36). On M3ED f4, emotion-based retrieval reduced this advantage by 6.49 points relative to recent history (interval −10.07 to −3.44). The corresponding overall WF1 differences were −1.25 and +0.32 points, both with intervals spanning zero. These comparisons measure inference behavior. They do not establish effects on student training.
 
 The scoring scripts require private predictions and annotation files. Only aggregate results are included.
+
+### Counterfactual student gradients
+
+Run `OPENBLAS_NUM_THREADS=1 python experiments/o2_cross_pair/retrieve_gradient.py` with the same private exports. [Results](retrieval_gradient.csv) use test turns with more than five prior turns. Fix the annotated class probability to the three CE models' mean and allocate the remaining mass by softmax over Qwen G2 non-target scores. At T=1, changing the retrieval policy changes the student logit gradient by q_recent minus q_policy at any fixed student prediction. Report mean half L1 change times 100 and leading rival flips on all eligible turns. On turns with secondary votes, report the change in target mass assigned to any human alternative, with 3,000 dialogue bootstrap draws (seed 42). This is a direct mass comparison without pair matching. No test labels enter training. Parameter updates and student WF1 are unmeasured.
