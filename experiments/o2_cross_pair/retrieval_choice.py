@@ -23,9 +23,13 @@ def evaluate(side):
     u,v = i[within],j[within]
     assert len(u)>0
     hit = ok & use
-    pa = (human[u,r[:,u]].astype(float)-human[u,r[:,v]]).mean(1)
+    delta = human[u,r[:,u]].astype(float)-human[u,r[:,v]]
+    pa = delta.mean(1)
+    d = np.bincount(u)
+    turn = np.average(delta,axis=1,weights=1/d[u])
+    symmetric = np.average(delta,axis=1,weights=1/d[u]+1/d[v])
     return np.column_stack([wf(np.flatnonzero(ok)),wf(np.unique(u)),
-                            100*human[hit.nonzero()[0],r[:,hit]].mean(1),100*pa])
+                            100*human[hit.nonzero()[0],r[:,hit]].mean(1),100*pa,100*turn,100*symmetric])
 
 with (dest/'retrieval.csv').open() as f:
     check = {(a['dataset'],a['scope'],a['policy']):a for a in csv.DictReader(f)}
@@ -51,13 +55,12 @@ for ds in ['iemocap','f4']:
             for train,test in [(a,b),(b,a)]:
                 near = train[:,0] >= train[:,0].max() - 0.5
                 tie = np.argmax(np.where(near,train[:,3],-np.inf))
-                picks.append([np.argmax(train[:,k]) for k in (0,3,1,2)]+[0,tie])
+                picks.append([np.argmax(train[:,k]) for k in (0,3,1,2)]+[0,tie,np.argmax(train[:,4]),np.argmax(train[:,5])])
                 selected.append(test[picks[-1]])
         scores = np.array(selected)
-        for k,policy in enumerate(['WF1','PA','matched_WF1','human_hit','always_recent','within_0.5_PA']):
-            rows.append([ds,label,policy,*scores[:,k].mean(0).round(3),*np.bincount(np.array(picks)[:,k],minlength=4)])
-        diff = scores[:,1]-scores[:,0]
-        print(ds,label,'wins ties losses',[(sum(t>0),sum(t==0),sum(t<0)) for t in diff.T])
+        for k,policy in enumerate(['WF1','PA','matched_WF1','human_hit','always_recent','within_0.5_PA','turn','symmetric']):
+            rows.append([ds,label,policy,*scores[:,k,:4].mean(0).round(3),*np.bincount(np.array(picks)[:,k],minlength=4)])
+
 with (dest/'retrieval_choice.csv').open('w') as f:
     w=csv.writer(f,lineterminator='\n')
     w.writerow(['ds','scope','selector',*metrics,*names])
