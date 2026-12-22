@@ -4,7 +4,13 @@
 
 | 版本 | 内容 | TeX | PDF | Git 快照 |
 |---|---|---|---|---|
-| v112 | 将正文第 401 行小标题改为 Agreement with Secondary Emotion Annotations | [Main.tex](Main.tex) | [当前完整 PDF](Main.pdf) | paper-v112 |
+| v118 | 逐句精修正文和附录，新增对称加权敏感性检验 | [Main.tex](Main.tex) | [PDF](Main.pdf) | paper-v118 |
+| v117 | 跨模型配对检验与教师选择复现 | [Main.tex](archive/v117/Main.tex) | [PDF](archive/v117/Main.pdf) | paper-v118 |
+| v116 | 配对检验与蒸馏案例 | [Main.tex](archive/v116/Main.tex) | [PDF](archive/v116/Main.pdf) | paper-v118 |
+| v115 | 简化摘要并提前定义竞争情绪 | [Main.tex](archive/v115/Main.tex) | [PDF](archive/v115/Main.pdf) | paper-v118 |
+| v114 | 统计方法与附录修订 | [Main.tex](archive/v114/Main.tex) | [PDF](archive/v114/Main.pdf) | paper-v118 |
+| v113 | 本地修订稿 | [Main.tex](archive/v113/Main.tex) | [PDF](archive/v113/Main.pdf) | paper-v118 |
+| v112 | 明确次要情绪标注小标题 | [Main.tex](archive/v112/Main.tex) | [PDF](archive/v112/Main.pdf) | paper-v112 |
 | v111 | 将第 5 节两处问句改为陈述句，仅保留引言研究问题 | [Main.tex](archive/v111/Main.tex) | [归档 PDF](archive/v111/Main.pdf) | paper-v111 |
 | v110 | 简化效率表表注，将测量口径放入附录 F | [Main.tex](archive/v110/Main.tex) | [归档 PDF](archive/v110/Main.pdf) | paper-v110 |
 | v109 | 正文报告 M3ED 的 wav2vec 增益，IS10 对照保留在附录 C | [Main.tex](archive/v109/Main.tex) | [归档 PDF](archive/v109/Main.pdf) | paper-v109 |

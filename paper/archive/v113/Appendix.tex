@@ -1,0 +1,296 @@
+\section{Teacher Agreement}\label{ap:agree}
+For teacher $k$, let $c_{i,k}^{\ast}$ be its strongest alternative. We count utterances on which all three alternatives coincide. As a reference, let $f_{ky}(c)$ be the empirical fraction of examples labeled $y$ for which teacher $k$ selects $c$. Independent permutations of utterances within each class yield expected agreement
+\begin{equation}
+ A_0=\sum_y\frac{n_y}{\sum_{y'}n_{y'}}\sum_{c\ne y}\prod_{k=1}^3 f_{ky}(c).
+\end{equation}
+Here $n_y$ counts training examples of class $y$. The expectation preserves the confusion preferences of each teacher. Any excess measures agreement associated with pairing predictions on the same examples. Shared training data, speakers or upstream features can all contribute to this excess.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Corpus & Same turn & Within class & Excess\\
+\midrule
+IEMOCAP & 80.33 & 36.34 & 43.99\\
+MELD & 78.58 & 12.24 & 66.34\\
+M3ED & 60.73 & 16.81 & 43.93\\
+\bottomrule
+\end{tabular}
+\caption{Training turns on which all teachers select the same leading alternative (\%). The reference pairs the teachers independently within the annotated class. Excess is computed before rounding.}
+\label{tab:agreement}
+\end{table}
+
+The same-turn agreement rate exceeds the class-conditioned expectation by at least 43~pp in each corpus (Table~\ref{tab:agreement}). On IEMOCAP, the teachers agree on 4,667 of 5,810 training turns. To examine whether this is confined to equally confident teachers, we isolate the 1,424 turns for which the range of probabilities assigned to the annotated class is at least 0.30. Even here, the teachers agree on an alternative in 1,217 cases (85.46\%). The corresponding class-conditioned expectation within this subset is 30.20\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{agreement.pdf}
+\caption{Agreement on the strongest alternative by annotated emotion in the IEMOCAP training set. The gap is the observed rate minus the within-class expectation in pp.}
+\label{fig:agreement}
+\end{figure}
+
+Figure~\ref{fig:agreement} shows why the reference matters. For anger on IEMOCAP, teachers agree on 95.18\% of examples. Independently pairing their choices within anger already predicts 91.24\% agreement. Frustration is a frequent alternative across the class. For sadness, observed agreement is lower at 70.44\%, yet independent pairing predicts only 11.60\%. Agreement on sadness is much more specific to the individual example by this measure.
+
+A shared rival need not be a valid second annotation. On the 133 IEMOCAP training examples that all three teachers misclassify, their strongest alternatives agree 89.47\% of the time. In this group the alternative is the predicted label of each model. The teachers can therefore agree on the same error. We next examine the training value of the rival directly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{paired.pdf}
+\caption{WF1 by seed for random and strongest competitors at matched entropy. Bars show gains on a common scale, computed before rounding.}
+\label{fig:paired}
+\end{figure}
+
+\section{Reassigning Competing Emotions Across Utterances}\label{ap:match}
+We first shuffle competitors within each annotated class. We then repeat the experiment with a tighter restriction. Turns can exchange competitors only if they share a label and fall in the same $q_y$ bin of width 0.02. Each turn retains its exact $q_y$ and entropy. The number of assignments to each competitor stays fixed within each group.
+
+\paragraph{Probability mass reassigned.}
+A shuffle can leave the competitor unchanged. We therefore measure the fraction of residual probability assigned to a different class, weighting each changed turn by $1-q_y$. The tighter shuffle changes the competitor on 42.4\% of IEMOCAP turns and 53.9\% of M3ED turns, redirecting 46.2\% and 56.4\% of the residual probability, respectively. Across all six runs, the mean absolute difference in $q_y$ between paired turns stays below 0.006. The normalized distribution of residual mass over (label, competitor) pairs changes by less than 0.002 in total variation.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Assignment & IEMOCAP & M3ED\\
+\midrule
+Original & $73.11\pm0.11$ & $51.28\pm0.15$\\
+Random & $70.58\pm0.36$ & $51.14\pm0.55$\\
+Within label & $72.02\pm0.28$ & $50.53\pm0.40$\\
+Within label and bin & $72.50\pm0.37$ & $50.89\pm0.30$\\
+\bottomrule
+\end{tabular}
+\caption{Single-competitor targets under reassignment. M3ED uses wav2vec audio.}
+\label{tab:match}
+\end{table}
+
+Table~\ref{tab:match} shows that the choice of control matters. On IEMOCAP, the advantage over a random choice falls from 2.53 to 1.08~pp $[-0.76,2.84]$ when we preserve competitor counts within labels. On M3ED, the advantage grows from 0.13 $[-0.36,0.63]$ to 0.75 $[0.33,1.20]$. A random alternative therefore need not be the weakest control.
+
+With confidence matching, the original assignment wins all six seed pairs. The gains are 0.61~pp $[-1.11,2.32]$ on IEMOCAP and 0.39~pp $[-0.03,0.84]$ on M3ED. Both intervals include zero. Matching also limits which turns can exchange competitors, so the change in the gap cannot be attributed to confidence alone.
+
+Retaining two competitors at their original probabilities gives 73.31 and 51.35 on the respective corpora. Retaining three gives 73.23 and 51.21.
+
+\subsection{Weighting Competing Emotions}
+\label{sec:decomp}
+For a fixed turn, omit $i$ and write $r=1-q_y$. Let $r_k=1-p_y^{(k)}$ and $\pi^{(k)}$ be the distribution of teacher $k$ conditioned on a class other than $y$. With $\pi$ defined analogously for $q$, probability averaging implies
+\begin{equation}
+ \pi=\frac{\sum_k r_k \pi^{(k)}}{\sum_k r_k}.
+\end{equation}
+A teacher that is less confident in the label contributes more to the conditional distribution. To assess the importance of this coupling, we substitute $\bar\pi=\frac13\sum_k \pi^{(k)}$ while preserving $r$. For each non-target class the original mass minus its replacement is the empirical covariance of $r_k$ and $\pi^{(k)}(c)$ across teachers, using divisor three. This identifies exactly when the two constructions agree.
+
+A separate intervention leaves $q$ intact. Let $\pi_S(c)=p_c/(1-p_y)$ for $c\ne y$. The KL chain rule gives \citep{dkd}
+\begin{align}
+ \KL(q\Vert p)&=\KL_{\mathrm{bin}}+r\KL(\pi\Vert\pi_S),\\
+ \KL_{\mathrm{bin}}&=\KL((q_y,r)\Vert(p_y,1-p_y)).
+\end{align}
+We replace the coefficient $r$ by $0.5r$, $2r$, $4r$ or $1$. Scaling by a constant retains the ordering of examples by residual mass. Setting the coefficient to one also removes the attenuation on highly confident examples. The class identities in the teacher target are identical in all four comparisons.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Intervention & IEMOCAP & M3ED\\
+\midrule
+Original mean & $73.35\pm0.05$ & $51.30\pm0.34$\\
+Equal conditional & $73.47\pm0.32$ & $51.17\pm0.19$\\
+Selective & $73.35\pm0.12$ & $51.33\pm0.31$\\
+Matched random & $73.20\pm0.23$ & $51.35\pm0.31$\\
+\midrule
+Coefficient $0.5r$ & $73.25\pm0.27$ & $51.21\pm0.15$\\
+Coefficient $2r$ & $73.23\pm0.29$ & $51.36\pm0.37$\\
+Coefficient $4r$ & $73.36\pm0.11$ & $51.29\pm0.33$\\
+Coefficient $1$ & $73.01\pm0.27$ & $51.31\pm0.26$\\
+\bottomrule
+\end{tabular}
+\caption{Changing how teachers contribute to the target (upper group) or how the student weights its loss (lower group). Each row changes one aspect of the original mean.}
+\label{tab:weight}
+\end{table}
+
+\paragraph{Probability averaging and majority voting.}
+Two teachers can favor excitement while a third assigns enough mass to neutral to make it the leading competitor in the mean. Among 1,084 IEMOCAP and 6,262 M3ED training turns with a two-to-one split, the mean departs from the majority on 256 and 915 turns. Equal conditional averaging restores 208 and 492 agreements but loses 93 and 535 others.
+
+\paragraph{Replacing predictions that disagree with the majority.}
+We apply equal conditional averaging only to these departures. For each, we randomly select a disjoint control from the three closest remaining majority agreements of the same class by residual mass, without replacement. We reuse the matching across seeds. Selective replacement changes the targets by just 0.00060 and 0.00020 in mean total variation across the two training sets. Neither corpus shows a clear advantage over the control (Table~\ref{tab:weight}).
+
+\paragraph{Effect of loss weighting.}
+Median residual mass is 0.032 on IEMOCAP and 0.014 on M3ED. Replacing it with unit weight amplifies confident examples and costs 0.34~pp on IEMOCAP. No coefficient consistently improves both corpora.
+
+\section{Sensitivity to Audio Features}\label{ap:audio}
+On M3ED with wav2vec audio, distillation increases WF1 by 0.49~pp and accuracy by 0.79~pp. The student scores 51.24\%, 51.67\% and 51.00\% across seeds, compared with 50.78\%, 50.71\% and 50.95\% for hard labels. The small gain on the third seed cautions against expecting the same improvement for every training run.
+
+With IS10 audio, the hard-label model reaches $53.79\pm0.49$ and the distilled model reaches $53.48\pm0.18$. Both scores exceed those in the wav2vec configuration, yet the direction of the distillation effect reverses. Teachers and students are retrained for the new inputs. Consequently the comparison changes the teachers' probability estimates as well as the features available to the student. It cannot identify which of these changes explains the reversal. We retain wav2vec for the matched baseline and mechanism comparisons and report IS10 to bound the scope of the claim.
+
+\section{Hard-Label Ablations}\label{ap:hard}
+We repeat the structural comparisons in Table~\ref{tab:main} using cross-entropy with the annotated labels throughout. Without distillation, removing dialogue attention again causes the largest drop. Removing D on MELD changes mean WF1 by only $+0.03$~pp. With distillation, the same removal lowers mean WF1 by 0.18~pp.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variant & IEMOCAP & MELD\\
+\midrule
+Full backbone & $71.84{\pm}0.19$ & $66.35{\pm}0.10$\\
+w/o M-axis & $71.50{\pm}0.98$ & $65.99{\pm}0.11$\\
+w/o L-axis & $63.46{\pm}0.13$ & $65.71{\pm}0.11$\\
+w/o D-axis & $71.69{\pm}0.58$ & $66.38{\pm}0.18$\\
+w/o adaptive gate & $71.17{\pm}0.74$ & $66.18{\pm}0.24$\\
+\bottomrule
+\end{tabular}
+\caption{WF1 with hard labels. The full backbone corresponds to the last row of Table~\ref{tab:main}.}
+\label{tab:hard}
+\end{table}
+
+\section{Baseline Models}\label{ap:baselines}
+To model prediction as a dialogue unfolds, we restrict the downstream networks of the first eight models below to the current and preceding turns, adapting the original implementations where necessary. MAGTKD and ConFilMER use the full dialogue.
+
+
+\noindent\textbf{DialogueRNN} \citep{dialoguernn} maintains a recurrent state for each speaker and updates it with the current utterance and dialogue context.
+
+\noindent\textbf{MMGCN} \citep{mmgcn} connects graph nodes across turns within each modality and across modalities within each turn.
+
+\noindent\textbf{MM-DFN} \citep{mmdfn} uses dynamic gates to regulate how much information each modality contributes during graph propagation.
+
+\noindent\textbf{M3Net} \citep{m3net} uses multiple graph frequencies to model similarities and differences among utterances across modalities.
+
+\noindent\textbf{Ada2I} \citep{ada2i} balances modalities by adjusting both feature weights and each modality's contribution to classification.
+
+\noindent\textbf{SDT} \citep{sdt} uses Transformer layers for multimodal fusion and distills the fused prediction into unimodal branches.
+
+\noindent\textbf{CSS} \citep{css} combines information across representation spaces to capture complementary emotional cues from text, audio and video.
+
+\noindent\textbf{CDCP} \citep{cdcp} propagates context along two paths to address conflicts across modalities. We use the released implementation \citep{cdcpcode}.
+
+\noindent\textbf{MAGTKD} \citep{magtkd} combines knowledge distillation with an anchor-gated Transformer. We evaluate the fusion stage on IEMOCAP and MELD using the authors' released first-stage features.
+
+\noindent\textbf{ConFilMER} \citep{confilmer} filters contextual information before propagating it across multiple graph frequencies.
+
+\section{Implementation Details}\label{ap:impl}
+Available slots have feature norms above $10^{-6}$ on a valid turn. Each of the two mixer blocks uses width 256, eight attention heads and a feed-forward width of 1,024. We initialize distance penalties on a logarithmic grid from 0.005 to 0.5 across heads. We average the three teachers' softmax probabilities at unit temperature and train each student solely on this distribution. Students share one teacher pool per feature configuration. The modified targets in Section~\ref{sec:competitors} serve only as controls.
+We use AdamW with weight decay $10^{-4}$, cosine decay and batches of 32 dialogues. IEMOCAP uses 100 epochs, initial learning rate $5\cdot10^{-4}$ and dropout 0.5. MELD and M3ED use 50 epochs, $6.25\cdot10^{-5}$ and dropout 0.4. Attention dropout is 0.1. On IEMOCAP, if at least two slots are present, we drop one uniformly chosen available slot with probability 0.1 during training. On the other corpora we leave available slots intact. We use no class weights. We keep the model, input files and schedule fixed within each target comparison.
+
+\paragraph{Statistical comparisons.}
+We use Welch's test to compare \mm{} with CSS on IEMOCAP and MELD. On M3ED, we pair each \mm{} run with the ConFilMER run using the same seed. We report unadjusted $p$-values.
+
+\paragraph{Inference measurements.}
+We measure downstream inference on preloaded IEMOCAP features in batches of up to 16 dialogues. Each model runs on one logical core of a shared Xeon Gold 6148 with one PyTorch thread. After two warm-up passes, we divide the median time of seven full passes by 1,623 valid utterances. This measures batched processing time per utterance, not the latency of a single streaming prediction. Timing includes padding and graph construction within the forward pass but excludes feature extraction, loading, collation and scoring. We report FLOPs per valid utterance, including padding costs. We count two FLOPs per matrix or convolution multiply-add and exclude other operations. For MAGTKD, we measure only the second stage.
+
+\paragraph{Input features for \mm{}.}
+On IEMOCAP and MELD, we follow the CSS loader \citep{css} and use the first 1,024-dimensional text field and 342-dimensional visual features. Audio features have 1,582 and 300 dimensions, respectively. For M3ED, we use the released features from fine-tuned Chinese RoBERTa (768), wav2vec (1,024), and AffectDenseFace (342). A separate comparison replaces only the audio features with 1,582-dimensional normalized IS10 features on the same utterances.
+
+\paragraph{Inputs for comparison models.}
+On IEMOCAP and MELD, we retain the input representations of each baseline implementation. On M3ED, all models use the same feature file, official movie splits and two speaker indicators. For ConFilMER, we reuse the same text vector in all four input positions and compute entropy weights from transcript characters.
+
+\paragraph{Training CSS, SDT and CDCP on M3ED.}
+We adapt CSS, SDT and CDCP to seven classes and retain their original training objectives. All three use a hidden size of 1,024, eight attention heads, dropout of 0.5 and Adam with a learning rate of $5\cdot10^{-6}$ and weight decay of $10^{-5}$. We train CSS for 100 epochs with 32 dialogues per batch, SDT for 50 epochs with eight and CDCP for 30 epochs with 16. For SDT, we exclude padded rows from the KL divergence computation to avoid nonfinite gradients.
+
+
+\section{Teacher History Controls}\label{ap:teacherhistory}
+\paragraph{History from a different conversation.}
+We next replace the history with turns from another dialogue while preserving the speaker sequence and excluding the same script. On 365 turns where the teachers predict the annotated emotion correctly under both conditions, agreement with a secondary annotation falls from 66.30\% to 50.68\% (95\% interval for the drop $[8.40,22.25]$~pp). By comparison, reordering each speaker's turns barely changes agreement across all 1,121 turns (67.26\% versus 66.99\%).
+
+\subsection{Effect of Contextual Knowledge Distillation}
+For each training turn, we retain $q_{i,y_i}$ from the original teachers. For every other class we assign $(1-q_{i,y_i})\pi_i^{(v)}(c)$, where $\pi_i^{(v)}$ is computed from the mean teacher probabilities under history condition $v$. All students use the original dialogue during training and inference.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llr}
+\toprule
+Class order & Probability values & WF1 \\
+\midrule
+Original & Original & $73.35\pm0.05$ \\
+Reordered & Reordered & $73.39\pm0.11$ \\
+Current only & Current only & $72.29\pm0.23$ \\
+Other dialogue & Other dialogue & $71.69\pm0.23$ \\
+\midrule
+Current only & Original & $72.45\pm0.46$ \\
+Original & Current only & $73.21\pm0.29$ \\
+\bottomrule
+\end{tabular}
+\caption{Student WF1 on IEMOCAP. Columns identify the teacher history used to rank competing classes and to supply their sorted probabilities.}
+\label{tab:context}
+\end{table}
+
+Table~\ref{tab:context} shows a 1.66~pp advantage for original over unrelated histories ($[0.08,3.46]$). Replacement also reduces raw teacher WF1 from 72.82\% to 40.18\%, so this contrast includes the cost of an incoherent input. Reordering has little effect on student WF1. It changes the actual training targets by less than 0.01 in total variation on 90.67\% of noninitial turns.
+
+\paragraph{Emotion rankings and probability values.}
+We assign the sorted probabilities from one condition to the classes ranked by another. Holding the values fixed also fixes entropy. With the original values, replacing the original ranking with the current-turn ranking costs 0.90~pp. Keeping the original ranking and changing the values costs 0.14~pp. Across both sets of values, all three seeds favor the original ranking, though the dialogue-bootstrap interval for the average effect includes zero.
+
+\section{Paired Exchange Controls}\label{ap:pair}
+We enumerate all eligible ordered pairs of noninitial turns. The estimand weights pairs equally, so a turn with more partners contributes more. Current-only predictions use frozen features with the downstream context removed. In the human comparison, at least one annotator must have selected an alternative in the label set. A hit requires any annotator to choose the proposed competitor. We use three-teacher mean probabilities and exclude ambiguous IEMOCAP labels without a six-class primary annotation. IEMOCAP contributes 495 turns and 11,224 ordered pairs. M3ED contributes 707 turns and 37,088 pairs. Human annotations play no role in training. The 95\% intervals for the original minus exchanged advantage are $[0.33,10.03]$ and $[2.00,6.93]$~pp.
+
+For student transfer we drop the annotation and correctness filters, retaining the benchmark primary label for matching and excluding it from competitor selection. Each reference pair of models averages probabilities before matching. The held-out hard-label model never contributes to its reference. Students learned from all three teachers. Thus the test probes reproduction of teacher structure rather than generalization to an unseen teacher. We pool ordered pairs across rotations, counting a pair once per rotation in which it qualifies. Each of 3,000 bootstrap draws resamples dialogues with replacement and weights each pair by the product of its two dialogue multiplicities, using the same draw for both judges and all rotations. Matching outputs does not equate raw inputs or establish causal effects of dialogue history.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Corpus & Hard & KD & Gain (95\% interval)\\
+\midrule
+IEMOCAP &14.87&17.10&2.23 [1.06,3.81]\\
+MELD &24.55&28.15&3.60 [1.92,5.25]\\
+M3ED &11.14&13.20&2.06 [1.23,2.94]\\
+\bottomrule
+\end{tabular}\end{center}
+At a matching radius of 0.10 the gains are 2.58, 3.53 and 2.06~pp. Without a distance cutoff they are 2.80, 2.90 and 2.24~pp. We use the same checkpoints throughout.
+\paragraph{Controlling the size of the change.}
+Replacing the conversation can alter the soft label more than reordering the same turns. We control for this difference separately on each training turn.
+
+For each training turn, let $q$ be the original distribution and $q^{(v)}$ the target under intervention $v$. We measure the change by total variation, $d_v=\tfrac12\lVert q^{(v)}-q\rVert_1$. We take the smallest distance $b$ across reordering, removing history and replacing history. For initial turns or $b<10^{-7}$, we retain $q$ to avoid division by zero. Otherwise, we train separate students with
+\begin{equation}
+  \tilde q^{(v)}=q+\frac{b}{d_v}\bigl(q^{(v)}-q\bigr).
+\end{equation}
+For these turns, each adjusted target is at total variation distance $b$ from $q$, so the interventions move the same probability mass.
+
+The gap between reordering and replacement shrinks from 1.70~pp to 0.02~pp ($73.39\pm0.16$ versus $73.37\pm0.18$ WF1). Moving the same mass toward the current-turn distribution gives $73.46\pm0.33$ WF1. Moving it toward a randomly chosen feasible alternative gives $73.23\pm0.13$. The common change is small, averaging 0.0047 across 5,690 noninitial turns and exceeding 0.01 on only 482. At this scale, the four directions yield similar results. Table~\ref{tab:context} alone cannot separate the effect of which emotions receive probability from the effect of how much probability moves.
+
+
+\subsection{Effect of History Removal}
+Fix both the reference competitors and all eligible pairs. For each judge, score the same turns a second time as one-turn dialogues. Let $D(h)=A_{\mathrm{KD}}(h)-A_{\mathrm{CE}}(h)$ with $h=1$ for original history and $h=0$ for the reply alone. A useful falsification test is $D(1)-D(0)$. It removes any gain in the assignment score that survives without dialogue context. We use paired dialogue draws for all four terms.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Corpus & $D(1)$ & $D(0)$ & Interaction [95\%]\\
+\midrule
+IEMOCAP &2.23&$-0.10$&2.34 [0.91,3.95]\\
+MELD &3.60&$-1.12$&4.72 [2.64,6.78]\\
+M3ED &2.06&$-0.64$&2.70 [1.49,3.90]\\
+\bottomrule
+\end{tabular}\end{center}
+Giving each eligible recipient turn equal weight within a rotation yields interactions of 3.19, 2.96 and 2.26~pp. The direction holds in each of the nine rotations across corpora. Removing context also changes the input distribution. The contrast measures dependence on downstream history and cannot establish that the teacher's alternatives are correct.
+
+\subsection{Student Agreement with Human Annotations}\label{ap:humanstudent}
+A student can reproduce a teacher's choice even when no annotator supports it. We therefore score each model's leading competitor directly against human annotations. A hit occurs when at least one annotator selects that competitor. We include every noninitial turn with a primary label and at least one alternative annotation in the label set, regardless of primary prediction accuracy. Each turn counts once, without matching or exchanging competitors. This yields 1,121 turns from 31 IEMOCAP dialogues and 2,197 turns from 178 M3ED dialogues.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & Hard & KD & Gain [95\% CI]\\
+\midrule
+\multicolumn{4}{@{}l}{IEMOCAP}\\
+With history & 66.70 & 67.32 & $0.62\;[-0.65,1.80]$\\
+Reply only & 57.24 & 57.27 & $0.03\;[-0.87,0.98]$\\
+\midrule
+\multicolumn{4}{@{}l}{M3ED}\\
+With history & 48.98 & 49.67 & $0.70\;[0.13,1.29]$\\
+Reply only & 47.23 & 47.81 & $0.58\;[0.04,1.13]$\\
+\bottomrule
+\end{tabular}
+\caption{Secondary annotation hit rates (\%) for hard-label and distilled models. Gains in pp use unrounded values averaged over three seeds.}
+\label{tab:humanstudent}
+\end{table}
+
+With history, distillation improves agreement for seeds 0 and 1 but lowers it for seed 42 on both datasets (Table~\ref{tab:humanstudent}). On M3ED, most of the mean gain remains when the models see only the reply. Subtracting the reply-only gain from the gain with history gives 0.59~pp on IEMOCAP ($95\%$ CI $[-1.01,2.01]$) and 0.12~pp on M3ED ($[-0.61,0.88]$). We average paired differences across seeds for each turn and resample whole dialogues 3,000 times, using the same draws across conditions.
+
+\subsection{Cross-Seed Agreement on Competing Emotions}
+We use five frozen models trained on hard labels with seeds 0, 1, 42, 43 and 44. For each of the ten ways to split them into two and three, we compare their mean predictions on training turns. Even when the first two models agree on the primary prediction, they can disagree on the leading competitor. This occurs on 13.40\% of all IEMOCAP turns and 13.78\% of MELD turns.
+
+Within primary agreement, we match groups with and without competitor disagreement by annotated class and maximum two-model mean probability in bins of width 0.05. Each stratum receives the smaller group count as weight. On IEMOCAP, the two-model competitor differs from the independent three-model pool on 45.15\% of the disagreement group and 8.09\% of the agreement group. MELD gives 37.68\% and 6.31\%. The ten splits overlap and measure reproducibility across initializations on shared data. The disagreement group accounts for only 3.75\% and 4.71\% of total probability outside the annotated class. Frequent changes in the competitor therefore need not imply large changes in the training distribution.
+
+\section{IEMOCAP Classification Errors}
+\label{ap:iemconf}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{confusion.pdf}
+\caption{\mm{} predictions on 1,623 IEMOCAP Session~5 utterances. Each row shows the percentage of utterances with the annotated emotion (left) assigned to each predicted emotion (top), averaged over three student seeds.}
+\label{fig:iemconf}
+\end{figure}
+The most common error for happy turns is a prediction of excitement, and vice versa (Figure~\ref{fig:iemconf}). Across the three runs, the student predicts excitement for 28.7\% of the 144 happy turns and happiness for 13.2\% of the 299 excited turns. The corresponding error counts are similar despite the difference in rates (41.3 and 39.3 per run, respectively).

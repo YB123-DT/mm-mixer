@@ -638,3 +638,7 @@ Main.tex 的 Baselines、Table 3 及 M3ED 结果段移除缺少第一阶段蒸�
 ## v112
 
 将正文第 401 行小标题改为 Agreement with Secondary Emotion Annotations。其余正文和附录不变。
+
+## 2026-12-22 · v118
+
+归档 v112–v117 的原始交付文件，顶层原文件对应 v115。以 v117 和 v118 试读稿为底稿，精修 Main.tex、Appendix.tex。引言用固定类别偏好说明交换理由，区分人工支持、历史增量与教师选择复现。附录 H 补充双向等权的逆度对称权重敏感性分析，见 experiments/o2_cross_pair/weight_audit.csv。对照 v117 核对表格数据、引用及图片。ACL review 编译通过，结论在第 9 页，全文 16 页。

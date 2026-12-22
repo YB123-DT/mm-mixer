@@ -83,3 +83,9 @@
 | v064 | 重写引言，区分对话情境下的竞争情绪与类别混淆 | [源码](v064/Main.tex) | [完整 PDF](v064/Main.pdf) | paper-v064 |
 | v065 | 首页上下排列双子图，保留完整贡献段，结论暂在第 9 页 | [源码](v065/Main.tex) | [完整 PDF](v065/Main.pdf) | paper-v065 |
 | v066 | 更新 Figure 2，注明五柱概率分布为示例 | [源码](v066/Main.tex) | [完整 PDF](v066/Main.pdf) | paper-v066 |
+| v112 | 明确次要情绪标注小标题 | [Main.tex](v112/Main.tex) | [PDF](v112/Main.pdf) | paper-v112 |
+| v113 | 本地修订稿 | [Main.tex](v113/Main.tex) | [PDF](v113/Main.pdf) | paper-v118 |
+| v114 | 统计方法与附录修订 | [Main.tex](v114/Main.tex) | [PDF](v114/Main.pdf) | paper-v118 |
+| v115 | 简化摘要并提前定义竞争情绪 | [Main.tex](v115/Main.tex) | [PDF](v115/Main.pdf) | paper-v118 |
+| v116 | 配对检验与蒸馏案例 | [Main.tex](v116/Main.tex) | [PDF](v116/Main.pdf) | paper-v118 |
+| v117 | 跨模型配对检验与教师选择复现 | [Main.tex](v117/Main.tex) | [PDF](v117/Main.pdf) | paper-v118 |
