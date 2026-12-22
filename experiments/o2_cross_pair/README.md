@@ -25,3 +25,11 @@ The scoring scripts require private predictions and annotation files. Only aggre
 ### Counterfactual student gradients
 
 Run `OPENBLAS_NUM_THREADS=1 python experiments/o2_cross_pair/retrieve_gradient.py` with the same private exports. [Results](retrieval_gradient.csv) use test turns with more than five prior turns. Fix the annotated class probability to the three CE models' mean and allocate the remaining mass by softmax over Qwen G2 non-target scores. At T=1, changing the retrieval policy changes the student logit gradient by q_recent minus q_policy at any fixed student prediction. Report mean half L1 change times 100 and leading rival flips on all eligible turns. On turns with secondary votes, report the change in target mass assigned to any human alternative, with 3,000 dialogue bootstrap draws (seed 42). This is a direct mass comparison without pair matching. No test labels enter training. Parameter updates and student WF1 are unmeasured.
+
+### Retrieval selection on held-out dialogues
+
+Run `python -m experiments.o2_cross_pair.retrieval_choice` from the repo root with the above retrieval caches and the private inputs of o2_method_choice. [Results](retrieval_choice.csv) average 100 random dialogue halves scored in both directions (seed 42). Each side forms its own pairs using CDCP 42. No pair crosses halves. Choose one of four five-turn policies on one side, evaluate it on the other. The final four columns count choices. Ties follow column order. Random retrieval uses one fixed draw. The overlapping splits are descriptive, not 200 independent trials.
+
+WF1 covers all turns in scope. Matched WF1 counts each paired turn once. Human hit counts eligible noninitial turns with at least one secondary vote supporting the predicted rival among all eligible noninitial turns with a secondary vote. PA uses ordered pairs. The choice scope requires over five preceding turns. The exploratory within_0.5_PA rule maximizes PA within 0.5 points of the highest WF1. All full-sample metrics except human hit are checked against retrieval.csv.
+
+On M3ED f4, PA selection improves matched WF1 over WF1 selection but rarely differs from always taking recent turns. On IEMOCAP it often selects random retrieval and reduces both WF1 measures. Neither result establishes a universal selection rule.
