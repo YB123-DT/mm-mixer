@@ -1,0 +1,3 @@
+dataset,model,mode,wf1,direct_hit,pairs,turns,bootstrap,full,single,gain,reply_wf1,wf1_change
+iemocap,Yi-1.5-6B-Chat,zero-shot,31.728,52.275,7498,727,3000,"10.11 [4.33,17.08]","3.43 [-0.18,7.52]","6.68 [-0.02,14.20]",36.2111,-4.4827
+f4,Yi-1.5-6B-Chat,zero-shot,26.916,36.595,70038,1746,3000,"5.99 [2.59,9.32]","4.94 [2.23,7.50]","1.06 [-2.97,4.99]",37.1683,-10.2522

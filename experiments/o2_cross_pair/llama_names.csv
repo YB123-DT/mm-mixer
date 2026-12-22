@@ -1,0 +1,3 @@
+dataset,model,mode,wf1,direct_hit,pairs,turns,bootstrap,full,single,gain,reply_wf1,wf1_change
+iemocap,Llama-3.2-1B-Instruct,zero-shot,21.554,33.809,7498,727,3000,"2.68 [-2.08,7.52]","-0.43 [-2.62,1.75]","3.11 [-0.91,7.67]",10.9779,10.5762
+f4,Llama-3.2-1B-Instruct,zero-shot,1.352,22.121,70038,1746,3000,"-0.09 [-0.87,0.69]","0.24 [-0.30,0.75]","-0.34 [-1.30,0.62]",1.7287,-0.3762

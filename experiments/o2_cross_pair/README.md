@@ -11,3 +11,13 @@ All pairs are ordered, cross-dialogue, same primary annotation, matched on the s
 - own_seed and shared_seed give individual runs (shared_seed uses reference 42). Each pooled estimate averages checkpoint scores. Use 3000 paired dialogue bootstrap samples with product multiplicities, RNG seed 42. Intervals condition on the checkpoints, unadjusted. interaction.csv reports shared human gain KD minus CE. All eight intervals include zero.
 
 Human advantage is detectable without distillation, but gain depends on reference choice. Large gains need not imply high absolute accuracy. No test of prospective checkpoint selection or non-ERC generality.
+
+## Frozen language models and history retrieval
+
+- [Proxy judges](proxy.txt) compare model-based scores with human judgments. See [rank comparisons](proxy_rank.csv) and [all-turn comparisons](proxy_rank_all.csv).
+- [Label scoring](names.txt) and [decoding](decode.txt) compare text-only zero-shot predictions. [Pair scores](decode_pair.csv) include G2, the summed log probability of the complete emotion name.
+- [Retrieval protocol](retrieval.txt), [scores](retrieval.csv), [paired differences](retrieval_deltas.csv) and [post hoc controls](retrieval_fixed.csv) compare recent, random, semantic and emotion-based retrieval with a five-turn budget. Full history and reply alone provide additional controls.
+
+On the shared Table 4 pairs, full history improved Qwen's IEMOCAP human pairing advantage by 5.47 points over recent history (95% interval 1.48 to 10.36). On M3ED f4, emotion-based retrieval reduced this advantage by 6.49 points relative to recent history (interval −10.07 to −3.44). The corresponding overall WF1 differences were −1.25 and +0.32 points, both with intervals spanning zero. These comparisons measure inference behavior. They do not establish effects on student training.
+
+The scoring scripts require private predictions and annotation files. Only aggregate results are included.

@@ -1,0 +1,5 @@
+dataset,comparator,turns,pairs,recent_A,comparator_A,diff,lo,hi
+iemocap,emotion,127,494,11.336,4.453,6.883,0.648,14.221
+iemocap,full,166,808,12.376,11.51,0.866,-8.75,9.452
+f4,emotion,247,3138,12.938,6.055,6.883,-1.551,15.521
+f4,full,225,2304,6.944,5.903,1.042,-6.784,8.916
